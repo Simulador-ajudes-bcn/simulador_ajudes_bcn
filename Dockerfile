@@ -1,0 +1,1 @@
+FROM registry.ajuntament.bcn/imi/nginx:1.20.2-alpine-1
