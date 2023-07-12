@@ -10,7 +10,3 @@ node_modules
 **/__pycache__/*
 **/.sass-cache/*
 **/elm-stuff/*
-
-src/lma/lesmevesajudes/settings/**
-!src/lma/lesmevesajudes/settings/__init__.py
-!src/lma/lesmevesajudes/settings/default.py

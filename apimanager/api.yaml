@@ -1,0 +1,61 @@
+---
+swagger: '2.0'
+info:
+  title: lesmevesajudes
+  description: Simulation creator for benefits.
+  version: 1.0.1
+  contact:
+    email: info@jamgo.coop
+  license:
+    name: AGPL
+    url: https://www.gnu.org/licenses/agpl-3.0
+host: 127.0.0.1:3001
+basePath: "/"
+schemes:
+- http
+paths:
+  "/api/simulations/":
+    post:
+      summary: Stores a simulation
+      operationId: create
+      parameters:
+      - in: body
+        name: Simulation
+        description: ""
+        required: true
+        schema:
+          "$ref": "#/definitions/Simulation"
+      consumes:
+      - application/json
+      produces:
+      - application/json
+      responses:
+        '200':
+          description: Returns information about the stored simulation
+          schema:
+            "$ref": "#/definitions/SimulationOutput"
+        '400':
+          description: The request is invalid. Details about the error are sent back
+            in the response body
+        '404':
+          description: A variable mentioned in the input situation does not exist
+            in the loaded tax and benefit system. Details are sent back in the response
+            body
+definitions:
+  Simulation:
+    type: object
+    properties:
+      simulation:
+        type: string
+      outcome:
+        type: string
+
+  SimulationOutput:
+    type: object
+    properties:
+      status:
+        type: string
+      message:
+        type: string
+      id:
+        type: string

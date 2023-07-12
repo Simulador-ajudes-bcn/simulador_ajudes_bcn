@@ -19,7 +19,8 @@ class Command(BaseCommand):
 
         min_day, max_day = min(daily_stats.keys()), max(daily_stats.keys())
         empty_days = [
-            min_day + timedelta(days=x) for x in range((max_day - min_day).days + 1)
+            min_day + timedelta(days=x)
+            for x in range((max_day - min_day).days + 1)
             if (min_day + timedelta(days=x)) not in daily_stats.keys()
         ]
         StatsDaily.objects.bulk_create(StatsDaily(day=day) for day in empty_days)

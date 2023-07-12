@@ -1,0 +1,42 @@
+from .default import *
+
+
+DEBUG = False
+INSTALLED_APPS = INSTALLED_APPS + ["corsheaders"]
+
+MIDDLEWARE = [
+    "django.middleware.security.SecurityMiddleware",
+    "django.contrib.sessions.middleware.SessionMiddleware",
+    "corsheaders.middleware.CorsMiddleware",
+    "django.middleware.common.CommonMiddleware",
+    "django.middleware.csrf.CsrfViewMiddleware",
+    "django.contrib.auth.middleware.AuthenticationMiddleware",
+    "django.contrib.messages.middleware.MessageMiddleware",
+    "django.middleware.clickjacking.XFrameOptionsMiddleware",
+]
+
+ALLOWED_HOSTS = [
+    "127.0.0.1",
+    "lesmevesajudes-bck.int.ocp.ajuntament.bcn",
+    "lesmevesajudes-bck.pre.ocp.ajuntament.bcn",
+    "lesmevesajudes-bck.ocp.ajuntament.bcn",
+    "lesmevesajudes.int.ocp.bcn.cat",
+    "lesmevesajudes.pre.ocp.bcn.cat",
+    "lesmevesajudes.ocp.bcn.cat",
+    "lesmevesajudes.barcelona.cat"
+]
+CORS_ALLOWED_ORIGINS = [
+    "http://127.0.0.1:3000",
+    "http://lesmevesajudes-bck.int.ocp.ajuntament.bcn",
+    "http://lesmevesajudes-bck.pre.ocp.ajuntament.bcn",
+    "https://lesmevesajudes-bck.pre.ocp.ajuntament.bcn",
+    "http://lesmevesajudes-bck.ocp.ajuntament.bcn",
+    "https://lesmevesajudes-bck.ocp.ajuntament.bcn",
+    "http://lesmevesajudes.int.ocp.bcn.cat",
+    "https://lesmevesajudes.int.ocp.bcn.cat",
+    "http://lesmevesajudes.pre.ocp.bcn.cat",
+    "https://lesmevesajudes.pre.ocp.bcn.cat",
+    "http://lesmevesajudes.ocp.bcn.cat",
+    "https://lesmevesajudes.ocp.bcn.cat",
+    "http://lesmevesajudes.barcelona.cat"
+]
