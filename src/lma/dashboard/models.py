@@ -45,12 +45,12 @@ def append_simulation_stats(simulation):
     daily.stats = stats.append_stats(daily.stats, simulation_stats)
     daily.save()
 
-    monthly, _ = StatsMonthly.objects.get_or_create(month=simulation_date.month, year=simulation_date.year)
+    monthly, _ = StatsMonthly.objects.get_or_create(
+        month=simulation_date.month, year=simulation_date.year
+    )
     monthly.stats = stats.append_stats(monthly.stats, simulation_stats)
     monthly.save()
 
     yearly, _ = StatsYearly.objects.get_or_create(year=simulation_date.year)
     yearly.stats = stats.append_stats(yearly.stats, simulation_stats)
     yearly.save()
-
-

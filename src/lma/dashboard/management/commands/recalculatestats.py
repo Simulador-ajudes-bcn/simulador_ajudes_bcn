@@ -2,6 +2,7 @@ from django.core.management.base import BaseCommand
 from dashboard import stats
 from dashboard.models import StatsDaily, StatsMonthly, StatsYearly
 from storage.models import Simulations
+from datetime import timedelta
 
 
 class Command(BaseCommand):
@@ -15,6 +16,13 @@ class Command(BaseCommand):
             StatsDaily(day=day, stats=day_values)
             for day, day_values in daily_stats.items()
         )
+
+        min_day, max_day = min(daily_stats.keys()), max(daily_stats.keys())
+        empty_days = [
+            min_day + timedelta(days=x) for x in range((max_day - min_day).days + 1)
+            if (min_day + timedelta(days=x)) not in daily_stats.keys()
+        ]
+        StatsDaily.objects.bulk_create(StatsDaily(day=day) for day in empty_days)
 
         monthly_stats = stats.find_monthly_stats(StatsDaily.objects)
         StatsMonthly.objects.bulk_create(
