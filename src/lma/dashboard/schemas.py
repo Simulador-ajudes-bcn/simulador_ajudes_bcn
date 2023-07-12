@@ -1,0 +1,33 @@
+from pydantic import BaseModel, Field
+import typing as t
+from datetime import date
+
+
+o_int: t.Type = t.Optional[int]
+
+
+class Stats(BaseModel):
+    count: o_int = Field(default=0)
+    benefits: t.Optional[t.Dict[str, int]] = Field(default_factory=dict)
+
+
+class DailyStatsSchema(Stats):
+    day: date
+
+
+class MonthlyStatsSchema(Stats):
+    month: int
+    year: int
+
+
+class YearlyStatsSchema(Stats):
+    year: int
+
+
+period_stats_list = t.Union[
+    t.List[DailyStatsSchema], t.List[MonthlyStatsSchema], t.List[YearlyStatsSchema]
+]
+
+
+class StatsResponse(BaseModel):
+    stats: period_stats_list

@@ -1,0 +1,8 @@
+#!/bin/sh
+
+echo ">>> Creating table"
+PGPASSWORD=${DB_PASSWORD} psql -h ${DB_HOST} -U ${DB_USER} -d ${DB_NAME} -a -f data/createtable.sql
+
+python manage.py migrate
+python manage.py recalculatestats
+poetry run gunicorn lesmevesajudes.wsgi --bind 0.0.0.0:3001 --access-logfile -

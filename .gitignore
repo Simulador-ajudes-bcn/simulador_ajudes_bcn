@@ -1,50 +1,16 @@
-## Eclipse
-.dbeaver
-.classpath
-.project
-.pydevproject
-.metadata
-**/bin/
-tmp/
-*.tmp
-*.bak
-*.swp
-*~.nib
-local.properties
-.settings/
-.loadpath
-.externalToolBuilders/
-
-## NetBeans
-**/nbproject/private/
-build/
-nbbuild/
-dist/
-nbdist/
-nbactions.xml
-nb-configuration.xml
-
-## JetBrains
-.idea
-
-## Spyder
-.spyderproject
-
-## Visual Studio
-.vscode
-
-## OS Specific
+*.pyc
 .DS_Store
-/bin/
+env
+venv
+.idea
+**.css.map
+node_modules
+*.sqlite3
+*.pyc
+**/__pycache__/*
+**/.sass-cache/*
+**/elm-stuff/*
 
-## Project specific
-*.jdbc
-*.log
-/node_modules
-/coverage
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
-reports/
-src/_git_commit.js
+src/lma/lesmevesajudes/settings/**
+!src/lma/lesmevesajudes/settings/__init__.py
+!src/lma/lesmevesajudes/settings/default.py

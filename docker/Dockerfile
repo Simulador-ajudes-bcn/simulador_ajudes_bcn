@@ -1,0 +1,26 @@
+FROM arquitectura-public-registry.ajuntament.bcn/imi/python:3.11.1-slim-bullseye-1
+
+ENV PYTHONUNBUFFERED 1
+
+RUN apt-get update || true
+RUN apt-get install -y postgresql-client-common postgresql-client
+
+RUN mkdir -p /srv/app
+
+RUN pip install --upgrade pip
+RUN pip install poetry
+
+WORKDIR /srv
+
+COPY ./src/lma/pyproject.toml /srv/pyproject.toml
+COPY ./src/lma/poetry.lock /srv/poetry.lock
+
+RUN poetry config virtualenvs.create false
+RUN poetry install
+
+COPY ./src/lma/ .
+COPY ./data/ ./data
+RUN python manage.py collectstatic --noinput
+COPY ./docker/entrypoint.sh .
+
+CMD sh entrypoint.sh
