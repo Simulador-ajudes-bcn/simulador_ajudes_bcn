@@ -23,6 +23,6 @@ from .views import HomeView
 urlpatterns = [
     # path("admin/", admin.site.urls),
     path("", HomeView.as_view(), name="home"),
-    path("api/simulations/", include("storage.urls")),
+    path("api/simulation/", include("storage.urls")),
     path("dashboard/", include("dashboard.urls")),
 ]
