@@ -17,6 +17,9 @@ class Command(BaseCommand):
             for day, day_values in daily_stats.items()
         )
 
+        if not daily_stats:
+            return
+
         min_day, max_day = min(daily_stats.keys()), max(daily_stats.keys())
         empty_days = [
             min_day + timedelta(days=x)
