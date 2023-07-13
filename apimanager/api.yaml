@@ -14,7 +14,7 @@ basePath: "/"
 schemes:
 - http
 paths:
-  "/api/simulations/":
+  "services/lesmevesajudes/api/simulations":
     post:
       summary: Stores a simulation
       operationId: create
