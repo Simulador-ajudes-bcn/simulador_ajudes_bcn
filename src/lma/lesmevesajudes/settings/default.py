@@ -88,7 +88,7 @@ DATABASES = {
         "PASSWORD": os.environ.get("DB_PASSWORD", "mysecretpassword"),
         "HOST": os.environ.get("DB_HOST", "127.0.0.1"),
         "TEST": {
-            "NAME": "ecas_test",
+            "NAME": "lesmevesajudes_test",
         },
     }
 }
