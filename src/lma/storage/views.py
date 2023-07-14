@@ -5,6 +5,7 @@ import json
 from lesmevesajudes.core.idgenerator import encode_hashid, decode_hashid
 from django.utils.decorators import method_decorator
 from django.views.decorators.csrf import csrf_exempt
+import logging
 
 
 class BadRequestException(Exception):
@@ -39,7 +40,8 @@ class StoreView(View):
             simulation = self.parse_request_body(body)
             simulation_id = simulation.get("id", None)
             return self.create_simulation(simulation, parent_id=simulation_id)
-        except (BadRequestException, json.decoder.JSONDecodeError):
+        except (BadRequestException, json.decoder.JSONDecodeError) as e:
+            logging.error(f"Exception: {e}\nRequest body: {request.body}")
             return HttpResponseBadRequest()
         except models.Simulations.DoesNotExist:
             raise Http404()
