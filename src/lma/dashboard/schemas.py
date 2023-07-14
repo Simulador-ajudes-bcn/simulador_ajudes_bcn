@@ -8,6 +8,8 @@ o_int: t.Type = t.Optional[int]
 
 class Stats(BaseModel):
     count: o_int = Field(default=0)
+    has_benefits_count: o_int = Field(default=0)
+    without_benefits_count: o_int = Field(default=0)
     benefits: t.Optional[t.Dict[str, int]] = Field(default_factory=dict)
 
 

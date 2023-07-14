@@ -29,12 +29,26 @@ def get_given_benefits(simulation):
 
 
 def simulation_to_stats(simulation):
-    return Stats(count=1, benefits=get_given_benefits(simulation))
+    simulation_benefits = get_given_benefits(simulation)
+    has_benefits = any(simulation_benefits.values())
+    has_benefits_count, without_benefits_count = (1, 0) if has_benefits else (0, 1)
+    return Stats(
+        count=1,
+        has_benefits_count=has_benefits_count,
+        without_benefits_count=without_benefits_count,
+        benefits=simulation_benefits,
+    )
 
 
 def append_stats(stats1, stats2):
     total_benefits = accumulate_benefits(stats1.benefits, stats2.benefits)
-    return Stats(count=stats1.count + stats2.count, benefits=total_benefits)
+    return Stats(
+        count=stats1.count + stats2.count,
+        has_benefits_count=stats1.has_benefits_count + stats2.has_benefits_count,
+        without_benefits_count=stats1.without_benefits_count
+        + stats2.without_benefits_count,
+        benefits=total_benefits,
+    )
 
 
 def find_stats(queryset, get_key, get_stats):
