@@ -41,7 +41,7 @@ class StoreView(View):
             simulation_id = simulation.get("id", None)
             return self.create_simulation(simulation, parent_id=simulation_id)
         except (BadRequestException, json.decoder.JSONDecodeError) as e:
-            logging.exception(f"Exception: {e}\nRequest body: {request.body}")
+            logging.exception(f"Exception: {e}\nRequest body: {request.body}\nRequest headers: {request.headers}")
             return HttpResponseBadRequest()
         except models.Simulations.DoesNotExist:
             raise Http404()
