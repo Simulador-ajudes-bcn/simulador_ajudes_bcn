@@ -14,12 +14,13 @@ WORKDIR /srv
 
 COPY ./src/lma/pyproject.toml /srv/pyproject.toml
 COPY ./src/lma/poetry.lock /srv/poetry.lock
+COPY ./src/lma/wheels /srv/wheels
 
 RUN poetry config virtualenvs.create false
 RUN poetry install
 
-COPY ./src/lma/ .
-COPY ./data/ ./data
+COPY ./src/lma /srv
+COPY ./data/ /srv/data
 RUN python manage.py collectstatic --noinput
 COPY ./docker/entrypoint.sh .
 

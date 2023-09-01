@@ -1,5 +1,5 @@
 from django.core.management.base import BaseCommand
-from lesmevesajudes.core.idgenerator import decode_hashid
+from storage.idgenerator import decode_hashid
 
 
 class Command(BaseCommand):

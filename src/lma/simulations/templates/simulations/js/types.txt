@@ -1,0 +1,8 @@
+// @flow
+
+{% for schema in schemas %}
+export type {{ schema.type_name }} = {{% for var in schema.fields %}
+    {{ var.name }}: {{ var.type | safe }}{% if not forloop.last %},{% endif %}{% endfor %}
+};
+
+{% endfor %}

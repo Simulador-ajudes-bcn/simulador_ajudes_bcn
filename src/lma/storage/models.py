@@ -1,6 +1,7 @@
 from django.db import models
 from django.db.models.signals import post_save
 from dashboard.models import append_simulation_stats
+from storage.idgenerator import encode_hashid
 
 
 class Simulations(models.Model):
@@ -14,6 +15,13 @@ class Simulations(models.Model):
         "Simulations", blank=True, null=True, on_delete=models.SET_NULL
     )
     simulation = models.JSONField(blank=True, null=True)
+    is_successful = models.BooleanField(default=True)
+
+    @property
+    def parent_hashid(self):
+        if not self.parent:
+            return None
+        return encode_hashid(self.parent.pk)
 
 
 def simulation_saved(sender, instance, **kwargs):

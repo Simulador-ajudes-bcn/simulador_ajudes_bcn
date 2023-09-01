@@ -1,0 +1,159 @@
+RELACIONS_NO_FAMILIARS = ["cap", "altres"]
+FORMA_PART_DE_FAMILIA = ["parella", "infant_acollit", "fill"]
+NO_CUSTODIA = ["ningu_mes", "no_conviu"]
+
+
+def membres_familia_id_unfiltered(familia):
+    return [
+        person
+        for child, custodia in familia["custodies"].items()
+        for person in [child, custodia["primer"], custodia["segon"]]
+    ]
+
+
+def membres_familia_id(familia):
+    people = membres_familia_id_unfiltered(familia)
+    people = [person for person in people if person not in NO_CUSTODIA]
+    return list(set(people))
+
+
+def tipus_custodia(familia):
+    people = membres_familia_id_unfiltered(familia)
+    return "compartida" if "no_conviu" in people else "total"
+
+
+def selecciona_familiars(persones):
+    return [
+        persona["id"]
+        for persona in persones
+        if "relacio_parentiu" in persona.keys()
+        and persona["relacio_parentiu"] not in RELACIONS_NO_FAMILIARS
+    ]
+
+
+def selecciona_no_familiars(persones):
+    return [
+        persona["id"]
+        for persona in persones
+        if "relacio_parentiu" in persona.keys()
+        and persona["relacio_parentiu"] in RELACIONS_NO_FAMILIARS
+    ]
+
+
+def familia_fins_a_segon_grau(persones):
+    return dict(
+        familiars=selecciona_familiars(persones),
+        no_familiars=selecciona_no_familiars(persones),
+    )
+
+
+def familia_rai(persones):
+    def forma_part_familia_rai(persona):
+        if persona.get("is_the_person_in_front_of_the_computer", False):
+            return True
+        relacio_parentiu = persona["relacio_parentiu"]
+        if relacio_parentiu not in FORMA_PART_DE_FAMILIA:
+            return False
+        if relacio_parentiu == "fill" and (
+            persona["edat"] >= 26
+            or not persona["te_algun_grau_de_discapacitat_reconegut"]
+        ):
+            return False
+        return True
+
+    return dict(
+        familiars=[
+            persona["id"] for persona in persones if forma_part_familia_rai(persona)
+        ]
+    )
+
+
+def families_nombroses(families, persones):
+    families_nombroses = [
+        [persones[persona_id] for persona_id in membres_familia_id(familia)]
+        for familia in families
+        if familia.get("te_carnet_familia_numerosa", False)
+    ]
+    return {
+        f"familia_nombrosa_{idx}": familia
+        for idx, familia in enumerate(families_nombroses)
+    }
+
+
+def parse_familia(familia, persones):
+    membres_id = membres_familia_id(familia)
+    is_familia_principal = any(
+        [
+            True
+            for membre_id in membres_id
+            if persones[membre_id].get("is_the_person_in_front_of_the_computer", False)
+        ]
+    )
+    familia_membres = [persones[membre_id] for membre_id in membres_id]
+    tipus_familia_monoparental = (
+        "general" if familia.get("te_carnet_monoparental", False) else "nop"
+    )
+    menors = list(familia["custodies"].keys())
+    familiars_no_menors = [
+        membre
+        for membre in selecciona_familiars(familia_membres)
+        if membre not in menors
+    ]
+    return dict(
+        menors=menors,
+        tipus_familia_monoparental=tipus_familia_monoparental,
+        tipus_custodia=tipus_custodia(familia),
+        altres_familiars=familiars_no_menors if is_familia_principal else [],
+        altres_persones=selecciona_no_familiars(familia_membres)
+        if is_familia_principal
+        else [],
+    )
+
+
+def parse(form_input):
+    family_data = form_input.pop("families")
+    residence_data = form_input.pop("residencia")
+
+    for persona_id, persona in form_input["persones"].items():
+        persona["titular_contracte_de_lloguer"] = (
+            residence_data.get("titular_contracte_de_lloguer_id", "") == persona_id
+        )
+        persona["titular_hipoteca"] = (
+            residence_data.get("titular_hipoteca_id", "") == persona_id
+        )
+        persona["treballa_per_compte_propi"] = (
+            persona.get("situacio_laboral", "") == "treball_compte_propi"
+        )
+        persona["es_divorciada_de_familia_reagrupada"] = persona.get(
+            "es_una_persona_divorciada", False
+        ) and persona.get("membre_de_familia_reagrupada", False)
+        persona["ha_esgotat_prestacio_de_desocupacio"] = not persona.get(
+            "gaudeix_de_prestacio_contributiva_o_subsidi_desocupacio", False
+        )
+        if persona["titular_hipoteca"]:
+            persona["temps_empadronat_habitatge_actual"] = residence_data.get(
+                "titular_hipoteca_temps_empadronat", 0
+            ) or residence_data.get("titular_contracte_lloguer_temps_empadronat", None)
+
+    residence_data["persones_que_conviuen"] = [
+        persona for persona in form_input.get("persones", {}).keys()
+    ]
+
+    form_input["unitats_de_convivencia"] = {"unitat_de_convivencia": residence_data}
+    form_input["families_fins_a_segon_grau"] = dict(
+        familia_fins_a_segon_grau=familia_fins_a_segon_grau(
+            form_input["persones"].values()
+        )
+    )
+    form_input["families_rai"] = dict(
+        familia_rai=familia_rai(form_input["persones"].values())
+    )
+    form_input["families_nombroses"] = families_nombroses(
+        family_data, form_input["persones"].values()
+    )
+    form_input["families"] = {
+        f"familia_{idx}": parse_familia(familia, form_input["persones"])
+        for idx, familia in enumerate(family_data)
+    }
+
+    return form_input

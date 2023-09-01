@@ -41,8 +41,11 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
+    "lesmevesajudes",
+    "simulations",
     "storage",
     "dashboard",
+    "modeltrans",
 ]
 
 MIDDLEWARE = [
@@ -116,9 +119,14 @@ AUTH_PASSWORD_VALIDATORS = [
 # Internationalization
 # https://docs.djangoproject.com/en/4.2/topics/i18n/
 
-LANGUAGE_CODE = "en-us"
-
-TIME_ZONE = "UTC"
+LANGUAGE_CODE = "ca"
+TIME_ZONE = "Europe/Madrid"
+MODELTRANS_AVAILABLE_LANGUAGES = ("ca", "es", "en")
+LANGUAGES = (
+    ("ca", "Català"),
+    ("es", "Castellà"),
+    ("en", "Anglés"),
+)
 
 USE_I18N = True
 
@@ -136,6 +144,7 @@ STATIC_ROOT = "./static/"
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 DEFAULT_LOGGING["handlers"]["console"]["filters"] = []
+DEFAULT_LOGGING["loggers"]["root"] = {"level": "INFO"}
 
 HASHID_SALT = os.environ.get("HASHID_SALT", "this is my salt")
 CORS_ALLOW_HEADERS = [

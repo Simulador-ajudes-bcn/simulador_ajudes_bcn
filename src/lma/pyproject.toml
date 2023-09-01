@@ -6,14 +6,16 @@ authors = ["alfred <alfredgg@yahoo.es>"]
 readme = "README.md"
 
 [tool.poetry.dependencies]
-python = "^3.8"
+python = "^3.11"
 hashids = "^1.3.1"
 django-cors-headers = "^4.0.0"
-pydantic = "^1.10.8"
+pydantic = "1.10.8"
 django-pydantic-field = "^0.2.4"
-gunicorn = "^20.1.0"
 psycopg2-binary = "^2.9.6"
 django = "4.1"
+openfisca-barcelona = {path = "wheels/openfisca_barcelona-2.0.0-py3-none-any.whl"}
+pyyaml = "^6.0.1"
+django-modeltrans = "^0.7.5"
 
 
 [build-system]

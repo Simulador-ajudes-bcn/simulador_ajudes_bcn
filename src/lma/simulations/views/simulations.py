@@ -1,0 +1,117 @@
+from django.views import View
+from django.http.response import JsonResponse, HttpResponseBadRequest, Http404
+from openfisca_core.errors import SituationParsingError, PeriodMismatchError
+import json
+from django.utils.decorators import method_decorator
+from django.views.decorators.csrf import csrf_exempt
+import logging
+from openfisca_web_api.handlers import calculate as openfisca_calculate
+from simulations import tax_benefit_system
+from pydantic import ValidationError
+from simulations.schemas.schemas import (
+    SimulationResponseSchema,
+    SimulationRequestSchema,
+    OpenfiscaResultSchema,
+    OpenfiscaInputDataSchema,
+)
+from storage import storage
+from simulations.parsers import parse
+from simulations.models import Benefit
+from django.utils.translation import override
+
+
+class BenefitsParserMixin:
+    def get_given_benefits(self, openfisca_result):
+        parsed_result = OpenfiscaResultSchema(**openfisca_result)
+        given_benefits = parsed_result.get_given_benefits()
+        return [
+            Benefit.get_benefit_result(code=benefit, target=target)
+            for target, benefits in given_benefits.items()
+            for benefit, is_given in benefits.items()
+            if is_given
+        ]
+
+
+class InputFormToOpenfiscaMixin:
+    def parse_form(self, form):
+        form_data = form.dict(exclude_unset=True)
+        parsed_data = parse(form_data)
+        return OpenfiscaInputDataSchema(**parsed_data).dict(exclude_unset=True)
+
+
+@method_decorator(csrf_exempt, name="dispatch")
+class SimulationsView(BenefitsParserMixin, InputFormToOpenfiscaMixin, View):
+    def store_simulation(self, request_data, result, is_error=False):
+        simulation, hashid = storage.store(
+            request_data.form.dict(exclude_unset=True),
+            result,
+            request_data.parent_simulation_id,
+        )
+        if is_error:
+            simulation.is_successful = False
+            simulation.save()
+        return simulation, hashid
+
+    def post(self, request, *args, **kwargs):
+        request_data = hashid = None
+        try:
+            request_data = SimulationRequestSchema(**json.loads(request.body))
+            input_data = self.parse_form(request_data.form)
+            result = openfisca_calculate(tax_benefit_system, input_data)
+            simulation, hashid = self.store_simulation(request_data, result)
+            logging.info(f"New simulation stored: {hashid}")
+            with override(request_data.language):
+                return JsonResponse(
+                    data=SimulationResponseSchema(
+                        simulation_id=hashid,
+                        time=simulation.updated_at,
+                        benefits=self.get_given_benefits(result),
+                        parent_simulation_id=request_data.parent_simulation_id,
+                        form=request_data.form.dict(exclude_unset=True),
+                    ).dict()
+                )
+        except json.decoder.JSONDecodeError as e:
+            logging.exception(
+                f"Exception: {e}\nRequest body: {request.body}\nRequest headers: {request.headers}"
+            )
+            return HttpResponseBadRequest()
+        except (SituationParsingError, PeriodMismatchError) as e:
+            errors, status = e.error, e.code or 400
+        except (UnicodeEncodeError, UnicodeDecodeError) as e:
+            errors, status = f"Error '{e[1]}' is not a valid ASCII value.", 400
+        except ValidationError as e:
+            errors, status = e.errors(), 400
+        except Exception as e:
+            errors, status = str(e), 500
+
+        if request_data is not None:
+            simulation, hashid = self.store_simulation(
+                request_data, result=None, is_error=True
+            )
+        return JsonResponse(data=dict(errors=errors, simulation=hashid), status=400)
+
+
+class RecoverSimulationView(BenefitsParserMixin, View):
+    def get(self, request, simulation_id, *args, **kwargs):
+        try:
+            simulation = storage.recover(simulation_id)
+            if not simulation:
+                raise Http404()
+            benefits = (
+                self.get_given_benefits(simulation.result)
+                if simulation.result is not None
+                else []
+            )
+            return JsonResponse(
+                data=SimulationResponseSchema(
+                    simulation_id=simulation_id,
+                    time=simulation.updated_at,
+                    benefits=benefits,
+                    parent_simulation_id=simulation.parent_hashid,
+                    form=simulation.simulation,
+                ).dict()
+            )
+        except Http404 as e:
+            raise e
+        except Exception as e:
+            return JsonResponse(data=dict(error=str(e)), status=500)

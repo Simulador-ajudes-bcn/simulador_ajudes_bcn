@@ -1,26 +1,26 @@
 from .schemas import Stats
-from django.conf import settings
 import functools
+from simulations import tax_benefit_system_data
 
 
 def accumulate_benefits(value1, value2):
     return {
         benefit: value1.get(benefit, 0) + value2.get(benefit, 0)
-        for benefit in settings.AVAILABLE_BENEFITS
+        for benefit in tax_benefit_system_data["benefits"]
     }
 
 
 def get_given_benefits(simulation):
     result = simulation and simulation.result
     if not result:
-        return {benefit: 0 for benefit in settings.AVAILABLE_BENEFITS}
+        return {benefit: 0 for benefit in tax_benefit_system_data["benefits"]}
     results = list(simulation.result.get("persones", {}).values()) + list(
         simulation.result.get("unitats_de_convivencia", {}).values()
     )
     clean_results = [
         {
             benefit: len(list(v for v in result.get(benefit, {}).values() if v))
-            for benefit in settings.AVAILABLE_BENEFITS
+            for benefit in tax_benefit_system_data["benefits"]
         }
         for result in results
     ]

@@ -1,0 +1,173 @@
+from pydantic import BaseModel, Field, root_validator
+from enum import Enum
+import typing as t
+from datetime import datetime, date
+
+
+class Language(Enum):
+    CAT = "ca"
+    ESP = "es"
+
+
+InputFormType = t.TypeVar("InputFormType")
+
+
+class BenefitResult(BaseModel):
+    code: str
+    title: str
+    amount: str
+    url: str
+    target: str
+    conditions: str
+
+
+class PersonaSchema(BaseModel):
+    id: t.Optional[str] = Field(default=None)
+    nom: t.Optional[str] = Field(default=None)
+    sexe: t.Optional[str] = Field(default=None)
+    relacio_parentiu: t.Optional[str] = Field(default=None)
+    edat: t.Optional[int] = Field(default=None)
+    tipus_document_identitat: t.Optional[str] = Field(default=None)
+    porta_dos_anys_o_mes_empadronat_a_catalunya: t.Optional[bool] = Field(default=None)
+    membre_de_familia_reagrupada: t.Optional[bool] = Field(default=None)
+    es_una_persona_divorciada: t.Optional[bool] = Field(default=None)
+    municipi_empadronament: t.Optional[str] = Field(default=None)
+    anys_empadronat_a_barcelona: t.Optional[int] = Field(default=None)
+    situacio_laboral: t.Optional[str] = Field(default=None)
+    esta_o_ha_estat_en_erto: t.Optional[bool] = Field(default=None)
+    inscrit_com_a_demandant_docupacio: t.Optional[bool] = Field(default=None)
+    inscrit_com_a_demandant_docupacio_mes_de_12_mesos: t.Optional[bool] = Field(
+        default=None
+    )
+    en_els_ultims_12_mesos_ha_fet_baixa_voluntaria_de_la_feina: t.Optional[
+        bool
+    ] = Field(default=None)
+    ha_treballat_a_l_estranger_6_mesos: t.Optional[bool] = Field(default=None)
+    ha_treballat_a_l_estranger_6_mesos_i_ha_retornat_en_els_ultims_12_mesos: t.Optional[
+        bool
+    ] = Field(default=None)
+    ingressos_bruts: t.Optional[int] = Field(default=None)
+    ingressos_bruts_ultims_sis_mesos: t.Optional[int] = Field(default=None)
+    gaudeix_de_prestacio_contributiva_o_subsidi_desocupacio: t.Optional[bool] = Field(
+        default=None
+    )
+    percep_prestacio_menys_de_1080: t.Optional[bool] = Field(default=None)
+    percep_prestacions_incompatibles_amb_la_feina: t.Optional[bool] = Field(
+        default=None
+    )
+    percep_ajut_serveis_socials_municipals: t.Optional[bool] = Field(default=None)
+    prove_de_centre_tutelat: t.Optional[bool] = Field(default=None)
+    vida_independent: t.Optional[int] = Field(default=None)
+    alta_ss_12_mesos: t.Optional[bool] = Field(default=None)
+    te_algun_grau_de_discapacitat_reconegut: t.Optional[bool] = Field(default=None)
+    grau_discapacitat: t.Optional[int] = Field(default=None)
+    te_algun_grau_de_dependencia_reconegut: t.Optional[bool] = Field(default=None)
+    grau_dependencia: t.Optional[int] = Field(default=None)
+    victima_violencia_de_genere: t.Optional[bool] = Field(default=None)
+    victima_violencia_domestica: t.Optional[bool] = Field(default=None)
+    es_escolaritzat_entre_P3_i_4rt_ESO: t.Optional[bool] = Field(default=None)
+    es_orfe_dels_dos_progenitors: t.Optional[bool] = Field(default=None)
+    beneficiari_de_prestacio_residencial: t.Optional[bool] = Field(default=None)
+    sentirse_sol: t.Optional[bool] = Field(default=None)
+    is_the_person_in_front_of_the_computer: t.Optional[bool] = Field(default=None)
+
+
+# TODO: The next variables are read from Openfisca but they never come from the form as they are not
+#  being asked:
+#  ingressat_en_centre_penitenciari
+#  ha_estat_beneficiari_de_les_tres_rai_anteriors
+#  ha_estat_beneficiari_de_la_rai_en_els_ultims_12_mesos
+#  beneficiari_ajuts_per_violencia_de_genere
+
+
+class CustodiaSchema(BaseModel):
+    primer: str
+    segon: str
+
+
+class FamiliaSchema(BaseModel):
+    te_carnet_familia_numerosa: t.Optional[bool] = Field(default=None)
+    te_carnet_monoparental: t.Optional[bool] = Field(default=None)
+    custodies: t.Dict[str, CustodiaSchema] = Field(default_factory=dict)
+
+
+class ResidenciaSchema(BaseModel):
+    codi_postal_habitatge: t.Optional[str] = Field(default=None)
+    demarcacio_de_lhabitatge: t.Optional[str] = Field(default=None)
+    es_ocupant_dun_habitatge_gestionat_per_lagencia_de_lhabitatge: t.Optional[
+        bool
+    ] = Field(default=None)
+    ha_rebut_oferta_per_accedir_a_habitatge_i_lha_rebutjada: t.Optional[bool] = Field(
+        default=None
+    )
+    existeix_deute_en_el_pagament_del_lloguer: t.Optional[bool] = Field(default=None)
+    existeix_deute_en_el_pagament_de_la_hipoteca: t.Optional[bool] = Field(default=None)
+    ha_pagat_almenys_3_quotes_del_lloguer: t.Optional[bool] = Field(default=None)
+    ha_perdut_lhabitatge_en_els_ultims_2_anys: t.Optional[bool] = Field(default=None)
+    ha_rebut_una_notificacio_de_desnonament: t.Optional[bool] = Field(default=None)
+    ha_pagat_12_mesos_daquesta_hipoteca: t.Optional[bool] = Field(default=None)
+    import_del_lloguer: t.Optional[int] = Field(default=None)
+    import_deute_en_el_pagament_del_lloguer: t.Optional[int] = Field(default=None)
+    import_de_la_hipoteca: t.Optional[int] = Field(default=None)
+    import_deute_en_el_pagament_hipoteca: t.Optional[int] = Field(default=None)
+    relacio_de_parentiu_amb_el_propietari: t.Optional[bool] = Field(default=None)
+    tinc_alguna_propietat_a_part_habitatge_habitual: t.Optional[bool] = Field(
+        default=None
+    )
+    tinc_alguna_propietat_a_part_habitatge_habitual_i_disposo_dusdefruit: t.Optional[
+        bool
+    ] = Field(default=None)
+    titular_contracte_lloguer_temps_empadronat: t.Optional[str] = Field(default=None)
+    titular_hipoteca_temps_empadronat: t.Optional[str] = Field(default=None)
+    titular_contracte_de_lloguer_id: t.Optional[str] = Field(default=None)
+    titular_hipoteca_id: t.Optional[str] = Field(default=None)
+    zona_de_lhabitatge: t.Optional[str] = Field(default=None)
+    ates_pel_servei_de_mediacio_de_barcelona: t.Optional[bool] = Field(default=None)
+    valor_de_patrimoni: t.Optional[str] = Field(default=None)
+    relacio_habitatge: t.Optional[str] = Field(default=None)
+    ingressos_bruts_persones_no_unitat_familiar: t.Optional[int] = Field(default=None)
+    discapacitat_persones_no_unitat_familiar: t.Optional[bool] = Field(default=None)
+    persones_no_unitat_familiar: t.Optional[bool] = Field(default=None)
+    number_persones_no_unitat_familiar: t.Optional[int] = Field(default=None)
+    know_ingressos_bruts_persones_no_unitat_familiar: t.Optional[bool] = Field(
+        default=None
+    )
+
+
+class InputFormSchema(BaseModel):
+    persones: t.Dict[str, PersonaSchema] = Field(default_factory=dict)
+    families: t.List[FamiliaSchema] = Field(default_factory=list)
+    residencia: t.Optional[ResidenciaSchema] = Field(default=None)
+
+
+class SimulationRequestSchema(BaseModel):
+    parent_simulation_id: t.Optional[str] = None
+    language: Language
+    form: InputFormSchema
+
+
+class SimulationResponseSchema(BaseModel):
+    simulation_id: str
+    time: datetime
+    benefits: t.List[BenefitResult]
+    parent_simulation_id: t.Optional[str] = None
+    form: InputFormType
+
+
+class OpenfiscaTestSchema(BaseModel):
+    name: str
+    period: str
+    absolute_error_margin: bool
+    input: InputFormSchema
+    output: t.Dict[str, t.Any]
+
+    @root_validator(pre=True)
+    def set_period(cls, values):
+        current_year = str(date.today().year)
+        current_month = f"{date.today().month:02d}"
+        values.update({"period": f"{current_year}-{current_month}"})
+        return values
+
+
+OpenfiscaInputDataSchema = None
+OpenfiscaResultSchema = None

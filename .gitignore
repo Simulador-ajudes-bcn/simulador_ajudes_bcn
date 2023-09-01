@@ -9,4 +9,4 @@ node_modules
 *.pyc
 **/__pycache__/*
 **/.sass-cache/*
-**/elm-stuff/*
+openfisca_barcelona

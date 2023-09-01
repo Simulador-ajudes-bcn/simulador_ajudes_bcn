@@ -1,0 +1,98 @@
+from django.contrib import admin
+from .models import Benefit
+from importlib import resources
+from pathlib import Path
+import yaml
+
+
+@admin.register(Benefit)
+class BenefitsAdmin(admin.ModelAdmin):
+    change_list_template = "simulations/admin/benefits_changelist.html"
+    fields = [
+        "code",
+        "title",
+        "title_es",
+        "amount",
+        "amount_es",
+        "url",
+        "url_es",
+        "conditions",
+        "conditions_es",
+    ]
+    readonly_fields = ["code"]
+    list_display = [
+        "code",
+        "title",
+        "has_title",
+        "has_amount",
+        "has_url",
+        "has_conditions",
+        "number_of_tests",
+    ]
+    actions = ["my_action"]
+    _openfisca_tests_path = None
+    _existent_openfisca_tests = None
+    _number_of_tests = {}
+
+    def has_add_permission(self, request):
+        return False
+
+    def has_delete_permission(self, request, obj=None):
+        return False
+
+    def has_title(self, obj):
+        if obj is None:
+            return None
+        langs = (bool(obj.title), bool(obj.title_es))
+        repr = ["✅" if l else "❌" for l in langs]
+        return " ".join(repr)
+
+    def has_amount(self, obj):
+        if obj is None:
+            return None
+        langs = (bool(obj.amount), bool(obj.amount_es))
+        repr = ["✅" if l else "❌" for l in langs]
+        return " ".join(repr)
+
+    def has_url(self, obj):
+        if obj is None:
+            return None
+        langs = (bool(obj.url), bool(obj.url_es))
+        repr = ["✅" if l else "❌" for l in langs]
+        return " ".join(repr)
+
+    def has_conditions(self, obj):
+        if obj is None:
+            return None
+        langs = (bool(obj.conditions), bool(obj.conditions_es))
+        repr = ["✅" if l else "❌" for l in langs]
+        return " ".join(repr)
+
+    @property
+    def openfisca_test_path(self):
+        if self._openfisca_tests_path is None:
+            with resources.path("openfisca_barcelona", "tests") as a:
+                self._openfisca_tests_path = a
+        return self._openfisca_tests_path
+
+    @property
+    def existent_openfisca_tests(self):
+        if self._existent_openfisca_tests is None:
+            files = Path(self.openfisca_test_path).joinpath("benefits/").glob("*.yaml")
+            self._existent_openfisca_tests = [f.stem for f in files]
+        return self._existent_openfisca_tests
+
+    def number_of_tests(self, obj):
+        files = self.existent_openfisca_tests
+        code = obj.code.replace("_", "-")
+        if code not in files:
+            return "❗️"
+
+        if code not in self._number_of_tests.keys():
+            with Path(self.openfisca_test_path).joinpath(
+                f"benefits/{code}.yaml"
+            ).open() as f:
+                tests = yaml.load(f, Loader=yaml.Loader)
+                self._number_of_tests[code] = len(tests)
+
+        return self._number_of_tests[code]
