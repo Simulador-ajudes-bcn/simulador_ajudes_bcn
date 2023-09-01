@@ -1,9 +1,10 @@
 from .schemas import Stats
 import functools
-from simulations import tax_benefit_system_data
 
 
 def accumulate_benefits(value1, value2):
+    from simulations import tax_benefit_system_data
+
     return {
         benefit: value1.get(benefit, 0) + value2.get(benefit, 0)
         for benefit in tax_benefit_system_data["benefits"]
@@ -11,6 +12,8 @@ def accumulate_benefits(value1, value2):
 
 
 def get_given_benefits(simulation):
+    from simulations import tax_benefit_system_data
+
     result = simulation and simulation.result
     if not result:
         return {benefit: 0 for benefit in tax_benefit_system_data["benefits"]}

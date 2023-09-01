@@ -60,7 +60,7 @@ class SimulationsView(BenefitsParserMixin, InputFormToOpenfiscaMixin, View):
             result = openfisca_calculate(tax_benefit_system, input_data)
             simulation, hashid = self.store_simulation(request_data, result)
             logging.info(f"New simulation stored: {hashid}")
-            with override(request_data.language):
+            with override(request_data.language.value):
                 return JsonResponse(
                     data=SimulationResponseSchema(
                         simulation_id=hashid,

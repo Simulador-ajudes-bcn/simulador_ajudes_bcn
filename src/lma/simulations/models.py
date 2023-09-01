@@ -24,10 +24,10 @@ class Benefit(models.Model):
     def to_result(self, target):
         return BenefitResult(
             code=self.code,
-            title=self.title,
-            amount=self.amount,
-            url=self.url,
-            conditions=self.conditions,
+            title=self.title or self.code,
+            amount=self.amount or "?€",
+            url=self.url or "",
+            conditions=self.conditions or "",
             target=target,
         )
 
