@@ -31,6 +31,15 @@ def selecciona_familiars(persones):
     ]
 
 
+def selecciona_all_familiars(persones):
+    return [
+        persona["id"]
+        for persona in persones
+        if "relacio_parentiu" not in persona.keys() or
+        persona["relacio_parentiu"] not in RELACIONS_NO_FAMILIARS
+    ]
+
+
 def selecciona_no_familiars(persones):
     return [
         persona["id"]
@@ -42,7 +51,7 @@ def selecciona_no_familiars(persones):
 
 def familia_fins_a_segon_grau(persones):
     return dict(
-        familiars=selecciona_familiars(persones),
+        familiars=selecciona_all_familiars(persones),
         no_familiars=selecciona_no_familiars(persones),
     )
 
@@ -54,10 +63,9 @@ def familia_rai(persones):
         relacio_parentiu = persona["relacio_parentiu"]
         if relacio_parentiu not in FORMA_PART_DE_FAMILIA:
             return False
-        if relacio_parentiu == "fill" and (
-            persona["edat"] >= 26
-            or not persona["te_algun_grau_de_discapacitat_reconegut"]
-        ):
+        if relacio_parentiu == "fill":
+            if persona["edat"] < 26 or persona["te_algun_grau_de_discapacitat_reconegut"]:
+                return True
             return False
         return True
 
@@ -68,14 +76,14 @@ def familia_rai(persones):
     )
 
 
-def families_nombroses(families, persones):
+def families_nombroses(families):
     families_nombroses = [
-        [persones[persona_id] for persona_id in membres_familia_id(familia)]
+        [persona_id for persona_id in membres_familia_id(familia)]
         for familia in families
         if familia.get("te_carnet_familia_numerosa", False)
     ]
     return {
-        f"familia_nombrosa_{idx}": familia
+        f"familia_nombrosa_{idx}": dict(familiars=familia)
         for idx, familia in enumerate(families_nombroses)
     }
 
@@ -138,6 +146,8 @@ def parse(form_input):
         if persona["titular_contracte_de_lloguer"]:
             persona["temps_empadronat_habitatge_actual"] = residence_data.get("titular_contracte_lloguer_temps_empadronat", 0)
 
+        persona["en_acolliment"] = False
+
     residence_data["persones_que_conviuen"] = [
         persona for persona in form_input.get("persones", {}).keys()
     ]
@@ -151,9 +161,7 @@ def parse(form_input):
     form_input["families_rai"] = dict(
         familia_rai=familia_rai(form_input["persones"].values())
     )
-    form_input["families_nombroses"] = families_nombroses(
-        family_data, form_input["persones"].values()
-    )
+    form_input["families_nombroses"] = families_nombroses(family_data)
     families = [
         parse_familia(familia, form_input["persones"], idx)
         for idx, familia in enumerate(family_data)

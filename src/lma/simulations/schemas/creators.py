@@ -80,6 +80,7 @@ class OpenfiscaSimulationSchemaCreator:
         def set_values_to_openfisca(cls, values):
             current_year = str(datetime.now().date().year)
             current_month = f"{datetime.now().date().month:02d}"
+            previous_year = str(datetime.now().date().year - 1)
 
             roles_values = {
                 name: value
@@ -92,10 +93,12 @@ class OpenfiscaSimulationSchemaCreator:
                 if name in monthly_fields
             }
             yearly_parsed_values = {
-                name: {current_year: value}
+                name: {previous_year: value}
                 for name, value in values.items()
                 if name in yearly_fields
             }
+            with open("/tmp/aqyu", "a") as f:
+                f.write(repr(yearly_parsed_values.keys()))
             benefits_values = {
                 name: {f"{current_year}-{current_month}": None}
                 for name in benefits_fields_names
