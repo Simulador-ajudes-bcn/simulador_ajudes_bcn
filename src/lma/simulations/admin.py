@@ -12,6 +12,7 @@ class BenefitsAdmin(admin.ModelAdmin):
         "code",
         "title",
         "title_es",
+        "enabled",
         "amount",
         "amount_es",
         "url",
@@ -23,6 +24,7 @@ class BenefitsAdmin(admin.ModelAdmin):
     list_display = [
         "code",
         "title",
+        "enabled",
         "has_title",
         "has_amount",
         "has_url",

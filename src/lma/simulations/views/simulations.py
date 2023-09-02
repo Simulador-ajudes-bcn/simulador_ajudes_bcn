@@ -24,12 +24,13 @@ class BenefitsParserMixin:
     def get_given_benefits(self, openfisca_result):
         parsed_result = OpenfiscaResultSchema(**openfisca_result)
         given_benefits = parsed_result.get_given_benefits()
-        return [
+        benefits = [
             Benefit.get_benefit_result(code=benefit, target=target)
             for target, benefits in given_benefits.items()
             for benefit, is_given in benefits.items()
             if is_given
         ]
+        return [benefit for benefit in benefits if benefit is not None]
 
 
 class InputFormToOpenfiscaMixin:

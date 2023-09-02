@@ -80,15 +80,15 @@ def families_nombroses(families, persones):
     }
 
 
-def parse_familia(familia, persones):
+def parse_familia(familia, persones, idx):
     membres_id = membres_familia_id(familia)
-    is_familia_principal = any(
-        [
-            True
-            for membre_id in membres_id
-            if persones[membre_id].get("is_the_person_in_front_of_the_computer", False)
-        ]
-    )
+    principal = [
+        membre_id
+        for membre_id in membres_id
+        if persones[membre_id].get("is_the_person_in_front_of_the_computer", False)
+    ]
+    is_familia_principal = any(principal)
+    principal = principal[0] if is_familia_principal else None
     familia_membres = [persones[membre_id] for membre_id in membres_id]
     tipus_familia_monoparental = (
         "general" if familia.get("te_carnet_monoparental", False) else "nop"
@@ -100,6 +100,7 @@ def parse_familia(familia, persones):
         if membre not in menors
     ]
     return dict(
+        sustentadors_i_custodia=[membre_id for membre_id in membres_id if membre_id not in menors],
         menors=menors,
         tipus_familia_monoparental=tipus_familia_monoparental,
         tipus_custodia=tipus_custodia(familia),
@@ -107,7 +108,7 @@ def parse_familia(familia, persones):
         altres_persones=selecciona_no_familiars(familia_membres)
         if is_familia_principal
         else [],
-    )
+    ), principal or f"familia_{idx}"
 
 
 def parse(form_input):
@@ -151,9 +152,13 @@ def parse(form_input):
     form_input["families_nombroses"] = families_nombroses(
         family_data, form_input["persones"].values()
     )
-    form_input["families"] = {
-        f"familia_{idx}": parse_familia(familia, form_input["persones"])
+    families = [
+        parse_familia(familia, form_input["persones"], idx)
         for idx, familia in enumerate(family_data)
+    ]
+    form_input["families"] = {
+        key: familia
+        for familia, key in families
     }
 
     return form_input

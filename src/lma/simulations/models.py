@@ -19,6 +19,7 @@ class Benefit(models.Model):
     conditions = models.CharField(
         max_length=200, null=True, blank=True, verbose_name="Condicions"
     )
+    enabled = models.BooleanField(default=True)
     i18n = TranslationField(fields=("title", "amount", "url", "conditions"))
 
     def to_result(self, target):
@@ -35,6 +36,8 @@ class Benefit(models.Model):
     def get_benefit_result(cls, code, target):
         try:
             benefit = Benefit.objects.get(code=code)
+            if not benefit.enabled:
+                return None
             return benefit.to_result(target)
         except Benefit.DoesNotExist:
             return BenefitResult(
