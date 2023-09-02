@@ -30,7 +30,7 @@ class BenefitsParserMixin:
             for benefit, is_given in benefits.items()
             if is_given
         ]
-        return [benefit for benefit in benefits if benefit is not None]
+        return [benefit.dict(exclude_unset=True) for benefit in benefits if benefit is not None]
 
 
 class InputFormToOpenfiscaMixin:

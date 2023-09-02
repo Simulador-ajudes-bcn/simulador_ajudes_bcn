@@ -18,7 +18,10 @@ class BenefitResult(BaseModel):
     amount: str
     url: str
     target: str
-    conditions: str
+    conditions: t.Optional[str] = Field(default=None)
+    to_date: t.Optional[str] = Field(default=None)
+    from_date: t.Optional[str] = Field(default=None)
+
 
 
 class PersonaSchema(BaseModel):

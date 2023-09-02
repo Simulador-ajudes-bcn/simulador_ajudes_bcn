@@ -3,6 +3,8 @@ from .models import Benefit
 from importlib import resources
 from pathlib import Path
 import yaml
+from django.utils.safestring import SafeString
+from django.templatetags.l10n import localize
 
 
 @admin.register(Benefit)
@@ -17,13 +19,15 @@ class BenefitsAdmin(admin.ModelAdmin):
         "amount_es",
         "url",
         "url_es",
+        "from_date",
+        "to_date",
         "conditions",
-        "conditions_es",
+        "conditions_es"
     ]
     readonly_fields = ["code"]
     list_display = [
         "code",
-        "title",
+        "get_data",
         "enabled",
         "has_title",
         "has_amount",
@@ -41,6 +45,16 @@ class BenefitsAdmin(admin.ModelAdmin):
 
     def has_delete_permission(self, request, obj=None):
         return False
+
+    def get_data(self, obj):
+        if obj is None:
+            return None
+        conditions = obj.conditions
+        from_date = obj.from_date and localize(obj.from_date)
+        to_date = obj.to_date and localize(obj.to_date)
+        return SafeString(
+            f"<b>{obj.title or ''}</b><br>Condicions: {conditions or '-'}, Des del: {from_date or '-'}, Fins al: {to_date or '-'}"
+        )
 
     def has_title(self, obj):
         if obj is None:

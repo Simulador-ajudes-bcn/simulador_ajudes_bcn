@@ -35,8 +35,8 @@ def selecciona_all_familiars(persones):
     return [
         persona["id"]
         for persona in persones
-        if "relacio_parentiu" not in persona.keys() or
-        persona["relacio_parentiu"] not in RELACIONS_NO_FAMILIARS
+        if "relacio_parentiu" not in persona.keys()
+        or persona["relacio_parentiu"] not in RELACIONS_NO_FAMILIARS
     ]
 
 
@@ -64,7 +64,10 @@ def familia_rai(persones):
         if relacio_parentiu not in FORMA_PART_DE_FAMILIA:
             return False
         if relacio_parentiu == "fill":
-            if persona["edat"] < 26 or persona["te_algun_grau_de_discapacitat_reconegut"]:
+            if (
+                persona["edat"] < 26
+                or persona["te_algun_grau_de_discapacitat_reconegut"]
+            ):
                 return True
             return False
         return True
@@ -107,16 +110,21 @@ def parse_familia(familia, persones, idx):
         for membre in selecciona_familiars(familia_membres)
         if membre not in menors
     ]
-    return dict(
-        sustentadors_i_custodia=[membre_id for membre_id in membres_id if membre_id not in menors],
-        menors=menors,
-        tipus_familia_monoparental=tipus_familia_monoparental,
-        tipus_custodia=tipus_custodia(familia),
-        altres_familiars=familiars_no_menors if is_familia_principal else [],
-        altres_persones=selecciona_no_familiars(familia_membres)
-        if is_familia_principal
-        else [],
-    ), principal or f"familia_{idx}"
+    return (
+        dict(
+            sustentadors_i_custodia=[
+                membre_id for membre_id in membres_id if membre_id not in menors
+            ],
+            menors=menors,
+            tipus_familia_monoparental=tipus_familia_monoparental,
+            tipus_custodia=tipus_custodia(familia),
+            altres_familiars=familiars_no_menors if is_familia_principal else [],
+            altres_persones=selecciona_no_familiars(familia_membres)
+            if is_familia_principal
+            else [],
+        ),
+        principal or f"familia_{idx}",
+    )
 
 
 def parse(form_input):
@@ -144,7 +152,9 @@ def parse(form_input):
                 "titular_hipoteca_temps_empadronat", 0
             )
         if persona["titular_contracte_de_lloguer"]:
-            persona["temps_empadronat_habitatge_actual"] = residence_data.get("titular_contracte_lloguer_temps_empadronat", 0)
+            persona["temps_empadronat_habitatge_actual"] = residence_data.get(
+                "titular_contracte_lloguer_temps_empadronat", 0
+            )
 
         persona["en_acolliment"] = False
 
@@ -166,9 +176,6 @@ def parse(form_input):
         parse_familia(familia, form_input["persones"], idx)
         for idx, familia in enumerate(family_data)
     ]
-    form_input["families"] = {
-        key: familia
-        for familia, key in families
-    }
+    form_input["families"] = {key: familia for familia, key in families}
 
     return form_input

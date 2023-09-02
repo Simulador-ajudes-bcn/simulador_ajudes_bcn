@@ -17,19 +17,32 @@ class Benefit(models.Model):
     )
     url = models.CharField(max_length=200, null=True, blank=True, verbose_name="Enllaç")
     conditions = models.CharField(
-        max_length=200, null=True, blank=True, verbose_name="Condicions"
+        max_length=100,
+        null=True,
+        blank=True,
+        verbose_name="Condicions",
     )
     enabled = models.BooleanField(default=True)
+    from_date = models.DateField(null=True, blank=True, verbose_name="Des del")
+    to_date = models.DateField(null=True, blank=True, verbose_name="Fins al")
     i18n = TranslationField(fields=("title", "amount", "url", "conditions"))
 
     def to_result(self, target):
+        extra = {}
+        if self.conditions is not None:
+            extra["conditions"] = self.conditions
+        if self.to_date is not None:
+            extra["to_date"] = str(self.to_date)
+        if self.from_date is not None:
+            extra["from_date"] = str(self.from_date)
+
         return BenefitResult(
             code=self.code,
             title=self.title or self.code,
-            amount=self.amount or "?€",
+            amount=self.amount or "",
             url=self.url or "",
-            conditions=self.conditions or "",
             target=target,
+            **extra
         )
 
     @classmethod
