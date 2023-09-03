@@ -113,12 +113,12 @@ class BenefitsAdmin(admin.ModelAdmin):
         from simulations import tax_benefit_system_data
 
         def n_tests_for_formulas(tests, formulas):
-            date_formulas = [(datetime.strptime(formula, "%Y-%m-%d").date(), formula) for formula in formulas]
+            date_formulas = [
+                (datetime.strptime(formula, "%Y-%m-%d").date(), formula)
+                for formula in formulas
+            ]
             date_formulas.sort(reverse=True, key=lambda x: x[0])
-            tested_formulas = {
-                formula: "❌"
-                for _, formula in date_formulas
-            }
+            tested_formulas = {formula: "❌" for _, formula in date_formulas}
             for test in tests:
                 period = datetime.strptime(test["period"], "%Y-%m").date()
                 for formula, str_formula in date_formulas:
@@ -142,8 +142,8 @@ class BenefitsAdmin(admin.ModelAdmin):
                 tests = yaml.load(f, Loader=yaml.Loader)
                 formulas = tax_benefit_system_data["formulas"][code.replace("-", "_")]
                 self._number_of_tests[code] = n_tests_for_formulas(tests, formulas)
-                    # formula: n_tests_for_formulas(formula, tests, date_formulas)
-                    # for formula in date_formulas
+                # formula: n_tests_for_formulas(formula, tests, date_formulas)
+                # for formula in date_formulas
         values = [
             f"<b>{formula}</b>: {tests}"
             for formula, tests in self._number_of_tests[code].items()
