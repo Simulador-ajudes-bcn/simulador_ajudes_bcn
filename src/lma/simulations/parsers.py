@@ -1,6 +1,7 @@
 RELACIONS_NO_FAMILIARS = ["cap", "altres"]
 FORMA_PART_DE_FAMILIA = ["parella", "infant_acollit", "fill"]
 NO_CUSTODIA = ["ningu_mes", "no_conviu"]
+SUSTENTADORS = ["parella", "gendre", "cunyat", "pare", "avi"]
 
 
 def membres_familia_id_unfiltered(familia):
@@ -91,6 +92,12 @@ def families_nombroses(families):
     }
 
 
+def is_sustentador(persona):
+    if persona.get("is_the_person_in_front_of_the_computer", False):
+        return True
+    return persona["relacio_parentiu"] in SUSTENTADORS
+
+
 def parse_familia(familia, persones, idx):
     membres_id = membres_familia_id(familia)
     principal = [
@@ -110,11 +117,12 @@ def parse_familia(familia, persones, idx):
         for membre in selecciona_familiars(familia_membres)
         if membre not in menors
     ]
+    sustentadors_i_custodia = [
+        membre_id for membre_id in membres_id if membre_id not in menors
+    ]
     return (
         dict(
-            sustentadors_i_custodia=[
-                membre_id for membre_id in membres_id if membre_id not in menors
-            ],
+            sustentadors_i_custodia=sustentadors_i_custodia,
             menors=menors,
             tipus_familia_monoparental=tipus_familia_monoparental,
             tipus_custodia=tipus_custodia(familia),
@@ -125,6 +133,34 @@ def parse_familia(familia, persones, idx):
         ),
         principal or f"familia_{idx}",
     )
+
+
+def parse_familia_sustentadors(persones):
+    familia_membres = list(persones.values())
+    menors = []
+    no_familiars = selecciona_no_familiars(familia_membres)
+    sustentadors = [
+        persona["id"] for persona in familia_membres if is_sustentador(persona)
+    ]
+    altres_familiars = [
+        persona
+        for persona in persones.keys()
+        if persona not in no_familiars + sustentadors
+    ]
+    return [
+        (
+            dict(
+                sustentadors_i_custodia=[],
+                sustentadors=sustentadors,
+                menors=menors,
+                tipus_familia_monoparental="nop",
+                tipus_custodia=None,
+                altres_familiars=altres_familiars,
+                altres_persones=no_familiars,
+            ),
+            "familia_principal",
+        )
+    ]
 
 
 def parse(form_input):
@@ -172,10 +208,14 @@ def parse(form_input):
         familia_rai=familia_rai(form_input["persones"].values())
     )
     form_input["families_nombroses"] = families_nombroses(family_data)
-    families = [
-        parse_familia(familia, form_input["persones"], idx)
-        for idx, familia in enumerate(family_data)
-    ]
+    families = (
+        [
+            parse_familia(familia, form_input["persones"], idx)
+            for idx, familia in enumerate(family_data)
+        ]
+        if family_data
+        else parse_familia_sustentadors(form_input["persones"])
+    )
     form_input["families"] = {key: familia for familia, key in families}
 
     return form_input
