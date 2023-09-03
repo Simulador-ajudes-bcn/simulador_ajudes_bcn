@@ -23,7 +23,6 @@ class BenefitResult(BaseModel):
     from_date: t.Optional[str] = Field(default=None)
 
 
-
 class PersonaSchema(BaseModel):
     id: t.Optional[str] = Field(default=None)
     nom: t.Optional[str] = Field(default=None)

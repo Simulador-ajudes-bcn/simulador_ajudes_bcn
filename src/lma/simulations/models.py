@@ -9,7 +9,7 @@ class Benefit(models.Model):
         verbose_name_plural = "Ajudes"
 
     code = models.CharField(
-        max_length=50, null=False, blank=False, primary_key=True, verbose_name="codi"
+        max_length=50, null=False, blank=False, primary_key=True, verbose_name="Codi"
     )
     title = models.CharField(max_length=200, null=True, blank=True, verbose_name="Nom")
     amount = models.CharField(
@@ -22,7 +22,7 @@ class Benefit(models.Model):
         blank=True,
         verbose_name="Condicions",
     )
-    enabled = models.BooleanField(default=True)
+    enabled = models.BooleanField(default=True, verbose_name="Activa")
     from_date = models.DateField(null=True, blank=True, verbose_name="Des del")
     to_date = models.DateField(null=True, blank=True, verbose_name="Fins al")
     i18n = TranslationField(fields=("title", "amount", "url", "conditions"))
@@ -42,7 +42,7 @@ class Benefit(models.Model):
             amount=self.amount or "",
             url=self.url or "",
             target=target,
-            **extra
+            **extra,
         )
 
     @classmethod

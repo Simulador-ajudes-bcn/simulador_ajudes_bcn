@@ -22,7 +22,7 @@ class BenefitsAdmin(admin.ModelAdmin):
         "from_date",
         "to_date",
         "conditions",
-        "conditions_es"
+        "conditions_es",
     ]
     readonly_fields = ["code"]
     list_display = [
@@ -56,12 +56,16 @@ class BenefitsAdmin(admin.ModelAdmin):
             f"<b>{obj.title or ''}</b><br>Condicions: {conditions or '-'}, Des del: {from_date or '-'}, Fins al: {to_date or '-'}"
         )
 
+    get_data.short_description = "Informació de l'ajuda"
+
     def has_title(self, obj):
         if obj is None:
             return None
         langs = (bool(obj.title), bool(obj.title_es))
         repr = ["✅" if l else "❌" for l in langs]
         return " ".join(repr)
+
+    has_title.short_description = "Té títol"
 
     def has_amount(self, obj):
         if obj is None:
@@ -70,6 +74,8 @@ class BenefitsAdmin(admin.ModelAdmin):
         repr = ["✅" if l else "❌" for l in langs]
         return " ".join(repr)
 
+    has_amount.short_description = "Té quantitat"
+
     def has_url(self, obj):
         if obj is None:
             return None
@@ -77,12 +83,16 @@ class BenefitsAdmin(admin.ModelAdmin):
         repr = ["✅" if l else "❌" for l in langs]
         return " ".join(repr)
 
+    has_url.short_description = "Té enllaç"
+
     def has_conditions(self, obj):
         if obj is None:
             return None
         langs = (bool(obj.conditions), bool(obj.conditions_es))
         repr = ["✅" if l else "❌" for l in langs]
         return " ".join(repr)
+
+    has_conditions.short_description = "Té condicions"
 
     @property
     def openfisca_test_path(self):
@@ -112,3 +122,5 @@ class BenefitsAdmin(admin.ModelAdmin):
                 self._number_of_tests[code] = len(tests)
 
         return self._number_of_tests[code]
+
+    number_of_tests.short_description = "Tests realitzats"
