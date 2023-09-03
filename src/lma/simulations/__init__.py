@@ -18,6 +18,10 @@ def is_input_variable(definition):
     return "formulas" not in definition.keys()
 
 
+def get_formulas(definition):
+    return list(definition["formulas"].keys())
+
+
 def entity_benefits(entity_name):
     return [
         benefit["id"]

@@ -5,6 +5,7 @@ from pathlib import Path
 import yaml
 from django.utils.safestring import SafeString
 from django.templatetags.l10n import localize
+from datetime import date, datetime
 
 
 @admin.register(Benefit)
@@ -109,18 +110,44 @@ class BenefitsAdmin(admin.ModelAdmin):
         return self._existent_openfisca_tests
 
     def number_of_tests(self, obj):
+        from simulations import tax_benefit_system_data
+
+        def n_tests_for_formulas(tests, formulas):
+            date_formulas = [(datetime.strptime(formula, "%Y-%m-%d").date(), formula) for formula in formulas]
+            date_formulas.sort(reverse=True, key=lambda x: x[0])
+            tested_formulas = {
+                formula: "❌"
+                for _, formula in date_formulas
+            }
+            for test in tests:
+                period = datetime.strptime(test["period"], "%Y-%m").date()
+                for formula, str_formula in date_formulas:
+                    if period > formula:
+                        current = tested_formulas[str_formula]
+                        current = 0 if current == "❌" else current
+                        tested_formulas[str_formula] = current + 1
+                        break
+
+            return tested_formulas
+
         files = self.existent_openfisca_tests
         code = obj.code.replace("_", "-")
         if code not in files:
-            return "❗️"
+            return "❌"
 
         if code not in self._number_of_tests.keys():
             with Path(self.openfisca_test_path).joinpath(
                 f"benefits/{code}.yaml"
             ).open() as f:
                 tests = yaml.load(f, Loader=yaml.Loader)
-                self._number_of_tests[code] = len(tests)
-
-        return self._number_of_tests[code]
+                formulas = tax_benefit_system_data["formulas"][code.replace("-", "_")]
+                self._number_of_tests[code] = n_tests_for_formulas(tests, formulas)
+                    # formula: n_tests_for_formulas(formula, tests, date_formulas)
+                    # for formula in date_formulas
+        values = [
+            f"<b>{formula}</b>: {tests}"
+            for formula, tests in self._number_of_tests[code].items()
+        ]
+        return SafeString("<br>".join(values))
 
     number_of_tests.short_description = "Tests realitzats"
