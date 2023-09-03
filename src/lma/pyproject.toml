@@ -16,6 +16,7 @@ django = "4.1"
 openfisca-barcelona = {path = "wheels/openfisca_barcelona-2.0.0-py3-none-any.whl"}
 pyyaml = "^6.0.1"
 django-modeltrans = "^0.7.5"
+whitenoise = "^6.5.0"
 
 
 [build-system]

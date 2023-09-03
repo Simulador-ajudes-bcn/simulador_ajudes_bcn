@@ -5,6 +5,7 @@ INSTALLED_APPS = INSTALLED_APPS + ["corsheaders"]
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "corsheaders.middleware.CorsMiddleware",
     "django.middleware.common.CommonMiddleware",
@@ -14,12 +15,21 @@ MIDDLEWARE = [
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
 
-ALLOWED_HOSTS = ["127.0.0.1", "lesmevesajudes.jamgo.org", "localhost"]
+ALLOWED_HOSTS = [
+    "127.0.0.1",
+    "lesmevesajudes.jamgo.org",
+    "localhost",
+    "lmaadmin.jamgo.org",
+]
 
 CORS_ALLOWED_ORIGINS = [
     "http://127.0.0.1:3000",
     "http://localhost:2000",
     "https://lesmevesajudes.jamgo.org",
+    "https://lmaadmin.jamgo.org",
 ]
+
+CSRF_TRUSTED_ORIGINS = ["https://lmaadmin.jamgo.org"]
+
 # CORS_ALLOW_ALL_ORIGINS = True
 # CORS_ALLOW_METHODS = ["GET", "OPTIONS", "POST"]

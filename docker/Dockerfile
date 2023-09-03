@@ -21,7 +21,9 @@ RUN poetry install
 
 COPY ./src/lma /srv
 COPY ./data/ /srv/data
+
 RUN python manage.py collectstatic --noinput
+
 COPY ./docker/entrypoint.sh .
 
 CMD sh entrypoint.sh

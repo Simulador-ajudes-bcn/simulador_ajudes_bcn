@@ -474,6 +474,17 @@ MarkupSafe = ">=2.1.1"
 watchdog = ["watchdog (>=2.3)"]
 
 [[package]]
+name = "whitenoise"
+version = "6.5.0"
+description = "Radically simplified static file serving for WSGI applications"
+category = "main"
+optional = false
+python-versions = ">=3.7"
+
+[package.extras]
+brotli = ["Brotli"]
+
+[[package]]
 name = "zipp"
 version = "3.16.2"
 description = "Backport of pathlib-compatible object wrapper for zip files"
@@ -488,7 +499,7 @@ testing = ["big-O", "jaraco.functools", "jaraco.itertools", "more-itertools", "p
 [metadata]
 lock-version = "1.1"
 python-versions = "^3.11"
-content-hash = "20b0b6d69c75fd034bce075a91712c9d1c344a79ffcbe4100f3b564e290843ae"
+content-hash = "c44ee390aab49f2a4ebe08f40ad5e1d74b2b58792b70ca869ad22d94bdba3200"
 
 [metadata.files]
 asgiref = [
@@ -673,7 +684,7 @@ numpy = [
     {file = "numpy-1.24.4.tar.gz", hash = "sha256:80f5e3a4e498641401868df4208b74581206afbee7cf7b8329daae82676d9463"},
 ]
 openfisca-barcelona = [
-    {file = "openfisca_barcelona-2.0.0-py3-none-any.whl", hash = "sha256:0a5bb341fd1638509516613890f4df865d1f4ee01b58c096ec1a2b862c1ac73f"},
+    {file = "openfisca_barcelona-2.0.0-py3-none-any.whl", hash = "sha256:47a167cca7534771f37d15d7b6da39958d3201463639ffa0244e84d381e1a296"},
 ]
 openfisca-core = [
     {file = "OpenFisca-Core-41.0.0.tar.gz", hash = "sha256:cb511763f934284565cbb8469c1d7723443d117e0c802959321dd0abb76f7171"},
@@ -913,6 +924,10 @@ tzdata = [
 werkzeug = [
     {file = "Werkzeug-2.3.6-py3-none-any.whl", hash = "sha256:935539fa1413afbb9195b24880778422ed620c0fc09670945185cce4d91a8890"},
     {file = "Werkzeug-2.3.6.tar.gz", hash = "sha256:98c774df2f91b05550078891dee5f0eb0cb797a522c757a2452b9cee5b202330"},
+]
+whitenoise = [
+    {file = "whitenoise-6.5.0-py3-none-any.whl", hash = "sha256:16468e9ad2189f09f4a8c635a9031cc9bb2cdbc8e5e53365407acf99f7ade9ec"},
+    {file = "whitenoise-6.5.0.tar.gz", hash = "sha256:15fe60546ac975b58e357ccaeb165a4ca2d0ab697e48450b8f0307ca368195a8"},
 ]
 zipp = [
     {file = "zipp-3.16.2-py3-none-any.whl", hash = "sha256:679e51dd4403591b2d6838a48de3d283f3d188412a9782faadf845f298736ba0"},
