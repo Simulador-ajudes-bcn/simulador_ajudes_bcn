@@ -37,15 +37,13 @@ class BenefitsParserMixin:
         ]
 
 
-class InputFormToOpenfiscaMixin:
+@method_decorator(csrf_exempt, name="dispatch")
+class SimulationsView(BenefitsParserMixin, View):
     def parse_form(self, form):
         form_data = form.dict(exclude_unset=True)
         parsed_data = parse(form_data)
         return OpenfiscaInputDataSchema(**parsed_data).dict(exclude_unset=True)
 
-
-@method_decorator(csrf_exempt, name="dispatch")
-class SimulationsView(BenefitsParserMixin, InputFormToOpenfiscaMixin, View):
     def store_simulation(self, request_data, result, is_error=False):
         simulation, hashid = storage.store(
             request_data.form.dict(exclude_unset=True),
