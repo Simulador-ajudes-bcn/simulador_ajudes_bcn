@@ -132,18 +132,17 @@ class BenefitsAdmin(admin.ModelAdmin):
 
         files = self.existent_openfisca_tests
         code = obj.code.replace("_", "-")
-        if code not in files:
-            return "❌"
 
         if code not in self._number_of_tests.keys():
-            with Path(self.openfisca_test_path).joinpath(
-                f"benefits/{code}.yaml"
-            ).open() as f:
-                tests = yaml.load(f, Loader=yaml.Loader)
-                formulas = tax_benefit_system_data["formulas"][code.replace("-", "_")]
-                self._number_of_tests[code] = n_tests_for_formulas(tests, formulas)
-                # formula: n_tests_for_formulas(formula, tests, date_formulas)
-                # for formula in date_formulas
+            formulas = tax_benefit_system_data["formulas"][code.replace("-", "_")]
+            if code not in files:
+                self._number_of_tests[code] = n_tests_for_formulas([], formulas)
+            else:
+                with Path(self.openfisca_test_path).joinpath(
+                    f"benefits/{code}.yaml"
+                ).open() as f:
+                    tests = yaml.load(f, Loader=yaml.Loader)
+                    self._number_of_tests[code] = n_tests_for_formulas(tests, formulas)
         values = [
             f"<b>{formula}</b>: {tests}"
             for formula, tests in self._number_of_tests[code].items()
