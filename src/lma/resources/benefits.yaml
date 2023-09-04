@@ -1,0 +1,367 @@
+- model: simulations.benefit
+  pk: AE_230_00
+  fields:
+    title: Prestacions econòmiques d'urgència social a les famílies de Barcelona amb
+      infants i/o adolescents menors de 16 anys, en situació de vulnerabilitat
+    amount: A partir de 600 €
+    url: /ca/ajudes/prestacions-econòmiques-durgència-social-les-famílies-de-barcelona-amb-infants-io-adolescents
+    conditions: Ajuda mensual, màxim 6 mesos
+    enabled: true
+    from_date: null
+    to_date: null
+    i18n:
+      url_es: /es/ayudas/prestaciones-económicas-de-urgencia-social-las-familias-de-barcelona-con-niños-y-o
+      title_es: Prestaciones económicas de urgencia social a las familias de Barcelona
+        con niños y / o adolescentes menores de 16 años, en situación de vulnerabilidad
+      amount_es: A partir de 600 €
+      conditions_es: Ayuda mensual, máximo 6 meses
+- model: simulations.benefit
+  pk: AE_230_01
+  fields:
+    title: Prestacions econòmiques d'urgència social a les famílies de Barcelona amb
+      infants i/o adolescents menors de 16 anys, en situació de vulnerabilitat
+    amount: A partir de 600 €
+    url: /ca/ajudes/prestacions-econòmiques-durgència-social-les-famílies-de-barcelona-amb-infants-io-adolescents
+    conditions: Famílies monoparentals
+    enabled: true
+    from_date: null
+    to_date: null
+    i18n:
+      url_es: /es/ayudas/prestaciones-económicas-de-urgencia-social-las-familias-de-barcelona-con-niños-y-o
+      title_es: Prestaciones económicas de urgencia social a las familias de Barcelona
+        con niños y / o adolescentes menores de 16 años, en situación de vulnerabilidad
+      amount_es: A partir de 600 €
+      conditions_es: Familias monoparentales
+- model: simulations.benefit
+  pk: EG_233_00
+  fields:
+    title: Ajuts de menjador escolar de Barcelona
+    amount: Entre 4,84 - 6,91 €/dia
+    url: /ca/ajudes/ajuts-de-menjador-escolar
+    conditions: null
+    enabled: true
+    from_date: 2023-05-15
+    to_date: 2023-06-16
+    i18n:
+      url_es: /es/ayudas/ayudas-de-comedor-escolar
+      title_es: Ayudas de comedor escolar
+      amount_es: Entre 4,84 - 6,91 € /día
+- model: simulations.benefit
+  pk: GA_234_01
+  fields:
+    title: Vincles BCN
+    amount: Gratuïta
+    url: /ca/ajudes/vincles-bcn
+    conditions: null
+    enabled: true
+    from_date: null
+    to_date: null
+    i18n:
+      url_es: /es/ayudas/vincles-bcn
+      title_es: Vincles BCN
+      amount_es: Gratuita
+- model: simulations.benefit
+  pk: GA_234_02
+  fields:
+    title: Vincles BCN
+    amount: Amb tauleta pròpia
+    url: /ca/ajudes/vincles-bcn
+    conditions: null
+    enabled: true
+    from_date: null
+    to_date: null
+    i18n:
+      url_es: /es/ayudas/vincles-bcn
+      title_es: Vincles BCN
+      amount_es: Con tableta propia
+- model: simulations.benefit
+  pk: GA_246_01
+  fields:
+    title: Targeta rosa metropolitana
+    amount: Gratuïta
+    url: /ca/ajudes/targeta-rosa-metropolitana
+    conditions: null
+    enabled: true
+    from_date: null
+    to_date: null
+    i18n:
+      url_es: /es/ayudas/tarjeta-rosa-metropolitana
+      title_es: Targeta rosa metropolitana
+      amount_es: Gratuita
+- model: simulations.benefit
+  pk: GA_246_02
+  fields:
+    title: Targeta rosa metropolitana
+    amount: Reduïda
+    url: /ca/ajudes/targeta-rosa-metropolitana
+    conditions: null
+    enabled: true
+    from_date: null
+    to_date: null
+    i18n:
+      url_es: /es/ayudas/tarjeta-rosa-metropolitana
+      title_es: Targeta rosa metropolitana
+      amount_es: Reducida
+- model: simulations.benefit
+  pk: GE_051_01
+  fields:
+    title: Renda activa d'inserció per a persones amb discapacitat
+    amount: 480 € mensuals
+    url: /ca/ajudes/renda-activa-d’inserció
+    conditions: null
+    enabled: true
+    from_date: null
+    to_date: null
+    i18n:
+      url_es: /es/ayudas/renta-activa-de-inserción
+      title_es: Renta activa de inserción para personas con discapacidad
+      amount_es: 480 € mensuales
+- model: simulations.benefit
+  pk: GE_051_02
+  fields:
+    title: Renda activa d'inserció per a emigrants retornats
+    amount: 480 € mensuals
+    url: /ca/ajudes/renda-activa-d’inserció
+    conditions: null
+    enabled: true
+    from_date: null
+    to_date: null
+    i18n:
+      url_es: /es/ayudas/renta-activa-de-inserción
+      title_es: Renta activa de inserción para emigrantes retornados
+      amount_es: 480 € mensuales
+- model: simulations.benefit
+  pk: GE_051_03
+  fields:
+    title: Renda activa d'inserció per a víctimes de violència de gènere o domèstica
+    amount: 480 € mensuals
+    url: /ca/ajudes/renda-activa-d’inserció
+    conditions: null
+    enabled: true
+    from_date: null
+    to_date: null
+    i18n:
+      url_es: /es/ayudas/renta-activa-de-inserción
+      title_es: Renta activa de inserción para víctimas de violencia de género o doméstica
+      amount_es: 480 € mensuales
+- model: simulations.benefit
+  pk: GE_051_04
+  fields:
+    title: Renda activa d'inserció per a aturats de llarga durada
+    amount: 480 € mensuals
+    url: /ca/ajudes/renda-activa-d’inserció
+    conditions: null
+    enabled: true
+    from_date: null
+    to_date: null
+    i18n:
+      url_es: /es/ayudas/renta-activa-de-inserción
+      title_es: Renta activa de inserción parados de larga duración
+      amount_es: 480 € mensuales
+- model: simulations.benefit
+  pk: GG_270_00
+  fields:
+    title: Renda garantida de ciutadania (RGC)
+    amount: A partir de 717,10 €
+    url: /ca/ajudes/renda-garantida-de-ciutadania-rgc
+    conditions: null
+    enabled: true
+    from_date: null
+    to_date: null
+    i18n:
+      url_es: /es/ayudas/renta-garantizada-de-ciudadanía-rgc
+      title_es: Renta garantizada de ciudadanía (RGC)
+      amount_es: A partir de 717,10 €
+- model: simulations.benefit
+  pk: HA_01_00
+  fields:
+    title: Prestacions econòmiques d'urgència social derivades de la mediació a Barcelona
+    amount: null
+    url: /ca/ajudes/prestacions-econòmiques-durgència-social-derivades-de-la-mediació-barcelona
+    conditions: null
+    enabled: true
+    from_date: null
+    to_date: null
+    i18n:
+      url_es: /es/ayudas/prestaciones-económicas-de-urgencia-social-derivadas-de-la-mediación-en-barcelona
+      title_es: Prestaciones económicas de urgencia social derivadas de la mediación
+        en Barcelona
+- model: simulations.benefit
+  pk: HG_01_00
+  fields:
+    title: Prestacions econòmiques d’especial urgència per al pagament de quotes d'amortització
+      hipotecària
+    amount: null
+    url: /ca/ajudes/prestacions-econòmiques-d’especial-urgència-al-pagament-de-quotes-damortització-hipotecària
+    conditions: null
+    enabled: true
+    from_date: null
+    to_date: null
+    i18n:
+      url_es: /es/ayudas/prestaciones-económicas-de-especial-urgencia-para-el-pago-de-cuotas-de-amortización
+      title_es: Prestaciones económicas de especial urgencia para el pago de cuotas
+        de amortización hipotecaria
+- model: simulations.benefit
+  pk: HG_02_00
+  fields:
+    title: Prestacions econòmiques d’especial urgència, per afrontar el pagament de
+      quotes de lloguer per COVID-19
+    amount: null
+    url: /ca/ajudes/prestacions-econòmiques-d’especial-urgència-afrontar-el-pagament-de-quotes-de-lloguer-covid
+    conditions: null
+    enabled: true
+    from_date: null
+    to_date: null
+    i18n:
+      url_es: /es/ayudas/prestaciones-económicas-de-especial-urgencia-para-afrontar-el-pago-de-cuotas-de-alquiler-por
+      title_es: Prestaciones económicas de especial urgencia, para afrontar el pago
+        de cuotas de alquiler por COVID-19
+- model: simulations.benefit
+  pk: HG_03_00
+  fields:
+    title: Prestacions econòmiques d’especial urgència per al pagament de deutes del
+      lloguer
+    amount: null
+    url: /ca/ajudes/prestacions-econòmiques-d’especial-urgència-al-pagament-de-deutes-del-lloguer
+    conditions: null
+    enabled: true
+    from_date: null
+    to_date: null
+    i18n:
+      url_es: /es/ayudas/prestaciones-económicas-de-especial-urgencia-para-el-pago-de-deudas-del-alquiler
+      title_es: Prestaciones económicas de especial urgencia para el pago de deudas
+        del alquiler
+- model: simulations.benefit
+  pk: HG_03_01
+  fields:
+    title: Ajut complementari a les prestacions econòmiques d’especial urgència per
+      al pagament de deutes del lloguer
+    amount: null
+    url: /ca/ajudes/prestacions-econòmiques-d’especial-urgència-al-pagament-de-deutes-del-lloguer
+    conditions: Complement ajut
+    enabled: true
+    from_date: null
+    to_date: null
+    i18n:
+      url_es: /es/ayudas/prestaciones-económicas-de-especial-urgencia-para-el-pago-de-deudas-del-alquiler
+      title_es: Ayuda complementaria a las prestaciones económicas de especial urgencia
+        para el pago de deudas del alquiler
+      conditions_es: Complemento ayuda
+- model: simulations.benefit
+  pk: HG_04_00
+  fields:
+    title: Prestacions econòmiques d’especial urgència davant la pèrdua de l’habitatge
+      per desnonament o execució hipotecària
+    amount: null
+    url: /ca/ajudes/prestacions-econòmiques-d’especial-urgència-davant-la-pèrdua-de-l’habitatge-desnonament-o
+    conditions: null
+    enabled: true
+    from_date: null
+    to_date: null
+    i18n:
+      url_es: /es/ayudas/prestaciones-económicas-de-especial-urgencia-ante-la-pérdida-de-la-vivienda-por-desahucio-o
+      title_es: Prestaciones económicas de especial urgencia ante la pérdida de la
+        vivienda por desahucio o ejecución hipotecaria
+- model: simulations.benefit
+  pk: HG_05_00
+  fields:
+    title: Subvencions per al pagament del lloguer o preu de cessió d'habitatge o
+      habitació destinades a persones de 65 anys o més
+    amount: null
+    url: /lesmevesajudes/ca/ajudes/subvencions-al-pagament-del-lloguer-persones-grans
+    conditions: null
+    enabled: true
+    from_date: null
+    to_date: null
+    i18n:
+      url_es: /lesmevesajudes/es/ayudas/subvenciones-para-el-pago-del-alquiler-para-personas-mayores
+      title_es: Subvenciones para el pago del alquiler o precio de cesión de vivienda
+        o habitación destinadas a personas de 65 o más años
+- model: simulations.benefit
+  pk: HG_06_00
+  fields:
+    title: Subvencions per al pagament del lloguer o preu de cessió d’habitatge o
+      habitació destinades a persones de 36 a 64 anys
+    amount: null
+    url: /ca/ajudes/subvencions-al-pagament-del-lloguer-o-preu-de-cessió-d’habitatge-o-habitació-destinades
+    conditions: null
+    enabled: true
+    from_date: null
+    to_date: null
+    i18n:
+      url_es: /es/ayudas/subvenciones-para-el-pago-del-alquiler-o-precio-de-cesión-de-vivienda-o-habitación-0
+      title_es: Subvenciones para el pago del alquiler o precio de cesión de vivienda
+        o habitación destinadas a personas de 36 a 64 años
+- model: simulations.benefit
+  pk: HG_07_00
+  fields:
+    title: Subvencions per al pagament del lloguer o preu de cessió d'habitatge o
+      habitació destinades a persones de 35 anys o menys
+    amount: null
+    url: /ca/ajudes/subvencions-al-pagament-del-lloguer-o-preu-de-cessió-dhabitatge-o-habitació-destinades-0
+    conditions: null
+    enabled: true
+    from_date: null
+    to_date: null
+    i18n:
+      url_es: /es/ayudas/subvenciones-para-el-pago-del-alquiler-o-precio-de-cesión-de-vivienda-o-habitación-1
+      title_es: Subvenciones para el pago del alquiler o precio de cesión de vivienda
+        o habitación destin para el pago del alquiler o precio de cesión de vivienda
+        o habitación destinadas a personas de 35 años o menos
+- model: simulations.benefit
+  pk: RE_01_00
+  fields:
+    title: Ingrés mínim vital
+    amount: null
+    url: /ca/ajudes/ingrés-mínim-vital-imv
+    conditions: null
+    enabled: true
+    from_date: null
+    to_date: null
+    i18n:
+      url_es: /es/ayudas/ingreso-mínimo-vital-imv/es/ayudas/ingreso-m%C3%ADnimo-vital-imv
+      title_es: Ingreso mínimo vital
+- model: simulations.benefit
+  pk: RE_03_00
+  fields:
+    title: Complement d’ajuda per a la infantesa de l’Ingrés Mínim Vital
+    amount: Entre 57,50 € i 115 € / mes
+    url: /ca/ajudes/ingrés-mínim-vital-imv-–-complement-d’ajuda-la-infantesa
+    conditions: null
+    enabled: true
+    from_date: null
+    to_date: null
+    i18n:
+      url_es: /es/ayudas/ingreso-mínimo-vital-imv-–-complemento-de-ayuda-para-la-infancia
+      title_es: Complemento de ayuda para la infancia del Ingreso Mínimo Vital
+      amount_es: Entre 57,50 € y 115 € / mes
+- model: simulations.benefit
+  pk: TA_01_00
+  fields:
+    title: Targeta de transport públic T-16 per als nens i nenes
+    amount: null
+    url: /ca/ajudes/targeta-de-transport-públic-t-16-als-nens-i-nenes
+    conditions: 'Edat: 4-16 anys'
+    enabled: true
+    from_date: null
+    to_date: null
+    i18n:
+      url_es: /es/ayudas/tarjeta-de-transporte-público-t-16-para-ninos-y-niñas
+      title_es: Tarjeta de transporte público T-16 para ninos y niñas
+      conditions_es: 'Edad: 4-16 años'
+- model: simulations.benefit
+  pk: TA_02_00
+  fields:
+    title: Bonificació de la targeta T-usual de transport per a persones en situació
+      d'atur
+    amount: null
+    url: /ca/ajudes/bonificació-de-la-targeta-t-usual-de-transport-persones-en-situació-datur
+    conditions: Reducció del 50% en el preu
+    enabled: true
+    from_date: null
+    to_date: null
+    i18n:
+      url_es: /es/ayudas/bonificación-de-la-tarjeta-t-usual-de-transporte-para-personas-en-situación-de-desempleo
+      title_es: Bonificación de la tarjeta T-usual de transporte para personas en
+        situación de desempleo
+      conditions_es: Reducción del 50% en el precio
