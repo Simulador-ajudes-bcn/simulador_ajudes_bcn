@@ -471,6 +471,22 @@ optional = false
 python-versions = ">=2"
 
 [[package]]
+name = "uwsgi"
+version = "2.0.22"
+description = "The uWSGI server"
+category = "main"
+optional = false
+python-versions = "*"
+
+[[package]]
+name = "uwsgi-chunked"
+version = "0.1.8"
+description = "Allow WSGI applications to use Transfer-Encoding: chunked under uWSGI."
+category = "main"
+optional = false
+python-versions = "*"
+
+[[package]]
 name = "werkzeug"
 version = "2.3.6"
 description = "The comprehensive WSGI web application library."
@@ -510,7 +526,7 @@ testing = ["big-O", "jaraco.functools", "jaraco.itertools", "more-itertools", "p
 [metadata]
 lock-version = "1.1"
 python-versions = "^3.11"
-content-hash = "24f77eb95007a6ef4f80a7cfe7adf6822b488be9dd7ffece689bb5c31aa8bb68"
+content-hash = "19adc2a62ffed0ff293da687823e96a5a6aa9b9605ca01ed8a4aed352e625196"
 
 [metadata.files]
 asgiref = [
@@ -935,6 +951,13 @@ typing-extensions = [
 tzdata = [
     {file = "tzdata-2023.3-py2.py3-none-any.whl", hash = "sha256:7e65763eef3120314099b6939b5546db7adce1e7d6f2e179e3df563c70511eda"},
     {file = "tzdata-2023.3.tar.gz", hash = "sha256:11ef1e08e54acb0d4f95bdb1be05da659673de4acbd21bf9c69e94cc5e907a3a"},
+]
+uwsgi = [
+    {file = "uwsgi-2.0.22.tar.gz", hash = "sha256:4cc4727258671ac5fa17ab422155e9aaef8a2008ebb86e4404b66deaae965db2"},
+]
+uwsgi-chunked = [
+    {file = "uwsgi-chunked-0.1.8.tar.gz", hash = "sha256:4571ce818adca2bf79eb496ba4b6e206a471a46d504d7ce7efd3eff697821974"},
+    {file = "uwsgi_chunked-0.1.8-py3-none-any.whl", hash = "sha256:463010354b778b67b5e1f04529ec54ca35b6f3016ef0814fa4af48b8cb23b8b7"},
 ]
 werkzeug = [
     {file = "Werkzeug-2.3.6-py3-none-any.whl", hash = "sha256:935539fa1413afbb9195b24880778422ed620c0fc09670945185cce4d91a8890"},

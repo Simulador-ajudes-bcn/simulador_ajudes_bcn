@@ -7,4 +7,5 @@ python manage.py migrate
 python manage.py flushbenefits
 python manage.py loaddata --format yaml resources/benefits.yaml
 python manage.py recalculatestats
-poetry run gunicorn lesmevesajudes.wsgi --bind 0.0.0.0:3001 --access-logfile -
+# poetry run gunicorn lesmevesajudes.wsgi --bind 0.0.0.0:3001 --access-logfile -
+poetry run uwsgi --module=lesmevesajudes.wsgi:application --http=0.0.0.0:3001 --http-chunked-input
