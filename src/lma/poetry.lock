@@ -233,6 +233,17 @@ optional = false
 python-versions = ">=3.8"
 
 [[package]]
+name = "openapi-schema-pydantic"
+version = "1.2.4"
+description = "OpenAPI (v3) specification schema as pydantic class"
+category = "main"
+optional = false
+python-versions = ">=3.6.1"
+
+[package.dependencies]
+pydantic = ">=1.8.2"
+
+[[package]]
 name = "openfisca-barcelona"
 version = "2.0.0"
 description = "OpenFisca tax and benefit system for Barcelona"
@@ -499,7 +510,7 @@ testing = ["big-O", "jaraco.functools", "jaraco.itertools", "more-itertools", "p
 [metadata]
 lock-version = "1.1"
 python-versions = "^3.11"
-content-hash = "c44ee390aab49f2a4ebe08f40ad5e1d74b2b58792b70ca869ad22d94bdba3200"
+content-hash = "24f77eb95007a6ef4f80a7cfe7adf6822b488be9dd7ffece689bb5c31aa8bb68"
 
 [metadata.files]
 asgiref = [
@@ -682,6 +693,10 @@ numpy = [
     {file = "numpy-1.24.4-pp38-pypy38_pp73-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:95f7ac6540e95bc440ad77f56e520da5bf877f87dca58bd095288dce8940532a"},
     {file = "numpy-1.24.4-pp38-pypy38_pp73-win_amd64.whl", hash = "sha256:e98f220aa76ca2a977fe435f5b04d7b3470c0a2e6312907b37ba6068f26787f2"},
     {file = "numpy-1.24.4.tar.gz", hash = "sha256:80f5e3a4e498641401868df4208b74581206afbee7cf7b8329daae82676d9463"},
+]
+openapi-schema-pydantic = [
+    {file = "openapi-schema-pydantic-1.2.4.tar.gz", hash = "sha256:3e22cf58b74a69f752cc7e5f1537f6e44164282db2700cbbcd3bb99ddd065196"},
+    {file = "openapi_schema_pydantic-1.2.4-py3-none-any.whl", hash = "sha256:a932ecc5dcbb308950282088956e94dea069c9823c84e507d64f6b622222098c"},
 ]
 openfisca-barcelona = [
     {file = "openfisca_barcelona-2.0.0-py3-none-any.whl", hash = "sha256:47a167cca7534771f37d15d7b6da39958d3201463639ffa0244e84d381e1a296"},

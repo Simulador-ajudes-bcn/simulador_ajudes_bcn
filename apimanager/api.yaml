@@ -1,61 +1,370 @@
----
 swagger: '2.0'
 info:
-  title: lesmevesajudes
-  description: Simulation creator for benefits.
-  version: 1.0.6
   contact:
     email: info@jamgo.coop
+  description: Simulation creator for benefits.
   license:
     name: AGPL
     url: https://www.gnu.org/licenses/agpl-3.0
+  title: Les meves ajudes
+  version: 1.1.1
 host: 127.0.0.1:3001
-basePath: "/"
+basePath: /
 schemes:
 - http
 paths:
-  "/api/simulation":
+  /lesmevesajudes/calculate:
     post:
-      summary: Stores a simulation
-      operationId: create
-      parameters:
-      - in: body
-        name: Simulation
-        description: ""
-        required: true
-        schema:
-          "$ref": "#/definitions/Simulation"
       consumes:
       - application/json
       produces:
       - application/json
+      parameters:
+      - in: body
+        name: body
+        required: false
+        schema:
+          $ref: '#/definitions/SimulationRequestSchema'
       responses:
         '200':
-          description: Returns information about the stored simulation
+          description: Simulation
           schema:
-            "$ref": "#/definitions/SimulationOutput"
-        '400':
-          description: The request is invalid. Details about the error are sent back
-            in the response body
-        '404':
-          description: A variable mentioned in the input situation does not exist
-            in the loaded tax and benefit system. Details are sent back in the response
-            body
+            $ref: '#/definitions/SimulationResponseSchema'
+      deprecated: false
 definitions:
-  Simulation:
-    type: object
+  BenefitResult:
     properties:
-      simulation:
+      amount:
+        title: Amount
         type: string
-      outcome:
+      code:
+        title: Code
         type: string
-
-  SimulationOutput:
+      conditions:
+        title: Conditions
+        type: string
+      from_date:
+        title: From Date
+        type: string
+      target:
+        title: Target
+        type: string
+      title:
+        title: Title
+        type: string
+      to_date:
+        title: To Date
+        type: string
+      url:
+        title: Url
+        type: string
+    required:
+    - code
+    - title
+    - amount
+    - url
+    - target
+    title: BenefitResult
     type: object
+  CustodiaSchema:
     properties:
-      status:
+      primer:
+        title: Primer
         type: string
-      message:
+      segon:
+        title: Segon
         type: string
+    required:
+    - primer
+    - segon
+    title: CustodiaSchema
+    type: object
+  FamiliaSchema:
+    properties:
+      custodies:
+        additionalProperties:
+          $ref: '#/definitions/CustodiaSchema'
+        title: Custodies
+        type: object
+      te_carnet_familia_numerosa:
+        title: Te Carnet Familia Numerosa
+        type: boolean
+      te_carnet_monoparental:
+        title: Te Carnet Monoparental
+        type: boolean
+    title: FamiliaSchema
+    type: object
+  InputFormSchema:
+    properties:
+      families:
+        items:
+          $ref: '#/definitions/FamiliaSchema'
+        title: Families
+        type: array
+      persones:
+        additionalProperties:
+          $ref: '#/definitions/PersonaSchema'
+        title: Persones
+        type: object
+      residencia:
+        $ref: '#/definitions/ResidenciaSchema'
+    title: InputFormSchema
+    type: object
+  Language:
+    description: An enumeration.
+    enum:
+    - ca
+    - es
+    title: Language
+  PersonaSchema:
+    properties:
+      alta_ss_12_mesos:
+        title: Alta Ss 12 Mesos
+        type: boolean
+      anys_empadronat_a_barcelona:
+        title: Anys Empadronat A Barcelona
+        type: integer
+      beneficiari_de_prestacio_residencial:
+        title: Beneficiari De Prestacio Residencial
+        type: boolean
+      edat:
+        title: Edat
+        type: integer
+      en_els_ultims_12_mesos_ha_fet_baixa_voluntaria_de_la_feina:
+        title: En Els Ultims 12 Mesos Ha Fet Baixa Voluntaria De La Feina
+        type: boolean
+      es_escolaritzat_entre_P3_i_4rt_ESO:
+        title: Es Escolaritzat Entre P3 I 4Rt Eso
+        type: boolean
+      es_orfe_dels_dos_progenitors:
+        title: Es Orfe Dels Dos Progenitors
+        type: boolean
+      es_una_persona_divorciada:
+        title: Es Una Persona Divorciada
+        type: boolean
+      esta_o_ha_estat_en_erto:
+        title: Esta O Ha Estat En Erto
+        type: boolean
+      gaudeix_de_prestacio_contributiva_o_subsidi_desocupacio:
+        title: Gaudeix De Prestacio Contributiva O Subsidi Desocupacio
+        type: boolean
+      grau_dependencia:
+        title: Grau Dependencia
+        type: integer
+      grau_discapacitat:
+        title: Grau Discapacitat
+        type: integer
+      ha_treballat_a_l_estranger_6_mesos:
+        title: Ha Treballat A L Estranger 6 Mesos
+        type: boolean
+      ha_treballat_a_l_estranger_6_mesos_i_ha_retornat_en_els_ultims_12_mesos:
+        title: Ha Treballat A L Estranger 6 Mesos I Ha Retornat En Els Ultims 12 Mesos
+        type: boolean
       id:
+        title: Id
         type: string
+      ingressos_bruts:
+        title: Ingressos Bruts
+        type: integer
+      ingressos_bruts_ultims_sis_mesos:
+        title: Ingressos Bruts Ultims Sis Mesos
+        type: integer
+      inscrit_com_a_demandant_docupacio:
+        title: Inscrit Com A Demandant Docupacio
+        type: boolean
+      inscrit_com_a_demandant_docupacio_mes_de_12_mesos:
+        title: Inscrit Com A Demandant Docupacio Mes De 12 Mesos
+        type: boolean
+      is_the_person_in_front_of_the_computer:
+        title: Is The Person In Front Of The Computer
+        type: boolean
+      membre_de_familia_reagrupada:
+        title: Membre De Familia Reagrupada
+        type: boolean
+      municipi_empadronament:
+        title: Municipi Empadronament
+        type: string
+      nom:
+        title: Nom
+        type: string
+      percep_ajut_serveis_socials_municipals:
+        title: Percep Ajut Serveis Socials Municipals
+        type: boolean
+      percep_prestacio_menys_de_1080:
+        title: Percep Prestacio Menys De 1080
+        type: boolean
+      percep_prestacions_incompatibles_amb_la_feina:
+        title: Percep Prestacions Incompatibles Amb La Feina
+        type: boolean
+      porta_dos_anys_o_mes_empadronat_a_catalunya:
+        title: Porta Dos Anys O Mes Empadronat A Catalunya
+        type: boolean
+      prove_de_centre_tutelat:
+        title: Prove De Centre Tutelat
+        type: boolean
+      relacio_parentiu:
+        title: Relacio Parentiu
+        type: string
+      sentirse_sol:
+        title: Sentirse Sol
+        type: boolean
+      sexe:
+        title: Sexe
+        type: string
+      situacio_laboral:
+        title: Situacio Laboral
+        type: string
+      te_algun_grau_de_dependencia_reconegut:
+        title: Te Algun Grau De Dependencia Reconegut
+        type: boolean
+      te_algun_grau_de_discapacitat_reconegut:
+        title: Te Algun Grau De Discapacitat Reconegut
+        type: boolean
+      tipus_document_identitat:
+        title: Tipus Document Identitat
+        type: string
+      victima_violencia_de_genere:
+        title: Victima Violencia De Genere
+        type: boolean
+      victima_violencia_domestica:
+        title: Victima Violencia Domestica
+        type: boolean
+      vida_independent:
+        title: Vida Independent
+        type: integer
+    title: PersonaSchema
+    type: object
+  ResidenciaSchema:
+    properties:
+      ates_pel_servei_de_mediacio_de_barcelona:
+        title: Ates Pel Servei De Mediacio De Barcelona
+        type: boolean
+      codi_postal_habitatge:
+        title: Codi Postal Habitatge
+        type: string
+      demarcacio_de_lhabitatge:
+        title: Demarcacio De Lhabitatge
+        type: string
+      discapacitat_persones_no_unitat_familiar:
+        title: Discapacitat Persones No Unitat Familiar
+        type: boolean
+      es_ocupant_dun_habitatge_gestionat_per_lagencia_de_lhabitatge:
+        title: Es Ocupant Dun Habitatge Gestionat Per Lagencia De Lhabitatge
+        type: boolean
+      existeix_deute_en_el_pagament_de_la_hipoteca:
+        title: Existeix Deute En El Pagament De La Hipoteca
+        type: boolean
+      existeix_deute_en_el_pagament_del_lloguer:
+        title: Existeix Deute En El Pagament Del Lloguer
+        type: boolean
+      ha_pagat_12_mesos_daquesta_hipoteca:
+        title: Ha Pagat 12 Mesos Daquesta Hipoteca
+        type: boolean
+      ha_pagat_almenys_3_quotes_del_lloguer:
+        title: Ha Pagat Almenys 3 Quotes Del Lloguer
+        type: boolean
+      ha_perdut_lhabitatge_en_els_ultims_2_anys:
+        title: Ha Perdut Lhabitatge En Els Ultims 2 Anys
+        type: boolean
+      ha_rebut_oferta_per_accedir_a_habitatge_i_lha_rebutjada:
+        title: Ha Rebut Oferta Per Accedir A Habitatge I Lha Rebutjada
+        type: boolean
+      ha_rebut_una_notificacio_de_desnonament:
+        title: Ha Rebut Una Notificacio De Desnonament
+        type: boolean
+      import_de_la_hipoteca:
+        title: Import De La Hipoteca
+        type: integer
+      import_del_lloguer:
+        title: Import Del Lloguer
+        type: integer
+      import_deute_en_el_pagament_del_lloguer:
+        title: Import Deute En El Pagament Del Lloguer
+        type: integer
+      import_deute_en_el_pagament_hipoteca:
+        title: Import Deute En El Pagament Hipoteca
+        type: integer
+      ingressos_bruts_persones_no_unitat_familiar:
+        title: Ingressos Bruts Persones No Unitat Familiar
+        type: integer
+      know_ingressos_bruts_persones_no_unitat_familiar:
+        title: Know Ingressos Bruts Persones No Unitat Familiar
+        type: boolean
+      number_persones_no_unitat_familiar:
+        title: Number Persones No Unitat Familiar
+        type: integer
+      persones_no_unitat_familiar:
+        title: Persones No Unitat Familiar
+        type: boolean
+      relacio_de_parentiu_amb_el_propietari:
+        title: Relacio De Parentiu Amb El Propietari
+        type: boolean
+      relacio_habitatge:
+        title: Relacio Habitatge
+        type: string
+      tinc_alguna_propietat_a_part_habitatge_habitual:
+        title: Tinc Alguna Propietat A Part Habitatge Habitual
+        type: boolean
+      tinc_alguna_propietat_a_part_habitatge_habitual_i_disposo_dusdefruit:
+        title: Tinc Alguna Propietat A Part Habitatge Habitual I Disposo Dusdefruit
+        type: boolean
+      titular_contracte_de_lloguer_id:
+        title: Titular Contracte De Lloguer Id
+        type: string
+      titular_contracte_lloguer_temps_empadronat:
+        title: Titular Contracte Lloguer Temps Empadronat
+        type: string
+      titular_hipoteca_id:
+        title: Titular Hipoteca Id
+        type: string
+      titular_hipoteca_temps_empadronat:
+        title: Titular Hipoteca Temps Empadronat
+        type: string
+      valor_de_patrimoni:
+        title: Valor De Patrimoni
+        type: string
+      zona_de_lhabitatge:
+        title: Zona De Lhabitatge
+        type: string
+    title: ResidenciaSchema
+    type: object
+  SimulationRequestSchema:
+    properties:
+      form:
+        $ref: '#/definitions/InputFormSchema'
+      language:
+        $ref: '#/definitions/Language'
+      parent_simulation_id:
+        title: Parent Simulation Id
+        type: string
+    required:
+    - language
+    - form
+    title: SimulationRequestSchema
+    type: object
+  SimulationResponseSchema:
+    properties:
+      benefits:
+        items:
+          $ref: '#/definitions/BenefitResult'
+        title: Benefits
+        type: array
+      form:
+        title: Form
+      parent_simulation_id:
+        title: Parent Simulation Id
+        type: string
+      simulation_id:
+        title: Simulation Id
+        type: string
+      time:
+        format: date-time
+        title: Time
+        type: string
+    required:
+    - simulation_id
+    - time
+    - benefits
+    title: SimulationResponseSchema
+    type: object
+x-components: {}

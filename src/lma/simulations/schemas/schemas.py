@@ -5,6 +5,8 @@ from datetime import datetime, date
 
 
 class Language(Enum):
+    """"""
+
     CAT = "ca"
     ESP = "es"
 

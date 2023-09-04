@@ -1,0 +1,506 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Les meves ajudes",
+    "description": "Simulation creator for benefits.",
+    "contact": {
+      "email": "info@jamgo.coop"
+    },
+    "license": {
+      "name": "AGPL",
+      "url": "https://www.gnu.org/licenses/agpl-3.0"
+    },
+    "version": "1.1.1"
+  },
+  "servers": [
+    {
+      "url": "/"
+    }
+  ],
+  "paths": {
+    "/lesmevesajudes/calculate": {
+      "post": {
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SimulationRequestSchema"
+              }
+            }
+          },
+          "required": false
+        },
+        "responses": {
+          "200": {
+            "description": "Simulation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SimulationResponseSchema"
+                }
+              }
+            }
+          }
+        },
+        "deprecated": false
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Language": {
+        "enum": [
+          "ca",
+          "es"
+        ],
+        "title": "Language",
+        "description": "An enumeration."
+      },
+      "PersonaSchema": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "nom": {
+            "type": "string",
+            "title": "Nom"
+          },
+          "sexe": {
+            "type": "string",
+            "title": "Sexe"
+          },
+          "relacio_parentiu": {
+            "type": "string",
+            "title": "Relacio Parentiu"
+          },
+          "edat": {
+            "type": "integer",
+            "title": "Edat"
+          },
+          "tipus_document_identitat": {
+            "type": "string",
+            "title": "Tipus Document Identitat"
+          },
+          "porta_dos_anys_o_mes_empadronat_a_catalunya": {
+            "type": "boolean",
+            "title": "Porta Dos Anys O Mes Empadronat A Catalunya"
+          },
+          "membre_de_familia_reagrupada": {
+            "type": "boolean",
+            "title": "Membre De Familia Reagrupada"
+          },
+          "es_una_persona_divorciada": {
+            "type": "boolean",
+            "title": "Es Una Persona Divorciada"
+          },
+          "municipi_empadronament": {
+            "type": "string",
+            "title": "Municipi Empadronament"
+          },
+          "anys_empadronat_a_barcelona": {
+            "type": "integer",
+            "title": "Anys Empadronat A Barcelona"
+          },
+          "situacio_laboral": {
+            "type": "string",
+            "title": "Situacio Laboral"
+          },
+          "esta_o_ha_estat_en_erto": {
+            "type": "boolean",
+            "title": "Esta O Ha Estat En Erto"
+          },
+          "inscrit_com_a_demandant_docupacio": {
+            "type": "boolean",
+            "title": "Inscrit Com A Demandant Docupacio"
+          },
+          "inscrit_com_a_demandant_docupacio_mes_de_12_mesos": {
+            "type": "boolean",
+            "title": "Inscrit Com A Demandant Docupacio Mes De 12 Mesos"
+          },
+          "en_els_ultims_12_mesos_ha_fet_baixa_voluntaria_de_la_feina": {
+            "type": "boolean",
+            "title": "En Els Ultims 12 Mesos Ha Fet Baixa Voluntaria De La Feina"
+          },
+          "ha_treballat_a_l_estranger_6_mesos": {
+            "type": "boolean",
+            "title": "Ha Treballat A L Estranger 6 Mesos"
+          },
+          "ha_treballat_a_l_estranger_6_mesos_i_ha_retornat_en_els_ultims_12_mesos": {
+            "type": "boolean",
+            "title": "Ha Treballat A L Estranger 6 Mesos I Ha Retornat En Els Ultims 12 Mesos"
+          },
+          "ingressos_bruts": {
+            "type": "integer",
+            "title": "Ingressos Bruts"
+          },
+          "ingressos_bruts_ultims_sis_mesos": {
+            "type": "integer",
+            "title": "Ingressos Bruts Ultims Sis Mesos"
+          },
+          "gaudeix_de_prestacio_contributiva_o_subsidi_desocupacio": {
+            "type": "boolean",
+            "title": "Gaudeix De Prestacio Contributiva O Subsidi Desocupacio"
+          },
+          "percep_prestacio_menys_de_1080": {
+            "type": "boolean",
+            "title": "Percep Prestacio Menys De 1080"
+          },
+          "percep_prestacions_incompatibles_amb_la_feina": {
+            "type": "boolean",
+            "title": "Percep Prestacions Incompatibles Amb La Feina"
+          },
+          "percep_ajut_serveis_socials_municipals": {
+            "type": "boolean",
+            "title": "Percep Ajut Serveis Socials Municipals"
+          },
+          "prove_de_centre_tutelat": {
+            "type": "boolean",
+            "title": "Prove De Centre Tutelat"
+          },
+          "vida_independent": {
+            "type": "integer",
+            "title": "Vida Independent"
+          },
+          "alta_ss_12_mesos": {
+            "type": "boolean",
+            "title": "Alta Ss 12 Mesos"
+          },
+          "te_algun_grau_de_discapacitat_reconegut": {
+            "type": "boolean",
+            "title": "Te Algun Grau De Discapacitat Reconegut"
+          },
+          "grau_discapacitat": {
+            "type": "integer",
+            "title": "Grau Discapacitat"
+          },
+          "te_algun_grau_de_dependencia_reconegut": {
+            "type": "boolean",
+            "title": "Te Algun Grau De Dependencia Reconegut"
+          },
+          "grau_dependencia": {
+            "type": "integer",
+            "title": "Grau Dependencia"
+          },
+          "victima_violencia_de_genere": {
+            "type": "boolean",
+            "title": "Victima Violencia De Genere"
+          },
+          "victima_violencia_domestica": {
+            "type": "boolean",
+            "title": "Victima Violencia Domestica"
+          },
+          "es_escolaritzat_entre_P3_i_4rt_ESO": {
+            "type": "boolean",
+            "title": "Es Escolaritzat Entre P3 I 4Rt Eso"
+          },
+          "es_orfe_dels_dos_progenitors": {
+            "type": "boolean",
+            "title": "Es Orfe Dels Dos Progenitors"
+          },
+          "beneficiari_de_prestacio_residencial": {
+            "type": "boolean",
+            "title": "Beneficiari De Prestacio Residencial"
+          },
+          "sentirse_sol": {
+            "type": "boolean",
+            "title": "Sentirse Sol"
+          },
+          "is_the_person_in_front_of_the_computer": {
+            "type": "boolean",
+            "title": "Is The Person In Front Of The Computer"
+          }
+        },
+        "type": "object",
+        "title": "PersonaSchema"
+      },
+      "CustodiaSchema": {
+        "properties": {
+          "primer": {
+            "type": "string",
+            "title": "Primer"
+          },
+          "segon": {
+            "type": "string",
+            "title": "Segon"
+          }
+        },
+        "type": "object",
+        "required": [
+          "primer",
+          "segon"
+        ],
+        "title": "CustodiaSchema"
+      },
+      "FamiliaSchema": {
+        "properties": {
+          "te_carnet_familia_numerosa": {
+            "type": "boolean",
+            "title": "Te Carnet Familia Numerosa"
+          },
+          "te_carnet_monoparental": {
+            "type": "boolean",
+            "title": "Te Carnet Monoparental"
+          },
+          "custodies": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/CustodiaSchema"
+            },
+            "type": "object",
+            "title": "Custodies"
+          }
+        },
+        "type": "object",
+        "title": "FamiliaSchema"
+      },
+      "ResidenciaSchema": {
+        "properties": {
+          "codi_postal_habitatge": {
+            "type": "string",
+            "title": "Codi Postal Habitatge"
+          },
+          "demarcacio_de_lhabitatge": {
+            "type": "string",
+            "title": "Demarcacio De Lhabitatge"
+          },
+          "es_ocupant_dun_habitatge_gestionat_per_lagencia_de_lhabitatge": {
+            "type": "boolean",
+            "title": "Es Ocupant Dun Habitatge Gestionat Per Lagencia De Lhabitatge"
+          },
+          "ha_rebut_oferta_per_accedir_a_habitatge_i_lha_rebutjada": {
+            "type": "boolean",
+            "title": "Ha Rebut Oferta Per Accedir A Habitatge I Lha Rebutjada"
+          },
+          "existeix_deute_en_el_pagament_del_lloguer": {
+            "type": "boolean",
+            "title": "Existeix Deute En El Pagament Del Lloguer"
+          },
+          "existeix_deute_en_el_pagament_de_la_hipoteca": {
+            "type": "boolean",
+            "title": "Existeix Deute En El Pagament De La Hipoteca"
+          },
+          "ha_pagat_almenys_3_quotes_del_lloguer": {
+            "type": "boolean",
+            "title": "Ha Pagat Almenys 3 Quotes Del Lloguer"
+          },
+          "ha_perdut_lhabitatge_en_els_ultims_2_anys": {
+            "type": "boolean",
+            "title": "Ha Perdut Lhabitatge En Els Ultims 2 Anys"
+          },
+          "ha_rebut_una_notificacio_de_desnonament": {
+            "type": "boolean",
+            "title": "Ha Rebut Una Notificacio De Desnonament"
+          },
+          "ha_pagat_12_mesos_daquesta_hipoteca": {
+            "type": "boolean",
+            "title": "Ha Pagat 12 Mesos Daquesta Hipoteca"
+          },
+          "import_del_lloguer": {
+            "type": "integer",
+            "title": "Import Del Lloguer"
+          },
+          "import_deute_en_el_pagament_del_lloguer": {
+            "type": "integer",
+            "title": "Import Deute En El Pagament Del Lloguer"
+          },
+          "import_de_la_hipoteca": {
+            "type": "integer",
+            "title": "Import De La Hipoteca"
+          },
+          "import_deute_en_el_pagament_hipoteca": {
+            "type": "integer",
+            "title": "Import Deute En El Pagament Hipoteca"
+          },
+          "relacio_de_parentiu_amb_el_propietari": {
+            "type": "boolean",
+            "title": "Relacio De Parentiu Amb El Propietari"
+          },
+          "tinc_alguna_propietat_a_part_habitatge_habitual": {
+            "type": "boolean",
+            "title": "Tinc Alguna Propietat A Part Habitatge Habitual"
+          },
+          "tinc_alguna_propietat_a_part_habitatge_habitual_i_disposo_dusdefruit": {
+            "type": "boolean",
+            "title": "Tinc Alguna Propietat A Part Habitatge Habitual I Disposo Dusdefruit"
+          },
+          "titular_contracte_lloguer_temps_empadronat": {
+            "type": "string",
+            "title": "Titular Contracte Lloguer Temps Empadronat"
+          },
+          "titular_hipoteca_temps_empadronat": {
+            "type": "string",
+            "title": "Titular Hipoteca Temps Empadronat"
+          },
+          "titular_contracte_de_lloguer_id": {
+            "type": "string",
+            "title": "Titular Contracte De Lloguer Id"
+          },
+          "titular_hipoteca_id": {
+            "type": "string",
+            "title": "Titular Hipoteca Id"
+          },
+          "zona_de_lhabitatge": {
+            "type": "string",
+            "title": "Zona De Lhabitatge"
+          },
+          "ates_pel_servei_de_mediacio_de_barcelona": {
+            "type": "boolean",
+            "title": "Ates Pel Servei De Mediacio De Barcelona"
+          },
+          "valor_de_patrimoni": {
+            "type": "string",
+            "title": "Valor De Patrimoni"
+          },
+          "relacio_habitatge": {
+            "type": "string",
+            "title": "Relacio Habitatge"
+          },
+          "ingressos_bruts_persones_no_unitat_familiar": {
+            "type": "integer",
+            "title": "Ingressos Bruts Persones No Unitat Familiar"
+          },
+          "discapacitat_persones_no_unitat_familiar": {
+            "type": "boolean",
+            "title": "Discapacitat Persones No Unitat Familiar"
+          },
+          "persones_no_unitat_familiar": {
+            "type": "boolean",
+            "title": "Persones No Unitat Familiar"
+          },
+          "number_persones_no_unitat_familiar": {
+            "type": "integer",
+            "title": "Number Persones No Unitat Familiar"
+          },
+          "know_ingressos_bruts_persones_no_unitat_familiar": {
+            "type": "boolean",
+            "title": "Know Ingressos Bruts Persones No Unitat Familiar"
+          }
+        },
+        "type": "object",
+        "title": "ResidenciaSchema"
+      },
+      "InputFormSchema": {
+        "properties": {
+          "persones": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/PersonaSchema"
+            },
+            "type": "object",
+            "title": "Persones"
+          },
+          "families": {
+            "items": {
+              "$ref": "#/components/schemas/FamiliaSchema"
+            },
+            "type": "array",
+            "title": "Families"
+          },
+          "residencia": {
+            "$ref": "#/components/schemas/ResidenciaSchema"
+          }
+        },
+        "type": "object",
+        "title": "InputFormSchema"
+      },
+      "SimulationRequestSchema": {
+        "properties": {
+          "parent_simulation_id": {
+            "type": "string",
+            "title": "Parent Simulation Id"
+          },
+          "language": {
+            "$ref": "#/components/schemas/Language"
+          },
+          "form": {
+            "$ref": "#/components/schemas/InputFormSchema"
+          }
+        },
+        "type": "object",
+        "required": [
+          "language",
+          "form"
+        ],
+        "title": "SimulationRequestSchema"
+      },
+      "BenefitResult": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "amount": {
+            "type": "string",
+            "title": "Amount"
+          },
+          "url": {
+            "type": "string",
+            "title": "Url"
+          },
+          "target": {
+            "type": "string",
+            "title": "Target"
+          },
+          "conditions": {
+            "type": "string",
+            "title": "Conditions"
+          },
+          "to_date": {
+            "type": "string",
+            "title": "To Date"
+          },
+          "from_date": {
+            "type": "string",
+            "title": "From Date"
+          }
+        },
+        "type": "object",
+        "required": [
+          "code",
+          "title",
+          "amount",
+          "url",
+          "target"
+        ],
+        "title": "BenefitResult"
+      },
+      "SimulationResponseSchema": {
+        "properties": {
+          "simulation_id": {
+            "type": "string",
+            "title": "Simulation Id"
+          },
+          "time": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Time"
+          },
+          "benefits": {
+            "items": {
+              "$ref": "#/components/schemas/BenefitResult"
+            },
+            "type": "array",
+            "title": "Benefits"
+          },
+          "parent_simulation_id": {
+            "type": "string",
+            "title": "Parent Simulation Id"
+          },
+          "form": {
+            "title": "Form"
+          }
+        },
+        "type": "object",
+        "required": [
+          "simulation_id",
+          "time",
+          "benefits"
+        ],
+        "title": "SimulationResponseSchema"
+      }
+    }
+  }
+}

@@ -1,6 +1,6 @@
 [tool.poetry]
 name = "lesmevesajudes"
-version = "0.1.0"
+version = "1.1.1"
 description = ""
 authors = ["alfred <alfredgg@yahoo.es>"]
 readme = "README.md"
@@ -17,6 +17,7 @@ openfisca-barcelona = {path = "wheels/openfisca_barcelona-2.0.0-py3-none-any.whl
 pyyaml = "^6.0.1"
 django-modeltrans = "^0.7.5"
 whitenoise = "^6.5.0"
+openapi-schema-pydantic = "^1.2.4"
 
 
 [build-system]
