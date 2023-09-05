@@ -91,7 +91,7 @@ class SimulationsView(BenefitsParserMixin, View):
             simulation, hashid = self.store_simulation(
                 request_data, result=None, is_error=True
             )
-        return JsonResponse(data=dict(errors=errors, simulation=hashid), status=400)
+        return JsonResponse(data=dict(errors=errors, simulation=hashid), status=status)
 
 
 class RecoverSimulationView(BenefitsParserMixin, View):

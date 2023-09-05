@@ -10,7 +10,7 @@
       "name": "AGPL",
       "url": "https://www.gnu.org/licenses/agpl-3.0"
     },
-    "version": "1.1.1"
+    "version": "1.1.2"
   },
   "servers": [
     {
@@ -40,6 +40,52 @@
                 }
               }
             }
+          },
+          "400": {
+            "description": "Parsing o validation error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponseSchema"
+                }
+              }
+            }
+          }
+        },
+        "deprecated": false
+      }
+    },
+    "/lesmevesajudes/simulations/{id}": {
+      "get": {
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "The simulation ID",
+            "required": true,
+            "deprecated": false,
+            "allowEmptyValue": false,
+            "explode": false,
+            "allowReserved": false,
+            "schema": {
+              "type": "string",
+              "minimum": 1.0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Simulation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SimulationResponseSchema"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found"
           }
         },
         "deprecated": false
@@ -48,6 +94,30 @@
   },
   "components": {
     "schemas": {
+      "ErrorResponseSchema": {
+        "properties": {
+          "errors": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "items": {
+                  "type": "object"
+                },
+                "type": "array"
+              }
+            ],
+            "title": "Errors"
+          },
+          "simulation": {
+            "type": "string",
+            "title": "Simulation"
+          }
+        },
+        "type": "object",
+        "title": "ErrorResponseSchema"
+      },
       "Language": {
         "enum": [
           "ca",

@@ -6,6 +6,7 @@ from openapi_schema_pydantic.util import (
     construct_open_api_with_schema_class,
 )
 from simulations.schemas import schemas
+from simulations.schemas import error_responses as error_schemas
 from pathlib import Path
 
 
@@ -46,8 +47,49 @@ class Command(BaseCommand):
                                             )
                                         }
                                     },
+                                },
+                                "400": {
+                                    "description": "Parsing o validation error",
+                                    "content": {
+                                        "application/json": {
+                                            "schema": PydanticSchema(
+                                                schema_class=error_schemas.ErrorResponseSchema
+                                            )
+                                        }
+                                    }
                                 }
                             },
+                        }
+                    },
+                    "/lesmevesajudes/simulations/{id}": {
+                        "get": {
+                            "parameters": [
+                                {
+                                    "in": "path",
+                                    "name": "id",
+                                    "required": True,
+                                    "schema": {
+                                        "type": "string",
+                                        "minimum": 1
+                                    },
+                                    "description": "The simulation ID"
+                                }
+                            ],
+                            "responses": {
+                                "200": {
+                                    "description": "Simulation",
+                                    "content": {
+                                        "application/json": {
+                                            "schema": PydanticSchema(
+                                                schema_class=schemas.SimulationResponseSchema
+                                            )
+                                        }
+                                    },
+                                },
+                                "404": {
+                                    "description": "Not found"
+                                }
+                            }
                         }
                     }
                 },
