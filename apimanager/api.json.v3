@@ -10,7 +10,7 @@
       "name": "AGPL",
       "url": "https://www.gnu.org/licenses/agpl-3.0"
     },
-    "version": "1.1.2"
+    "version": "1.1.3"
   },
   "servers": [
     {
@@ -42,7 +42,7 @@
             }
           },
           "400": {
-            "description": "Parsing o validation error",
+            "description": "Parse or validation error",
             "content": {
               "application/json": {
                 "schema": {

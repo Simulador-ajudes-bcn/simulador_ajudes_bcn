@@ -49,7 +49,7 @@ class Command(BaseCommand):
                                     },
                                 },
                                 "400": {
-                                    "description": "Parsing o validation error",
+                                    "description": "Parse or validation error",
                                     "content": {
                                         "application/json": {
                                             "schema": PydanticSchema(

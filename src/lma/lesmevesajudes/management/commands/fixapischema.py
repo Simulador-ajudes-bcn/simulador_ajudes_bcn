@@ -18,6 +18,9 @@ class Command(BaseCommand):
         print(f"Changing {options['file']}")
         content = yaml.load(open(options["file"]), Loader=yaml.Loader)
 
+        del content["paths"]["/lesmevesajudes/simulations/{id}"]["get"]["parameters"][0]["deprecated"]
+        del content["paths"]["/lesmevesajudes/simulations/{id}"]["get"]["parameters"][0]["allowEmptyValue"]
+
         content["basePath"] = "/"
         content = self.insert_after(content, "info", "host", "127.0.0.1:3001")
         content = self.insert_after(content, "basePath", "schemes", ["http"])
