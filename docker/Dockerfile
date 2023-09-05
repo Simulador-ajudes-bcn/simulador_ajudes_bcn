@@ -3,7 +3,7 @@ FROM arquitectura-public-registry.ajuntament.bcn/imi/python:3.11.1-slim-bullseye
 ENV PYTHONUNBUFFERED 1
 
 RUN apt-get update || true
-RUN apt-get install -y postgresql-client-common postgresql-client
+RUN apt-get install -y postgresql-client-common postgresql-client build-essential python3-dev
 
 RUN mkdir -p /srv/app
 
