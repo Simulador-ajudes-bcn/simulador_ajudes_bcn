@@ -10,7 +10,10 @@ https://docs.djangoproject.com/en/4.2/howto/deployment/wsgi/
 import os
 
 from django.core.wsgi import get_wsgi_application
+from uwsgi_chunked import Chunked
 
 os.environ.setdefault("DJANGO_SETTINGS_MODULE", "lesmevesajudes.settings")
 
-application = get_wsgi_application()
+# application = get_wsgi_application()
+# We apply the Chunked wrapper to allow chunked requests
+application = Chunked(get_wsgi_application())
