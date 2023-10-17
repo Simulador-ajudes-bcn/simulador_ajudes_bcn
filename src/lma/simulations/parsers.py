@@ -111,56 +111,54 @@ def parse_familia(familia, persones, idx):
     tipus_familia_monoparental = (
         "general" if familia.get("te_carnet_monoparental", False) else "nop"
     )
-    menors = list(familia["custodies"].keys())
+    # Is a "menor" to take into account when being in custodies keys any of their 2 values is a
+    # valid custodia.
+    menors = [
+        menor
+        for menor in familia["custodies"].keys()
+        if not all([key in familia["custodies"][menor].values() for key in NO_CUSTODIA])
+    ]
     familiars_no_menors = [
         membre
         for membre in selecciona_familiars(familia_membres)
         if membre not in menors
     ]
     sustentadors_i_custodia = [
-        membre_id for membre_id in membres_id if membre_id not in menors
+        membre_id for membre_id in membres_id if membre_id not in menors and persones[membre_id] in SUSTENTADORS
     ]
+    extra = {}
+    if sustentadors_i_custodia:
+        extra["tipus_custodia"] = tipus_custodia(familia)
+    if not menors :
+        # If there are no menors then we look for sustentadors in another way
+        pass
+
     return (
         dict(
             sustentadors_i_custodia=sustentadors_i_custodia,
             menors=menors,
             tipus_familia_monoparental=tipus_familia_monoparental,
-            tipus_custodia=tipus_custodia(familia),
             altres_familiars=familiars_no_menors if is_familia_principal else [],
             altres_persones=selecciona_no_familiars(familia_membres)
             if is_familia_principal
             else [],
+            **extra
         ),
         principal or f"familia_{idx}",
     )
 
 
-def parse_familia_sustentadors(persones):
-    familia_membres = list(persones.values())
-    menors = []
-    no_familiars = selecciona_no_familiars(familia_membres)
+def add_sustentadors(familia, persones):
+    if familia["sustentadors_i_custodia"]:
+        return familia
+
+    familia_membres_id = familia["altres_familiars"] + familia["altres_persones"] + familia["menors"]
+    familia_membres = [persones[membre] for membre in familia_membres_id]
     sustentadors = [
         persona["id"] for persona in familia_membres if is_sustentador(persona)
     ]
-    altres_familiars = [
-        persona
-        for persona in persones.keys()
-        if persona not in no_familiars + sustentadors
-    ]
-    return [
-        (
-            dict(
-                sustentadors_i_custodia=[],
-                sustentadors=sustentadors,
-                menors=menors,
-                tipus_familia_monoparental="nop",
-                tipus_custodia=None,
-                altres_familiars=altres_familiars,
-                altres_persones=no_familiars,
-            ),
-            "familia_principal",
-        )
-    ]
+    familia["sustentadors"] = sustentadors
+    return sustentadors
 
 
 def parse(form_input):
@@ -208,14 +206,10 @@ def parse(form_input):
         familia_rai=familia_rai(form_input["persones"].values())
     )
     form_input["families_nombroses"] = families_nombroses(family_data)
-    families = (
-        [
-            parse_familia(familia, form_input["persones"], idx)
-            for idx, familia in enumerate(family_data)
-        ]
-        if family_data
-        else parse_familia_sustentadors(form_input["persones"])
-    )
+    families = [
+        parse_familia(familia, form_input["persones"], idx)
+        for idx, familia in enumerate(family_data)
+    ]
     form_input["families"] = {key: familia for familia, key in families}
 
     return form_input
