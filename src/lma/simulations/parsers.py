@@ -126,7 +126,7 @@ def parse_familia(familia, persones, idx):
     sustentadors_i_custodia = [
         membre_id
         for membre_id in membres_id
-        if membre_id not in menors and persones[membre_id] in SUSTENTADORS
+        if membre_id not in menors and is_sustentador(persones[membre_id])
     ]
     extra = {}
     if sustentadors_i_custodia:

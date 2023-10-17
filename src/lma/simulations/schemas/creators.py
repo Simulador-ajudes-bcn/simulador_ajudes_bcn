@@ -194,6 +194,8 @@ class OpenfiscaResultSchemaCreator(OpenfiscaSimulationSchemaCreator):
                         list(getattr(instance, benefit_field).values())[0]
                     )
                     for benefit_field in instance.benefit_fields
+                    if hasattr(instance, benefit_field)
+                    and getattr(instance, benefit_field) is not None
                 }
                 for target, instance in entity_instances
             }

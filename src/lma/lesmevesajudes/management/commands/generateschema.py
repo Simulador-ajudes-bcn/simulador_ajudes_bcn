@@ -56,8 +56,8 @@ class Command(BaseCommand):
                                                 schema_class=error_schemas.ErrorResponseSchema
                                             )
                                         }
-                                    }
-                                }
+                                    },
+                                },
                             },
                         }
                     },
@@ -68,11 +68,8 @@ class Command(BaseCommand):
                                     "in": "path",
                                     "name": "id",
                                     "required": True,
-                                    "schema": {
-                                        "type": "string",
-                                        "minimum": 1
-                                    },
-                                    "description": "The simulation ID"
+                                    "schema": {"type": "string", "minimum": 1},
+                                    "description": "The simulation ID",
                                 }
                             ],
                             "responses": {
@@ -86,12 +83,10 @@ class Command(BaseCommand):
                                         }
                                     },
                                 },
-                                "404": {
-                                    "description": "Not found"
-                                }
-                            }
+                                "404": {"description": "Not found"},
+                            },
                         }
-                    }
+                    },
                 },
             }
         )

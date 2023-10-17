@@ -39,7 +39,8 @@ class BenefitsParserMixin:
 
 @method_decorator(csrf_exempt, name="dispatch")
 class SimulationsView(BenefitsParserMixin, View):
-    def parse_form(self, form):
+    @classmethod
+    def parse_form(cls, form):
         form_data = form.dict(exclude_unset=True)
         parsed_data = parse(form_data)
         return OpenfiscaInputDataSchema(**parsed_data).dict(exclude_unset=True)
@@ -59,7 +60,7 @@ class SimulationsView(BenefitsParserMixin, View):
         request_data = hashid = None
         try:
             request_data = SimulationRequestSchema(**json.loads(request.body))
-            input_data = self.parse_form(request_data.form)
+            input_data = SimulationsView.parse_form(request_data.form)
             result = openfisca_calculate(tax_benefit_system, input_data)
             simulation, hashid = self.store_simulation(request_data, result)
             logging.info(f"New simulation stored: {hashid}")
