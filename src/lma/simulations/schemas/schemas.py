@@ -158,20 +158,5 @@ class SimulationResponseSchema(BaseModel):
     form: InputFormType
 
 
-class OpenfiscaTestSchema(BaseModel):
-    name: str
-    period: str
-    absolute_error_margin: bool
-    input: InputFormSchema
-    output: t.Dict[str, t.Any]
-
-    @root_validator(pre=True)
-    def set_period(cls, values):
-        current_year = str(date.today().year)
-        current_month = f"{date.today().month:02d}"
-        values.update({"period": f"{current_year}-{current_month}"})
-        return values
-
-
 OpenfiscaInputDataSchema = None
 OpenfiscaResultSchema = None
