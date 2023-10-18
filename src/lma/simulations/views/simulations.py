@@ -88,6 +88,8 @@ class SimulationsView(BenefitsParserMixin, View):
         except Exception as e:
             errors, status = str(e), 500
 
+        logging.error(f"❌ Errors: {repr(errors)}")
+
         if request_data is not None:
             simulation, hashid = self.store_simulation(
                 request_data, result=None, is_error=True
