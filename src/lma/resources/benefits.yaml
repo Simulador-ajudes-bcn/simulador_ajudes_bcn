@@ -309,6 +309,51 @@
         o habitación destin para el pago del alquiler o precio de cesión de vivienda
         o habitación destinadas a personas de 35 años o menos
 - model: simulations.benefit
+  pk: NA_01_00
+  fields:
+    title: Bonificació de l'IBI per a famílies nombroses a la ciutat de Barcelona
+    amount: null
+    url: null
+    conditions: Bonificació entre el 5% i el 90% de l’import del rebut en funció de
+      la categoria de família nombrosa
+    enabled: true
+    from_date: null
+    to_date: null
+    i18n:
+      title_es: Bonificación del IBI para familias numerosas en la ciudad de Barcelona
+      conditions_es: Bonificación entre el 5% y el 90% del importe del recibo en función
+        de la categoría de familia numer
+- model: simulations.benefit
+  pk: NG_01_00
+  fields:
+    title: Títol de família nombrosa
+    amount: null
+    url: null
+    conditions: Permet gaudir d'avantatges davant diverses institucions, entitats
+      i establiments comercials.
+    enabled: true
+    from_date: null
+    to_date: null
+    i18n:
+      title_es: Título de familia numerosa
+      conditions_es: Permite disfrutar de ventajas frente a diversas instituciones,
+        entidades y establecimientos comercia
+- model: simulations.benefit
+  pk: NG_02_00
+  fields:
+    title: Títol de família monoparental
+    amount: null
+    url: null
+    conditions: Permet gaudir d'avantatges davant diverses institucions, entitats
+      i establiments comercials.
+    enabled: true
+    from_date: null
+    to_date: null
+    i18n:
+      title_es: Título familia monoparental
+      conditions_es: Permite disfrutar de ventajas frente a diversas instituciones,
+        entidades y establecimientos comercia
+- model: simulations.benefit
   pk: RE_01_00
   fields:
     title: Ingrés mínim vital
