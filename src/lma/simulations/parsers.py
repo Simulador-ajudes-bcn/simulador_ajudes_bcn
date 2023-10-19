@@ -118,15 +118,15 @@ def parse_familia(familia, persones, idx):
         for menor in familia["custodies"].keys()
         if not all([key in familia["custodies"][menor].values() for key in NO_CUSTODIA])
     ]
-    familiars_no_menors = [
-        membre
-        for membre in selecciona_familiars(familia_membres)
-        if membre not in menors
-    ]
     sustentadors_i_custodia = [
         membre_id
         for membre_id in membres_id
         if membre_id not in menors and is_sustentador(persones[membre_id])
+    ]
+    familiars_no_menors = [
+        membre
+        for membre in selecciona_familiars(familia_membres)
+        if membre not in menors and membre not in sustentadors_i_custodia
     ]
     extra = {}
     if sustentadors_i_custodia:
