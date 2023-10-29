@@ -31,14 +31,14 @@ class Command(BaseCommand):
         StatsDaily.objects.bulk_create(StatsDaily(day=day) for day in empty_days)
         print(f"{len(empty_days)} empty daily stats found.")
 
-        monthly_stats = stats.find_monthly_stats(StatsDaily.objects)
+        monthly_stats = stats.find_monthly_stats(StatsDaily.objects.order_by("day"))
         StatsMonthly.objects.bulk_create(
             StatsMonthly(month=month[0], year=month[1], stats=month_values)
             for month, month_values in monthly_stats.items()
         )
         print(f"{len(monthly_stats)} monthly stats found.")
 
-        yearly_stats = stats.find_yearly_stats(StatsMonthly.objects)
+        yearly_stats = stats.find_yearly_stats(StatsMonthly.objects.order_by("month", "year"))
         StatsYearly.objects.bulk_create(
             StatsYearly(year=year, stats=year_values)
             for year, year_values in yearly_stats.items()
