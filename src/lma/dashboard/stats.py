@@ -1,5 +1,6 @@
 from .schemas import Stats
 import functools
+from django.core.paginator import Paginator
 
 
 def accumulate_benefits(value1, value2):
@@ -56,11 +57,14 @@ def append_stats(stats1, stats2):
 
 def find_stats(queryset, get_key, get_stats):
     stats = {}
-    for instance in queryset.all():
-        key = get_key(instance)
-        current_stats = stats.get(key, Stats())
-        updated_stats = append_stats(current_stats, get_stats(instance))
-        stats[key] = updated_stats
+    pages = Paginator(queryset.all(), 100)
+
+    for page in pages:
+        for instance in page.object_list:
+            key = get_key(instance)
+            current_stats = stats.get(key, Stats())
+            updated_stats = append_stats(current_stats, get_stats(instance))
+            stats[key] = updated_stats
     return stats
 
 
