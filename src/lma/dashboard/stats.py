@@ -65,7 +65,7 @@ def find_stats(queryset, get_key, get_stats):
             current_stats = stats.get(key, Stats())
             updated_stats = append_stats(current_stats, get_stats(instance))
             stats[key] = updated_stats
-        print(f"Paginated stats: {idx}/{pages.count}")
+        print(f"Paginated stats: {idx}/{pages.num_pages}")
     return stats
 
 
