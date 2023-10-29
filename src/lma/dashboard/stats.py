@@ -59,12 +59,13 @@ def find_stats(queryset, get_key, get_stats):
     stats = {}
     pages = Paginator(queryset.all(), 100)
 
-    for page in pages:
+    for idx, page in enumerate(pages):
         for instance in page.object_list:
             key = get_key(instance)
             current_stats = stats.get(key, Stats())
             updated_stats = append_stats(current_stats, get_stats(instance))
             stats[key] = updated_stats
+        print(f"Paginated stats: {idx}/{pages.count}")
     return stats
 
 
