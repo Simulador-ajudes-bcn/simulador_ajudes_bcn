@@ -10,6 +10,7 @@ from simulations import tax_benefit_system_data
 from openfisca_web_api.handlers import calculate as openfisca_calculate
 from simulations import tax_benefit_system
 import itertools
+import copy
 
 
 class OpenfiscaTestSchema(BaseModel):
@@ -52,20 +53,38 @@ class Command(BaseCommand):
         benefits = list(tax_benefit_system_data["benefits"].keys())
         accepted_benefits = limit_benefits or benefits
         result = openfisca_calculate(tax_benefit_system, input_data)
-        given_benefits = [
+        persona_given_benefits = [
             {k: v for k, v in persona.items() if k in benefits}
             for persona in result["persones"].values()
         ]
-        all_benefits = set(
+        all_persona_benefits = set(
             itertools.chain.from_iterable(
-                (list(benefit.keys()) for benefit in given_benefits)
+                (list(benefit.keys()) for benefit in persona_given_benefits)
             )
         )
-        return {
-            benefit: [list(given[benefit].values())[0] for given in given_benefits]
-            for benefit in all_benefits
+        persona_result = {
+            benefit: [list(given[benefit].values())[0] for given in persona_given_benefits]
+            for benefit in all_persona_benefits
             if benefit in accepted_benefits
         }
+
+        uc_given_benefits = [
+            {k: v for k, v in unitat_de_convivencia.items() if k in benefits}
+            for unitat_de_convivencia in result["unitats_de_convivencia"].values()
+        ]
+        all_uc_benefits = set(
+            itertools.chain.from_iterable(
+                (list(benefit.keys()) for benefit in uc_given_benefits)
+            )
+        )
+        uc_result = {
+            benefit: [list(given[benefit].values())[0] for given in uc_given_benefits]
+            for benefit in all_uc_benefits
+            if benefit in accepted_benefits
+        }
+
+        result = {**persona_result, **uc_result}
+        return result
 
     def handle(self, *args, **options):
         hashid = options.get("hashid")
@@ -73,10 +92,11 @@ class Command(BaseCommand):
             l.upper().strip().replace("-", "_")
             for l in options.get("benefits").split(",")
         ]
+        limit = [l for l in limit if l]
         simulation = storage.recover(hashid)
         form_data = InputFormSchema.parse_obj(simulation.simulation)
         input_data = SimulationsView.parse_form(form_data)
-        input_data_without_benefits = self.remove_benefits(input_data.copy())
+        input_data_without_benefits = self.remove_benefits(copy.deepcopy(input_data))
         test = OpenfiscaTestSchema(
             name=options.get("name"),
             input=input_data_without_benefits,
