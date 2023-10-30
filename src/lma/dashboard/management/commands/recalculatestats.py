@@ -11,14 +11,16 @@ class Command(BaseCommand):
         StatsMonthly.objects.all().delete()
         StatsYearly.objects.all().delete()
 
-        daily_stats = stats.find_daily_stats(Simulations.objects)
+        daily_stats = stats.find_daily_stats(Simulations.objects.order_by("created_at"))
         StatsDaily.objects.bulk_create(
             StatsDaily(day=day, stats=day_values)
             for day, day_values in daily_stats.items()
         )
 
         if not daily_stats:
+            print("No daily stats found")
             return
+        print(f"{len(daily_stats)} daily stats found.")
 
         min_day, max_day = min(daily_stats.keys()), max(daily_stats.keys())
         empty_days = [
@@ -27,15 +29,18 @@ class Command(BaseCommand):
             if (min_day + timedelta(days=x)) not in daily_stats.keys()
         ]
         StatsDaily.objects.bulk_create(StatsDaily(day=day) for day in empty_days)
+        print(f"{len(empty_days)} empty daily stats found.")
 
-        monthly_stats = stats.find_monthly_stats(StatsDaily.objects)
+        monthly_stats = stats.find_monthly_stats(StatsDaily.objects.order_by("day"))
         StatsMonthly.objects.bulk_create(
             StatsMonthly(month=month[0], year=month[1], stats=month_values)
             for month, month_values in monthly_stats.items()
         )
+        print(f"{len(monthly_stats)} monthly stats found.")
 
-        yearly_stats = stats.find_yearly_stats(StatsMonthly.objects)
+        yearly_stats = stats.find_yearly_stats(StatsMonthly.objects.order_by("month", "year"))
         StatsYearly.objects.bulk_create(
             StatsYearly(year=year, stats=year_values)
             for year, year_values in yearly_stats.items()
         )
+        print(f"{len(yearly_stats)} yearly stats found.")
