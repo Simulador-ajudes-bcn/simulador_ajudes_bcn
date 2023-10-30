@@ -57,7 +57,7 @@ def append_stats(stats1, stats2):
 
 def find_stats(queryset, get_key, get_stats):
     stats = {}
-    pages = Paginator(queryset.all(), 100)
+    pages = Paginator(queryset.all(), 500)
 
     for idx, page in enumerate(pages):
         for instance in page.object_list:
