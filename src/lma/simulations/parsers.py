@@ -197,7 +197,7 @@ def parse(form_input):
                 "titular_contracte_lloguer_temps_empadronat", 0
             )
 
-        persona["en_acolliment"] = False
+        # persona["en_acolliment"] = False
 
     residence_data["persones_que_conviuen"] = [
         persona for persona in form_input.get("persones", {}).keys()
