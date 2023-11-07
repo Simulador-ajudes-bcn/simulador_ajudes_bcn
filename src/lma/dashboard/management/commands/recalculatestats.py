@@ -38,7 +38,9 @@ class Command(BaseCommand):
         )
         print(f"{len(monthly_stats)} monthly stats found.")
 
-        yearly_stats = stats.find_yearly_stats(StatsMonthly.objects.order_by("month", "year"))
+        yearly_stats = stats.find_yearly_stats(
+            StatsMonthly.objects.order_by("month", "year")
+        )
         StatsYearly.objects.bulk_create(
             StatsYearly(year=year, stats=year_values)
             for year, year_values in yearly_stats.items()

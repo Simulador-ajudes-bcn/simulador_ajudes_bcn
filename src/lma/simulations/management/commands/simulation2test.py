@@ -63,7 +63,9 @@ class Command(BaseCommand):
             )
         )
         persona_result = {
-            benefit: [list(given[benefit].values())[0] for given in persona_given_benefits]
+            benefit: [
+                list(given[benefit].values())[0] for given in persona_given_benefits
+            ]
             for benefit in all_persona_benefits
             if benefit in accepted_benefits
         }

@@ -146,7 +146,9 @@ class BenefitsAdmin(admin.ModelAdmin):
                         f"benefits/{code}.yaml"
                     ).open() as f:
                         tests = yaml.load(f, Loader=yaml.Loader)
-                        self._number_of_tests[code] = n_tests_for_formulas(tests, formulas)
+                        self._number_of_tests[code] = n_tests_for_formulas(
+                            tests, formulas
+                        )
         values = [
             f"<b>{formula}</b>: {tests}"
             for formula, tests in self._number_of_tests[code].items()
