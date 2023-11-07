@@ -15,7 +15,7 @@ InputFormType = t.TypeVar("InputFormType")
 
 
 def ensure_valid_int(cls, v: t.Any, field: Field) -> t.Any:
-    if field.type_ is int and v is not None:
+    if field.type_ is int and type(v) is str and v is not None:
         v = float(v.replace(",", ".").replace(" ", "").replace("-", ""))
         return int(v)
     return v
