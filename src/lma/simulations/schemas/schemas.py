@@ -1,4 +1,4 @@
-from pydantic import BaseModel, Field, root_validator
+from pydantic import BaseModel, Field, validator
 from enum import Enum
 import typing as t
 from datetime import datetime, date
@@ -12,6 +12,13 @@ class Language(Enum):
 
 
 InputFormType = t.TypeVar("InputFormType")
+
+
+def ensure_valid_int(cls, v: t.Any, field: Field) -> t.Any:
+    if field.type_ is int and v is not None:
+        v = float(v.replace(",", ".").replace(" ", "").replace("-", ""))
+        return int(v)
+    return v
 
 
 class BenefitResult(BaseModel):
@@ -75,6 +82,8 @@ class PersonaSchema(BaseModel):
     sentirse_sol: t.Optional[bool] = Field(default=None)
     is_the_person_in_front_of_the_computer: t.Optional[bool] = Field(default=None)
 
+    validate_ints = validator("*", pre=True, allow_reuse=True)(ensure_valid_int)
+
 
 # TODO: The next variables are read from Openfisca but they never come from the form as they are not
 #  being asked:
@@ -136,6 +145,8 @@ class ResidenciaSchema(BaseModel):
     know_ingressos_bruts_persones_no_unitat_familiar: t.Optional[bool] = Field(
         default=None
     )
+
+    validate_ints = validator("*", pre=True, allow_reuse=True)(ensure_valid_int)
 
 
 class InputFormSchema(BaseModel):
