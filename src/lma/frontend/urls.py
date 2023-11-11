@@ -1,0 +1,15 @@
+from django.urls import path
+from . import views
+from django.contrib.admin.views.decorators import staff_member_required
+
+
+urlpatterns = [
+    path(
+        "translations/<lang>",
+        views.TranslationsView.as_view(),
+        name="recover",
+    ),
+    path(
+        "export", staff_member_required(views.ExportTranslationsView.as_view()), name="export_translations"
+    )
+]

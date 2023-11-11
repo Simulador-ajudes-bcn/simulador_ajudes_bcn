@@ -21,8 +21,9 @@ from .views import HomeView
 
 
 urlpatterns = [
-    path("admin/", admin.site.urls),
     path("", HomeView.as_view(), name="home"),
+    path("admin/", admin.site.urls),
     path("dashboard/", include("dashboard.urls")),
     path("lesmevesajudes/", include("simulations.urls")),
+    path("frontend/", include("frontend.urls")),
 ]
