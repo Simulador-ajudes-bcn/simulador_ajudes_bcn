@@ -36,7 +36,7 @@ class BenefitsAdmin(admin.ModelAdmin):
         "has_conditions",
         "number_of_tests",
     ]
-    actions = ["my_action"]
+    # actions = ["my_action"]  #
     _openfisca_tests_path = None
     _existent_openfisca_tests = None
     _number_of_tests = {}
