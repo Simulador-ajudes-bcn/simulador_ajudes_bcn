@@ -5,7 +5,7 @@ from pathlib import Path
 import yaml
 from django.utils.safestring import SafeString
 from django.templatetags.l10n import localize
-from datetime import date, datetime
+from datetime import datetime
 
 
 @admin.register(Benefit)

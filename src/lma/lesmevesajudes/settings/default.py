@@ -45,6 +45,7 @@ INSTALLED_APPS = [
     "simulations",
     "storage",
     "dashboard",
+    "frontend",
     "modeltrans",
 ]
 

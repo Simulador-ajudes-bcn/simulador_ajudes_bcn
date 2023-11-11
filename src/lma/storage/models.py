@@ -7,6 +7,8 @@ from storage.idgenerator import encode_hashid
 class Simulations(models.Model):
     class Meta:
         db_table = "simulations"
+        verbose_name = "Simulation"
+        verbose_name_plural = "Simulations"
 
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
