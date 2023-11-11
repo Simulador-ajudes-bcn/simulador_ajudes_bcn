@@ -13,6 +13,11 @@ class Stats(BaseModel):
     benefits: t.Optional[t.Dict[str, int]] = Field(default_factory=dict)
 
 
+class BenefitLabel(BaseModel):
+    code: str
+    name: str
+
+
 class DailyStatsSchema(Stats):
     day: date
 
@@ -33,3 +38,4 @@ period_stats_list = t.Union[
 
 class StatsResponse(BaseModel):
     stats: period_stats_list
+    labels: t.List[BenefitLabel]
