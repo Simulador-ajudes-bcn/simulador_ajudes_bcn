@@ -7,7 +7,7 @@ from django.core.paginator import Paginator
 class Command(BaseCommand):
     def handle(self, *args, **options):
         known_codes = [code for code in tax_benefit_system_data["benefits"]]
-        queryset = Simulations.objects
+        queryset = Simulations.objects.order_by("created_at")
         pages = Paginator(queryset.all(), 500)
         found_benefits = []
         for page in pages:

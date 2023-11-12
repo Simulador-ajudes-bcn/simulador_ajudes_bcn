@@ -1,0 +1,17 @@
+old_benefits:
+  AE_230: AE_230_00  # Old benefit set to _00, discarding _00 or _01
+  EG_233: EG_233_00
+  GA_234: GA_234_01  # Old benefit set to _01 discarding _01 or _02
+  GA_246: GA_246_01  # Old benefit set to _01 discarding _01 or _02
+  GE_051: GE_051_01  # Old benefit set to _01 discarding _01, _02, _03, or _04
+  GG_270: GG_270_00
+  HC_01_00_00: HA_01_00
+  HG_02_00_00: HG_02_00
+  HG_077_02: HG_04_00
+  HG_077_03: HG_01_00
+  HG_077_04: HG_03_00
+  HG_077_04_01: HG_03_01
+  RE_01_00_00: RE_01_00
+  RE_03_00_00: RE_03_00
+  TA_01_00_00: TA_01_00
+  TA_02_00_00: TA_02_00
