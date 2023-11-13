@@ -16,7 +16,11 @@ class TextAdmin(admin.ModelAdmin):
         "text_es",
     ]
     change_list_template = "frontend/admin/translations_changelist.html"
-    search_fields = ("identifier", "text", "text_es",)
+    search_fields = (
+        "identifier",
+        "text",
+        "text_es",
+    )
 
     def has_add_permission(self, request):
         return False

@@ -10,6 +10,8 @@ urlpatterns = [
         name="recover",
     ),
     path(
-        "export", staff_member_required(views.ExportTranslationsView.as_view()), name="export_translations"
-    )
+        "export",
+        staff_member_required(views.ExportTranslationsView.as_view()),
+        name="export_translations",
+    ),
 ]

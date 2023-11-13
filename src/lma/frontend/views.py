@@ -21,4 +21,3 @@ class TranslationsView(ListView):
 class ExportTranslationsView(ExportView):
     filename = "translations"
     model = "frontend.Translations"
-
