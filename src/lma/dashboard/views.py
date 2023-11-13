@@ -9,6 +9,7 @@ from .schemas import (
     YearlyStatsSchema,
 )
 from .models import StatsDaily, StatsMonthly, StatsYearly
+from simulations.models import Benefit
 
 
 @method_decorator(csrf_exempt, name="dispatch")
@@ -18,7 +19,11 @@ class StatsView(View):
 
     def get(self, request, *args, **kwargs):
         stats = self.get_stats()
-        return JsonResponse(StatsResponse(stats=stats).dict())
+        labels = [
+            dict(code=benefit.code, name=benefit.title)
+            for benefit in Benefit.objects.all()
+        ]
+        return JsonResponse(StatsResponse(stats=stats, labels=labels).dict())
 
     def get_queryset(self, queryset):
         return queryset.all()
