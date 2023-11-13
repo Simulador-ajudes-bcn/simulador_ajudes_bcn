@@ -1,5 +1,6 @@
 from django.db import models
 from modeltrans.fields import TranslationField
+from django.utils.translation import override
 
 
 class Translations(models.Model):
@@ -16,3 +17,11 @@ class Translations(models.Model):
     )
     text = models.TextField(null=True, blank=True, verbose_name="Text")
     i18n = TranslationField(fields=("text",))
+
+    @classmethod
+    def get_translations_dict(cls, lang):
+        with override(lang):
+            translations = {
+                text.identifier: text.text_i18n for text in Translations.objects.all()
+            }
+            return translations
