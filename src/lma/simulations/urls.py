@@ -15,4 +15,9 @@ urlpatterns = [
         staff_member_required(views.SaveBenefitsView.as_view()),
         name="save_benefits",
     ),
+    path(
+        "report/<lang>/<simulation_id>",
+        views.ReportSimulationView.as_view(),
+        name="report_simulation",
+    ),
 ]

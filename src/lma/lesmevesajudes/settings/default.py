@@ -181,3 +181,5 @@ AVAILABLE_BENEFITS = [
     "GE_051_04_mensual",
     "TA_02_00_00",
 ]
+
+ALLOW_HTML_REPORT = False
