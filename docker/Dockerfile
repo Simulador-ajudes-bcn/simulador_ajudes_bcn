@@ -3,7 +3,7 @@ FROM arquitectura-public-registry.ajuntament.bcn/imi/python:3.11.1-slim-bullseye
 ENV PYTHONUNBUFFERED 1
 
 RUN apt-get update --fix-missing || true
-RUN apt-get install -y postgresql-client-common postgresql-client build-essential python3-dev
+RUN apt-get install -y postgresql-client-common postgresql-client build-essential python3-dev  python3-cffi python3-brotli libpango-1.0-0 libpangoft2-1.0-0
 
 RUN mkdir -p /srv/app
 

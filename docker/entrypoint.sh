@@ -1,7 +1,7 @@
 #!/bin/sh
 
-echo ">>> Creating table"
-PGPASSWORD=${DB_PASSWORD} psql -h ${DB_HOST} -U ${DB_USER} -d ${DB_NAME} -a -f data/createtable.sql
+# echo ">>> Creating table"
+# PGPASSWORD=${DB_PASSWORD} psql -h ${DB_HOST} -U ${DB_USER} -d ${DB_NAME} -a -f data/createtable.sql
 
 python manage.py migrate
 
@@ -11,7 +11,7 @@ python manage.py loaddata --format yaml resources/benefits.yaml
 python manage.py flushtranslations
 python manage.py loaddata --format yaml resources/translations.yaml
 
-python manage.py renameoldbenefits
+python manage.py renameoldbenefits  # This command must be removed once applied
 
 python manage.py recalculatestats
 DJANGO_SUPERUSER_PASSWORD=mysecretpassword python manage.py createsuperuser --username root --email root@admin.com --no-input
