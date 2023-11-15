@@ -53,7 +53,7 @@
     amount: Gratuïta
     url: /ca/ajudes/vincles-bcn
     conditions: null
-    enabled: true
+    enabled: false
     from_date: null
     to_date: null
     i18n:
@@ -67,7 +67,7 @@
     amount: Amb tauleta pròpia
     url: /ca/ajudes/vincles-bcn
     conditions: null
-    enabled: true
+    enabled: false
     from_date: null
     to_date: null
     i18n:
