@@ -28,10 +28,10 @@ class Command(BaseCommand):
         content = yaml.load(open(options["file"]), Loader=yaml.Loader)
 
         content = self.remove_parameters_forbidden_keys(content, "/lesmevesajudes/simulations/{id}", 0)
-        content = self.remove_parameters_forbidden_keys(content, "/frontend/{ns}/{lang}", 0)
-        content = self.remove_parameters_forbidden_keys(content, "/frontend/{ns}/{lang}", 1)
-        content = self.remove_parameters_forbidden_keys(content, "/lesmevesajudes/report/{lang}/{id}", 0)
-        content = self.remove_parameters_forbidden_keys(content, "/lesmevesajudes/report/{lang}/{id}", 1)
+        # content = self.remove_parameters_forbidden_keys(content, "/frontend/{ns}/{lang}", 0)
+        # content = self.remove_parameters_forbidden_keys(content, "/frontend/{ns}/{lang}", 1)
+        # content = self.remove_parameters_forbidden_keys(content, "/lesmevesajudes/report/{lang}/{id}", 0)
+        # content = self.remove_parameters_forbidden_keys(content, "/lesmevesajudes/report/{lang}/{id}", 1)
 
         content["basePath"] = "/"
         content = self.insert_after(content, "info", "host", "127.0.0.1:3001")

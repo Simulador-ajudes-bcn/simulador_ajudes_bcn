@@ -10,7 +10,7 @@
       "name": "AGPL",
       "url": "https://www.gnu.org/licenses/agpl-3.0"
     },
-    "version": "1.1.7"
+    "version": "1.1.8"
   },
   "servers": [
     {
@@ -90,123 +90,10 @@
         },
         "deprecated": false
       }
-    },
-    "/lesmevesajudes/report/{lang}/{id}": {
-      "get": {
-        "parameters": [
-          {
-            "name": "lang",
-            "in": "path",
-            "description": "Report language",
-            "required": true,
-            "deprecated": false,
-            "allowEmptyValue": false,
-            "explode": false,
-            "allowReserved": false,
-            "schema": {
-              "type": "string",
-              "minimum": 1.0
-            }
-          },
-          {
-            "name": "id",
-            "in": "path",
-            "description": "The simulation ID",
-            "required": true,
-            "deprecated": false,
-            "allowEmptyValue": false,
-            "explode": false,
-            "allowReserved": false,
-            "schema": {
-              "type": "string",
-              "minimum": 1.0
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "",
-            "content": {
-              "application/pdf": {
-                "schema": {
-                  "type": "string",
-                  "format": "binary"
-                }
-              },
-              "headers": {}
-            }
-          }
-        },
-        "deprecated": false
-      }
-    },
-    "/frontend/{ns}/{lang}": {
-      "get": {
-        "parameters": [
-          {
-            "name": "lang",
-            "in": "path",
-            "description": "Report language",
-            "required": true,
-            "deprecated": false,
-            "allowEmptyValue": false,
-            "explode": false,
-            "allowReserved": false,
-            "schema": {
-              "type": "string",
-              "minimum": 1.0
-            }
-          },
-          {
-            "name": "ns",
-            "in": "path",
-            "description": "The simulation ID",
-            "required": true,
-            "deprecated": false,
-            "allowEmptyValue": false,
-            "explode": false,
-            "allowReserved": false,
-            "schema": {
-              "type": "string",
-              "minimum": 1.0
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Simulation",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Translations"
-                }
-              }
-            }
-          }
-        },
-        "deprecated": false
-      }
     }
   },
   "components": {
     "schemas": {
-      "Translations": {
-        "additionalProperties": {
-          "$ref": "#/components/schemas/Translation"
-        },
-        "type": "object"
-      },
-      "Translation": {
-        "properties": {
-          "code": {
-            "type": "string"
-          },
-          "text": {
-            "type": "string"
-          }
-        },
-        "type": "object"
-      },
       "ErrorResponseSchema": {
         "properties": {
           "errors": {
