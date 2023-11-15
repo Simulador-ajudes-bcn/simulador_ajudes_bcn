@@ -27,9 +27,10 @@ class Command(BaseCommand):
 
         # Lets find those simulations that require being renamed
         queryset = Simulations.objects.order_by("created_at")
-        pages = Paginator(queryset.all(), 500)
+        pages = Paginator(queryset.all(), 300)
         simulations_for_rename = []
-        for page in pages:
+        for idx, page in enumerate(pages):
+            print(f"Paginated benefits analysis: {idx}/{pages.num_pages}")
             for simulation in page.object_list:
                 result = simulation and simulation.result
                 if not result:
@@ -46,8 +47,8 @@ class Command(BaseCommand):
                 if found_benefits:
                     simulations_for_rename.append(simulation.pk)
 
-        # Lets rename them
-        for simulation_pk in simulations_for_rename:
+        for idx, simulation_pk in enumerate(simulations_for_rename):
+            print(f"Renaming {idx}/{len(simulations_for_rename)}")
             simulation = Simulations.objects.get(pk=simulation_pk)
             result = simulation.result
 
