@@ -14,16 +14,24 @@ class Command(BaseCommand):
     def add_arguments(self, parser):
         parser.add_argument("file", help="")
 
+    def remove_parameters_forbidden_keys(self, content, path, parameter_idx):
+        del content["paths"][path]["get"]["parameters"][
+            parameter_idx
+        ]["deprecated"]
+        del content["paths"][path]["get"]["parameters"][
+            parameter_idx
+        ]["allowEmptyValue"]
+        return content
+
     def handle(self, *args, **options):
         print(f"Changing {options['file']}")
         content = yaml.load(open(options["file"]), Loader=yaml.Loader)
 
-        del content["paths"]["/lesmevesajudes/simulations/{id}"]["get"]["parameters"][
-            0
-        ]["deprecated"]
-        del content["paths"]["/lesmevesajudes/simulations/{id}"]["get"]["parameters"][
-            0
-        ]["allowEmptyValue"]
+        content = self.remove_parameters_forbidden_keys(content, "/lesmevesajudes/simulations/{id}", 0)
+        content = self.remove_parameters_forbidden_keys(content, "/frontend/{ns}/{lang}", 0)
+        content = self.remove_parameters_forbidden_keys(content, "/frontend/{ns}/{lang}", 1)
+        content = self.remove_parameters_forbidden_keys(content, "/lesmevesajudes/report/{lang}/{id}", 0)
+        content = self.remove_parameters_forbidden_keys(content, "/lesmevesajudes/report/{lang}/{id}", 1)
 
         content["basePath"] = "/"
         content = self.insert_after(content, "info", "host", "127.0.0.1:3001")

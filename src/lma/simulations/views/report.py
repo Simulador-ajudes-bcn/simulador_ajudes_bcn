@@ -113,8 +113,7 @@ class ReportSimulationView(PdfView):
             if key != main_persona_id
         ]
         persones_content = [
-            [values[i] for values in persones_values]
-            for i in range(len(person_labels))
+            [values[i] for values in persones_values] for i in range(len(person_labels))
         ]
         return person_labels, persones_names, persones_content
 
