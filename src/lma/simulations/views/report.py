@@ -97,6 +97,27 @@ class ReportSimulationView(PdfView):
     def get_filename(self, request, *args, **kwargs):
         return f"report_{self.simulation_id}"
 
+    def get_persons_data(self):
+        person_keys = self.get_persona_keys()
+        person_labels = [self.get_report_label(key) for key in person_keys]
+        main_persona_id = self.get_main_persona_id()
+        persones_names = [self.simulation.persones[main_persona_id].nom] + [
+            self.simulation.persones[key].nom
+            for key in self.simulation.persones.keys()
+            if key != main_persona_id
+        ]
+        main_persona_values = self.get_persona_values(main_persona_id, person_keys)
+        persones_values = [main_persona_values] + [
+            self.get_persona_values(key, person_keys)
+            for key in self.simulation.persones.keys()
+            if key != main_persona_id
+        ]
+        persones_content = [
+            [values[i] for values in persones_values]
+            for i in range(len(person_labels))
+        ]
+        return person_labels, persones_names, persones_content
+
     def get_context(self, request, *args, **kwargs):
         try:
             self.simulation_id = kwargs["simulation_id"]
@@ -108,26 +129,10 @@ class ReportSimulationView(PdfView):
             self.simulation = InputFormSchema(**simulation.simulation)
             self.result = OpenfiscaResultSchema(**simulation.result)
 
-            person_keys = self.get_persona_keys()
-            person_labels = [self.get_report_label(key) for key in person_keys]
-            main_persona_id = self.get_main_persona_id()
-            persones_names = [self.simulation.persones[main_persona_id].nom] + [
-                self.simulation.persones[key].nom
-                for key in self.simulation.persones.keys()
-                if key != main_persona_id
-            ]
-            main_persona_values = self.get_persona_values(main_persona_id, person_keys)
-            persones_values = [main_persona_values] + [
-                self.get_persona_values(key, person_keys)
-                for key in self.simulation.persones.keys()
-                if key != main_persona_id
-            ]
-            persones_content = [
-                [values[i] for values in persones_values]
-                for i in range(len(person_labels))
-            ]
             unitat_convivencia_content = self.get_unitat_convivencia_content()
             families_content = self.get_families_content()
+
+            person_labels, persones_names, persones_content = self.get_persons_data()
 
             return dict(
                 names=persones_names,
