@@ -87,95 +87,95 @@ class Command(BaseCommand):
                             },
                         }
                     },
-                    # "/lesmevesajudes/report/{lang}/{id}": {
-                    #     "get": {
-                    #         "parameters": [
-                    #             {
-                    #                 "in": "path",
-                    #                 "name": "lang",
-                    #                 "required": True,
-                    #                 "schema": {"type": "string", "minimum": 1},
-                    #                 "description": "Report language",
-                    #             },
-                    #             {
-                    #                 "in": "path",
-                    #                 "name": "id",
-                    #                 "required": True,
-                    #                 "schema": {"type": "string", "minimum": 1},
-                    #                 "description": "The simulation ID",
-                    #             },
-                    #         ],
-                    #         "responses": {
-                    #             "200": {
-                    #                 "description": "",
-                    #                 "content": {
-                    #                     "application/pdf": {
-                    #                         "schema": {
-                    #                             "type": "string",
-                    #                             "format": "binary",
-                    #                         }
-                    #                     },
-                    #                     "headers": {
-                    #                         "Content-Disposition": {
-                    #                             "schema": {
-                    #                                 "type": "string",
-                    #                                 "description": "",
-                    #                             }
-                    #                         }
-                    #                     },
-                    #                 },
-                    #             }
-                    #         },
-                    #     }
-                    # },
-                    # "/frontend/{ns}/{lang}": {
-                    #     "get": {
-                    #         "parameters": [
-                    #             {
-                    #                 "in": "path",
-                    #                 "name": "lang",
-                    #                 "required": True,
-                    #                 "schema": {"type": "string", "minimum": 1},
-                    #                 "description": "Report language",
-                    #             },
-                    #             {
-                    #                 "in": "path",
-                    #                 "name": "ns",
-                    #                 "required": True,
-                    #                 "schema": {"type": "string", "minimum": 1},
-                    #                 "description": "The simulation ID",
-                    #             },
-                    #         ],
-                    #         "responses": {
-                    #             "200": {
-                    #                 "description": "Simulation",
-                    #                 "content": {
-                    #                   "application/json": {
-                    #                     "schema": {
-                    #                       "$ref": "#/components/schemas/Translations"
-                    #                     }
-                    #                   }
-                    #                 }
-                    #             }
-                    #         },
-                    #     }
-                    # },
+                    "/lesmevesajudes/report/{lang}/{id}": {
+                        "get": {
+                            "parameters": [
+                                {
+                                    "in": "path",
+                                    "name": "lang",
+                                    "required": True,
+                                    "schema": {"type": "string", "minimum": 1},
+                                    "description": "Report language",
+                                },
+                                {
+                                    "in": "path",
+                                    "name": "id",
+                                    "required": True,
+                                    "schema": {"type": "string", "minimum": 1},
+                                    "description": "The simulation ID",
+                                },
+                            ],
+                            "responses": {
+                                "200": {
+                                    "description": "",
+                                    "content": {
+                                        "application/pdf": {
+                                            "schema": {
+                                                "type": "string",
+                                                "format": "binary",
+                                            }
+                                        },
+                                        "headers": {
+                                            "Content-Disposition": {
+                                                "schema": {
+                                                    "type": "string",
+                                                    "description": "",
+                                                }
+                                            }
+                                        },
+                                    },
+                                }
+                            },
+                        }
+                    },
+                    "/frontend/{ns}/{lang}": {
+                        "get": {
+                            "parameters": [
+                                {
+                                    "in": "path",
+                                    "name": "lang",
+                                    "required": True,
+                                    "schema": {"type": "string", "minimum": 1},
+                                    "description": "Report language",
+                                },
+                                {
+                                    "in": "path",
+                                    "name": "ns",
+                                    "required": True,
+                                    "schema": {"type": "string", "minimum": 1},
+                                    "description": "The simulation ID",
+                                },
+                            ],
+                            "responses": {
+                                "200": {
+                                    "description": "Simulation",
+                                    "content": {
+                                      "application/json": {
+                                        "schema": {
+                                          "$ref": "#/components/schemas/Translations"
+                                        }
+                                      }
+                                    }
+                                }
+                            },
+                        }
+                    },
                 },
                 "components": {
                     "schemas": {
-                        # "Translations": {
-                        #     "type": "object",
-                        #     "additionalProperties": {
-                        #         "$ref": "#/components/schemas/Translation"
-                        #     },
-                        # },
-                        # "Translation": {
-                        #     "type": "object",
-                        #     "properties": {
-                        #         "code": {"type": "string"},
-                        #         "text": {"type": "string"},
-                        #     },
-                        # },
+                        "Translations": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "$ref": "#/components/schemas/Translation"
+                            },
+                        },
+                        "Translation": {
+                            "type": "object",
+                            "properties": {
+                                "code": {"type": "string"},
+                                "text": {"type": "string"},
+                            },
+                        },
                     }
                 },
             }
