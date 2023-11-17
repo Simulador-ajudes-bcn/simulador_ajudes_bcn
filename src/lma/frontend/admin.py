@@ -9,7 +9,7 @@ class TextAdmin(admin.ModelAdmin):
         "text",
         "text_es",
     ]
-    readonly_fields = ["identifier"]
+    # readonly_fields = ["identifier"]
     list_display = [
         "identifier",
         "text",
@@ -21,6 +21,3 @@ class TextAdmin(admin.ModelAdmin):
         "text",
         "text_es",
     )
-
-    def has_add_permission(self, request):
-        return False
