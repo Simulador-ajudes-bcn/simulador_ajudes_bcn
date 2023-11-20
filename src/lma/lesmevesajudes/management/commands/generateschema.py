@@ -150,12 +150,12 @@ class Command(BaseCommand):
                                 "200": {
                                     "description": "Simulation",
                                     "content": {
-                                      "application/json": {
-                                        "schema": {
-                                          "$ref": "#/components/schemas/Translations"
+                                        "application/json": {
+                                            "schema": {
+                                                "$ref": "#/components/schemas/Translations"
+                                            }
                                         }
-                                      }
-                                    }
+                                    },
                                 }
                             },
                         }
