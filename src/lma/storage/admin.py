@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Simulations
+from .models import Simulations, BrokenRequest
 from .idgenerator import encode_hashid
 from django.utils.safestring import mark_safe
 from django.urls import reverse
@@ -12,13 +12,11 @@ class SimulationsAdmin(admin.ModelAdmin):
         "get_hid",
         "get_parent_hid_field",
         "created_at",
-        "is_successful",
         "get_simulation",
         "get_result",
     ]
     list_display = [
         "get_hid",
-        "is_successful",
         "created_at",
         "get_parent_hid",
     ]
@@ -26,7 +24,6 @@ class SimulationsAdmin(admin.ModelAdmin):
         "get_hid",
         "get_parent_hid_field",
         "created_at",
-        "is_successful",
         "get_simulation",
         "get_result",
     ]
@@ -76,3 +73,41 @@ class SimulationsAdmin(admin.ModelAdmin):
         return mark_safe(f"<pre>{json.dumps(obj.result, indent=2)}</pre>")
 
     get_result.short_description = "Resultat d'Openfisca"
+
+
+@admin.register(BrokenRequest)
+class BrokenRequestAdmin(admin.ModelAdmin):
+    fields = [
+        "created_at",
+        "get_request",
+        "error",
+    ]
+    list_display = [
+        "created_at",
+        "error",
+    ]
+    readonly_fields = [
+        "created_at",
+        "get_request",
+        "error",
+    ]
+
+    def has_add_permission(self, request):
+        return False
+
+    def has_delete_permission(self, request, obj=None):
+        return True
+
+    def has_change_permission(self, request, obj=None):
+        return False
+
+    def get_request(self, obj):
+        if not obj:
+            return None
+        try:
+            return mark_safe(f"<pre>{json.dumps(obj.request, indent=2)}</pre>")
+        except Exception:
+            return mark_safe(obj.request)
+
+    get_request.short_description = "Request"
+

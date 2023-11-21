@@ -17,13 +17,18 @@ class Simulations(models.Model):
         "Simulations", blank=True, null=True, on_delete=models.SET_NULL
     )
     simulation = models.JSONField(blank=True, null=True)
-    is_successful = models.BooleanField(default=True)
 
     @property
     def parent_hashid(self):
         if not self.parent:
             return None
         return encode_hashid(self.parent.pk)
+
+
+class BrokenRequest(models.Model):
+    created_at = models.DateTimeField(auto_now_add=True)
+    request = models.TextField(blank=True, null=True)
+    error = models.TextField(blank=True, null=True)
 
 
 def simulation_saved(sender, instance, **kwargs):

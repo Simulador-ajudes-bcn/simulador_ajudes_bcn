@@ -45,19 +45,16 @@ class SimulationsView(BenefitsParserMixin, View):
         parsed_data = parse(form_data)
         return OpenfiscaInputDataSchema(**parsed_data).dict(exclude_unset=True)
 
-    def store_simulation(self, request_data, result, is_error=False):
+    def store_simulation(self, request_data, result):
         simulation, hashid = storage.store(
             request_data.form.dict(exclude_unset=True),
             result,
             request_data.parent_simulation_id,
         )
-        if is_error:
-            simulation.is_successful = False
-            simulation.save()
         return simulation, hashid
 
     def post(self, request, *args, **kwargs):
-        request_data = hashid = None
+        hashid = None
         try:
             request_data = SimulationRequestSchema(**json.loads(request.body))
             input_data = SimulationsView.parse_form(request_data.form)
@@ -75,10 +72,8 @@ class SimulationsView(BenefitsParserMixin, View):
                     ).dict()
                 )
         except json.decoder.JSONDecodeError as e:
-            logging.exception(
-                f"Exception: {e}\nRequest body: {request.body}\nRequest headers: {request.headers}"
-            )
-            return HttpResponseBadRequest()
+            errors, status = f"Exception: {e}\nRequest body: {request.body}\nRequest headers: {request.headers}", 400
+            logging.exception(errors)
         except (SituationParsingError, PeriodMismatchError) as e:
             errors, status = e.error, e.code or 400
         except (UnicodeEncodeError, UnicodeDecodeError) as e:
@@ -90,10 +85,11 @@ class SimulationsView(BenefitsParserMixin, View):
 
         logging.error(f"❌ Errors: {repr(errors)}")
 
-        if request_data is not None:
-            simulation, hashid = self.store_simulation(
-                request_data, result=None, is_error=True
-            )
+        storage.models.BrokenRequest.objects.create(
+            request=str(request.body),
+            error=str(errors)
+        )
+
         return JsonResponse(data=dict(errors=errors, simulation=hashid), status=status)
 
 
