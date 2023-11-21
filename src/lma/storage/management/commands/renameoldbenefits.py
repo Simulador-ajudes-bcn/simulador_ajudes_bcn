@@ -3,6 +3,7 @@ from storage.models import Simulations
 from django.core.paginator import Paginator
 from django.conf import settings
 from pathlib import Path
+from django.db import transaction
 import yaml
 
 
@@ -47,18 +48,28 @@ class Command(BaseCommand):
                 if found_benefits:
                     simulations_for_rename.append(simulation.pk)
 
-        for idx, simulation_pk in enumerate(simulations_for_rename):
-            print(f"Renaming {idx}/{len(simulations_for_rename)}")
-            simulation = Simulations.objects.get(pk=simulation_pk)
-            result = simulation.result
+        current_position = 0
+        total = len(simulations_for_rename)
+        while current_position < total:
+            last_in_block = current_position + 300
+            block = simulations_for_rename[current_position:last_in_block]
+            print(f"Updating [{current_position}-{last_in_block}]/{total}")
 
-            persones = list(result.get("persones", {}).items())
-            for key, values in persones:
-                result["persones"][key] = rename_benefit_names(values)
+            with transaction.atomic():
+                for simulation_pk in block:
+                    simulation = Simulations.objects.get(pk=simulation_pk)
+                    result = simulation.result
 
-            unitats_convivencia = list(result.get("unitats_de_convivencia", {}).items())
-            for key, values in unitats_convivencia:
-                result["unitats_de_convivencia"][key] = rename_benefit_names(values)
+                    persones = list(result.get("persones", {}).items())
+                    for key, values in persones:
+                        result["persones"][key] = rename_benefit_names(values)
 
-            simulation.result = result
-            simulation.save()
+                    unitats_convivencia = list(result.get("unitats_de_convivencia", {}).items())
+                    for key, values in unitats_convivencia:
+                        result["unitats_de_convivencia"][key] = rename_benefit_names(values)
+
+                    simulation.result = result
+                    simulation.save()
+
+            current_position = last_in_block
+
