@@ -186,6 +186,7 @@ class OpenfiscaResultSchemaCreator(OpenfiscaSimulationSchemaCreator):
             entity_instances = [
                 (uid, entity_instance)
                 for field in entity_fields
+                if field is not None
                 for uid, entity_instance in field.items()
             ]
             given_benefits = {
