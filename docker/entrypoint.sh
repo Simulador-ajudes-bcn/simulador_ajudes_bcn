@@ -5,15 +5,18 @@
 
 python manage.py migrate
 
+if [ -z $DEVENV ]; then
+# It is not DEV environment
+
 python manage.py flushbenefits
 python manage.py loaddata --format yaml resources/benefits.yaml
-
 python manage.py flushtranslations
 python manage.py loaddata --format yaml resources/translations.yaml
-
 python manage.py renameoldbenefits  # This command must be removed once applied
-
 python manage.py recalculatestats
+
+fi
+
 DJANGO_SUPERUSER_PASSWORD=mysecretpassword python manage.py createsuperuser --username root --email root@admin.com --no-input
 # poetry run gunicorn lesmevesajudes.wsgi --bind 0.0.0.0:3001 --access-logfile -
 poetry run uwsgi --module=lesmevesajudes.wsgi:application --http=0.0.0.0:3001 --http-chunked-input
