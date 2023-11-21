@@ -1,7 +1,22 @@
 from django.views.generic import View
 from django.http.response import JsonResponse
+from .generic_views import ExportView as GenericExportView
 
 
 class HomeView(View):
     def get(self, request, *args, **kwargs):
         return JsonResponse(data=dict(message="Are you talking to me?"))
+
+
+class ExportView(GenericExportView):
+    items = {
+        "translations": "frontend.Translations",
+        "benefits": "simulations.Benefit"
+    }
+
+    def get_filename(self, request, *args, **kwargs):
+        return kwargs["item"]
+
+    def get_model(self, request, *args, **kwargs):
+        item = kwargs["item"]
+        return self.items[item]

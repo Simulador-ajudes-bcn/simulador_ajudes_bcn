@@ -12,16 +12,22 @@ class ExportView(View):
     model = None
     filename = None
 
+    def get_model(self, request, *args, **kwargs):
+        return self.model
+
+    def get_filename(self, request, *args, **kwargs):
+        return self.filename
+
     def get(self, request, *args, **kwargs):
         buffer = io.StringIO()
         command = DumpDataCommand(stdout=buffer)
-        call_command(command, self.model, format="yaml")
+        call_command(command, self.get_model(request, *args, **kwargs), format="yaml")
         buffer.seek(0)
 
         return FileResponse(
             io.BytesIO(bytes(buffer.read().encode("utf8"))),
             as_attachment=True,
-            filename=f"{self.filename}.yaml",
+            filename=f"{self.get_filename(request, *args, **kwargs)}.yaml",
         )
 
 
