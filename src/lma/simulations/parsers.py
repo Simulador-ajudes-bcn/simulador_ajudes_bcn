@@ -2,6 +2,8 @@ RELACIONS_NO_FAMILIARS = ["cap", "altres"]
 FORMA_PART_DE_FAMILIA = ["parella", "infant_acollit", "fill"]  # TODO: fillastre?
 NO_CUSTODIA = ["ningu_mes", "no_conviu"]
 SUSTENTADORS = ["parella", "gendre", "cunyat", "pare", "avi"]
+ASCENDENTS = ["pare", "avi"]
+DESCENDENTS = ["infant_acollit", "fill"]
 EDAT_FILL_EN_FAMILIA = 26
 
 
@@ -95,6 +97,45 @@ def parse_familia(custodia_data, persones, all_people_id_in_custodies_data):
     if family["sustentadors_i_custodia"]:
         family["tipus_custodia"] = tipus_custodia
     return family
+
+
+def parse_origens(form_input):
+    ascendents = []
+    descendents = []
+    parelles = []
+    altres = []
+    fent_simulacio = None
+    persones = form_input["persones"].items()
+
+    for identifier, persona in persones:
+        if persona.get("is_the_person_in_front_of_the_computer", False):
+            fent_simulacio = identifier
+            continue
+        relacio = persona.get("relacio_parentiu", None)
+        if relacio == "parella":
+            parelles = [identifier]
+        elif relacio in ASCENDENTS:
+            ascendents.append(identifier)
+        elif relacio in DESCENDENTS:
+            descendents.append(identifier)
+        else:
+            altres.append(identifier)
+
+    if descendents:
+        ascendents.append(fent_simulacio)
+    elif ascendents:
+        descendents.append(fent_simulacio)
+    else:
+        altres.append(fent_simulacio)
+    form_input["origens"] = {
+        "origen": dict(
+            ascendents=ascendents,
+            parelles=parelles,
+            descendents=descendents,
+            altres=altres
+        )
+    }
+    return form_input
 
 
 def parse_persones(form_input):
@@ -221,4 +262,5 @@ def parse(form_input):
     form_input = parse_persones(form_input)
     form_input = parse_unitat_de_convivencia(form_input)
     form_input = parse_families(form_input)
+    form_input = parse_origens(form_input)
     return form_input
