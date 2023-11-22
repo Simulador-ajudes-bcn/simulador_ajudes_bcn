@@ -110,4 +110,3 @@ class BrokenRequestAdmin(admin.ModelAdmin):
             return mark_safe(obj.request)
 
     get_request.short_description = "Request"
-

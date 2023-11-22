@@ -72,7 +72,10 @@ class SimulationsView(BenefitsParserMixin, View):
                     ).dict()
                 )
         except json.decoder.JSONDecodeError as e:
-            errors, status = f"Exception: {e}\nRequest body: {request.body}\nRequest headers: {request.headers}", 400
+            errors, status = (
+                f"Exception: {e}\nRequest body: {request.body}\nRequest headers: {request.headers}",
+                400,
+            )
             logging.exception(errors)
         except (SituationParsingError, PeriodMismatchError) as e:
             errors, status = e.error, e.code or 400
@@ -86,8 +89,7 @@ class SimulationsView(BenefitsParserMixin, View):
         logging.error(f"❌ Errors: {repr(errors)}")
 
         storage.models.BrokenRequest.objects.create(
-            request=str(request.body),
-            error=str(errors)
+            request=str(request.body), error=str(errors)
         )
 
         return JsonResponse(data=dict(errors=errors, simulation=hashid), status=status)

@@ -64,12 +64,15 @@ class Command(BaseCommand):
                     for key, values in persones:
                         result["persones"][key] = rename_benefit_names(values)
 
-                    unitats_convivencia = list(result.get("unitats_de_convivencia", {}).items())
+                    unitats_convivencia = list(
+                        result.get("unitats_de_convivencia", {}).items()
+                    )
                     for key, values in unitats_convivencia:
-                        result["unitats_de_convivencia"][key] = rename_benefit_names(values)
+                        result["unitats_de_convivencia"][key] = rename_benefit_names(
+                            values
+                        )
 
                     simulation.result = result
                     simulation.save()
 
             current_position = last_in_block
-

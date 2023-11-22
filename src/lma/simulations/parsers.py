@@ -132,7 +132,7 @@ def parse_origens(form_input):
             ascendents=ascendents,
             parelles=parelles,
             descendents=descendents,
-            altres=altres
+            altres=altres,
         )
     }
     return form_input
