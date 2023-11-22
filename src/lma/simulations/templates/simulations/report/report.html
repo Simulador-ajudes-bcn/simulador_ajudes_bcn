@@ -11,28 +11,11 @@
 </head>
 <body>
 {% load lesmevesajudes %}
+{% for persones_table in persones_tables %}
 <h1>Persones</h1>
-<table>
-    <thead>
-        <tr>
-            <th>Persones</th>
-            {% for name in names %}
-            <th>{{ name }}</th>
-            {% endfor %}
-        </tr>
-    </thead>
-    <tbody>
-        {% for content in persones_values %}
-        <tr>
-            <th>
-                {{ persones_labels|list_index:forloop.counter0 }}
-            </th>
-            {% for value in content %}
-            <td>{{ value }}</td>
-            {% endfor %}
-        </tr>
-        {% endfor %}
-    </tbody>
-</table>
+{% include "simulations/report/table.html" with table=persones_table %}
+{% endfor %}
+<h1>Unitat de convivencia</h1>
+{% include "simulations/report/table.html" with table=unitat_convivencia_table %}
 </body>
 </html>
