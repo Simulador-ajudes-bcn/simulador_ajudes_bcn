@@ -33,7 +33,7 @@ class OpenfiscaSimulationSchemaCreator:
                 for role in entity["roles"].values()
             }
             if "roles" in entity.keys()
-            else dict()
+            else {}
         )
 
     def get_variable_type(self, variable):

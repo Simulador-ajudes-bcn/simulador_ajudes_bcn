@@ -20,7 +20,7 @@ on tables. So a Table class is here to help you create that visual structure.
 """
 
 
-@dataclass
+@dataclass(frozen=True)
 class Table:
     top_left_cell: str = field(default="")
     header_labels: t.List[str] = field(default_factory=list)
