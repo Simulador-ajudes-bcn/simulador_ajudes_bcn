@@ -30,7 +30,7 @@ class Benefit(models.Model):
     def to_result(self, target):
         extra = {}
         if self.conditions is not None:
-            extra["conditions"] = self.conditions
+            extra["conditions"] = self.conditions_i18n
         if self.to_date is not None:
             extra["to_date"] = str(self.to_date)
         if self.from_date is not None:
@@ -38,9 +38,9 @@ class Benefit(models.Model):
 
         return BenefitResult(
             code=self.code,
-            title=self.title or self.code,
-            amount=self.amount or "",
-            url=self.url or "",
+            title=self.title_i18n or self.code,
+            amount=self.amount_i18n or "",
+            url=self.url_i18n or "",
             target=target,
             **extra,
         )
