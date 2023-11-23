@@ -1,5 +1,5 @@
 from lesmevesajudes.generic_views import PdfView
-from simulations.schemas.schemas import InputFormSchema, OpenfiscaResultSchema
+from simulations.schemas.schemas import InputFormSchema, PersonaSchema, ResidenciaSchema
 from django.http.response import Http404
 from storage import storage
 from django.conf import settings
@@ -7,8 +7,17 @@ from typing import Dict, Optional
 from frontend.models import Translations
 from dataclasses import dataclass, field
 import typing as t
-from simulations.schemas.schemas import PersonaSchema, ResidenciaSchema
+from django.utils import formats
 import math
+from simulations.parsers import unfiltered_keys_in_custodia_data
+from simulations.views.simulations import BenefitsParserMixin
+from django.utils.translation import override
+
+
+"""
+The aim of this module is to create a report for a simulation. The aesthetics of the report is based
+on tables. So a Table class is here to help you create that visual structure.
+"""
 
 
 @dataclass
@@ -44,47 +53,246 @@ class Table:
         return rows
 
     def split(self, max_columns):
+        """
+        Having a large table, this method allows you to split it into several setting the
+        max_columns that one table must have.
+        """
         n_tables = math.ceil(len(self.columns) / max_columns)
         return [
             Table(
                 top_left_cell=self.top_left_cell,
-                header_labels=self.header_labels[:],
+                header_labels=[
+                    labels[:]
+                    for labels in self.header_labels[
+                        i * max_columns : (i * max_columns) + max_columns
+                    ]
+                ],
                 left_labels=self.left_labels[:],
                 columns=[
-                    column[:] for column in self.columns[i * max_columns : max_columns]
+                    column[:]
+                    for column in self.columns[
+                        i * max_columns : (i * max_columns) + max_columns
+                    ]
                 ],
             )
             for i in range(n_tables)
         ]
 
 
+def get_nom_titular(value, params):
+    if value in ["no_conviu", "una_persona_que_no_conviu"]:
+        translations = params["translations"]
+        return translations[value]
+    simulation = params["simulation"]
+    return simulation.persones[value].nom
+
+
+def get_anys(value, params):
+    translations = params["translations"]
+    anys = translations["anys"]
+    return f"{value} {anys}"
+
+
+def get_relacio_parentiu(value, params):
+    if value in ["altres", "cap"]:
+        return value
+    context = "feminine" if params["current_item"]["sexe"] == "dona" else "masculine"
+    return f"{value}_{context}"
+
+
+def get_carnet_familia_nombrosa(value, params):
+    simulation = params["simulation"]
+    current_item = params["current_item"]
+    for family in simulation.families:
+        keys = unfiltered_keys_in_custodia_data(family.dict())
+        if current_item["id"] not in keys:
+            continue
+        return family.te_carnet_familia_numerosa
+    return None
+
+
+def get_carnet_familia_monoparental(value, params):
+    simulation = params["simulation"]
+    current_item = params["current_item"]
+    for family in simulation.families:
+        keys = unfiltered_keys_in_custodia_data(family.dict())
+        if current_item["id"] not in keys:
+            continue
+        return family.te_carnet_monoparental
+    return None
+
+
+def get_custodia(value, params):
+    simulation = params["simulation"]
+    current_item = params["current_item"]
+    translations = params["translations"]
+    for family in simulation.families:
+        keys = unfiltered_keys_in_custodia_data(family.dict())
+        current_id = current_item["id"]
+        if current_id not in keys:
+            continue
+        if current_id not in family.custodies.keys():
+            return "-"
+        conversion = {
+            "no_conviu": translations.get("una_persona_que_no_conviu", ""),
+            "ningu_mes": translations.get("ningu_mes", ""),
+        }
+        values = family.custodies[current_item["id"]].dict().values()
+        end_values = []
+        for value in values:
+            if value in conversion.keys():
+                end_values.append(conversion[value])
+            else:
+                end_values.append(simulation.persones[value].nom)
+        return ", ".join(end_values)
+
+    return "-"
+
+
 PERSONES_EXCLUDE_FIELDS = ["id", "nom", "is_the_person_in_front_of_the_computer"]
-RESIDENCIA_EXCLUDE_FIELDS = []
+
+# Fields which are not on the persona schema but should be found.
+PERSONES_EXTRA_FIELDS = [
+    "carnet_familia_nombrosa",
+    "carnet_familia_monoparental",
+    "custodia",
+]
+RESIDENCIA_EXCLUDE_FIELDS = ["demarcacio_de_lhabitatge", "zona_de_lhabitatge"]
+
+# For searching for other different keys instead of the giving one
 KEY_CONVERSION = {
     "sentirse_sol_masculine": "sentirse_sol_third_masculine",
     "sentirse_sol_feminine": "sentirse_sol_third_feminine",
+    "titular_contracte_de_lloguer_id": "titular_contracte_de_lloguer_help",
+    "titular_hipoteca_id": "titular_hipoteca_help",
+    "porta_dos_anys_o_mes_empadronat_a_catalunya": "porta_dos_anys_o_mes_empadronat_a_catalunya_third",
+    "membre_de_familia_reagrupada": "membre_de_familia_reagrupada_third",
+    "es_una_persona_divorciada": "es_una_persona_divorciada_third",
+    "municipi_empadronament": "municipi_empadronament_third",
+    "anys_empadronat_a_barcelona": "anys_empadronat_a_barcelona_third",
+    "esta_o_ha_estat_en_erto": "es_troba_en_erto_third",
+    "inscrit_com_a_demandant_docupacio_mes_de_12_mesos": "inscrit_com_a_demandant_docupacio_mes_de_12_mesos_third",
+    "ingressos_bruts_ultims_sis_mesos": "ingressos_bruts_ultims_sis_mesos_third",
+    "percep_prestacio_menys_de_1080": "percep_prestacio_menys_de_1080_third",
+    "percep_prestacions_incompatibles_amb_la_feina": "percep_prestacions_incompatibles_amb_la_feina_third",
+    "percep_ajut_serveis_socials_municipals": "percep_ajut_serveis_socials_municipals_third",
+    "en_els_ultims_12_mesos_ha_fet_baixa_voluntaria_de_la_feina": "en_els_ultims_12_mesos_ha_fet_baixa_voluntaria_de_la_feina_third",
+    "ha_treballat_a_l_estranger_6_mesos_i_ha_retornat_en_els_ultims_12_mesos": "ha_treballat_a_l_estranger_6_mesos_i_ha_retornat_en_els_ultims_12_mesos_third",
+    "te_algun_grau_de_discapacitat_reconegut": "te_algun_grau_de_discapacitat_reconegut_third",
+    "te_algun_grau_de_dependencia_reconegut": "te_algun_grau_de_dependencia_reconegut_third",
+    "victima_violencia_de_genere": "victima_violencia_de_genere_third",
+    "victima_violencia_domestica": "victima_violencia_domestica_third",
+    "beneficiari_de_prestacio_residencial": "beneficiari_de_prestacio_residencial_third",
+    "ha_rebut_oferta_per_accedir_a_habitatge_i_lha_rebutjada": "ha_rebut_oferta_per_accedir_a_habitatge_i_lha_rebutjada_one",
+    "relacio_de_parentiu_amb_el_propietari": "relacio_de_parentiu_amb_el_propietari_one",
+    "tinc_alguna_propietat_a_part_habitatge_habitual": "tinc_alguna_propietat_a_part_habitatge_habitual_one",
+    "tinc_alguna_propietat_a_part_habitatge_habitual_i_disposo_dusdefruit": "tinc_alguna_propietat_a_part_habitatge_habitual_i_disposo_dusdefruit_one",
+    "relacio_habitatge": "situacio_respecte_habitatge",
+    "carnet_familia_nombrosa": "te_carnet_familia_numerosa",
+    "carnet_familia_monoparental": "te_carnet_monoparental",
 }
-VALUE_TRANSLATION_REQUIRED = ["situacio_laboral", "grau_dependencia"]
+
 VALUES_PREFIX = {}
-VALUES_SUFFIX = {"grau_discapacitat": "%"}
-VALUE_CONVERSION_FUNC = {"grau_dependencia": lambda x: f"dependencia_grau_{x}"}
+
+# Characters to append to values for these giving keys.
+VALUES_SUFFIX = {
+    "grau_discapacitat": "%",
+    "ingressos_bruts_ultims_sis_mesos": "€",
+    "ingressos_bruts": "€",
+    "import_del_lloguer": "€",
+    "import_deute_en_el_pagament_del_lloguer": "€",
+    "import_de_la_hipoteca": "€",
+    "import_deute_en_el_pagament_hipoteca": "€",
+    "ingressos_bruts_persones_no_unitat_familiar": "€",
+}
+VALUE_CONVERSION_DICT = {
+    "demarcacio_de_lhabitatge": {
+        "barcelona_ciutat": "barcelona",
+    },
+    "municipi_empadronament": {
+        "barcelona": "barcelona",
+        "municipis_atm": "municipis_atm",
+        "altres": "altres_municipis_catalans",
+        "empadronat_a_esp": "empadronat_a_esp",
+        "no_empadronat_a_esp": "no_empadronat_a_esp",
+    },
+    "relacio_habitatge": {
+        "llogater": "visc_de_lloguer",
+        "propietari": "habitatge_en_propietat",
+        "no_en_te": "no_te_habitatge_fix",
+        "cessio": "habitatge_en_cessio_dus",
+    },
+    "sexe": {"home": "masculi", "dona": "femeni"},
+    "relacio_parentiu": {"altres": "altres_familiars", "cap": "cap_relacio_parentiu"},
+    "situacio_laboral": {
+        "treball_compte_propi": "treball_compte_propi",
+        "treball_compte_daltri_jornada_complerta": "treball_per_compte_daltri",
+        "treball_compte_daltri_jornada_parcial": "altri_jornada_parcial",
+        "aturat": "aturat",
+        "tasques_de_la_llar": "tasques_de_llar",
+        "estudiant": "estudiant",
+        "jubilat": "jubilat",
+        "altres": "altres_situacions",
+    },
+    "vida_independent": {
+        0: "vida_independent_no",
+        1: "vida_independent_1",
+        2: "vida_independent_2",
+    },
+}
+VALUE_CONVERSION_FUNC = {
+    "grau_dependencia": lambda x, _: f"dependencia_grau_{x}",
+    "valor_de_patrimoni": lambda x, _: f"patrimoni_rang_{x}",
+    "titular_contracte_de_lloguer_id": get_nom_titular,
+    "titular_hipoteca_id": get_nom_titular,
+    "edat": get_anys,
+    "anys_empadronat_a_barcelona": get_anys,
+    "relacio_parentiu": get_relacio_parentiu,
+    "carnet_familia_nombrosa": get_carnet_familia_nombrosa,
+    "carnet_familia_monoparental": get_carnet_familia_monoparental,
+    "custodia": get_custodia,
+}
+LOCALIZE_VALUES = [
+    "ingressos_bruts_ultims_sis_mesos",
+    "ingressos_bruts",
+    "import_del_lloguer",
+    "import_deute_en_el_pagament_del_lloguer",
+    "import_de_la_hipoteca",
+    "import_deute_en_el_pagament_hipoteca",
+    "ingressos_bruts_persones_no_unitat_familiar",
+]
+
+# Those values (by key) which require being translated.
+VALUE_TRANSLATION_REQUIRED = [
+    "situacio_laboral",
+    "grau_dependencia",
+    "titular_contracte_lloguer_temps_empadronat",
+    "titular_hipoteca_temps_empadronat",
+    "zona_de_lhabitatge",
+    "municipi_empadronament",
+    "tipus_document_identitat",
+    "valor_de_patrimoni",
+]
 
 
 class ReportSimulationView(PdfView):
     template_name = "simulations/report/report.html"
     simulation: Optional[InputFormSchema] = None
-    result: Optional[OpenfiscaResultSchema] = None
+    benefits: Optional[t.List[t.Dict[str, str]]] = None
     translations: Dict[str, str] = dict()
     simulation_id: str = ""
 
     def get_main_persona_id(self):
+        """
+        Returns the id of the person who is doing the simulation.
+        """
         persones = self.simulation.persones.items()
         for key, persona in persones:
             if persona.is_the_person_in_front_of_the_computer:
                 return key
         return None
 
-    def get_persona_keys(self, item_list, all_fields, exclude_fields):
+    def get_report_keys(self, item_list, all_fields, exclude_fields):
         # Obtains valid keys for the dict. Valid keys are those from PERSONES_FIELD_ORDER with valid value in some persona values
         keys_with_values = set(
             [
@@ -98,32 +306,67 @@ class ReportSimulationView(PdfView):
         return [key for key in fields if key in keys_with_values]
 
     def get_report_label(self, key, context):
+        """
+        It gives a report label for a field (key). The context (a suffix applied to the key) will
+        resolve between several options (ex. masculine or feminine).
+        This key will be look up on the translations' dictionary. To do that this function tries to
+        find it first by adding the suffix "_report" to the key. This suffix allows you to give a
+        priority to a translation.
+        """
         translation_keys = [
-            f"{key}_{context}_report",
+            f"{key}" f"{key}_{context}_report",
             f"{key}_report",
             f"{key}_{context}",
             f"{key}_title",
             key,
         ]
-        translation_keys = [
-            KEY_CONVERSION[t_key]
-            for t_key in translation_keys
-            if t_key in KEY_CONVERSION.keys()
-        ] + translation_keys
+        if key in KEY_CONVERSION.keys():
+            new_key = KEY_CONVERSION[key]
+            translation_new_keys = [
+                f"{new_key}_{context}_report",
+                f"{new_key}_report",
+                f"{new_key}_{context}",
+                f"{new_key}_title",
+                new_key,
+            ]
+            translation_keys = [
+                t_key for t_key in translation_new_keys
+            ] + translation_keys
         for translation_key in translation_keys:
             value = self.translations.get(translation_key, None)
             if value:
                 return value
         return key
 
-    def get_report_value(self, key, value, has_translation, translation_suffix=""):
-        if value is None:
-            return ""
+    def get_report_value(
+        self,
+        key,
+        value,
+        has_translation,
+        translation_suffix="",
+        **conversion_function_args,
+    ):
+        if value is None and key not in PERSONES_EXTRA_FIELDS:
+            return "-"
+        if key in VALUE_CONVERSION_DICT:
+            k_dict = VALUE_CONVERSION_DICT[key]
+            value = k_dict.get(value, value)
+            has_translation = True
         if key in VALUE_CONVERSION_FUNC.keys():
-            value = VALUE_CONVERSION_FUNC[key](value)
+            value = VALUE_CONVERSION_FUNC[key](
+                value,
+                dict(
+                    simulation=self.simulation,
+                    translations=self.translations,
+                    **conversion_function_args,
+                ),
+            )
         if type(value) == bool:
             value = "si" if value else "no"
             has_translation = True
+        if key in LOCALIZE_VALUES:
+            value = formats.localize(value, use_l10n=True)
+            has_translation = False
         if value and has_translation:
             value = (
                 self.translations.get(f"{value}_{translation_suffix}_report", None)
@@ -139,8 +382,14 @@ class ReportSimulationView(PdfView):
     def get_report_values(self, item_dict, keys):
         return [
             self.get_report_value(
-                key, item_dict.get(key, None), key in VALUE_TRANSLATION_REQUIRED
-            )
+                key,
+                item_dict.get(key, None),
+                key in VALUE_TRANSLATION_REQUIRED,
+                translation_suffix="masculine"
+                if "sexe" in item_dict and item_dict["sexe"] == "home"
+                else "feminine",
+                current_item=item_dict,
+            )  # Yes, I know, sorry u_u
             for key in keys
         ]
 
@@ -150,7 +399,7 @@ class ReportSimulationView(PdfView):
     def get_filename(self, request, *args, **kwargs):
         return f"report_{self.simulation_id}"
 
-    def get_persones_context(self):
+    def get_report_context(self):
         count_masculine = sum(
             [
                 1
@@ -169,30 +418,48 @@ class ReportSimulationView(PdfView):
         who_wins = max(count_femenine, count_masculine)
         return contexts[who_wins]
 
-    def get_persons_table(self):
-        person_keys = self.get_persona_keys(
-            item_list=self.simulation.persones.values(),
-            all_fields=PersonaSchema.__fields__,
-            exclude_fields=PERSONES_EXCLUDE_FIELDS,
+    def get_persons_table(self, context):
+        append_keys = PERSONES_EXTRA_FIELDS if self.simulation.families else []
+        person_keys = (
+            self.get_report_keys(
+                item_list=self.simulation.persones.values(),
+                all_fields=PersonaSchema.__fields__,
+                exclude_fields=PERSONES_EXCLUDE_FIELDS,
+            )
+            + append_keys
         )
-        person_context = self.get_persones_context()
-        person_labels = [
-            self.get_report_label(key, person_context) for key in person_keys
-        ]
+        person_labels = [self.get_report_label(key, context) for key in person_keys]
         main_persona_id = self.get_main_persona_id()
-        persones_names = [self.simulation.persones[main_persona_id].nom] + [
-            self.simulation.persones[key].nom
-            for key in self.simulation.persones.keys()
-            if key != main_persona_id
+        persones_ids = [main_persona_id] + [
+            key for key in self.simulation.persones.keys() if key != main_persona_id
         ]
-        main_persona_values = self.get_report_values(
-            self.simulation.persones[main_persona_id].dict(), person_keys
+        persones_names = [self.simulation.persones[key].nom for key in persones_ids]
+        persones_benefits = list(
+            set(
+                [
+                    benefit["title"]
+                    for benefit in self.benefits
+                    if benefit["target"] in persones_ids
+                ]
+            )
         )
-        persones_values = [main_persona_values] + [
-            self.get_report_values(self.simulation.persones[key].dict(), person_keys)
-            for key in self.simulation.persones.keys()
-            if key != main_persona_id
+        person_labels += persones_benefits
+        person_keys += persones_benefits
+        persones_dicts = [
+            {
+                **self.simulation.persones[key].dict(),
+                **{
+                    benefit["title"]: benefit["target"] == key
+                    for benefit in self.benefits
+                },
+            }
+            for key in persones_ids
         ]
+        persones_values = [
+            self.get_report_values(person_dict, person_keys)
+            for person_dict in persones_dicts
+        ]
+
         return Table(
             top_left_cell="",
             header_labels=persones_names,
@@ -200,14 +467,35 @@ class ReportSimulationView(PdfView):
             columns=persones_values,
         )
 
-    def get_unitat_convivencia_table(self):
-        uc_keys = self.get_persona_keys(
+    def get_unitat_convivencia_table(self, context):
+        uc_keys = self.get_report_keys(
             item_list=[self.simulation.residencia],
             all_fields=ResidenciaSchema.__fields__,
             exclude_fields=RESIDENCIA_EXCLUDE_FIELDS,
         )
-        uc_labels = [self.get_report_label(key, "") for key in uc_keys]
-        uc_values = self.get_report_values(self.simulation.residencia.dict(), uc_keys)
+        uc_labels = [self.get_report_label(key, context) for key in uc_keys]
+
+        uc_benefits = list(
+            set(
+                [
+                    benefit["title"]
+                    for benefit in self.benefits
+                    if benefit["target"] == "unitat_de_convivencia"
+                ]
+            )
+        )
+        uc_labels += uc_benefits
+        uc_keys += uc_benefits
+
+        residencia_dict = {
+            **self.simulation.residencia.dict(),
+            **{
+                benefit["title"]: benefit["target"] == "unitat_de_convivencia"
+                for benefit in self.benefits
+            },
+        }
+
+        uc_values = self.get_report_values(residencia_dict, uc_keys)
         return Table(left_labels=uc_labels, columns=[uc_values], add_headers=False)
 
     def get_context(self, request, *args, **kwargs):
@@ -219,12 +507,15 @@ class ReportSimulationView(PdfView):
 
             self.translations = Translations.get_translations_dict(kwargs["lang"])
             self.simulation = InputFormSchema(**simulation.simulation)
-            self.result = OpenfiscaResultSchema(**simulation.result)
+            with override(kwargs["lang"]):
+                self.benefits = BenefitsParserMixin().get_given_benefits(
+                    simulation.result
+                )
 
-            unitat_convivencia_table = self.get_unitat_convivencia_table()
-
-            persones_table = self.get_persons_table()
+            context = self.get_report_context()
+            persones_table = self.get_persons_table(context)
             persones_tables = persones_table.split(max_columns=3)
+            unitat_convivencia_table = self.get_unitat_convivencia_table(context)
 
             return dict(
                 persones_tables=persones_tables,
