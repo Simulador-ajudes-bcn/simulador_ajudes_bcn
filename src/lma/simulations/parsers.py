@@ -121,7 +121,9 @@ def parse_origens(form_input):
         else:
             altres.append(identifier)
 
-    if descendents:
+    if parelles:
+        parelles.append(fent_simulacio)
+    elif descendents:
         ascendents.append(fent_simulacio)
     elif ascendents:
         descendents.append(fent_simulacio)
@@ -140,7 +142,14 @@ def parse_origens(form_input):
 
 def parse_persones(form_input):
     residence_data = form_input["residencia"]
+    ids_familia_nombrosa = [
+        persona_id
+        for familia in form_input["families"]
+        if familia.get("te_carnet_familia_numerosa", False)
+        for persona_id in ids_persones_from_custodia_data(familia)
+    ]
     for persona_id, persona in form_input["persones"].items():
+        persona["te_carnet_familia_nombrosa"] = persona_id in ids_familia_nombrosa
         persona["titular_contracte_de_lloguer"] = (
             residence_data.get("titular_contracte_de_lloguer_id", "") == persona_id
         )
