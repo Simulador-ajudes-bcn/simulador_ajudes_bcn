@@ -3,6 +3,7 @@ from .models import Simulations, BrokenRequest
 from .idgenerator import encode_hashid
 from django.utils.safestring import mark_safe
 from django.urls import reverse
+from django.utils.safestring import SafeString
 import json
 
 
@@ -12,13 +13,16 @@ class SimulationsAdmin(admin.ModelAdmin):
         "get_hid",
         "get_parent_hid_field",
         "created_at",
+        "download_report",
         "get_simulation",
         "get_result",
     ]
     list_display = [
         "get_hid",
+        "n_persones",
         "created_at",
         "get_parent_hid",
+        "download_report",
     ]
     readonly_fields = [
         "get_hid",
@@ -27,6 +31,18 @@ class SimulationsAdmin(admin.ModelAdmin):
         "get_simulation",
         "get_result",
     ]
+
+    def get_queryset(self, request):
+        qs = Simulations.ext_objects.get_queryset()
+        ordering = self.get_ordering(request)
+        if ordering:
+            qs = qs.order_by(*ordering)
+        return qs
+
+    def n_persones(self, obj):
+        return f"{len(obj.persones)}"
+
+    n_persones.short_description = "Persones"
 
     def has_add_permission(self, request):
         return False
@@ -50,6 +66,14 @@ class SimulationsAdmin(admin.ModelAdmin):
         return encode_hashid(obj.parent.pk)
 
     get_parent_hid.short_description = "Pare"
+
+    def download_report(self, obj):
+        url = reverse("report_simulation", args=["ca", obj.hashid])
+        return SafeString(
+            f'<a href="{url}" target="_blank">Download</a> | <a href="{url}?html=1" target="_blank">HTML</a>'
+        )
+
+    download_report.short_description = "Report"
 
     def get_parent_hid_field(self, obj):
         if not obj or not obj.parent:
