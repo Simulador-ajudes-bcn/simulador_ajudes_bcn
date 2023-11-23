@@ -134,6 +134,8 @@ USE_I18N = True
 
 USE_TZ = True
 
+USE_L10N = True
+USE_THOUSAND_SEPARATOR = True
 
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/4.2/howto/static-files/
@@ -182,4 +184,4 @@ AVAILABLE_BENEFITS = [
     "TA_02_00_00",
 ]
 
-ALLOW_HTML_REPORT = False
+ALLOW_HTML_REPORT = True

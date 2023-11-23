@@ -33,3 +33,5 @@ CSRF_TRUSTED_ORIGINS = ["https://lmaadmin.jamgo.org"]
 
 # CORS_ALLOW_ALL_ORIGINS = True
 # CORS_ALLOW_METHODS = ["GET", "OPTIONS", "POST"]
+
+ALLOW_HTML_REPORT = True
