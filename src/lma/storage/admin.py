@@ -40,6 +40,8 @@ class SimulationsAdmin(admin.ModelAdmin):
         return qs
 
     def n_persones(self, obj):
+        if obj is None or obj.persones is None:
+            return ""
         return f"{len(obj.persones)}"
 
     n_persones.short_description = "Persones"
@@ -68,6 +70,8 @@ class SimulationsAdmin(admin.ModelAdmin):
     get_parent_hid.short_description = "Pare"
 
     def download_report(self, obj):
+        if obj is None:
+            return ""
         url = reverse("report_simulation", args=["ca", obj.hashid])
         return SafeString(
             f'<a href="{url}" target="_blank">Download</a> | <a href="{url}?html=1" target="_blank">HTML</a>'
