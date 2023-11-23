@@ -2,6 +2,30 @@ from django.db import models
 from django.db.models.signals import post_save
 from dashboard.models import append_simulation_stats
 from storage.idgenerator import encode_hashid
+from django.db.models.expressions import F, Func, Value
+from django.db.models.aggregates import Count
+
+
+class SimulationsExtendedManager(models.Manager):
+    def get_queryset(self):
+        """Overrides the models.Manager method"""
+        qs = (
+            super()
+            .get_queryset()
+            .annotate(
+                persones=Func(
+                    F("simulation"),
+                    Value("persones"),
+                    function="jsonb_extract_path_text",
+                    output_field=models.JSONField(),
+                ),
+            )
+            # .values("persones")
+            # .annotate(
+            #     n_persones=Count("persones")
+            # )
+        )
+        return qs
 
 
 class Simulations(models.Model):
@@ -9,6 +33,9 @@ class Simulations(models.Model):
         db_table = "simulations"
         verbose_name = "Simulation"
         verbose_name_plural = "Simulations"
+
+    objects = models.Manager()
+    ext_objects = SimulationsExtendedManager()
 
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
@@ -23,6 +50,10 @@ class Simulations(models.Model):
         if not self.parent:
             return None
         return encode_hashid(self.parent.pk)
+
+    @property
+    def hashid(self):
+        return encode_hashid(self.pk)
 
 
 class BrokenRequest(models.Model):
