@@ -29,11 +29,13 @@ MAX_COLUMN_PER_TABLE = 5
 class Table:
     title: str = field(default="")
     logo: str = field(default="")
+    subtitle: str = field(default="")
     top_left_cell: str = field(default="")
     header_labels: t.List[str] = field(default_factory=list)
     left_labels: t.List[str] = field(default_factory=list)
     columns: t.List[t.List[str]] = field(default_factory=list)
     add_headers: bool = field(default=True)
+    no_rows_text: str = field(default="")
 
     def check(self):
         wrong_columns = [
@@ -64,11 +66,14 @@ class Table:
         Having a large table, this method allows you to split it into several setting the
         max_columns that one table must have.
         """
+        if not self.columns:
+            return [self]
         n_tables = math.ceil(len(self.columns) / max_columns)
         return [
             Table(
                 title=self.title,
                 logo=self.logo,
+                subtitle=self.subtitle,
                 top_left_cell=self.top_left_cell,
                 header_labels=[
                     labels[:]
@@ -354,6 +359,8 @@ class ReportSimulationView(PdfView):
         value,
         has_translation,
         translation_suffix="",
+        bool_true_repr="✓",
+        bool_false_repr="✕",
         **conversion_function_args,
     ):
         if value is None and key not in PERSONES_EXTRA_FIELDS:
@@ -372,7 +379,7 @@ class ReportSimulationView(PdfView):
                 ),
             )
         if type(value) == bool:
-            value = "✓" if value else "✕"
+            value = bool_true_repr if value else bool_false_repr
             has_translation = False
         if key in LOCALIZE_VALUES:
             value = formats.localize(value, use_l10n=True)
@@ -389,7 +396,7 @@ class ReportSimulationView(PdfView):
         suffix = VALUES_SUFFIX.get(key, "")
         return f"{prefix}{value}{suffix}"
 
-    def get_report_values(self, item_dict, keys):
+    def get_report_values(self, item_dict, keys, **kwargs):
         return [
             self.get_report_value(
                 key,
@@ -399,6 +406,7 @@ class ReportSimulationView(PdfView):
                 if "sexe" in item_dict and item_dict["sexe"] == "home"
                 else "feminine",
                 current_item=item_dict,
+                **kwargs,
             )  # Yes, I know, sorry u_u
             for key in keys
         ]
@@ -476,7 +484,7 @@ class ReportSimulationView(PdfView):
             for key in persones_ids
         ]
         benefits_values = [
-            self.get_report_values(benefit_dict, persones_benefits)
+            self.get_report_values(benefit_dict, persones_benefits, bool_false_repr="-")
             for benefit_dict in benefits_dicts
         ]
 
@@ -495,13 +503,27 @@ class ReportSimulationView(PdfView):
             left_labels=person_labels,
             columns=persones_values,
         )
-        persones_benefits_table = Table(
-            title=self.get_translation("resultats"),
-            logo=self.get_object_path(resultats_logo_path),
-            top_left_cell=self.get_translation("Persones"),
-            header_labels=persones_names,
-            left_labels=persones_benefits,
-            columns=benefits_values,
+        persones_benefits_table = (
+            Table(
+                title=self.get_translation("resultats"),
+                logo=self.get_object_path(resultats_logo_path),
+                subtitle=self.get_translation("persones_benefits_subtitle"),
+                top_left_cell=self.get_translation("Persones"),
+                header_labels=persones_names,
+                left_labels=persones_benefits,
+                columns=benefits_values,
+                no_rows_text=self.get_translation("no_benefits"),
+            )
+            if persones_benefits
+            else Table(
+                title=self.get_translation("resultats"),
+                logo=self.get_object_path(resultats_logo_path),
+                subtitle="",
+                add_headers=False,
+                left_labels=[],
+                columns=[],
+                no_rows_text=self.get_translation("no_benefits"),
+            )
         )
         return persones_table, persones_benefits_table
 
@@ -532,15 +554,13 @@ class ReportSimulationView(PdfView):
 
         uc_values = self.get_report_values(residencia_dict, uc_keys)
         uc_benefits_values = self.get_report_values(
-            residencia_benefits_dict, uc_benefits
+            residencia_benefits_dict, uc_benefits, bool_false_repr="-"
         )
 
-        uc_logo_path = Path(__file__).parent.parent.joinpath(
-                "static/report/uc.png"
-            )
+        uc_logo_path = Path(__file__).parent.parent.joinpath("static/report/uc.png")
         resultats_logo_path = Path(__file__).parent.parent.joinpath(
-                "static/report/resultats.png"
-            )
+            "static/report/resultats.png"
+        )
 
         uc_table = Table(
             title=self.get_translation("Unitat de convivencia"),
@@ -552,9 +572,13 @@ class ReportSimulationView(PdfView):
         uc_benefits_table = Table(
             title=self.get_translation("Resultats unitat de convivencia"),
             logo=self.get_object_path(resultats_logo_path),
+            subtitle=""
+            if not uc_labels
+            else self.get_translation("uc_benefits_subtitle"),
             left_labels=uc_benefits,
             columns=[uc_benefits_values],
             add_headers=False,
+            no_rows_text=self.get_translation("no_benefits"),
         )
         return uc_table, uc_benefits_table
 
@@ -585,8 +609,9 @@ class ReportSimulationView(PdfView):
             )
             tables = (
                 persones_benefits_tables
+                + [uc_benefits_table]
                 + persones_tables
-                + [uc_benefits_table, uc_table]
+                + [uc_table]
             )
             logo_ajuntament_path = Path(__file__).parent.parent.joinpath(
                 "static/report/logo.png"
@@ -600,7 +625,7 @@ class ReportSimulationView(PdfView):
                 logo=self.get_object_path(logo_ajuntament_path),
                 logo_lma=self.get_object_path(logo_lma_path),
                 simulation=simulation,
-                simulation_date=simulation_date
+                simulation_date=simulation_date,
             )
         except Http404 as e:
             raise e

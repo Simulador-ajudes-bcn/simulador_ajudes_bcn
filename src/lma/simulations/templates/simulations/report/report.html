@@ -30,6 +30,10 @@
         padding: 15px 30px;
     }
 
+    span.date {
+        font-size: .7rem;
+    }
+
     table {
       width: 100%;
       table-layout: fixed;
@@ -118,7 +122,7 @@
 <img class="logo" src="{{ logo_lma }}">
     <div>
         <div><span class="identificador"><strong>Identificador simulación:</strong> {{ simulation.hashid }}</span></div>
-        <div><span>{{ simulation_date }}</span></div>
+        <div><span class="date">{{ simulation_date }}</span></div>
     </div>
 <img class="logo-aj" src="{{ logo }}">
 </header>

@@ -4,6 +4,9 @@
         <span>{{ table.title }}</span>
     </h1>
 {% endif %}
+{% if table.subtitle %}
+<p>{{ table.subtitle }}</p>
+{% endif %}
 <table>
     {% if table.add_headers %}
     <thead>
@@ -25,6 +28,8 @@
             </td>
             {% endfor %}
         </tr>
+        {% empty %}
+        {{ table.no_rows_text }}
         {% endfor %}
     </tbody>
 </table>
