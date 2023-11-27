@@ -1,4 +1,11 @@
+{% if table.title %}
+    <h1>
+        {% if table.logo %}<img class="icon" src="{{ table.logo }}" />{% endif %}
+        <span>{{ table.title }}</span>
+    </h1>
+{% endif %}
 <table>
+    {% if table.add_headers %}
     <thead>
         <tr>
             {% for header in table.headers %}
@@ -8,13 +15,14 @@
             {% endfor %}
         </tr>
     </thead>
+    {% endif %}
     <tbody>
         {% for row in table.rows %}
         <tr>
             {% for column in row %}
-            <th>
+            <td>
                 {{ column }}
-            </th>
+            </td>
             {% endfor %}
         </tr>
         {% endfor %}

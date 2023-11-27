@@ -4,18 +4,126 @@
     <meta charset="UTF-8">
     <title>Title</title>
     <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@200&display=swap');
     @page {
         size: A4 landscape;
     }
+    body {
+        margin: 0;
+        font-family: 'Inter', sans-serif;
+        padding-bottom: 50px;
+    }
+
+    header {
+        background: white;
+        padding: 15px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    div {
+        text-align: center;
+    }
+
+    .content {
+        padding: 15px 30px;
+    }
+
+    table {
+      width: 100%;
+      table-layout: fixed;
+      border-spacing: 0;
+      border-collapse: collapse;
+    }
+
+    th, td {
+        padding: 4px 10px;
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    td:nth-child(1), th:nth-child(1) {
+      width: 45%;
+    }
+
+    tbody {
+        font-size: 14px;
+        text-align: left;
+    }
+
+    tbody tr:nth-child(odd) {
+      background-color: #e7e7e7;
+    }
+
+    tbody tr:nth-child(even) {
+    }
+
+    tr {
+        border-bottom: 1px solid #00ADDA;
+        border-top: 1px solid #00ADDA;
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    thead {
+        font-size: 18px;
+        border-top: 1px solid #00ADDA;
+    }
+
+    span.icon-aj {
+        background: #00ADDA;
+        padding: 16px;
+        float: left;
+        height: 48px;
+        width: 48px;
+        border-radius: 27px;
+        margin-right: 7px;
+        margin-top: 34px;
+    }
+
+    span.icon-aj p {
+        filter: invert(1) brightness(8.5);
+    }
+
+    span.identificador {
+        border-bottom: 0.5px solid #cbcbcb;
+        font-size: 16px;
+    }
+
+    h1 {
+        font-size: 36px;
+        font-weight: 800;
+        padding: 25px 0 0;
+        color: #004D90;
+        display: flex;
+        align-content: center;
+        align-items: center;
+    }
+
+    img {
+        max-height: 40px;
+    }
+
+    img.icon {
+        max-height: 30px;
+        margin-right: 5px;
+    }
+
     </style>
 </head>
 <body>
 {% load lesmevesajudes %}
-{% for persones_table in persones_tables %}
-<h1>Persones</h1>
-{% include "simulations/report/table.html" with table=persones_table %}
+<header>
+<img class="logo" src="{{ logo_lma }}">
+    <div>
+        <div><span class="identificador"><strong>Identificador simulación:</strong> {{ simulation.hashid }}</span></div>
+        <div><span>{{ simulation_date }}</span></div>
+    </div>
+<img class="logo-aj" src="{{ logo }}">
+</header>
+{% for table in tables %}
+{% include "simulations/report/table.html" with table=table %}
 {% endfor %}
-<h1>Unitat de convivencia</h1>
-{% include "simulations/report/table.html" with table=unitat_convivencia_table %}
 </body>
 </html>
