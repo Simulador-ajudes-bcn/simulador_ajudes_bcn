@@ -420,11 +420,11 @@ class ReportSimulationView(PdfView):
     def get_translation(self, identifier):
         text = Translations.objects.filter(identifier=f"{identifier}_report").first()
         text = text and text.text_i18n
-        if text:
+        if text or text == "":
             return text
         text = Translations.objects.filter(identifier=identifier).first()
         text = text and text.text_i18n
-        if text:
+        if text or text == "":
             return text
         return identifier
 
@@ -479,8 +479,12 @@ class ReportSimulationView(PdfView):
                 ]
             )
         )
+        benefits_by_person = {
+            key: [benefit["title"] for benefit in self.benefits if benefit["target"] == key]
+            for key in persones_ids
+        }
         benefits_dicts = [
-            {benefit["title"]: benefit["target"] == key for benefit in self.benefits}
+            {benefit: benefit in benefits_by_person[key] for benefit in persones_benefits}
             for key in persones_ids
         ]
         benefits_values = [
@@ -498,6 +502,7 @@ class ReportSimulationView(PdfView):
         persones_table = Table(
             title=self.get_translation("Unitat familiar"),
             logo=self.get_object_path(persones_logo_path),
+            subtitle=self.get_translation("persones_desc_report"),
             top_left_cell=self.get_translation("Persones"),
             header_labels=persones_names,
             left_labels=person_labels,
@@ -565,6 +570,7 @@ class ReportSimulationView(PdfView):
         uc_table = Table(
             title=self.get_translation("Unitat de convivencia"),
             logo=self.get_object_path(uc_logo_path),
+            subtitle=self.get_translation("uc_desc_report"),
             left_labels=uc_labels,
             columns=[uc_values],
             add_headers=False,
@@ -573,7 +579,7 @@ class ReportSimulationView(PdfView):
             title=self.get_translation("Resultats unitat de convivencia"),
             logo=self.get_object_path(resultats_logo_path),
             subtitle=""
-            if not uc_labels
+            if not uc_benefits
             else self.get_translation("uc_benefits_subtitle"),
             left_labels=uc_benefits,
             columns=[uc_benefits_values],
@@ -602,17 +608,14 @@ class ReportSimulationView(PdfView):
                 )
                 uc_table, uc_benefits_table = self.get_unitat_convivencia_table(context)
                 simulation_date = localize(simulation.created_at)
+                identificacio_simulacio_text = self.get_translation("identificador_simulacio")
 
             persones_tables = persones_table.split(max_columns=MAX_COLUMN_PER_TABLE)
             persones_benefits_tables = persones_benefits_table.split(
                 max_columns=MAX_COLUMN_PER_TABLE
             )
-            tables = (
-                persones_benefits_tables
-                + [uc_benefits_table]
-                + persones_tables
-                + [uc_table]
-            )
+            benefit_tables =persones_benefits_tables + [uc_benefits_table]
+            simulation_tables = persones_tables + [uc_table]
             logo_ajuntament_path = Path(__file__).parent.parent.joinpath(
                 "static/report/logo.png"
             )
@@ -621,11 +624,13 @@ class ReportSimulationView(PdfView):
             )
 
             return dict(
-                tables=tables,
+                benefit_tables=benefit_tables,
+                simulation_tables=simulation_tables,
                 logo=self.get_object_path(logo_ajuntament_path),
                 logo_lma=self.get_object_path(logo_lma_path),
                 simulation=simulation,
                 simulation_date=simulation_date,
+                identificador_simulacio_text=identificacio_simulacio_text
             )
         except Http404 as e:
             raise e
