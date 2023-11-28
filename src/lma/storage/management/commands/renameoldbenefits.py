@@ -7,6 +7,9 @@ from django.db import transaction
 import yaml
 
 
+STEP = 300
+
+
 class Command(BaseCommand):
     def handle(self, *args, **options):
         def rename_benefit_names(dict_values):
@@ -26,32 +29,15 @@ class Command(BaseCommand):
         ]
         old_benefits = old_benefits_dict.keys()
 
-        # Lets find those simulations that require being renamed
-        queryset = Simulations.objects.order_by("created_at")
-        pages = Paginator(queryset.all(), 300)
-        simulations_for_rename = []
-        for idx, page in enumerate(pages):
-            print(f"Paginated benefits analysis: {idx}/{pages.num_pages}")
-            for simulation in page.object_list:
-                result = simulation and simulation.result
-                if not result:
-                    continue
-                results = list(result.get("persones", {}).values()) + list(
-                    result.get("unitats_de_convivencia", {}).values()
-                )
-                found_benefits = [
-                    key
-                    for result in results
-                    for key in result.keys()
-                    if key in old_benefits
-                ]
-                if found_benefits:
-                    simulations_for_rename.append(simulation.pk)
+        with open("/tmp/foundoldbenefits.txt", "w") as f:
+            s_content = f.read()
+        content = yaml.load(s_content, Loader=yaml.Loader)
+        simulations_for_rename = content["simulations_for_rename"]
 
         current_position = 0
         total = len(simulations_for_rename)
         while current_position < total:
-            last_in_block = current_position + 300
+            last_in_block = current_position + STEP
             block = simulations_for_rename[current_position:last_in_block]
             print(f"Updating [{current_position}-{last_in_block}]/{total}")
 
@@ -76,3 +62,9 @@ class Command(BaseCommand):
                     simulation.save()
 
             current_position = last_in_block
+
+            new_simulations_for_rename = simulations_for_rename[STEP:]
+            content = {"simulations_for_rename": new_simulations_for_rename}
+            t_content = yaml.dump(content, Dumper=yaml.Dumper)
+            with open("/tmp/foundoldbenefits.txt", "w") as f:
+                f.write(t_content)
