@@ -480,11 +480,18 @@ class ReportSimulationView(PdfView):
             )
         )
         benefits_by_person = {
-            key: [benefit["title"] for benefit in self.benefits if benefit["target"] == key]
+            key: [
+                benefit["title"]
+                for benefit in self.benefits
+                if benefit["target"] == key
+            ]
             for key in persones_ids
         }
         benefits_dicts = [
-            {benefit: benefit in benefits_by_person[key] for benefit in persones_benefits}
+            {
+                benefit: benefit in benefits_by_person[key]
+                for benefit in persones_benefits
+            }
             for key in persones_ids
         ]
         benefits_values = [
@@ -608,13 +615,15 @@ class ReportSimulationView(PdfView):
                 )
                 uc_table, uc_benefits_table = self.get_unitat_convivencia_table(context)
                 simulation_date = localize(simulation.created_at)
-                identificacio_simulacio_text = self.get_translation("identificador_simulacio")
+                identificacio_simulacio_text = self.get_translation(
+                    "identificador_simulacio"
+                )
 
             persones_tables = persones_table.split(max_columns=MAX_COLUMN_PER_TABLE)
             persones_benefits_tables = persones_benefits_table.split(
                 max_columns=MAX_COLUMN_PER_TABLE
             )
-            benefit_tables =persones_benefits_tables + [uc_benefits_table]
+            benefit_tables = persones_benefits_tables + [uc_benefits_table]
             simulation_tables = persones_tables + [uc_table]
             logo_ajuntament_path = Path(__file__).parent.parent.joinpath(
                 "static/report/logo.png"
@@ -630,7 +639,7 @@ class ReportSimulationView(PdfView):
                 logo_lma=self.get_object_path(logo_lma_path),
                 simulation=simulation,
                 simulation_date=simulation_date,
-                identificador_simulacio_text=identificacio_simulacio_text
+                identificador_simulacio_text=identificacio_simulacio_text,
             )
         except Http404 as e:
             raise e
