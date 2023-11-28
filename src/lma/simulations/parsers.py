@@ -23,8 +23,7 @@ def ids_persones_from_custodia_data(custodia_data):
 
 
 def parse_familia(custodia_data, persones, all_people_id_in_custodies_data):
-    all_current_ids = unfiltered_keys_in_custodia_data(custodia_data)
-    tipus_custodia = "compartida" if "no_conviu" in all_current_ids else "total"
+    tipus_custodia = custodia_data["custodia_type"]
     id_persones_in_custodia = ids_persones_from_custodia_data(custodia_data)
     id_persones_in_familia = [id_persona for id_persona in id_persones_in_custodia]
     is_familia_principal = any(
@@ -185,6 +184,159 @@ def parse_unitat_de_convivencia(form_input):
     return form_input
 
 
+def parse_custodias(form_input):
+    """
+    FIXME:
+    This is required because to manage families from "custodias" data is a bit problematic. It could
+    happen that some cases cause issues and not unexpected exceptions. Here we are going to deal
+    with the next cases (A, B, C... are individuals, H¹, H²... are children, - means nobody):
+    - Couples [A, B, H¹], [A, B, H²]... Are common and non-problematic cases. Children from the same
+      couple.
+      Resolved as "custodia total" on family. Familia: [A, B, H¹, H²...]
+    - Couples [A, H¹], [B, H²]... Are common and non-problematic cases. Only one person with one or
+      several children.
+      Resolved as "custodia compartida" on family. Families: [A, H¹], [B, H²]...
+    - Couples [A, B, H¹], [A, H²]... People with partners that together have children and one of
+      those persons has sole custody of another child.
+      Resolved as "custodia compartida" on family. Familia: [A, B, H¹, H²]...
+    - Couples [A, B, H¹], [A, C, H²]... Shared partners with different children on each couple.
+      Nowadays this is problematic, since the law does not consider these cases.
+      Resolved as "custodia total" on family. Families: [A, B, H¹, H²...], [C]...
+    This method tries to fix all these problematics and reorder families so the next method to be
+    executed (parse_familia) does not make any problematic choice. At the same time it assigns the
+    custodia to children individually.
+    """
+
+    def get_couple(custodia):
+        values = [v for v in custodia.values() if v not in NO_CUSTODIA]
+        values.sort()
+        return values
+
+    def get_tipus_custodia(custodia):
+        all_current_ids = unfiltered_keys_in_custodia_data(custodia)
+        return "compartida" if "no_conviu" in all_current_ids else "total"
+
+    def append_custodia(prev_custodia, new_custodia):
+        type_custodies = (prev_custodia["custodia_type"], new_custodia["custodia_type"])
+        return dict(
+            children=prev_custodia["children"] + [new_custodia["child"]],
+            custodia_type="compartida" if "compartida" in type_custodies else "total",
+            te_carnet_familia_numerosa=prev_custodia["te_carnet_familia_numerosa"] or new_custodia["te_carnet_familia_numerosa"],
+            te_carnet_monoparental=prev_custodia["te_carnet_monoparental"] or new_custodia["te_carnet_monoparental"],
+        )
+
+    families, persones = form_input["families"], form_input["persones"]
+
+    # Lets arrange data in a new way that will be easier to deal with
+    new_custodies_list = [
+        dict(
+            couple=get_couple(custodia),
+            child=child,
+            custodia_type=get_tipus_custodia(familia),
+            te_carnet_familia_numerosa=familia.get("te_carnet_familia_numerosa", False),
+            te_carnet_monoparental=familia.get("te_carnet_monoparental", False),
+        )
+        for familia in families
+        for child, custodia in familia["custodies"].items()
+    ]
+
+    # Lets mount the custodia structure
+    children_custodia_dict = {
+        custodia["child"]: custodia["custodia_type"] for custodia in new_custodies_list
+    }
+    form_input["custodies"] = {
+        "custodia": {
+            "total": [
+                child
+                for child, custodia in children_custodia_dict.items()
+                if custodia == "total"
+            ],
+            "compartida": [
+                child
+                for child, custodia in children_custodia_dict.items()
+                if custodia == "compartida"
+            ],
+        }
+    }
+
+    # this gives priority to the couple where main persona is, after that, couples with two people,
+    # and then couples with only one person. If the main persona appears in a couple with only them,
+    # then other couple with two people will get priority.
+    main_persona = next(
+        iter(
+            persona["id"]
+            for persona in persones.values()
+            if persona.get("is_the_person_in_front_of_the_computer", False)
+        ),
+        None,
+    )
+    new_custodies_list.sort(
+        key=lambda x: 3 + len(x["couple"])
+        if main_persona in x["couple"]
+        else len(x["couple"]),
+        reverse=True,
+    )
+
+    # This will fix all the cases, rearranging data as it is said in previous comments about couples
+    # organization, and dealing with all problematic cases.
+    new_custodies_dict_by_couples = {}
+    people_in_custodies = []
+    for custodia in new_custodies_list:
+        couple = tuple(custodia["couple"])
+        if couple in new_custodies_dict_by_couples.keys():
+            new_custodies_dict_by_couples[couple] = append_custodia(
+                new_custodies_dict_by_couples[couple], custodia
+            )
+        elif all(person not in people_in_custodies for person in couple):
+            new_custodies_dict_by_couples[couple] = dict(
+                children=[custodia["child"]],
+                custodia_type=custodia["custodia_type"],
+                te_carnet_familia_numerosa=custodia["te_carnet_familia_numerosa"],
+                te_carnet_monoparental=custodia["te_carnet_monoparental"],
+            )
+            people_in_custodies.extend(couple)
+        else:
+            custodies_to_update = {}
+            for persona in couple:
+                for prev_couple, prev_custodia in new_custodies_dict_by_couples.items():
+                    if persona in prev_couple:
+                        custodies_to_update[prev_couple] = append_custodia(
+                            new_custodies_dict_by_couples[prev_couple], custodia
+                        )
+                    else:
+                        one_person_couple = (persona,)
+                        custodies_to_update[one_person_couple] = dict(
+                            children=[],
+                            custodia_type="total",
+                            te_carnet_familia_numerosa=custodia[
+                                "te_carnet_familia_numerosa"
+                            ],
+                            te_carnet_monoparental=custodia["te_carnet_monoparental"],
+                        )
+                        people_in_custodies.append(persona)
+            new_custodies_dict_by_couples.update(custodies_to_update)
+
+    # At this point custodies are fixed (or, at least, patched). Now lets place it for being
+    # consumed by the parse_familia function.
+    form_input["families"] = [
+        dict(
+            custodia_type=familia["custodia_type"],
+            te_carnet_familia_numerosa=familia["te_carnet_familia_numerosa"],
+            te_carnet_monoparental=familia["te_carnet_monoparental"],
+            custodies={
+                child: dict(
+                    primer=couple[0],
+                    segon=None if len(couple) == 1 else couple[1]
+                )
+                for child in familia["children"]
+            }
+        )
+        for couple, familia in new_custodies_dict_by_couples.items()
+    ]
+
+    return form_input
+
+
 def parse_families(form_input):
     def familia_principal_fins_a_segon_grau(persones):
         # Those family members from the family of the person doing the simulation
@@ -255,6 +407,7 @@ def parse_families(form_input):
             ]
         )
     )
+    all_custodies_data = [data for data in all_custodies_data if data["custodies"]]
     if not all_custodies_data:
         all_custodies_data += [{"custodies": {}, "is_familia_principal": True}]
     form_input["families"] = {
@@ -269,6 +422,7 @@ def parse_families(form_input):
 
 def parse(form_input):
     form_input = parse_persones(form_input)
+    form_input = parse_custodias(form_input)
     form_input = parse_unitat_de_convivencia(form_input)
     form_input = parse_families(form_input)
     form_input = parse_origens(form_input)
