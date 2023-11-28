@@ -1,10 +1,4 @@
 - model: frontend.translations
-  pk: aceptar
-  fields:
-    text: null
-    i18n:
-      text_es: __NOT_TRANSLATED__
-- model: frontend.translations
   pk: AE_230_01_mensual_title
   fields:
     text: Prestacions econòmiques d'urgència social les famílies de barcelona amb
@@ -20,6 +14,328 @@
     i18n:
       text_es: Prestaciones económicas de urgencia social las familias de barcelona
         con niños y/o adolescentes
+- model: frontend.translations
+  pk: Custodia
+  fields:
+    text: Custodia
+    i18n:
+      text_es: Custodia
+- model: frontend.translations
+  pk: EG_233_mensual_amount
+  fields:
+    text: Entre 4,84 - 6,91 €/dia
+    i18n:
+      text_es: Entre 4,84 - 6,91 € /día
+- model: frontend.translations
+  pk: EG_233_mensual_title
+  fields:
+    text: Ajuts de menjador escolar de Barcelona
+    i18n:
+      text_es: Ayudas de comedor escolar
+- model: frontend.translations
+  pk: GA_234_01_import
+  fields:
+    text: Gratuïta
+    i18n:
+      text_es: Gratuita
+- model: frontend.translations
+  pk: GA_234_01_title
+  fields:
+    text: VinclesBCN
+    i18n:
+      text_es: VinclesBCN
+- model: frontend.translations
+  pk: GA_234_02_import
+  fields:
+    text: Amb tauleta pròpia
+    i18n:
+      text_es: Con tableta propia
+- model: frontend.translations
+  pk: GA_234_02_title
+  fields:
+    text: VinclesBCN
+    i18n:
+      text_es: VinclesBCN
+- model: frontend.translations
+  pk: GA_246_01_import
+  fields:
+    text: Gratuïta
+    i18n:
+      text_es: Gratuita
+- model: frontend.translations
+  pk: GA_246_01_title
+  fields:
+    text: Targeta rosa metropolitana
+    i18n:
+      text_es: Targeta rosa metropolitana
+- model: frontend.translations
+  pk: GA_246_02_import
+  fields:
+    text: Reduïda
+    i18n:
+      text_es: Reducida
+- model: frontend.translations
+  pk: GA_246_02_title
+  fields:
+    text: Targeta rosa metropolitana
+    i18n:
+      text_es: Targeta rosa metropolitana
+- model: frontend.translations
+  pk: GE_051
+  fields:
+    text: Ajuda de 480 € /mes
+    i18n:
+      text_es: Ayuda de 480 € /mes
+- model: frontend.translations
+  pk: GE_051_00_mensual_title
+  fields:
+    text: Renda activa d'inserció per a aturats de llarga durada
+    i18n:
+      text_es: Renta activa de inserción parados de larga duración
+- model: frontend.translations
+  pk: GE_051_01_mensual_title
+  fields:
+    text: Renda activa d'inserció per a persones amb discapacitat
+    i18n:
+      text_es: Renta activa de inserción para personas con discapacidad
+- model: frontend.translations
+  pk: GE_051_02_mensual_title
+  fields:
+    text: Renda activa d'inserció per a emigrants retornats
+    i18n:
+      text_es: Renta activa de inserción para emigrantes retornados
+- model: frontend.translations
+  pk: GE_051_03_mensual_title
+  fields:
+    text: Renda activa d'inserció per a víctimes de violència de gènere o domèstica
+    i18n:
+      text_es: Renta activa de inserción para víctimas de violencia de género o doméstica
+- model: frontend.translations
+  pk: GE_051_04_mensual_title
+  fields:
+    text: Renda activa d'inserció per a aturats de llarga durada
+    i18n:
+      text_es: Renta activa de inserción parados de larga duración
+- model: frontend.translations
+  pk: GG_270_import
+  fields:
+    text: Import segons el nombre de membres de la unitat familiar
+    i18n:
+      text_es: Importe según el tamaño de la unidad familiar
+- model: frontend.translations
+  pk: GG_270_mensual_title
+  fields:
+    text: Renda garantida de ciutadania (RGC)
+    i18n:
+      text_es: Renta garantizada de ciudadanía (RGC)
+- model: frontend.translations
+  pk: HC_01_00_00_import
+  fields:
+    text: Import mínim 20€/mes
+    i18n:
+      text_es: Importe mínimo 20€/mes
+- model: frontend.translations
+  pk: HC_01_00_00_title
+  fields:
+    text: Prestacions econòmiques d'urgència social derivades de la mediació a Barcelona
+    i18n:
+      text_es: Prestaciones económicas de urgencia social derivadas de la mediación
+        en Barcelona
+- model: frontend.translations
+  pk: HG-06-00_import
+  fields:
+    text: HG-06-00_import
+    i18n:
+      text_es: HG-06-00_import
+- model: frontend.translations
+  pk: HG-06-00_title
+  fields:
+    text: HG-06-00_title
+    i18n:
+      text_es: HG-06-00_title
+- model: frontend.translations
+  pk: HG-07-00_import
+  fields:
+    text: HG-07-00_import
+    i18n:
+      text_es: HG-07-00_import
+- model: frontend.translations
+  pk: HG-07-00_title
+  fields:
+    text: HG-07-00_title
+    i18n:
+      text_es: HG-07-00_title
+- model: frontend.translations
+  pk: HG_02_00_00_import
+  fields:
+    text: Fins a 4500€
+    i18n:
+      text_es: Hasta 4500€
+- model: frontend.translations
+  pk: HG_02_00_00_title
+  fields:
+    text: Prestacions econòmiques d’especial urgència, per afrontar el pagament de
+      quotes de lloguer per COVID-19
+    i18n:
+      text_es: Prestaciones económicas de especial urgencia, para afrontar el pago
+        de cuotas de alquiler por COVID-19
+- model: frontend.translations
+  pk: HG_05_00_import
+  fields:
+    text: Entre 20 i 200 € /mes
+    i18n:
+      text_es: Entre 20 y 200 € /mes
+- model: frontend.translations
+  pk: HG_05_00_title
+  fields:
+    text: Subvencions per al pagament del lloguer per a persones grans
+    i18n:
+      text_es: Subvenciones para el pago del alquiler para personas mayores
+- model: frontend.translations
+  pk: HG_077_02_import
+  fields:
+    text: Fins a 3600 €
+    i18n:
+      text_es: Hasta 3600 €
+- model: frontend.translations
+  pk: HG_077_02_title
+  fields:
+    text: Prestacions econòmiques d’especial urgència davant la pèrdua de l’habitatge
+      per desnonament o execució hipotecària
+    i18n:
+      text_es: Prestaciones económicas de especial urgencia ante la pérdida de la
+        vivienda por desahucio o ejecución hipotecaria
+- model: frontend.translations
+  pk: HG_077_03_import
+  fields:
+    text: Fins a 4.500 € /any
+    i18n:
+      text_es: Hasta 4.500 € /año
+- model: frontend.translations
+  pk: HG_077_03_title
+  fields:
+    text: Prestacions econòmiques d’especial urgència per al pagament de quotes d'amortització
+      hipotecària
+    i18n:
+      text_es: Prestaciones económicas de especial urgencia para el pago de cuotas
+        de amortización hipotecaria
+- model: frontend.translations
+  pk: HG_077_04_01_import
+  fields:
+    text: Fins a 200 € /mes
+    i18n:
+      text_es: Hasta 200 € /mes
+- model: frontend.translations
+  pk: HG_077_04_01_title
+  fields:
+    text: Ajut complementari a les prestacions econòmiques d’especial urgència per
+      al pagament de deutes del lloguer
+    i18n:
+      text_es: Ayuda complementaria a las prestaciones económicas de especial urgencia
+        para el pago de deudas del alquiler
+- model: frontend.translations
+  pk: HG_077_04_import
+  fields:
+    text: Fins a 3.000 € /any
+    i18n:
+      text_es: Hasta 3.000 € /año
+- model: frontend.translations
+  pk: HG_077_04_title
+  fields:
+    text: Prestacions econòmiques d’especial urgència per al pagament de deutes del
+      lloguer
+    i18n:
+      text_es: Prestaciones económicas de especial urgencia para el pago de deudas
+        del alquiler
+- model: frontend.translations
+  pk: Només s'admeten valors entre 0 i 100
+  fields:
+    text: null
+    i18n:
+      text_es: __NOT_TRANSLATED__
+- model: frontend.translations
+  pk: Persones
+  fields:
+    text: Persones
+    i18n:
+      text_es: Personas
+- model: frontend.translations
+  pk: RE_01_00_00_title
+  fields:
+    text: Ingrés mínim vital
+    i18n:
+      text_es: Ingreso mínimo vital
+- model: frontend.translations
+  pk: RE_03_00_import
+  fields:
+    text: 3M
+    i18n: null
+- model: frontend.translations
+  pk: RE_03_00_link
+  fields:
+    text: https//google.es
+    i18n: null
+- model: frontend.translations
+  pk: RE_03_00_title
+  fields:
+    text: Nova ajuda
+    i18n: null
+- model: frontend.translations
+  pk: Resultats unitat de convivencia
+  fields:
+    text: Ajudes domicili i patrimoni
+    i18n:
+      text_es: Ayudas domicilio y patrimonio
+- model: frontend.translations
+  pk: TA_01_00_00_amount
+  fields:
+    text: Bonificació valorada en 20 €/mes
+    i18n:
+      text_es: Bonificación valorada en 20 €/mes
+- model: frontend.translations
+  pk: TA_01_00_00_title
+  fields:
+    text: 'T-16: Targeta de transport públic per als nens i nenes de 4 a 16 anys.'
+    i18n:
+      text_es: 'T-16: Tarjeta de transporte público para niños y niñas de 4 a 16 años.'
+- model: frontend.translations
+  pk: TA_02_00_00_amount
+  fields:
+    text: Bonificació valorada en 15,05 €/mes
+    i18n:
+      text_es: Bonificación valorada en 15,05 €/mes
+- model: frontend.translations
+  pk: TA_02_00_00_title
+  fields:
+    text: 'T-usual bonificada: Targeta de transport amb un descompte aplicat sobre
+      el preu de compra habitual.'
+    i18n:
+      text_es: 'T-usual bonificada: Tarjeta de transporte con descuento aplicado sobre
+        el precio de compra habitual.'
+- model: frontend.translations
+  pk: Unitat de convivencia
+  fields:
+    text: Domicili i patrimoni
+    i18n:
+      text_es: Domicilio y patrimonio
+- model: frontend.translations
+  pk: Unitat familiar
+  fields:
+    text: Unitat familiar
+    i18n:
+      text_es: Unidad familiar
+- model: frontend.translations
+  pk: a_partir_de_la_informacio_facilitada_linformem_que
+  fields:
+    text: 'A partir de la informació que ens has facilitat, t''informem que:'
+    i18n:
+      text_es: 'A partir de la información que nos has facilitado, te informamos que:'
+- model: frontend.translations
+  pk: aceptar
+  fields:
+    text: null
+    i18n:
+      text_es: __NOT_TRANSLATED__
 - model: frontend.translations
   pk: afegir_convivent
   fields:
@@ -160,12 +476,6 @@
     text: Quants anys fa que està empadronat a Barcelona?
     i18n:
       text_es: ¿Cuántos años hace que está empadronado en Barcelona?
-- model: frontend.translations
-  pk: a_partir_de_la_informacio_facilitada_linformem_que
-  fields:
-    text: 'A partir de la informació que ens has facilitat, t''informem que:'
-    i18n:
-      text_es: 'A partir de la información que nos has facilitado, te informamos que:'
 - model: frontend.translations
   pk: ates_pel_servei_de_mediacio_de_barcelona
   fields:
@@ -396,6 +706,12 @@
     i18n:
       text_es: Cuñado
 - model: frontend.translations
+  pk: custodia
+  fields:
+    text: Custodia
+    i18n:
+      text_es: Custodia
+- model: frontend.translations
   pk: custodies
   fields:
     text: Tipus de custòdia
@@ -442,6 +758,12 @@
     text: Llegeix abans de continuar
     i18n:
       text_es: Leer antes de continuar
+- model: frontend.translations
+  pk: dependencia_grau_0
+  fields:
+    text: Sense reconeixement de dependència i amb necessitats de suport continuat
+    i18n:
+      text_es: Sin reconocimiento de dependencia y con necesidades de apoyo continuado
 - model: frontend.translations
   pk: dependencia_grau_1
   fields:
@@ -548,30 +870,6 @@
     i18n:
       text_es: Edad
 - model: frontend.translations
-  pk: EG_233_mensual_amount
-  fields:
-    text: Entre 4,84 - 6,91 €/dia
-    i18n:
-      text_es: Entre 4,84 - 6,91 € /día
-- model: frontend.translations
-  pk: EG_233_mensual_title
-  fields:
-    text: Ajuts de menjador escolar de Barcelona
-    i18n:
-      text_es: Ayudas de comedor escolar
-- model: frontend.translations
-  pk: eliminar
-  fields:
-    text: Eliminar
-    i18n:
-      text_es: Eliminar
-- model: frontend.translations
-  pk: eliminar_registre
-  fields:
-    text: Aquesta acció eliminarà aquest registre
-    i18n:
-      text_es: Esta acción eliminará este registro
-- model: frontend.translations
   pk: el_resultat_es_correcte
   fields:
     text: El resultat de la simulació és correcte?
@@ -589,6 +887,18 @@
     text: el teu
     i18n:
       text_es: tu
+- model: frontend.translations
+  pk: eliminar
+  fields:
+    text: Eliminar
+    i18n:
+      text_es: Eliminar
+- model: frontend.translations
+  pk: eliminar_registre
+  fields:
+    text: Aquesta acció eliminarà aquest registre
+    i18n:
+      text_es: Esta acción eliminará este registro
 - model: frontend.translations
   pk: empadronat_a_esp
   fields:
@@ -632,12 +942,6 @@
     i18n:
       text_es: tu abuelo
 - model: frontend.translations
-  pk: escolarització
-  fields:
-    text: null
-    i18n:
-      text_es: __NOT_TRANSLATED__
-- model: frontend.translations
   pk: es_cunyat_feminine
   fields:
     text: la teva cunyada
@@ -662,18 +966,6 @@
     i18n:
       text_es: ¿Está escolarizado entre P3 y 4º de ESO en la ciudad de Barcelona?
 - model: frontend.translations
-  pk: es_fillastre_feminine
-  fields:
-    text: la teva fillastra
-    i18n:
-      text_es: tu hijastra
-- model: frontend.translations
-  pk: es_fillastre_masculine
-  fields:
-    text: el teu fillastre
-    i18n:
-      text_es: tu hijastro
-- model: frontend.translations
   pk: es_fill_feminine
   fields:
     text: la teva filla
@@ -685,6 +977,18 @@
     text: el teu fill
     i18n:
       text_es: tu hijo
+- model: frontend.translations
+  pk: es_fillastre_feminine
+  fields:
+    text: la teva fillastra
+    i18n:
+      text_es: tu hijastra
+- model: frontend.translations
+  pk: es_fillastre_masculine
+  fields:
+    text: el teu fillastre
+    i18n:
+      text_es: tu hijastro
 - model: frontend.translations
   pk: es_gendre_feminine
   fields:
@@ -762,6 +1066,12 @@
     i18n:
       text_es: tu madre
 - model: frontend.translations
+  pk: es_pare_masculine
+  fields:
+    text: el teu pare
+    i18n:
+      text_es: tu padre
+- model: frontend.translations
   pk: es_parella_feminine
   fields:
     text: la teva parella
@@ -773,12 +1083,6 @@
     text: la teva parella
     i18n:
       text_es: tu pareja
-- model: frontend.translations
-  pk: es_pare_masculine
-  fields:
-    text: el teu pare
-    i18n:
-      text_es: tu padre
 - model: frontend.translations
   pk: es_sogre_feminine
   fields:
@@ -806,12 +1110,6 @@
       text_es: Se encuentra o se ha encontrado en Expedient Temporal de Regulació
         d'Ocupació (ERTO)?
 - model: frontend.translations
-  pk: estudiant
-  fields:
-    text: Estudiant o pràctiques sense remunerar
-    i18n:
-      text_es: Estudiando o prácticas sin remunerar
-- model: frontend.translations
   pk: es_una_persona_divorciada_second_feminine
   fields:
     text: Ets una persona divorciada legalment?
@@ -835,6 +1133,18 @@
     text: És divorciat legalment?
     i18n:
       text_es: ¿Está divorciado legalmente?
+- model: frontend.translations
+  pk: escolarització
+  fields:
+    text: null
+    i18n:
+      text_es: __NOT_TRANSLATED__
+- model: frontend.translations
+  pk: estudiant
+  fields:
+    text: Estudiant o pràctiques sense remunerar
+    i18n:
+      text_es: Estudiando o prácticas sin remunerar
 - model: frontend.translations
   pk: existeix_deute_en_el_pagament_de_la_hipoteca
   fields:
@@ -914,18 +1224,6 @@
     i18n:
       text_es: Femenino
 - model: frontend.translations
-  pk: fillastre_feminine
-  fields:
-    text: Fillastra (o filla de la parella actual)
-    i18n:
-      text_es: Hijastra (o hija de la pareja actual)
-- model: frontend.translations
-  pk: fillastre_masculine
-  fields:
-    text: Fillastre (o fill de la parella actual)
-    i18n:
-      text_es: Hijastro (o hijo de la pareja actual)
-- model: frontend.translations
   pk: fill_feminine
   fields:
     text: Filla
@@ -938,53 +1236,17 @@
     i18n:
       text_es: Hijo
 - model: frontend.translations
-  pk: GA_234_01_import
+  pk: fillastre_feminine
   fields:
-    text: Gratuïta
+    text: Fillastra (o filla de la parella actual)
     i18n:
-      text_es: Gratuita
+      text_es: Hijastra (o hija de la pareja actual)
 - model: frontend.translations
-  pk: GA_234_01_title
+  pk: fillastre_masculine
   fields:
-    text: VinclesBCN
+    text: Fillastre (o fill de la parella actual)
     i18n:
-      text_es: VinclesBCN
-- model: frontend.translations
-  pk: GA_234_02_import
-  fields:
-    text: Amb tauleta pròpia
-    i18n:
-      text_es: Con tableta propia
-- model: frontend.translations
-  pk: GA_234_02_title
-  fields:
-    text: VinclesBCN
-    i18n:
-      text_es: VinclesBCN
-- model: frontend.translations
-  pk: GA_246_01_import
-  fields:
-    text: Gratuïta
-    i18n:
-      text_es: Gratuita
-- model: frontend.translations
-  pk: GA_246_01_title
-  fields:
-    text: Targeta rosa metropolitana
-    i18n:
-      text_es: Targeta rosa metropolitana
-- model: frontend.translations
-  pk: GA_246_02_import
-  fields:
-    text: Reduïda
-    i18n:
-      text_es: Reducida
-- model: frontend.translations
-  pk: GA_246_02_title
-  fields:
-    text: Targeta rosa metropolitana
-    i18n:
-      text_es: Targeta rosa metropolitana
+      text_es: Hijastro (o hijo de la pareja actual)
 - model: frontend.translations
   pk: gaudeix_de_prestacio_contributiva_o_subsidi_desocupacio
   fields:
@@ -1028,42 +1290,6 @@
       text_es: ¿Disfruta actualmente de una prestación contributiva o subsidio por
         desempleo?
 - model: frontend.translations
-  pk: GE_051
-  fields:
-    text: Ajuda de 480 € /mes
-    i18n:
-      text_es: Ayuda de 480 € /mes
-- model: frontend.translations
-  pk: GE_051_00_mensual_title
-  fields:
-    text: Renda activa d'inserció per a aturats de llarga durada
-    i18n:
-      text_es: Renta activa de inserción parados de larga duración
-- model: frontend.translations
-  pk: GE_051_01_mensual_title
-  fields:
-    text: Renda activa d'inserció per a persones amb discapacitat
-    i18n:
-      text_es: Renta activa de inserción para personas con discapacidad
-- model: frontend.translations
-  pk: GE_051_02_mensual_title
-  fields:
-    text: Renda activa d'inserció per a emigrants retornats
-    i18n:
-      text_es: Renta activa de inserción para emigrantes retornados
-- model: frontend.translations
-  pk: GE_051_03_mensual_title
-  fields:
-    text: Renda activa d'inserció per a víctimes de violència de gènere o domèstica
-    i18n:
-      text_es: Renta activa de inserción para víctimas de violencia de género o doméstica
-- model: frontend.translations
-  pk: GE_051_04_mensual_title
-  fields:
-    text: Renda activa d'inserció per a aturats de llarga durada
-    i18n:
-      text_es: Renta activa de inserción parados de larga duración
-- model: frontend.translations
   pk: gendre_feminine
   fields:
     text: Nora (parella del meu fill/a)
@@ -1087,18 +1313,6 @@
     text: Germà
     i18n:
       text_es: Hermano
-- model: frontend.translations
-  pk: GG_270_import
-  fields:
-    text: Import segons el nombre de membres de la unitat familiar
-    i18n:
-      text_es: Importe según el tamaño de la unidad familiar
-- model: frontend.translations
-  pk: GG_270_mensual_title
-  fields:
-    text: Renda garantida de ciutadania (RGC)
-    i18n:
-      text_es: Renta garantizada de ciudadanía (RGC)
 - model: frontend.translations
   pk: gracies_per_informar
   fields:
@@ -1200,18 +1414,6 @@
     text: Grup de proves
     i18n:
       text_es: Grupo de pruebas
-- model: frontend.translations
-  pk: habitatge_en_cessio_dus
-  fields:
-    text: Visc en un habitatge en cessió d'ús
-    i18n:
-      text_es: Vivo en una vivienda en cesión de uso
-- model: frontend.translations
-  pk: habitatge_en_propietat
-  fields:
-    text: Visc en un habitatge de propietat totalment pagat
-    i18n:
-      text_es: Vivo en una vivienda de propiedad totalmente pagada
 - model: frontend.translations
   pk: ha_pagat_12_mesos_daquesta_hipoteca
   fields:
@@ -1350,124 +1552,17 @@
     i18n:
       text_es: ¿Ha trabajado en el extranjero un mínimo de 6 meses?
 - model: frontend.translations
-  pk: HC_01_00_00_import
+  pk: habitatge_en_cessio_dus
   fields:
-    text: Import mínim 20€/mes
+    text: Visc en un habitatge en cessió d'ús
     i18n:
-      text_es: Importe mínimo 20€/mes
+      text_es: Vivo en una vivienda en cesión de uso
 - model: frontend.translations
-  pk: HC_01_00_00_title
+  pk: habitatge_en_propietat
   fields:
-    text: Prestacions econòmiques d'urgència social derivades de la mediació a Barcelona
+    text: Visc en un habitatge de propietat totalment pagat
     i18n:
-      text_es: Prestaciones económicas de urgencia social derivadas de la mediación
-        en Barcelona
-- model: frontend.translations
-  pk: HG_02_00_00_import
-  fields:
-    text: Fins a 4500€
-    i18n:
-      text_es: Hasta 4500€
-- model: frontend.translations
-  pk: HG_02_00_00_title
-  fields:
-    text: Prestacions econòmiques d’especial urgència, per afrontar el pagament de
-      quotes de lloguer per COVID-19
-    i18n:
-      text_es: Prestaciones económicas de especial urgencia, para afrontar el pago
-        de cuotas de alquiler por COVID-19
-- model: frontend.translations
-  pk: HG_05_00_import
-  fields:
-    text: Entre 20 i 200 € /mes
-    i18n:
-      text_es: Entre 20 y 200 € /mes
-- model: frontend.translations
-  pk: HG_05_00_title
-  fields:
-    text: Subvencions per al pagament del lloguer per a persones grans
-    i18n:
-      text_es: Subvenciones para el pago del alquiler para personas mayores
-- model: frontend.translations
-  pk: HG-06-00_import
-  fields:
-    text: HG-06-00_import
-    i18n:
-      text_es: HG-06-00_import
-- model: frontend.translations
-  pk: HG-06-00_title
-  fields:
-    text: HG-06-00_title
-    i18n:
-      text_es: HG-06-00_title
-- model: frontend.translations
-  pk: HG-07-00_import
-  fields:
-    text: HG-07-00_import
-    i18n:
-      text_es: HG-07-00_import
-- model: frontend.translations
-  pk: HG-07-00_title
-  fields:
-    text: HG-07-00_title
-    i18n:
-      text_es: HG-07-00_title
-- model: frontend.translations
-  pk: HG_077_02_import
-  fields:
-    text: Fins a 3600 €
-    i18n:
-      text_es: Hasta 3600 €
-- model: frontend.translations
-  pk: HG_077_02_title
-  fields:
-    text: Prestacions econòmiques d’especial urgència davant la pèrdua de l’habitatge
-      per desnonament o execució hipotecària
-    i18n:
-      text_es: Prestaciones económicas de especial urgencia ante la pérdida de la
-        vivienda por desahucio o ejecución hipotecaria
-- model: frontend.translations
-  pk: HG_077_03_import
-  fields:
-    text: Fins a 4.500 € /any
-    i18n:
-      text_es: Hasta 4.500 € /año
-- model: frontend.translations
-  pk: HG_077_03_title
-  fields:
-    text: Prestacions econòmiques d’especial urgència per al pagament de quotes d'amortització
-      hipotecària
-    i18n:
-      text_es: Prestaciones económicas de especial urgencia para el pago de cuotas
-        de amortización hipotecaria
-- model: frontend.translations
-  pk: HG_077_04_01_import
-  fields:
-    text: Fins a 200 € /mes
-    i18n:
-      text_es: Hasta 200 € /mes
-- model: frontend.translations
-  pk: HG_077_04_01_title
-  fields:
-    text: Ajut complementari a les prestacions econòmiques d’especial urgència per
-      al pagament de deutes del lloguer
-    i18n:
-      text_es: Ayuda complementaria a las prestaciones económicas de especial urgencia
-        para el pago de deudas del alquiler
-- model: frontend.translations
-  pk: HG_077_04_import
-  fields:
-    text: Fins a 3.000 € /any
-    i18n:
-      text_es: Hasta 3.000 € /año
-- model: frontend.translations
-  pk: HG_077_04_title
-  fields:
-    text: Prestacions econòmiques d’especial urgència per al pagament de deutes del
-      lloguer
-    i18n:
-      text_es: Prestaciones económicas de especial urgencia para el pago de deudas
-        del alquiler
+      text_es: Vivo en una vivienda de propiedad totalmente pagada
 - model: frontend.translations
   pk: hi_ha_hagut_una_errada
   fields:
@@ -1527,9 +1622,9 @@
 - model: frontend.translations
   pk: imprimir
   fields:
-    text: Imprimir
+    text: Descarregar
     i18n:
-      text_es: Imprimir
+      text_es: Descargar
 - model: frontend.translations
   pk: infant_acollit
   fields:
@@ -1559,17 +1654,17 @@
     i18n:
       text_es: Información del domicilio habitual
 - model: frontend.translations
-  pk: informacio_patrimonial
-  fields:
-    text: Informació patrimonial
-    i18n:
-      text_es: Información patrimonial
-- model: frontend.translations
   pk: informacio_patrimoni_i_domicili_habitual
   fields:
     text: Afegeix informació del teu patrimoni i domicili habitual
     i18n:
       text_es: Agrega información de tu patrimonio y de tu domicilio habitual
+- model: frontend.translations
+  pk: informacio_patrimonial
+  fields:
+    text: Informació patrimonial
+    i18n:
+      text_es: Información patrimonial
 - model: frontend.translations
   pk: informacio_personal
   fields:
@@ -1812,18 +1907,6 @@
     i18n:
       text_es: /lesmevesajudes/es/ayudas/prestaciones-económicas-de-urgencia-social-derivadas-de-la-mediación-en-barcelona
 - model: frontend.translations
-  pk: link_HG_02_00_00
-  fields:
-    text: /lesmevesajudes/ca/ajudes/prestacions-econòmiques-d’especial-urgència-afrontar-el-pagament-de-quotes-de-lloguer-covid
-    i18n:
-      text_es: /lesmevesajudes/es/ayudas/prestaciones-económicas-de-especial-urgencia-para-afrontar-el-pago-de-cuotas-de-alquiler-por
-- model: frontend.translations
-  pk: link_HG_05_00
-  fields:
-    text: /lesmevesajudes/ca/ajudes/subvencions-al-pagament-del-lloguer-persones-grans
-    i18n:
-      text_es: /lesmevesajudes/es/ayudas/subvenciones-para-el-pago-del-alquiler-para-personas-mayores
-- model: frontend.translations
   pk: link_HG-06-00
   fields:
     text: link_HG-06-00
@@ -1835,6 +1918,18 @@
     text: link_HG-07-00
     i18n:
       text_es: link_HG-07-00
+- model: frontend.translations
+  pk: link_HG_02_00_00
+  fields:
+    text: /lesmevesajudes/ca/ajudes/prestacions-econòmiques-d’especial-urgència-afrontar-el-pagament-de-quotes-de-lloguer-covid
+    i18n:
+      text_es: /lesmevesajudes/es/ayudas/prestaciones-económicas-de-especial-urgencia-para-afrontar-el-pago-de-cuotas-de-alquiler-por
+- model: frontend.translations
+  pk: link_HG_05_00
+  fields:
+    text: /lesmevesajudes/ca/ajudes/subvencions-al-pagament-del-lloguer-persones-grans
+    i18n:
+      text_es: /lesmevesajudes/es/ayudas/subvenciones-para-el-pago-del-alquiler-para-personas-mayores
 - model: frontend.translations
   pk: link_HG_077_02
   fields:
@@ -1854,12 +1949,6 @@
     i18n:
       text_es: /lesmevesajudes/es/ayudas/prestaciones-económicas-de-especial-urgencia-para-el-pago-de-deudas-del-alquiler
 - model: frontend.translations
-  pk: link_llistat_ajudes
-  fields:
-    text: /ca/llistat-dajudes
-    i18n:
-      text_es: /es/listado-de-ayudas
-- model: frontend.translations
   pk: link_RE_01_00_00
   fields:
     text: /lesmevesajudes/ca/ajudes/ingrés-m%C3%ADnim-vital-imv
@@ -1877,6 +1966,12 @@
     text: https://www.tmb.cat/ca/tarifes-metro-bus-barcelona/senzills-i-integrats/t-usual-bonificada
     i18n:
       text_es: https://www.tmb.cat/es/tarifas-metro-bus-barcelona/sencillos-e-integrados/t-usual-bonificada
+- model: frontend.translations
+  pk: link_llistat_ajudes
+  fields:
+    text: /ca/llistat-dajudes
+    i18n:
+      text_es: /es/listado-de-ayudas
 - model: frontend.translations
   pk: lloguer_habitacio
   fields:
@@ -1982,12 +2077,6 @@
     i18n:
       text_es: Otros municipios del sistema tarifario integrado ATM
 - model: frontend.translations
-  pk: netejar
-  fields:
-    text: Netejar
-    i18n:
-      text_es: Limpiar
-- model: frontend.translations
   pk: net_feminine
   fields:
     text: Neta
@@ -1999,6 +2088,12 @@
     text: Net
     i18n:
       text_es: Nieto
+- model: frontend.translations
+  pk: netejar
+  fields:
+    text: Netejar
+    i18n:
+      text_es: Limpiar
 - model: frontend.translations
   pk: nie
   fields:
@@ -2017,6 +2112,12 @@
     text: 'No'
     i18n:
       text_es: 'No'
+- model: frontend.translations
+  pk: no_benefits
+  fields:
+    text: No s'han trobat ajudes
+    i18n:
+      text_es: No s'han trobat ajudes
 - model: frontend.translations
   pk: no_conviu
   fields:
@@ -2048,17 +2149,23 @@
     i18n:
       text_es: No se contemplan edades superiores a los 120 años
 - model: frontend.translations
+  pk: no_opta_a_cap_ajuda
+  fields:
+    text: No opta a cap ajuda
+    i18n:
+      text_es: No opta a ninguna ayuda
+- model: frontend.translations
+  pk: no_te_habitatge_fix
+  fields:
+    text: No tinc un habitatge fix
+    i18n:
+      text_es: No tengo una vivienda fija
+- model: frontend.translations
   pk: nom
   fields:
     text: Nom
     i18n:
       text_es: Nombre
-- model: frontend.translations
-  pk: Només s'admeten valors entre 0 i 100
-  fields:
-    text: null
-    i18n:
-      text_es: __NOT_TRANSLATED__
 - model: frontend.translations
   pk: nom_second
   fields:
@@ -2080,12 +2187,6 @@
     i18n:
       text_es: Identifica a esta persona con un nombre
 - model: frontend.translations
-  pk: no_opta_a_cap_ajuda
-  fields:
-    text: No opta a cap ajuda
-    i18n:
-      text_es: No opta a ninguna ayuda
-- model: frontend.translations
   pk: nota_resultat
   fields:
     text: 'Nota: Algunes de les ajudes publicades al simulador es poden sol·licitar
@@ -2099,12 +2200,6 @@
         el detalle de las características, requisitos y para obtener más información
         sobre las ayudas y su tramitación, te recomendamos que consultes el <1>listado
         de ayudas</1> y que visites las webs donde se tramitan las mismas.'
-- model: frontend.translations
-  pk: no_te_habitatge_fix
-  fields:
-    text: No tinc un habitatge fix
-    i18n:
-      text_es: No tengo una vivienda fija
 - model: frontend.translations
   pk: nou_calcul
   fields:
@@ -2148,6 +2243,12 @@
     i18n:
       text_es: Madre
 - model: frontend.translations
+  pk: pare_masculine
+  fields:
+    text: Pare
+    i18n:
+      text_es: Padre
+- model: frontend.translations
   pk: parella
   fields:
     text: Cònjugue / Parella
@@ -2165,12 +2266,6 @@
     text: Parella
     i18n:
       text_es: Pareja
-- model: frontend.translations
-  pk: pare_masculine
-  fields:
-    text: Pare
-    i18n:
-      text_es: Padre
 - model: frontend.translations
   pk: passaport
   fields:
@@ -2264,6 +2359,20 @@
     i18n:
       text_es: Personal
 - model: frontend.translations
+  pk: persones_benefits_subtitle
+  fields:
+    text: A partir de la informació que ens has facilitat, t'informem de les ajudes
+      a què podries optar
+    i18n:
+      text_es: A partir de la información que nos has facilitado, te informamos de
+        las ayudas a las que podrías optar
+- model: frontend.translations
+  pk: persones_desc_report
+  fields:
+    text: Informació facilitada a la simulació
+    i18n:
+      text_es: Información facilitada en la simulación
+- model: frontend.translations
   pk: persones_no_unitat_familiar
   fields:
     text: En el teu domicili hi ha empadronades persones que no formen part de la
@@ -2322,12 +2431,6 @@
     i18n:
       text_es: Profesional servicios sociales
 - model: frontend.translations
-  pk: propera_convocatoria
-  fields:
-    text: Propera convocatòria entre <1>{{from}}</1> i <2>{{to}}</2>
-    i18n:
-      text_es: Próxima convocatoria entre <1> {{from}}</1> y <3> {{to}}</3>
-- model: frontend.translations
   pk: proper_contracte_de_lloguer
   fields:
     text: Has signat un contracte de lloguer per al teu nou habitatge o estàs en procés
@@ -2335,6 +2438,12 @@
     i18n:
       text_es: ¿Has firmado un contrato de alquiler para tu nueva vivienda o estás
         en proceso de hacerlo en los próximos 60 días?
+- model: frontend.translations
+  pk: propera_convocatoria
+  fields:
+    text: Propera convocatòria entre <1>{{from}}</1> i <2>{{to}}</2>
+    i18n:
+      text_es: Próxima convocatoria entre <1> {{from}}</1> y <3> {{to}}</3>
 - model: frontend.translations
   pk: propietari_hipoteca
   fields:
@@ -2362,26 +2471,23 @@
     i18n:
       text_es: 'Quién tiene la guarda y custodia o tutela legal de:'
 - model: frontend.translations
-  pk: RE_01_00_00_title
+  pk: recover_identificador_simulacio
   fields:
-    text: Ingrés mínim vital
+    text: 'Identificador de la simulació:'
     i18n:
-      text_es: Ingreso mínimo vital
+      text_es: 'Identificador de la simulación:'
 - model: frontend.translations
-  pk: RE_03_00_import
+  pk: recuperar_button
   fields:
-    text: 3M
-    i18n: null
+    text: Recuperar
+    i18n:
+      text_es: Recuperar
 - model: frontend.translations
-  pk: RE_03_00_link
+  pk: recuperar_simulacio_title
   fields:
-    text: https//google.es
-    i18n: null
-- model: frontend.translations
-  pk: RE_03_00_title
-  fields:
-    text: Nova ajuda
-    i18n: null
+    text: Recuperar simulació
+    i18n:
+      text_es: Recuperar simulación
 - model: frontend.translations
   pk: relacio_de_parentiu_amb_el_propietari
   fields:
@@ -2484,6 +2590,12 @@
     i18n:
       text_es: Este campo es obligatorio
 - model: frontend.translations
+  pk: result_error
+  fields:
+    text: No s'ha pogut realitzar la simulació, provi més tard
+    i18n:
+      text_es: No se ha podido realizar la simulación, pruebe más tarde
+- model: frontend.translations
   pk: resultat_esperat
   fields:
     text: Indiqui quin és el resultat esperat (ajuda que esperava rebre, persones
@@ -2494,15 +2606,15 @@
 - model: frontend.translations
   pk: resultats
   fields:
-    text: Resultats
+    text: Ajudes unitat familiar
     i18n:
-      text_es: Resultados
+      text_es: Ayudas unidad familiar
 - model: frontend.translations
-  pk: result_error
+  pk: retrieve_simulation_error
   fields:
-    text: No s'ha pogut realitzar la simulació, provi més tard
+    text: Hi ha hagut un error al carregar la simulació.
     i18n:
-      text_es: No se ha podido realizar la simulación, pruebe más tarde
+      text_es: Ha habido un error al cargar la simulación.
 - model: frontend.translations
   pk: seguent
   fields:
@@ -2575,11 +2687,25 @@
     i18n:
       text_es: Sí
 - model: frontend.translations
+  pk: si_vol_saber_si_reuneix_requisits
+  fields:
+    text: Si vols saber si reuneixes tots els requisits necessaris per accedir a aquest
+      ajut, clica aquí
+    i18n:
+      text_es: Si quieres saber si reúnes todos los requisitos necesarios para acceder
+        a esta ayuda, pincha aquí
+- model: frontend.translations
   pk: simulation.false
   fields:
     text: null
     i18n:
       text_es: Negatives
+- model: frontend.translations
+  pk: simulation.true
+  fields:
+    text: null
+    i18n:
+      text_es: Positives
 - model: frontend.translations
   pk: simulation_number
   fields:
@@ -2592,12 +2718,6 @@
     text: null
     i18n:
       text_es: __NOT_TRANSLATED__
-- model: frontend.translations
-  pk: simulation.true
-  fields:
-    text: null
-    i18n:
-      text_es: Positives
 - model: frontend.translations
   pk: situacio_laboral_second
   fields:
@@ -2617,6 +2737,18 @@
     i18n:
       text_es: Situación laboral
 - model: frontend.translations
+  pk: situacio_personal
+  fields:
+    text: Situació personal
+    i18n:
+      text_es: Situación personal
+- model: frontend.translations
+  pk: situacio_respecte_habitatge
+  fields:
+    text: Quina és la teva situació respecte a l’habitatge?
+    i18n:
+      text_es: ¿Cuál es tu situación respecto a la vivienda?
+- model: frontend.translations
   pk: situacions_respecte_lhabitatge
   fields:
     text: Situacions respecte a l’habitatge
@@ -2633,26 +2765,6 @@
         una vivienda o una habitación por un tiempo determinado a cambio del pago
         de un precio comparable a un alquiler blando.
 - model: frontend.translations
-  pk: situacio_personal
-  fields:
-    text: Situació personal
-    i18n:
-      text_es: Situación personal
-- model: frontend.translations
-  pk: situacio_respecte_habitatge
-  fields:
-    text: Quina és la teva situació respecte a l’habitatge?
-    i18n:
-      text_es: ¿Cuál es tu situación respecto a la vivienda?
-- model: frontend.translations
-  pk: si_vol_saber_si_reuneix_requisits
-  fields:
-    text: Si vols saber si reuneixes tots els requisits necessaris per accedir a aquest
-      ajut, clica aquí
-    i18n:
-      text_es: Si quieres saber si reúnes todos los requisitos necesarios para acceder
-        a esta ayuda, pincha aquí
-- model: frontend.translations
   pk: sogre_feminine
   fields:
     text: Sogra
@@ -2664,32 +2776,6 @@
     text: Sogre
     i18n:
       text_es: Suegro
-- model: frontend.translations
-  pk: TA_01_00_00_amount
-  fields:
-    text: Bonificació valorada en 20 €/mes
-    i18n:
-      text_es: Bonificación valorada en 20 €/mes
-- model: frontend.translations
-  pk: TA_01_00_00_title
-  fields:
-    text: 'T-16: Targeta de transport públic per als nens i nenes de 4 a 16 anys.'
-    i18n:
-      text_es: 'T-16: Tarjeta de transporte público para niños y niñas de 4 a 16 años.'
-- model: frontend.translations
-  pk: TA_02_00_00_amount
-  fields:
-    text: Bonificació valorada en 15,05 €/mes
-    i18n:
-      text_es: Bonificación valorada en 15,05 €/mes
-- model: frontend.translations
-  pk: TA_02_00_00_title
-  fields:
-    text: 'T-usual bonificada: Targeta de transport amb un descompte aplicat sobre
-      el preu de compra habitual.'
-    i18n:
-      text_es: 'T-usual bonificada: Tarjeta de transporte con descuento aplicado sobre
-        el precio de compra habitual.'
 - model: frontend.translations
   pk: tasques_de_llar
   fields:
@@ -2895,6 +2981,13 @@
       text_es: ¿Cuánto tiempo hace que {{titularContracteLloguer.nom}} está empadronado
         en esta vivienda?
 - model: frontend.translations
+  pk: titular_contracte_lloguer_temps_empadronat_report
+  fields:
+    text: Quant de temps fa que la persona titular està empadronada a l'habitatge?
+    i18n:
+      text_es: ¿Cuánto tiempo hace que la persona titular está empadronada en esta
+        vivienda?
+- model: frontend.translations
   pk: titular_hipoteca
   fields:
     text: Qui és el titular de la hipoteca?
@@ -2923,6 +3016,13 @@
       text_es: ¿Cuánto tiempo hace que {{titularContracteHipoteca.nom}} está empadronado
         en esta vivienda?
 - model: frontend.translations
+  pk: titular_hipoteca_temps_empadronat_report
+  fields:
+    text: Quant de temps fa que la persona titular està empadronada a l'habitatge?
+    i18n:
+      text_es: ¿Cuánto tiempo hace que la persona titular está empadronada en esta
+        vivienda?
+- model: frontend.translations
   pk: titular_hipoteca_text_llarg
   fields:
     text: En cas que hi hagi més d'un titular cal escollir-ne només un, preferentment
@@ -2948,6 +3048,20 @@
     text: Contracte de treball a jornada completa
     i18n:
       text_es: Contrato de trabajo a jornada completa
+- model: frontend.translations
+  pk: uc_benefits_subtitle
+  fields:
+    text: A partir de la informació que ens has facilitat, t'informem de les ajudes
+      a què podries optar
+    i18n:
+      text_es: A partir de la información que nos has facilitado, te informamos de
+        las ayudas a las que podrías optar
+- model: frontend.translations
+  pk: uc_desc_report
+  fields:
+    text: Informació facilitada a la simulació
+    i18n:
+      text_es: Información facilitada en la simulación
 - model: frontend.translations
   pk: una_persona_que_no_conviu
   fields:

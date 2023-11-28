@@ -313,39 +313,43 @@
   fields:
     title: Bonificació de l'IBI per a famílies nombroses a la ciutat de Barcelona
     amount: null
-    url: null
+    url: /ca/ajudes/bonificacions-de-limpost-sobre-béns-immobles-ibi-famílies-nombroses-la-ciutat-de-barcelona
     conditions: Bonificació entre el 5% i el 90% de l’import del rebut en funció de
       la categoria de família nombrosa
     enabled: true
     from_date: null
     to_date: null
     i18n:
+      url_es: /es/ayudas/bonificaciones-del-impuesto-sobre-bienes-inmuebles-ibi-para-familias-numerosas-en-la-ciudad
       title_es: Bonificación del IBI para familias numerosas en la ciudad de Barcelona
       conditions_es: Bonificación entre el 5% y el 90% del importe del recibo en función
         de la categoría de familia numer
 - model: simulations.benefit
   pk: NA_02_00
   fields:
-    title: null
+    title: Programa Respir Plus
     amount: null
-    url: null
+    url: /ca/ajudes/programa-respir-plus
     conditions: null
     enabled: true
     from_date: null
     to_date: null
-    i18n: null
+    i18n:
+      url_es: /es/ayudas/programa-respir-plus
+      title_es: Programa Respir Plus
 - model: simulations.benefit
   pk: NG_01_00
   fields:
     title: Títol de família nombrosa
     amount: null
-    url: null
+    url: /ca/ajudes/títol-de-família-nombrosa
     conditions: Permet gaudir d'avantatges davant diverses institucions, entitats
       i establiments comercials.
     enabled: true
     from_date: null
     to_date: null
     i18n:
+      url_es: /es/ayudas/título-de-familia-numerosa
       title_es: Título de familia numerosa
       conditions_es: Permite disfrutar de ventajas frente a diversas instituciones,
         entidades y establecimientos comercia
@@ -354,13 +358,14 @@
   fields:
     title: Títol de família monoparental
     amount: null
-    url: null
+    url: /ca/ajudes/títol-de-família-monoparental
     conditions: Permet gaudir d'avantatges davant diverses institucions, entitats
       i establiments comercials.
     enabled: true
     from_date: null
     to_date: null
     i18n:
+      url_es: /es/ayudas/título-de-familia-monoparental
       title_es: Título familia monoparental
       conditions_es: Permite disfrutar de ventajas frente a diversas instituciones,
         entidades y establecimientos comercia
