@@ -23,7 +23,7 @@ def ids_persones_from_custodia_data(custodia_data):
 
 
 def parse_familia(custodia_data, persones, all_people_id_in_custodies_data):
-    tipus_custodia = custodia_data["custodia_type"]
+    tipus_custodia = custodia_data.get("custodia_type")
     id_persones_in_custodia = ids_persones_from_custodia_data(custodia_data)
     id_persones_in_familia = [id_persona for id_persona in id_persones_in_custodia]
     is_familia_principal = any(
