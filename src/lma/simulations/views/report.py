@@ -95,7 +95,8 @@ class Table:
 
 
 def get_nom_titular(value, params):
-    if value in ["no_conviu", "una_persona_que_no_conviu"]:
+    if value in ["no_conviu", "una_persona_que_no_conviu", "no-conviu", "una-persona-que-no-conviu"]:
+        value = value.replace("-", "_")
         translations = params["translations"]
         return translations[value]
     simulation = params["simulation"]
