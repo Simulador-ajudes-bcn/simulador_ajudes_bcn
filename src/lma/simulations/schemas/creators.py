@@ -97,8 +97,6 @@ class OpenfiscaSimulationSchemaCreator:
                 for name, value in values.items()
                 if name in yearly_fields
             }
-            with open("/tmp/aqyu", "a") as f:
-                f.write(repr(yearly_parsed_values.keys()))
             benefits_values = {
                 name: {f"{current_year}-{current_month}": None}
                 for name in benefits_fields_names
