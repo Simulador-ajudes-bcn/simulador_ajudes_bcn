@@ -167,11 +167,11 @@ def parse_persones(form_input):
         )
         if persona["titular_hipoteca"]:
             persona["temps_empadronat_habitatge_actual"] = residence_data.get(
-                "titular_hipoteca_temps_empadronat", 0
+                "titular_hipoteca_temps_empadronat", "no_empadronat"
             )
         if persona["titular_contracte_de_lloguer"]:
             persona["temps_empadronat_habitatge_actual"] = residence_data.get(
-                "titular_contracte_lloguer_temps_empadronat", 0
+                "titular_contracte_lloguer_temps_empadronat", "no_empadronat"
             )
     return form_input
 
