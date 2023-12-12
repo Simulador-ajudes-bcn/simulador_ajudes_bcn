@@ -1126,7 +1126,7 @@ openapi-schema-pydantic = [
     {file = "openapi_schema_pydantic-1.2.4-py3-none-any.whl", hash = "sha256:a932ecc5dcbb308950282088956e94dea069c9823c84e507d64f6b622222098c"},
 ]
 openfisca-barcelona = [
-    {file = "openfisca_barcelona-2.0.0-py3-none-any.whl", hash = "sha256:87e96b4f7f783d6407d8dcee933ba5fae4e84b08c46695ed9f0c5cffc1351cfd"},
+    {file = "openfisca_barcelona-2.0.0-py3-none-any.whl", hash = "sha256:8ff1d9d0453dc557cecab5283163dae4f746c9574973a473507b47c1cd9e0d67"},
 ]
 openfisca-core = [
     {file = "OpenFisca-Core-41.0.0.tar.gz", hash = "sha256:cb511763f934284565cbb8469c1d7723443d117e0c802959321dd0abb76f7171"},
