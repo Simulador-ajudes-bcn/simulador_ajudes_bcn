@@ -1,7 +1,7 @@
-from pydantic import BaseModel, Field, validator
+from pydantic import BaseModel, Field, validator, root_validator
 from enum import Enum
 import typing as t
-from datetime import datetime, date
+from datetime import datetime
 
 
 class Language(Enum):
@@ -40,6 +40,7 @@ class PersonaSchema(BaseModel):
     edat: t.Optional[int] = Field(default=None)
     tipus_document_identitat: t.Optional[str] = Field(default=None)
     porta_dos_anys_o_mes_empadronat_a_catalunya: t.Optional[bool] = Field(default=None)
+    anys_empadronat_a_catalunya: t.Optional[int] = Field(default=None)
     membre_de_familia_reagrupada: t.Optional[bool] = Field(default=None)
     es_una_persona_divorciada: t.Optional[bool] = Field(default=None)
     municipi_empadronament: t.Optional[str] = Field(default=None)
@@ -83,6 +84,12 @@ class PersonaSchema(BaseModel):
     is_the_person_in_front_of_the_computer: t.Optional[bool] = Field(default=None)
 
     validate_ints = validator("*", pre=True, allow_reuse=True)(ensure_valid_int)
+
+    @root_validator
+    def fill_deprecated_values(cls, values):
+        if anys_empadronat_a_catalunya := values.get("anys_empadronat_a_catalunya"):
+            values["porta_dos_anys_o_mes_empadronat_a_catalunya"] = anys_empadronat_a_catalunya >= 2
+        return values
 
 
 # TODO: The next variables are read from Openfisca but they never come from the form as they are not
