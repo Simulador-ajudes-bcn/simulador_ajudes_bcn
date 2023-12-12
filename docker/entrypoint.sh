@@ -12,7 +12,7 @@ python manage.py flushbenefits
 python manage.py loaddata --format yaml resources/benefits.yaml
 python manage.py flushtranslations
 python manage.py loaddata --format yaml resources/translations.yaml
-python manage.py renameoldbenefits  # This command must be removed once applied
+# python manage.py renameoldbenefits  # This command must be removed once applied
 python manage.py recalculatestats
 
 fi

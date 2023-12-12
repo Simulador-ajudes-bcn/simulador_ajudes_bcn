@@ -13,6 +13,7 @@ def unfiltered_keys_in_custodia_data(custodia_data):
         person
         for child, custodia in custodia_data["custodies"].items()
         for person in [child, custodia["primer"], custodia["segon"]]
+        if person is not None
     ]
 
 

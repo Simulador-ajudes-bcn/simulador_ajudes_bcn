@@ -256,9 +256,9 @@
 - model: frontend.translations
   pk: Persones
   fields:
-    text: Persones
+    text: ''
     i18n:
-      text_es: Personas
+      text_es: ''
 - model: frontend.translations
   pk: RE_01_00_00_title
   fields:
@@ -283,9 +283,9 @@
 - model: frontend.translations
   pk: Resultats unitat de convivencia
   fields:
-    text: Ajudes domicili i patrimoni
+    text: ''
     i18n:
-      text_es: Ayudas domicilio y patrimonio
+      text_es: ''
 - model: frontend.translations
   pk: TA_01_00_00_amount
   fields:
@@ -315,15 +315,15 @@
 - model: frontend.translations
   pk: Unitat de convivencia
   fields:
-    text: Domicili i patrimoni
+    text: ''
     i18n:
-      text_es: Domicilio y patrimonio
+      text_es: ''
 - model: frontend.translations
   pk: Unitat familiar
   fields:
-    text: Unitat familiar
+    text: Dades introduïdes
     i18n:
-      text_es: Unidad familiar
+      text_es: Datos introducidos
 - model: frontend.translations
   pk: a_partir_de_la_informacio_facilitada_linformem_que
   fields:
@@ -477,6 +477,30 @@
     i18n:
       text_es: ¿Cuántos años hace que está empadronado en Barcelona?
 - model: frontend.translations
+  pk: anys_empadronat_a_catanlunya_second_feminine
+  fields:
+    text: Quants anys fa que estàs empadronada a Catalunya?
+    i18n:
+      text_es: ¿Quants anys fa que estàs empadronada a Catalunya?
+- model: frontend.translations
+  pk: anys_empadronat_a_catanlunya_second_masculine
+  fields:
+    text: Quants anys fa que estàs empadronat a Catalunya?
+    i18n:
+      text_es: ¿Cuántos años hace que estás empadronado en Cataluña?
+- model: frontend.translations
+  pk: anys_empadronat_a_catanlunya_third_feminine
+  fields:
+    text: Quants anys fa que està empadronada a Catalunya?
+    i18n:
+      text_es: ¿Cuántos años hace que está empadronada en Cataluña?
+- model: frontend.translations
+  pk: anys_empadronat_a_catanlunya_third_masculine
+  fields:
+    text: Quants anys fa que està empadronat a Catalunya?
+    i18n:
+      text_es: ¿Cuántos años hace que está empadronado en Cataluña?
+- model: frontend.translations
   pk: ates_pel_servei_de_mediacio_de_barcelona
   fields:
     text: Estàs essent atès en l'actualitat pel servei de mediació de la Xarxa d'Oficines
@@ -525,15 +549,9 @@
 - model: frontend.translations
   pk: avis_variacio_ajuts
   fields:
-    text: La concessió d’una d’aquestes ajudes pot fer variar els teus ingressos i/o
-      requisits fent que algunes de les ajudes llistades no puguin ser concedides.
-      Per tant, a la pràctica, pots trobar ajudes incompatibles entre sí. Informa-te’n
-      clicant sobre cada ajut.
+    text: ''
     i18n:
-      text_es: La concesión de una de estas ayudas puede hacer variar tus ingresos
-        y/o requisitos haciendo que algunas de las ayudas listadas no puedan ser concedidas.
-        Por lo tanto, en la práctica, puedes encontrar ayudas incompatibles entre
-        sí. Infórmate pinchando sobre cada ayuda.
+      text_es: ''
 - model: frontend.translations
   pk: barcelona
   fields:
@@ -645,6 +663,12 @@
     text: Cobra algun tipus de pensió no contributiva?
     i18n:
       text_es: ¿Cobra algún tipo de pensión no contributiva?
+- model: frontend.translations
+  pk: codi_postal_empadronament
+  fields:
+    text: Quin és el codi postal del teu domicili?
+    i18n:
+      text_es: ¿Cual es el codigo postal de tu domicilio?
 - model: frontend.translations
   pk: codi_postal_habitatge
   fields:
@@ -2189,17 +2213,17 @@
 - model: frontend.translations
   pk: nota_resultat
   fields:
-    text: 'Nota: Algunes de les ajudes publicades al simulador es poden sol·licitar
-      tot l''any, però d''altres es convoquen en períodes limitats. Per conèixer en
-      detall les característiques, els requisits i per obtenir més informació sobre
-      les ajudes i la seva tramitació, et recomanem que consultis el <1>llistat d''ajudes</1>
-      i que visitis els webs a on es tramita cadascuna de les ajudes.'
+    text: Algunes de les ajudes publicades al simulador es poden sol·licitar tot l'any,
+      però d'altres es convoquen en períodes limitats. Per conèixer en detall les
+      característiques, els requisits i per obtenir més informació sobre les ajudes
+      i la seva tramitació, et recomanem que consultis el <1>llistat d'ajudes</1>
+      i que visitis els webs a on es tramita cadascuna de les ajudes.
     i18n:
-      text_es: 'Nota: Alguna de las ayudas publicadas en el simulador se pueden solicitar
+      text_es: Alguna de las ayudas publicadas en el simulador se pueden solicitar
         durante todo el año, pero otras se convocan en periodos limitados. Para conocer
         el detalle de las características, requisitos y para obtener más información
         sobre las ayudas y su tramitación, te recomendamos que consultes el <1>listado
-        de ayudas</1> y que visites las webs donde se tramitan las mismas.'
+        de ayudas</1> y que visites las webs donde se tramitan las mismas.
 - model: frontend.translations
   pk: nou_calcul
   fields:
@@ -2369,9 +2393,9 @@
 - model: frontend.translations
   pk: persones_desc_report
   fields:
-    text: Informació facilitada a la simulació
+    text: La simulació s'ha calculat en funció d'aquestes dades
     i18n:
-      text_es: Información facilitada en la simulación
+      text_es: La simulación se ha calculado en función a estos datos
 - model: frontend.translations
   pk: persones_no_unitat_familiar
   fields:
@@ -2606,9 +2630,9 @@
 - model: frontend.translations
   pk: resultats
   fields:
-    text: Ajudes unitat familiar
+    text: Resultat de la simulació
     i18n:
-      text_es: Ayudas unidad familiar
+      text_es: Resultado de la simulación
 - model: frontend.translations
   pk: retrieve_simulation_error
   fields:
@@ -3051,17 +3075,15 @@
 - model: frontend.translations
   pk: uc_benefits_subtitle
   fields:
-    text: A partir de la informació que ens has facilitat, t'informem de les ajudes
-      a què podries optar
+    text: Ajudes relatives a l'habitatge per la unitat familiar
     i18n:
-      text_es: A partir de la información que nos has facilitado, te informamos de
-        las ayudas a las que podrías optar
+      text_es: Ayudas relativas a la vivienda para la unidad familiar
 - model: frontend.translations
   pk: uc_desc_report
   fields:
-    text: Informació facilitada a la simulació
+    text: ''
     i18n:
-      text_es: Información facilitada en la simulación
+      text_es: ''
 - model: frontend.translations
   pk: una_persona_que_no_conviu
   fields:
