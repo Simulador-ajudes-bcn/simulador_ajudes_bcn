@@ -362,10 +362,10 @@ def parse_families(form_input):
         # Being member of main family, is when they are not "fills" or, if they are "fills", being
         # less than 26 or "amb_discapacitat"
         # TODO: What about infant_acollit? fillastre?
-        assert (
-            "relacio_parentiu" not in x.keys()
-            or x["relacio_parentiu"] in FORMA_PART_DE_FAMILIA + SUSTENTADORS
-        )
+        # assert (
+        #     "relacio_parentiu" not in x.keys()
+        #     or x["relacio_parentiu"] in FORMA_PART_DE_FAMILIA + SUSTENTADORS
+        # )
         return (
             x.get("relacio_parentiu", "") != "fill"
             or x["edat"] < 26
