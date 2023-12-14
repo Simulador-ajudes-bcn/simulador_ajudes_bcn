@@ -250,9 +250,9 @@
 - model: frontend.translations
   pk: Només s'admeten valors entre 0 i 100
   fields:
-    text: null
+    text: Només s'admeten valors entre 0 i 100
     i18n:
-      text_es: __NOT_TRANSLATED__
+      text_es: Únicamente se admiten valores entre 0 y 100
 - model: frontend.translations
   pk: Persones
   fields:
@@ -330,12 +330,6 @@
     text: 'A partir de la informació que ens has facilitat, t''informem que:'
     i18n:
       text_es: 'A partir de la información que nos has facilitado, te informamos que:'
-- model: frontend.translations
-  pk: aceptar
-  fields:
-    text: null
-    i18n:
-      text_es: __NOT_TRANSLATED__
 - model: frontend.translations
   pk: afegir_convivent
   fields:
@@ -476,6 +470,30 @@
     text: Quants anys fa que està empadronat a Barcelona?
     i18n:
       text_es: ¿Cuántos años hace que está empadronado en Barcelona?
+- model: frontend.translations
+  pk: anys_empadronat_a_catalunya_second_feminine
+  fields:
+    text: Quants anys fa que estàs empadronada a Catalunya?
+    i18n:
+      text_es: ¿Quants anys fa que estàs empadronada a Catalunya?
+- model: frontend.translations
+  pk: anys_empadronat_a_catalunya_second_masculine
+  fields:
+    text: Quants anys fa que estàs empadronat a Catalunya?
+    i18n:
+      text_es: ¿Cuántos años hace que estás empadronado en Cataluña?
+- model: frontend.translations
+  pk: anys_empadronat_a_catalunya_third_feminine
+  fields:
+    text: Quants anys fa que està empadronada a Catalunya?
+    i18n:
+      text_es: ¿Cuántos años hace que está empadronada en Cataluña?
+- model: frontend.translations
+  pk: anys_empadronat_a_catalunya_third_masculine
+  fields:
+    text: Quants anys fa que està empadronat a Catalunya?
+    i18n:
+      text_es: ¿Cuántos años hace que está empadronado en Cataluña?
 - model: frontend.translations
   pk: anys_empadronat_a_catanlunya_second_feminine
   fields:
@@ -622,12 +640,6 @@
     i18n:
       text_es: Sin relación familiar
 - model: frontend.translations
-  pk: caption
-  fields:
-    text: null
-    i18n:
-      text_es: __NOT_TRANSLATED__
-- model: frontend.translations
   pk: carregant
   fields:
     text: Carregant...
@@ -675,18 +687,6 @@
     text: Indica el codi postal on es troba l'habitatge
     i18n:
       text_es: Indica el código postal dónde se encuentra la vivienda
-- model: frontend.translations
-  pk: codi_simulacio_caducat
-  fields:
-    text: null
-    i18n:
-      text_es: __NOT_TRANSLATED__
-- model: frontend.translations
-  pk: codi_simulacio_incorrecte
-  fields:
-    text: null
-    i18n:
-      text_es: __NOT_TRANSLATED__
 - model: frontend.translations
   pk: comentaris_o_millores
   fields:
@@ -819,12 +819,6 @@
     i18n:
       text_es: 'Detalles:'
 - model: frontend.translations
-  pk: discapacitat
-  fields:
-    text: null
-    i18n:
-      text_es: __NOT_TRANSLATED__
-- model: frontend.translations
   pk: discapacitat_persones_no_unitat_familiar
   fields:
     text: Alguna d'aquestes persones té reconeguda una gran dependència o una discapacitat
@@ -928,7 +922,7 @@
   fields:
     text: Altres municipis de l'estat espanyol
     i18n:
-      text_es: Altres municipis de l'estat espanyol
+      text_es: Otros municipios del estado español
 - model: frontend.translations
   pk: en_els_ultims_12_mesos_ha_fet_baixa_voluntaria_de_la_feina_second
   fields:
@@ -1157,12 +1151,6 @@
     text: És divorciat legalment?
     i18n:
       text_es: ¿Está divorciado legalmente?
-- model: frontend.translations
-  pk: escolarització
-  fields:
-    text: null
-    i18n:
-      text_es: __NOT_TRANSLATED__
 - model: frontend.translations
   pk: estudiant
   fields:
@@ -1650,6 +1638,18 @@
     i18n:
       text_es: Descargar
 - model: frontend.translations
+  pk: incapacitat_permanent_feminine
+  fields:
+    text: Incapacitat permanent total, absoluta o gran invalidesa
+    i18n:
+      text_es: Incapacidad permanente total, absoluta o gran invalidez
+- model: frontend.translations
+  pk: incapacitat_permanent_masculine
+  fields:
+    text: Incapacitat permanent total, absoluta o gran invalidesa
+    i18n:
+      text_es: Incapacidad permanente total, absoluta o gran invalidez
+- model: frontend.translations
   pk: infant_acollit
   fields:
     text: Infant en acolliment
@@ -1719,12 +1719,6 @@
     text: Informar del resultat de la simulació
     i18n:
       text_es: Informar del resultado de la simulación
-- model: frontend.translations
-  pk: ingressos
-  fields:
-    text: null
-    i18n:
-      text_es: __NOT_TRANSLATED__
 - model: frontend.translations
   pk: ingressos_bruts
   fields:
@@ -1882,12 +1876,6 @@
     i18n:
       text_es: ¿Sabes cuales fueron los ingresos anuales de estas personas el año
         pasado?
-- model: frontend.translations
-  pk: label
-  fields:
-    text: null
-    i18n:
-      text_es: __NOT_TRANSLATED__
 - model: frontend.translations
   pk: link_AE_230
   fields:
@@ -2149,11 +2137,17 @@
     i18n:
       text_es: Una persona que no vive en la vivienda
 - model: frontend.translations
-  pk: no_empadronat_a_esp
+  pk: no_empadronat_a_esp_feminine
   fields:
     text: No estic empadronada a l'estat espanyol
     i18n:
       text_es: No estic empadronada a l'estat espanyol
+- model: frontend.translations
+  pk: no_empadronat_a_esp_masculine
+  fields:
+    text: No estic empadronat  a l'estat espanyol
+    i18n:
+      text_es: No estoy empadronado en el estado español
 - model: frontend.translations
   pk: no_empadronat_feminine
   fields:
@@ -2719,30 +2713,6 @@
       text_es: Si quieres saber si reúnes todos los requisitos necesarios para acceder
         a esta ayuda, pincha aquí
 - model: frontend.translations
-  pk: simulation.false
-  fields:
-    text: null
-    i18n:
-      text_es: Negatives
-- model: frontend.translations
-  pk: simulation.true
-  fields:
-    text: null
-    i18n:
-      text_es: Positives
-- model: frontend.translations
-  pk: simulation_number
-  fields:
-    text: null
-    i18n:
-      text_es: __NOT_TRANSLATED__
-- model: frontend.translations
-  pk: simulation_resultats
-  fields:
-    text: null
-    i18n:
-      text_es: __NOT_TRANSLATED__
-- model: frontend.translations
   pk: situacio_laboral_second
   fields:
     text: Indica la teva situació laboral
@@ -2875,9 +2845,9 @@
 - model: frontend.translations
   pk: tinc_alguna_propietat_a_part_habitatge_habitual_i_disposo_dusdefruit
   fields:
-    text: null
+    text: Usdefruit
     i18n:
-      text_es: __NOT_TRANSLATED__
+      text_es: Usufructo
 - model: frontend.translations
   pk: tinc_alguna_propietat_a_part_habitatge_habitual_i_disposo_dusdefruit_help
   fields:
@@ -3091,6 +3061,12 @@
     i18n:
       text_es: Una persona que no convive
 - model: frontend.translations
+  pk: unitat de convivencia
+  fields:
+    text: ''
+    i18n:
+      text_es: ''
+- model: frontend.translations
   pk: validar
   fields:
     text: Validar
@@ -3113,17 +3089,25 @@
 - model: frontend.translations
   pk: valor_de_patrimoni_text_llarg
   fields:
-    text: null
+    text: 'Has de sumar la valoració actual dels actius que constitueixen el teu patrimoni,
+      tret de l''habitatge habitual. Per exemple: <1><0>Immobles (habitatges, pàrquings,
+      trasters, terrenys), d''acord amb el valor cadastral</0><1>Comptes bancaris
+      i dipòsits, pel seu valor el 31 de desembre.</1> <2>Actius financers (fons d''inversió,
+      accions...), pel seu valor el 31 de desembre.</2><3>Fons de pensions i similar,
+      pel seu valor el 31 de desembre.</3>< 4>Valor de les participacions en societats
+      en què participi directament o indirectament algun dels membres de la unitat
+      de convivència, pel valor de la darrera declaració tributària i aplicant el
+      percentatge corresponent.</4></1>'
     i18n:
       text_es: 'Tienes que sumar la valoración actual de los activos que constituyen
-        tu patrimonio, excepto la vivienda habitual. Por ejemplo:  <1><0>Antonio says:Inmuebles
+        tu patrimonio, excepto la vivienda habitual. Por ejemplo:  <1><0>Inmuebles
         (viviendas, parkings, trasteros, terrenos), de acuerdo con su valor catastral</0><1>Cuentas
         bancarias y depósitos, por su valor a 31 de diciembre.</1><2>Activos financieros
-        (fondos de inversión, acciones...), por su valor a 31 de diciembre.</2><3>Antonio
-        says:Fondo de pensiones y similar, por su valor a 31 de diciembre.</3><4>Antonio
-        says:Valor de las participaciones en sociedades en las que participe directa
-        o indirectamente alguno de los miembros de la unidad de convivencia, por el
-        valor de la última declaración tributaria y aplicando el porcentaje correspondiente.</4></1>'
+        (fondos de inversión, acciones...), por su valor a 31 de diciembre.</2><3>Fondo
+        de pensiones y similar, por su valor a 31 de diciembre.</3><4>Valor de las
+        participaciones en sociedades en las que participe directa o indirectamente
+        alguno de los miembros de la unidad de convivencia, por el valor de la última
+        declaración tributaria y aplicando el porcentaje correspondiente.</4></1>'
 - model: frontend.translations
   pk: veure_resultats
   fields:
@@ -3232,12 +3216,6 @@
         que se haya abandonado el domicilio habitual por ser víctima de violencia
         de género, se hayan iniciado trámites de separación o divorcio u otros circunstancias
         que se determinen.
-- model: frontend.translations
-  pk: violencia
-  fields:
-    text: null
-    i18n:
-      text_es: __NOT_TRANSLATED__
 - model: frontend.translations
   pk: visc_de_lloguer
   fields:

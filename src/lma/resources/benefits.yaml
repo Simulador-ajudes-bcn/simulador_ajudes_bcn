@@ -338,6 +338,30 @@
       url_es: /es/ayudas/programa-respir-plus
       title_es: Programa Respir Plus
 - model: simulations.benefit
+  pk: NE_01_00
+  fields:
+    title: Bo social elèctric
+    amount: null
+    url: null
+    conditions: null
+    enabled: true
+    from_date: null
+    to_date: null
+    i18n:
+      title_es: Bono social eléctrico
+- model: simulations.benefit
+  pk: NE_02_00
+  fields:
+    title: Bo social tèrmic
+    amount: null
+    url: null
+    conditions: null
+    enabled: true
+    from_date: null
+    to_date: null
+    i18n:
+      title_es: Bono social térmico
+- model: simulations.benefit
   pk: NG_01_00
   fields:
     title: Títol de família nombrosa
@@ -369,6 +393,18 @@
       title_es: Título familia monoparental
       conditions_es: Permite disfrutar de ventajas frente a diversas instituciones,
         entidades y establecimientos comercia
+- model: simulations.benefit
+  pk: NG_03_00
+  fields:
+    title: Prestació d'atenció social a les persones amb discapacitat (PUA)
+    amount: null
+    url: null
+    conditions: null
+    enabled: true
+    from_date: 2023-03-31
+    to_date: 2023-05-15
+    i18n:
+      title_es: Prestación de atención social a las personas con discapacidad (PUA)
 - model: simulations.benefit
   pk: RE_01_00
   fields:

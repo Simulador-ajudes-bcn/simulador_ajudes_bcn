@@ -7,7 +7,7 @@ info:
     name: AGPL
     url: https://www.gnu.org/licenses/agpl-3.0
   title: Les meves ajudes
-  version: 1.1.9
+  version: 1.1.10
 host: 127.0.0.1:3001
 basePath: /
 schemes:
@@ -203,6 +203,9 @@ definitions:
         type: boolean
       anys_empadronat_a_barcelona:
         title: Anys Empadronat A Barcelona
+        type: integer
+      anys_empadronat_a_catalunya:
+        title: Anys Empadronat A Catalunya
         type: integer
       beneficiari_de_prestacio_residencial:
         title: Beneficiari De Prestacio Residencial
