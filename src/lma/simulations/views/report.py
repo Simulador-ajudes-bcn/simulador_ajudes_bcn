@@ -615,7 +615,7 @@ class ReportSimulationView(PdfView):
                     context
                 )
                 uc_table, uc_benefits_table = self.get_unitat_convivencia_table(context)
-                simulation_date = localize(simulation.created_at)
+                simulation_date = localize(simulation.created_at.date())
                 identificacio_simulacio_text = self.get_translation(
                     "identificador_simulacio"
                 )
