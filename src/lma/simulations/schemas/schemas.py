@@ -45,6 +45,7 @@ class PersonaSchema(BaseModel):
     es_una_persona_divorciada: t.Optional[bool] = Field(default=None)
     municipi_empadronament: t.Optional[str] = Field(default=None)
     anys_empadronat_a_barcelona: t.Optional[int] = Field(default=None)
+    codi_postal_empadronament: t.Optional[str] = Field(default=None)
     situacio_laboral: t.Optional[str] = Field(default=None)
     esta_o_ha_estat_en_erto: t.Optional[bool] = Field(default=None)
     inscrit_com_a_demandant_docupacio: t.Optional[bool] = Field(default=None)
