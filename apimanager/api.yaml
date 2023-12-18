@@ -7,7 +7,7 @@ info:
     name: AGPL
     url: https://www.gnu.org/licenses/agpl-3.0
   title: Les meves ajudes
-  version: 1.1.10
+  version: 1.1.11
 host: 127.0.0.1:3001
 basePath: /
 schemes:
@@ -210,6 +210,9 @@ definitions:
       beneficiari_de_prestacio_residencial:
         title: Beneficiari De Prestacio Residencial
         type: boolean
+      codi_postal_empadronament:
+        title: Codi Postal Empadronament
+        type: string
       edat:
         title: Edat
         type: integer
