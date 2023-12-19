@@ -342,25 +342,30 @@
   fields:
     title: Bo social elèctric
     amount: null
-    url: null
+    url: /ca/ajudes/bo-social-elèctric
     conditions: null
     enabled: true
     from_date: null
     to_date: null
     i18n:
+      url_es: /es/ayudas/bono-social-eléctrico
       title_es: Bono social eléctrico
 - model: simulations.benefit
   pk: NE_02_00
   fields:
     title: Bo social tèrmic
     amount: null
-    url: null
-    conditions: null
+    url: /ca/ajudes/bo-social-tèrmic
+    conditions: Per a beneficiaris del bo social electric el 31 desembre de l'any
+      anterior
     enabled: true
     from_date: null
     to_date: null
     i18n:
+      url_es: /es/ayudas/bono-social-térmico
       title_es: Bono social térmico
+      conditions_es: Para beneficiarios del bono social de eléctrico el 31 diciembre
+        anterior
 - model: simulations.benefit
   pk: NG_01_00
   fields:
@@ -398,12 +403,13 @@
   fields:
     title: Prestació d'atenció social a les persones amb discapacitat (PUA)
     amount: null
-    url: null
+    url: /ca/ajudes/prestació-datenció-social-les-persones-amb-discapacitat-pua
     conditions: null
     enabled: true
     from_date: 2023-03-31
     to_date: 2023-05-15
     i18n:
+      url_es: /es/ayudas/prestación-de-atención-social-las-personas-con-discapacidad-pua
       title_es: Prestación de atención social a las personas con discapacidad (PUA)
 - model: simulations.benefit
   pk: RE_01_00
