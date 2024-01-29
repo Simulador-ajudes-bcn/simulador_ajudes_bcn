@@ -142,9 +142,19 @@
     </div>
 <img class="logo-aj" src="{{ logo }}">
 </header>
+
+{% if benefits_title %}
+    <h1>
+        {% if benefits_logo %}<img class="icon" src="{{ benefits_logo }}" />{% endif %}
+        <span>{{ benefits_title }}</span>
+    </h1>
+{% endif %}
+{% if benefits_text %}<p>{{ benefits_text }}</p> {% endif %}
 {% for table in benefit_tables %}
 {% include "simulations/report/table.html" with table=table %}
 {% endfor %}
+
+
 <div style="page-break-before:always;"></div>
 {% for table in simulation_tables %}
 {% include "simulations/report/table.html" with table=table %}
