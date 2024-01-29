@@ -619,6 +619,8 @@ class ReportSimulationView(PdfView):
                 identificacio_simulacio_text = self.get_translation(
                     "identificador_simulacio"
                 )
+                pagina_text = self.get_translation("pagina_de")
+                pagina_of_text = self.get_translation("de_pagina_de")
 
             persones_tables = persones_table.split(max_columns=MAX_COLUMN_PER_TABLE)
             persones_benefits_tables = persones_benefits_table.split(
@@ -641,6 +643,8 @@ class ReportSimulationView(PdfView):
                 simulation=simulation,
                 simulation_date=simulation_date,
                 identificador_simulacio_text=identificacio_simulacio_text,
+                pagina_text=pagina_text,
+                pagina_of_text=pagina_of_text,
             )
         except Http404 as e:
             raise e

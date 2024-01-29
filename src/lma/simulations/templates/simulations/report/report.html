@@ -15,6 +15,15 @@
     @page {
         size: A4 landscape;
     }
+
+    @page {
+        @bottom-right{
+            font-family: 'Inter', sans-serif;
+            font-size: .7rem;
+            content: "{{ pagina_text }} " counter(page) " {{ pagina_of_text }} " counter(pages);
+        }
+    }
+
     body {
         margin: 0;
         font-family: 'Inter', sans-serif;
