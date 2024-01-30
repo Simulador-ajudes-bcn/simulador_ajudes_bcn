@@ -8,16 +8,19 @@ class TextAdmin(admin.ModelAdmin):
         "identifier",
         "text",
         "text_es",
+        "text_en",
     ]
     # readonly_fields = ["identifier"]
     list_display = [
         "identifier",
         "text",
         "text_es",
+        "text_en",
     ]
     change_list_template = "frontend/admin/translations_changelist.html"
     search_fields = (
         "identifier",
         "text",
         "text_es",
+        "text_en",
     )

@@ -13,17 +13,21 @@ class BenefitsAdmin(admin.ModelAdmin):
     change_list_template = "simulations/admin/benefits_changelist.html"
     fields = [
         "code",
+        "enabled",
         "title",
         "title_es",
-        "enabled",
+        "title_en",
         "amount",
         "amount_es",
+        "amount_en",
         "url",
         "url_es",
-        "from_date",
-        "to_date",
+        "url_en",
         "conditions",
         "conditions_es",
+        "conditions_en",
+        "from_date",
+        "to_date",
     ]
     readonly_fields = ["code"]
     list_display = [

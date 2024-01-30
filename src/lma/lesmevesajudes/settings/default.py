@@ -158,30 +158,4 @@ CORS_ALLOW_HEADERS = [
     "authentication-token",
 ]
 
-AVAILABLE_BENEFITS = [
-    "EG_233_mensual",
-    "HG_077_03",
-    "GE_051_03_mensual",
-    "HG_077_04_01",
-    "HG_077_02",
-    "GA_234_01",
-    "AE_230_mensual",
-    "HE_02_01_00",
-    "HC_01_00_00",
-    "GA_246_01",
-    "GA_234_02",
-    "GG_270_mensual",
-    "AE_230_01_mensual",
-    "GE_051_02_mensual",
-    "TA_01_00_00",
-    "HG_02_00_00",
-    "GE_051_01_mensual",
-    "GA_246_02",
-    "RE_01_00_00",
-    "HE_077_00",
-    "HG_077_04",
-    "GE_051_04_mensual",
-    "TA_02_00_00",
-]
-
 ALLOW_HTML_REPORT = True
