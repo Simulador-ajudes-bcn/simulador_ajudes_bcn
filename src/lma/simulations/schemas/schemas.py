@@ -89,7 +89,9 @@ class PersonaSchema(BaseModel):
     @root_validator
     def fill_deprecated_values(cls, values):
         if anys_empadronat_a_catalunya := values.get("anys_empadronat_a_catalunya"):
-            values["porta_dos_anys_o_mes_empadronat_a_catalunya"] = anys_empadronat_a_catalunya >= 2
+            values["porta_dos_anys_o_mes_empadronat_a_catalunya"] = (
+                anys_empadronat_a_catalunya >= 2
+            )
         return values
 
 

@@ -222,8 +222,10 @@ def parse_custodias(form_input):
         return dict(
             children=prev_custodia["children"] + [new_custodia["child"]],
             custodia_type="compartida" if "compartida" in type_custodies else "total",
-            te_carnet_familia_numerosa=prev_custodia["te_carnet_familia_numerosa"] or new_custodia["te_carnet_familia_numerosa"],
-            te_carnet_monoparental=prev_custodia["te_carnet_monoparental"] or new_custodia["te_carnet_monoparental"],
+            te_carnet_familia_numerosa=prev_custodia["te_carnet_familia_numerosa"]
+            or new_custodia["te_carnet_familia_numerosa"],
+            te_carnet_monoparental=prev_custodia["te_carnet_monoparental"]
+            or new_custodia["te_carnet_monoparental"],
         )
 
     families, persones = form_input["families"], form_input["persones"]
@@ -326,11 +328,10 @@ def parse_custodias(form_input):
             te_carnet_monoparental=familia["te_carnet_monoparental"],
             custodies={
                 child: dict(
-                    primer=couple[0],
-                    segon=None if len(couple) == 1 else couple[1]
+                    primer=couple[0], segon=None if len(couple) == 1 else couple[1]
                 )
                 for child in familia["children"]
-            }
+            },
         )
         for couple, familia in new_custodies_dict_by_couples.items()
     ]

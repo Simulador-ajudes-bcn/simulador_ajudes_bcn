@@ -95,7 +95,12 @@ class Table:
 
 
 def get_nom_titular(value, params):
-    if value in ["no_conviu", "una_persona_que_no_conviu", "no-conviu", "una-persona-que-no-conviu"]:
+    if value in [
+        "no_conviu",
+        "una_persona_que_no_conviu",
+        "no-conviu",
+        "una-persona-que-no-conviu",
+    ]:
         value = value.replace("-", "_")
         translations = params["translations"]
         return translations[value]
@@ -611,10 +616,16 @@ class ReportSimulationView(PdfView):
                 )
 
                 context = self.get_report_context()
-                persones_table, persones_benefits_table, persones_benefits = self.get_persons_table(
-                    context
-                )
-                uc_table, uc_benefits_table, uc_benefits = self.get_unitat_convivencia_table(context)
+                (
+                    persones_table,
+                    persones_benefits_table,
+                    persones_benefits,
+                ) = self.get_persons_table(context)
+                (
+                    uc_table,
+                    uc_benefits_table,
+                    uc_benefits,
+                ) = self.get_unitat_convivencia_table(context)
                 simulation_date = localize(simulation.created_at.date())
                 identificacio_simulacio_text = self.get_translation(
                     "identificador_simulacio"
@@ -628,7 +639,11 @@ class ReportSimulationView(PdfView):
                 total_benefits = persones_benefits + uc_benefits
                 resultats_logo = resultats_logo_path
                 benefits_title = self.get_translation("resultats")
-                benefits_text = self.get_translation("benefits_subtitle") if bool(total_benefits) else self.get_translation("no_benefits")
+                benefits_text = (
+                    self.get_translation("benefits_subtitle")
+                    if bool(total_benefits)
+                    else self.get_translation("no_benefits")
+                )
 
             persones_tables = persones_table.split(max_columns=MAX_COLUMN_PER_TABLE)
             persones_benefits_tables = persones_benefits_table.split(
