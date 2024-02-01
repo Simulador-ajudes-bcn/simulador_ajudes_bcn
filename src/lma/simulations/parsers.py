@@ -173,6 +173,9 @@ def parse_persones(form_input):
             persona["temps_empadronat_habitatge_actual"] = residence_data.get(
                 "titular_contracte_lloguer_temps_empadronat", "no_empadronat"
             )
+        nie_equivalences = ["tie", "registre_ciutadans", "sollicitud_asil"]
+        if persona["tipus_document_identitat"] in nie_equivalences:
+            persona["tipus_document_identitat"] = "NIE"
     return form_input
 
 
