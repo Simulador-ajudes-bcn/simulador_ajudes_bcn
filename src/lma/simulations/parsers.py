@@ -324,6 +324,7 @@ def parse_custodias(form_input):
 
     # At this point custodies are fixed (or, at least, patched). Now lets place it for being
     # consumed by the parse_familia function.
+
     form_input["families"] = [
         dict(
             custodia_type=familia["custodia_type"],
@@ -331,7 +332,8 @@ def parse_custodias(form_input):
             te_carnet_monoparental=familia["te_carnet_monoparental"],
             custodies={
                 child: dict(
-                    primer=couple[0], segon=None if len(couple) == 1 else couple[1]
+                    primer=couple[0] if len(couple) > 0 else None,
+                    segon=None if len(couple) < 2 else couple[1]
                 )
                 for child in familia["children"]
             },
