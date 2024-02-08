@@ -169,6 +169,7 @@ class SimulationRequestSchema(BaseModel):
     parent_simulation_id: t.Optional[str] = None
     language: Language
     form: InputFormSchema
+    is_professional: t.Optional[bool] = Field(default=False)
 
 
 class SimulationResponseSchema(BaseModel):

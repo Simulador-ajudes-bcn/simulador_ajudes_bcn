@@ -44,6 +44,7 @@ class Simulations(models.Model):
         "Simulations", blank=True, null=True, on_delete=models.SET_NULL
     )
     simulation = models.JSONField(blank=True, null=True)
+    attached_data = models.JSONField(blank=True, null=True)
 
     @property
     def parent_hashid(self):

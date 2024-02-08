@@ -16,6 +16,7 @@ class SimulationsAdmin(admin.ModelAdmin):
         "download_report",
         "get_simulation",
         "get_result",
+        "get_attached_data",
     ]
     list_display = [
         "get_hid",
@@ -30,6 +31,7 @@ class SimulationsAdmin(admin.ModelAdmin):
         "created_at",
         "get_simulation",
         "get_result",
+        "get_attached_data",
     ]
 
     def get_queryset(self, request):
@@ -101,6 +103,15 @@ class SimulationsAdmin(admin.ModelAdmin):
         return mark_safe(f"<pre>{json.dumps(obj.result, indent=2)}</pre>")
 
     get_result.short_description = "Resultat d'Openfisca"
+
+    def get_attached_data(self, obj):
+        if not obj:
+            return None
+        if not obj.attached_data:
+            return ""
+        return mark_safe(f"<pre>{json.dumps(obj.attached_data, indent=2)}</pre>")
+
+    get_attached_data.short_description = "Informació adicional"
 
 
 @admin.register(BrokenRequest)
