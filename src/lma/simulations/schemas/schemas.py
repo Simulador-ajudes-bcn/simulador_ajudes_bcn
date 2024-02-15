@@ -64,7 +64,7 @@ class PersonaSchema(BaseModel):
     gaudeix_de_prestacio_contributiva_o_subsidi_desocupacio: t.Optional[bool] = Field(
         default=None
     )
-    percep_prestacio_menys_de_1080: t.Optional[bool] = Field(default=None)
+    percep_prestacio_menys_de_salari_minim: t.Optional[bool] = Field(default=None)
     percep_prestacions_incompatibles_amb_la_feina: t.Optional[bool] = Field(
         default=None
     )
