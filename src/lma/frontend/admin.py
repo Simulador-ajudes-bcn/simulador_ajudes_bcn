@@ -1,5 +1,5 @@
 from django.contrib import admin
-from frontend.models import Translations
+from frontend.models import Translations, Municipi
 
 
 @admin.register(Translations)
@@ -24,3 +24,44 @@ class TextAdmin(admin.ModelAdmin):
         "text_es",
         "text_en",
     )
+
+
+@admin.register(Municipi)
+class MunicipiAdmin(admin.ModelAdmin):
+    readonly_fields = (
+        "name",
+        "comarca",
+        "provincia",
+        "postal_code",
+        "is_atm"
+    )
+    fields = (
+        "name",
+        "comarca",
+        "provincia",
+        "postal_code",
+        "is_atm"
+    )
+    list_display = (
+        "name",
+        "comarca",
+        "provincia",
+        "postal_code",
+        "is_atm"
+    )
+    search_fields = (
+        "name__unaccent",
+        "comarca",
+        "provincia",
+        "postal_code"
+    )
+    list_filter = (
+        "comarca",
+        "provincia",
+    )
+
+    def has_add_permission(self, request):
+        return False
+
+    def has_delete_permission(self, request, obj=None):
+        return False

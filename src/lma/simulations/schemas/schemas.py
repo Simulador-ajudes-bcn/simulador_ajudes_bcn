@@ -2,6 +2,7 @@ from pydantic import BaseModel, Field, validator, root_validator
 from enum import Enum
 import typing as t
 from datetime import datetime
+from frontend.models import Municipi
 
 
 class Language(Enum):
@@ -46,6 +47,7 @@ class PersonaSchema(BaseModel):
     municipi_empadronament: t.Optional[str] = Field(default=None)
     anys_empadronat_a_barcelona: t.Optional[int] = Field(default=None)
     codi_postal_empadronament: t.Optional[str] = Field(default=None)
+    municipi_atm: t.Optional[bool] = Field(default=False)
     situacio_laboral: t.Optional[str] = Field(default=None)
     esta_o_ha_estat_en_erto: t.Optional[bool] = Field(default=None)
     inscrit_com_a_demandant_docupacio: t.Optional[bool] = Field(default=None)
@@ -92,6 +94,14 @@ class PersonaSchema(BaseModel):
             values["porta_dos_anys_o_mes_empadronat_a_catalunya"] = (
                 anys_empadronat_a_catalunya >= 2
             )
+        # I have been thinking about where to place this. To add it into the PersonaSchema would
+        #  override its value if it's passed. To add it in the parser would have forced me to
+        #  add a dependency to models. I did not want here that dependence either. I decided to
+        #  let parsers just for moving data and converting a datatype to another, here is the data
+        #  cleaning and a forecast for not given data. To deduce if is a municipi_atm is a forecast.
+        if codi_postal := values.get("codi_postal_empadronament"):
+            municipi = Municipi.objects.filter(postal_code=codi_postal).first()
+            values["municipi_atm"] = municipi and municipi.is_atm
         return values
 
 
