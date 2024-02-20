@@ -78,6 +78,7 @@ class PersonaSchema(BaseModel):
     grau_discapacitat: t.Optional[int] = Field(default=None)
     te_algun_grau_de_dependencia_reconegut: t.Optional[bool] = Field(default=None)
     grau_dependencia: t.Optional[int] = Field(default=None)
+    mobilitat_reduida: t.Optional[bool] = Field(default=None)
     victima_violencia_de_genere: t.Optional[bool] = Field(default=None)
     victima_violencia_domestica: t.Optional[bool] = Field(default=None)
     es_escolaritzat_entre_P3_i_4rt_ESO: t.Optional[bool] = Field(default=None)
