@@ -118,9 +118,9 @@ class Municipi(models.Model):
     @property
     def demarcation(self):
         if self.postal_code in CP_TERRES_DE_LEBRE:
-            return 'terres_de_lebre'
+            return "terres_de_lebre"
         elif self.name == "Barcelona":
-            return 'barcelona_ciutat'
+            return "barcelona_ciutat"
         elif self.provincia == "Barcelona":
-            return 'barcelona_provincia'
+            return "barcelona_provincia"
         return self.provincia.lower()

@@ -184,7 +184,9 @@ class ResidenciaSchema(BaseModel):
     def fill_deprecated_values(cls, values):
         if codi_postal := values.get("codi_postal_habitatge"):
             municipi = Municipi.objects.filter(postal_code=codi_postal).first()
-            values["demarcacio_de_lhabitatge"] = (municipi and municipi.demarcation) or "desconeguda"
+            values["demarcacio_de_lhabitatge"] = (
+                municipi and municipi.demarcation
+            ) or "desconeguda"
         return values
 
 
