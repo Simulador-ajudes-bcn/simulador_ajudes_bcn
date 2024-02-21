@@ -134,7 +134,7 @@ class FamiliaSchema(BaseModel):
 
 class ResidenciaSchema(BaseModel):
     codi_postal_habitatge: t.Optional[str] = Field(default=None)
-    demarcacio_de_lhabitatge: t.Optional[str] = Field(default=None)
+    demarcacio_de_lhabitatge: t.Optional[str] = Field(default="desconeguda")
     es_ocupant_dun_habitatge_gestionat_per_lagencia_de_lhabitatge: t.Optional[
         bool
     ] = Field(default=None)
@@ -174,6 +174,18 @@ class ResidenciaSchema(BaseModel):
     )
 
     validate_ints = validator("*", pre=True, allow_reuse=True)(ensure_valid_int)
+
+    def __init__(self, **data):
+        super().__init__(**data)
+        self.__fields_set__.add("demarcacio_de_lhabitatge")
+        # To understand this, take a look to the PersonaSchema root validator
+
+    @root_validator
+    def fill_deprecated_values(cls, values):
+        if codi_postal := values.get("codi_postal_habitatge"):
+            municipi = Municipi.objects.filter(postal_code=codi_postal).first()
+            values["demarcacio_de_lhabitatge"] = (municipi and municipi.demarcation) or "desconeguda"
+        return values
 
 
 class InputFormSchema(BaseModel):
