@@ -50,7 +50,7 @@ class SimulationsView(BenefitsParserMixin, View):
             request_data.form.dict(exclude_unset=True),
             result,
             request_data.parent_simulation_id,
-            attached_data=request_data.dict(include={"is_professional"})
+            attached_data=request_data.dict(include={"is_professional"}),
         )
         return simulation, hashid
 

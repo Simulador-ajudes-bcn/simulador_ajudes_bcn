@@ -333,7 +333,7 @@ def parse_custodias(form_input):
             custodies={
                 child: dict(
                     primer=couple[0] if len(couple) > 0 else None,
-                    segon=None if len(couple) < 2 else couple[1]
+                    segon=None if len(couple) < 2 else couple[1],
                 )
                 for child in familia["children"]
             },

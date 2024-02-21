@@ -28,32 +28,14 @@ class TextAdmin(admin.ModelAdmin):
 
 @admin.register(Municipi)
 class MunicipiAdmin(admin.ModelAdmin):
-    readonly_fields = (
-        "name",
-        "comarca",
-        "provincia",
-        "postal_code",
-        "is_atm"
-    )
-    fields = (
-        "name",
-        "comarca",
-        "provincia",
-        "postal_code",
-        "is_atm"
-    )
-    list_display = (
-        "name",
-        "comarca",
-        "provincia",
-        "postal_code",
-        "is_atm"
-    )
+    readonly_fields = ("name", "comarca", "provincia", "postal_code", "is_atm")
+    fields = ("name", "comarca", "provincia", "postal_code", "is_atm")
+    list_display = ("name", "comarca", "provincia", "postal_code", "is_atm")
     search_fields = (
         "name",  # "name__unaccent",  it's required to install the postgres extension
         "comarca",
         "provincia",
-        "postal_code"
+        "postal_code",
     )
     list_filter = (
         "comarca",
