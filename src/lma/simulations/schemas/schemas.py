@@ -6,10 +6,9 @@ from frontend.models import Municipi
 
 
 class Language(Enum):
-    """"""
-
     CAT = "ca"
     ESP = "es"
+    EN = "en"
 
 
 InputFormType = t.TypeVar("InputFormType")
