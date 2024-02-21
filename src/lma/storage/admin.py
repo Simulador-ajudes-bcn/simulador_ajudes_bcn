@@ -65,9 +65,9 @@ class SimulationsAdmin(admin.ModelAdmin):
     get_hid.short_description = "Identificador"
 
     def get_parent_hid(self, obj):
-        if not obj or not obj.parent:
+        if not obj or not obj.parent_id:
             return None
-        return encode_hashid(obj.parent.pk)
+        return encode_hashid(obj.parent_id)
 
     get_parent_hid.short_description = "Pare"
 
