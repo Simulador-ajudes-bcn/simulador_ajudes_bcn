@@ -50,7 +50,7 @@ class MunicipiAdmin(admin.ModelAdmin):
         "is_atm"
     )
     search_fields = (
-        "name__unaccent",
+        "name",  # "name__unaccent",  it's required to install the postgres extension
         "comarca",
         "provincia",
         "postal_code"

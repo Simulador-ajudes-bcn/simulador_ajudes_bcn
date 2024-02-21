@@ -89,6 +89,11 @@ class PersonaSchema(BaseModel):
 
     validate_ints = validator("*", pre=True, allow_reuse=True)(ensure_valid_int)
 
+    def __init__(self, **data):
+        super().__init__(**data)
+        self.__fields_set__.add('municipi_atm')
+        # To understand this, take a look when setting municipi_atm in the root validator
+
     @root_validator
     def fill_deprecated_values(cls, values):
         if anys_empadronat_a_catalunya := values.get("anys_empadronat_a_catalunya"):
@@ -103,6 +108,8 @@ class PersonaSchema(BaseModel):
         if codi_postal := values.get("codi_postal_empadronament"):
             municipi = Municipi.objects.filter(postal_code=codi_postal).first()
             values["municipi_atm"] = municipi and municipi.is_atm
+            # It is required to add this into the __fields_set__ list; if not it won't appear when
+            #  generate a dict excluding unset values. I do it into the __init__ of this class.
         return values
 
 
@@ -155,7 +162,6 @@ class ResidenciaSchema(BaseModel):
     titular_hipoteca_temps_empadronat: t.Optional[str] = Field(default=None)
     titular_contracte_de_lloguer_id: t.Optional[str] = Field(default=None)
     titular_hipoteca_id: t.Optional[str] = Field(default=None)
-    zona_de_lhabitatge: t.Optional[str] = Field(default=None)
     ates_pel_servei_de_mediacio_de_barcelona: t.Optional[bool] = Field(default=None)
     valor_de_patrimoni: t.Optional[str] = Field(default=None)
     relacio_habitatge: t.Optional[str] = Field(default=None)
