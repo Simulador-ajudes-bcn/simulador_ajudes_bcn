@@ -11,9 +11,13 @@
     to_date: null
     i18n:
       url_es: /es/ayudas/prestaciones-económicas-de-urgencia-social-las-familias-de-barcelona-con-niños-y-o
+      title_en: Social emergency economic benefits for families in Barcelona with
+        children and/or adolescents under 16 years of age, in a situation of vulnerability.
       title_es: Prestaciones económicas de urgencia social a las familias de Barcelona
         con niños y / o adolescentes menores de 16 años, en situación de vulnerabilidad
+      amount_en: From €600
       amount_es: A partir de 600 €
+      conditions_en: Monthly benefit, maximum 6 months
       conditions_es: Ayuda mensual, máximo 6 meses
 - model: simulations.benefit
   pk: AE_230_01
@@ -28,9 +32,13 @@
     to_date: null
     i18n:
       url_es: /es/ayudas/prestaciones-económicas-de-urgencia-social-las-familias-de-barcelona-con-niños-y-o
+      title_en: Social emergency economic benefits for families in Barcelona with
+        children and/or adolescents under 16 years of age, in a situation of vulnerability.
       title_es: Prestaciones económicas de urgencia social a las familias de Barcelona
         con niños y / o adolescentes menores de 16 años, en situación de vulnerabilidad
+      amount_en: From €600
       amount_es: A partir de 600 €
+      conditions_en: Single-parent families
       conditions_es: Familias monoparentales
 - model: simulations.benefit
   pk: EG_233_00
@@ -44,7 +52,9 @@
     to_date: 2023-06-16
     i18n:
       url_es: /es/ayudas/ayudas-de-comedor-escolar
+      title_en: Individual school meals grants
       title_es: Ayudas de comedor escolar
+      amount_en: Between €4.84 - €6.91 €/day
       amount_es: Entre 4,84 - 6,91 € /día
 - model: simulations.benefit
   pk: GA_234_01
@@ -86,7 +96,9 @@
     to_date: null
     i18n:
       url_es: /es/ayudas/tarjeta-rosa-metropolitana
+      title_en: Metropolitan Pink Card
       title_es: Targeta rosa metropolitana
+      amount_en: Free
       amount_es: Gratuita
 - model: simulations.benefit
   pk: GA_246_02
@@ -100,7 +112,9 @@
     to_date: null
     i18n:
       url_es: /es/ayudas/tarjeta-rosa-metropolitana
+      title_en: Metropolitan Pink Card
       title_es: Targeta rosa metropolitana
+      amount_en: Reduced
       amount_es: Reducida
 - model: simulations.benefit
   pk: GE_051_01
@@ -114,7 +128,9 @@
     to_date: null
     i18n:
       url_es: /es/ayudas/renta-activa-de-inserción
+      title_en: Active insertion income for people with disabilities
       title_es: Renta activa de inserción para personas con discapacidad
+      amount_en: €480/month
       amount_es: 480 € mensuales
 - model: simulations.benefit
   pk: GE_051_02
@@ -128,7 +144,9 @@
     to_date: null
     i18n:
       url_es: /es/ayudas/renta-activa-de-inserción
+      title_en: Active insertion income for returning migrants
       title_es: Renta activa de inserción para emigrantes retornados
+      amount_en: €480/month
       amount_es: 480 € mensuales
 - model: simulations.benefit
   pk: GE_051_03
@@ -142,7 +160,9 @@
     to_date: null
     i18n:
       url_es: /es/ayudas/renta-activa-de-inserción
+      title_en: Active insertion income for victims of gender violence
       title_es: Renta activa de inserción para víctimas de violencia de género o doméstica
+      amount_en: €480/month
       amount_es: 480 € mensuales
 - model: simulations.benefit
   pk: GE_051_04
@@ -156,7 +176,9 @@
     to_date: null
     i18n:
       url_es: /es/ayudas/renta-activa-de-inserción
+      title_en: Active insertion income for the long-term unemployed
       title_es: Renta activa de inserción parados de larga duración
+      amount_en: €480/month
       amount_es: 480 € mensuales
 - model: simulations.benefit
   pk: GG_270_00
@@ -170,7 +192,9 @@
     to_date: null
     i18n:
       url_es: /es/ayudas/renta-garantizada-de-ciudadanía-rgc
+      title_en: Guaranteed Citizenship Income (RGC)
       title_es: Renta garantizada de ciudadanía (RGC)
+      amount_en: From €717.10
       amount_es: A partir de 717,10 €
 - model: simulations.benefit
   pk: HA_01_00
@@ -184,6 +208,7 @@
     to_date: null
     i18n:
       url_es: /es/ayudas/prestaciones-económicas-de-urgencia-social-derivadas-de-la-mediación-en-barcelona
+      title_en: 'Municipal aid derived from mediation in Barcelona city '
       title_es: Prestaciones económicas de urgencia social derivadas de la mediación
         en Barcelona
 - model: simulations.benefit
@@ -199,6 +224,7 @@
     to_date: null
     i18n:
       url_es: /es/ayudas/prestaciones-económicas-de-especial-urgencia-para-el-pago-de-cuotas-de-amortización
+      title_en: Aid for mortgage payment
       title_es: Prestaciones económicas de especial urgencia para el pago de cuotas
         de amortización hipotecaria
 - model: simulations.benefit
@@ -214,6 +240,7 @@
     to_date: null
     i18n:
       url_es: /es/ayudas/prestaciones-económicas-de-especial-urgencia-para-afrontar-el-pago-de-cuotas-de-alquiler-por
+      title_en: Aid for the payment of rent debts from Covid-19
       title_es: Prestaciones económicas de especial urgencia, para afrontar el pago
         de cuotas de alquiler por COVID-19
 - model: simulations.benefit
@@ -229,6 +256,7 @@
     to_date: null
     i18n:
       url_es: /es/ayudas/prestaciones-económicas-de-especial-urgencia-para-el-pago-de-deudas-del-alquiler
+      title_en: Aid for the payment of rent debts
       title_es: Prestaciones económicas de especial urgencia para el pago de deudas
         del alquiler
 - model: simulations.benefit
@@ -244,8 +272,10 @@
     to_date: null
     i18n:
       url_es: /es/ayudas/prestaciones-económicas-de-especial-urgencia-para-el-pago-de-deudas-del-alquiler
+      title_en: Supplementary aid for the payment of rent debts
       title_es: Ayuda complementaria a las prestaciones económicas de especial urgencia
         para el pago de deudas del alquiler
+      conditions_en: Subsidy supplement
       conditions_es: Complemento ayuda
 - model: simulations.benefit
   pk: HG_04_00
@@ -260,6 +290,8 @@
     to_date: null
     i18n:
       url_es: /es/ayudas/prestaciones-económicas-de-especial-urgencia-ante-la-pérdida-de-la-vivienda-por-desahucio-o
+      title_en: Aid for the payment of rent and mortgage debts in the event of loss
+        of housing caused by eviction or foreclosure
       title_es: Prestaciones económicas de especial urgencia ante la pérdida de la
         vivienda por desahucio o ejecución hipotecaria
 - model: simulations.benefit
@@ -275,6 +307,7 @@
     to_date: null
     i18n:
       url_es: /lesmevesajudes/es/ayudas/subvenciones-para-el-pago-del-alquiler-para-personas-mayores
+      title_en: 'Rent payment subsidies for persons aged 65 and over '
       title_es: Subvenciones para el pago del alquiler o precio de cesión de vivienda
         o habitación destinadas a personas de 65 o más años
 - model: simulations.benefit
@@ -290,6 +323,7 @@
     to_date: null
     i18n:
       url_es: /es/ayudas/subvenciones-para-el-pago-del-alquiler-o-precio-de-cesión-de-vivienda-o-habitación-0
+      title_en: Rent payment subsidies for persons aged between 36 and 64
       title_es: Subvenciones para el pago del alquiler o precio de cesión de vivienda
         o habitación destinadas a personas de 36 a 64 años
 - model: simulations.benefit
@@ -305,6 +339,7 @@
     to_date: null
     i18n:
       url_es: /es/ayudas/subvenciones-para-el-pago-del-alquiler-o-precio-de-cesión-de-vivienda-o-habitación-1
+      title_en: Rent payment subsidies for persons aged 35 or younger
       title_es: Subvenciones para el pago del alquiler o precio de cesión de vivienda
         o habitación destin para el pago del alquiler o precio de cesión de vivienda
         o habitación destinadas a personas de 35 años o menos
@@ -321,7 +356,11 @@
     to_date: null
     i18n:
       url_es: /es/ayudas/bonificaciones-del-impuesto-sobre-bienes-inmuebles-ibi-para-familias-numerosas-en-la-ciudad
+      title_en: Landed property tax (IBI) reductions for large families in Barcelona
+        city
       title_es: Bonificación del IBI para familias numerosas en la ciudad de Barcelona
+      conditions_en: Discount between 5% and 90% of the amount of the charge depending
+        on the category of large family.
       conditions_es: Bonificación entre el 5% y el 90% del importe del recibo en función
         de la categoría de familia numer
 - model: simulations.benefit
@@ -336,6 +375,7 @@
     to_date: null
     i18n:
       url_es: /es/ayudas/programa-respir-plus
+      title_en: Respir Plus programme
       title_es: Programa Respir Plus
 - model: simulations.benefit
   pk: NE_01_00
@@ -367,6 +407,22 @@
       conditions_es: Para beneficiarios del bono social de eléctrico el 31 diciembre
         anterior
 - model: simulations.benefit
+  pk: NE_03_00
+  fields:
+    title: Tarifa social del cànon de l’aigua
+    amount: null
+    url: /ca/ajudes/tarifa-social-del-cànon-de-l’aigua
+    conditions: Bonificació que s’aplica al cànon de l’aigua, per tal de reduir el
+      seu valor
+    enabled: true
+    from_date: null
+    to_date: null
+    i18n:
+      url_es: /es/ayudas/tarifa-social-del-canon-del-agua
+      title_es: Tarifa social del canon del agua
+      conditions_es: Bonificación que se aplica al canon del agua, a fin de reducir
+        su valor
+- model: simulations.benefit
   pk: NG_01_00
   fields:
     title: Títol de família nombrosa
@@ -379,7 +435,10 @@
     to_date: null
     i18n:
       url_es: /es/ayudas/título-de-familia-numerosa
+      title_en: Large family certificate
       title_es: Título de familia numerosa
+      conditions_en: Enables you to benefit from advantages with regard to various
+        institutions, entities and commercial establishments.
       conditions_es: Permite disfrutar de ventajas frente a diversas instituciones,
         entidades y establecimientos comercia
 - model: simulations.benefit
@@ -395,7 +454,10 @@
     to_date: null
     i18n:
       url_es: /es/ayudas/título-de-familia-monoparental
+      title_en: Single-parent family certificate
       title_es: Título familia monoparental
+      conditions_en: Enables you to benefit from advantages with regard to various
+        institutions, entities and commercial establishments.
       conditions_es: Permite disfrutar de ventajas frente a diversas instituciones,
         entidades y establecimientos comercia
 - model: simulations.benefit
@@ -423,6 +485,7 @@
     to_date: null
     i18n:
       url_es: /es/ayudas/ingreso-mínimo-vital-imv/es/ayudas/ingreso-m%C3%ADnimo-vital-imv
+      title_en: Minimum living income
       title_es: Ingreso mínimo vital
 - model: simulations.benefit
   pk: RE_03_00
@@ -436,7 +499,9 @@
     to_date: null
     i18n:
       url_es: /es/ayudas/ingreso-mínimo-vital-imv-–-complemento-de-ayuda-para-la-infancia
+      title_en: Child Income Support Supplement to the Minimum Living Income
       title_es: Complemento de ayuda para la infancia del Ingreso Mínimo Vital
+      amount_en: Between €57.50 and €115/month
       amount_es: Entre 57,50 € y 115 € / mes
 - model: simulations.benefit
   pk: TA_01_00
@@ -450,7 +515,9 @@
     to_date: null
     i18n:
       url_es: /es/ayudas/tarjeta-de-transporte-público-t-16-para-ninos-y-niñas
+      title_en: 'T-16: Public transport card for children aged 4 to 16'
       title_es: Tarjeta de transporte público T-16 para ninos y niñas
+      conditions_en: 'Age: 4-16 years'
       conditions_es: 'Edad: 4-16 años'
 - model: simulations.benefit
   pk: TA_02_00
@@ -459,12 +526,26 @@
       d'atur
     amount: null
     url: /ca/ajudes/bonificació-de-la-targeta-t-usual-de-transport-persones-en-situació-datur
-    conditions: Reducció del 50% en el preu
+    conditions: 'Preu targeta: 5,30 €'
     enabled: true
     from_date: null
     to_date: null
     i18n:
       url_es: /es/ayudas/bonificación-de-la-tarjeta-t-usual-de-transporte-para-personas-en-situación-de-desempleo
+      title_en: Subsidised T-usual card for unemployed persons
       title_es: Bonificación de la tarjeta T-usual de transporte para personas en
         situación de desempleo
-      conditions_es: Reducción del 50% en el precio
+      conditions_en: 'Card price: 5.30 €'
+      conditions_es: 'Precio tarjeta: 5,30 €'
+- model: simulations.benefit
+  pk: TA_04_00
+  fields:
+    title: Servei públic de Transport Especial per a persones amb discapacitat
+    amount: null
+    url: null
+    conditions: null
+    enabled: true
+    from_date: null
+    to_date: null
+    i18n:
+      title_es: Servicio público de Transporte Especial para personas con discapacidad

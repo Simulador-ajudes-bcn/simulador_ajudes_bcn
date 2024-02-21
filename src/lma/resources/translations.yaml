@@ -4,6 +4,8 @@
     text: Prestacions econòmiques d'urgència social les famílies de barcelona amb
       infants i/o adolescents per a famílies monoparentals.
     i18n:
+      text_en: Social emergency economic benefits for families in Barcelona with children
+        and/or adolescents for single-parent families.
       text_es: Prestaciones económicas de urgencia social las familias de barcelona
         con niños y/o adolescentes para familias monoparentales
 - model: frontend.translations
@@ -12,6 +14,8 @@
     text: Prestacions econòmiques d'urgència social les famílies de barcelona amb
       infants i/o adolescents
     i18n:
+      text_en: Social emergency economic benefits for families in Barcelona with children
+        and/or adolescents
       text_es: Prestaciones económicas de urgencia social las familias de barcelona
         con niños y/o adolescentes
 - model: frontend.translations
@@ -25,18 +29,21 @@
   fields:
     text: Entre 4,84 - 6,91 €/dia
     i18n:
+      text_en: Between €4.84 - €6.91/day
       text_es: Entre 4,84 - 6,91 € /día
 - model: frontend.translations
   pk: EG_233_mensual_title
   fields:
     text: Ajuts de menjador escolar de Barcelona
     i18n:
+      text_en: School dinner grants
       text_es: Ayudas de comedor escolar
 - model: frontend.translations
   pk: GA_234_01_import
   fields:
     text: Gratuïta
     i18n:
+      text_en: Free
       text_es: Gratuita
 - model: frontend.translations
   pk: GA_234_01_title
@@ -67,12 +74,14 @@
   fields:
     text: Targeta rosa metropolitana
     i18n:
+      text_en: Metropolitan Pink Card
       text_es: Targeta rosa metropolitana
 - model: frontend.translations
   pk: GA_246_02_import
   fields:
     text: Reduïda
     i18n:
+      text_en: Reduced
       text_es: Reducida
 - model: frontend.translations
   pk: GA_246_02_title
@@ -85,60 +94,70 @@
   fields:
     text: Ajuda de 480 € /mes
     i18n:
+      text_en: Subsidy of €480/month
       text_es: Ayuda de 480 € /mes
 - model: frontend.translations
   pk: GE_051_00_mensual_title
   fields:
     text: Renda activa d'inserció per a aturats de llarga durada
     i18n:
+      text_en: Active insertion income for the long-term unemployed
       text_es: Renta activa de inserción parados de larga duración
 - model: frontend.translations
   pk: GE_051_01_mensual_title
   fields:
     text: Renda activa d'inserció per a persones amb discapacitat
     i18n:
+      text_en: Active insertion income for people with disabilities
       text_es: Renta activa de inserción para personas con discapacidad
 - model: frontend.translations
   pk: GE_051_02_mensual_title
   fields:
     text: Renda activa d'inserció per a emigrants retornats
     i18n:
+      text_en: Active insertion income for returning migrants
       text_es: Renta activa de inserción para emigrantes retornados
 - model: frontend.translations
   pk: GE_051_03_mensual_title
   fields:
     text: Renda activa d'inserció per a víctimes de violència de gènere o domèstica
     i18n:
+      text_en: Active insertion income for victims of gender violence
       text_es: Renta activa de inserción para víctimas de violencia de género o doméstica
 - model: frontend.translations
   pk: GE_051_04_mensual_title
   fields:
     text: Renda activa d'inserció per a aturats de llarga durada
     i18n:
+      text_en: Active insertion income for the long-term unemployed
       text_es: Renta activa de inserción parados de larga duración
 - model: frontend.translations
   pk: GG_270_import
   fields:
     text: Import segons el nombre de membres de la unitat familiar
     i18n:
+      text_en: Amount according to household size
       text_es: Importe según el tamaño de la unidad familiar
 - model: frontend.translations
   pk: GG_270_mensual_title
   fields:
     text: Renda garantida de ciutadania (RGC)
     i18n:
+      text_en: Guaranteed Citizenship Income (RGC)
       text_es: Renta garantizada de ciudadanía (RGC)
 - model: frontend.translations
   pk: HC_01_00_00_import
   fields:
     text: Import mínim 20€/mes
     i18n:
+      text_en: Minimum amount €20/month
       text_es: Importe mínimo 20€/mes
 - model: frontend.translations
   pk: HC_01_00_00_title
   fields:
     text: Prestacions econòmiques d'urgència social derivades de la mediació a Barcelona
     i18n:
+      text_en: Social emergency economic benefits derived from mediation in Barcelona
       text_es: Prestaciones económicas de urgencia social derivadas de la mediación
         en Barcelona
 - model: frontend.translations
@@ -170,6 +189,7 @@
   fields:
     text: Fins a 4500€
     i18n:
+      text_en: Up to €4,500
       text_es: Hasta 4500€
 - model: frontend.translations
   pk: HG_02_00_00_title
@@ -177,6 +197,7 @@
     text: Prestacions econòmiques d’especial urgència, per afrontar el pagament de
       quotes de lloguer per COVID-19
     i18n:
+      text_en: Aid for the payment of rent debts due to Covid-19
       text_es: Prestaciones económicas de especial urgencia, para afrontar el pago
         de cuotas de alquiler por COVID-19
 - model: frontend.translations
@@ -184,18 +205,21 @@
   fields:
     text: Entre 20 i 200 € /mes
     i18n:
+      text_en: Between €20 and €200/month
       text_es: Entre 20 y 200 € /mes
 - model: frontend.translations
   pk: HG_05_00_title
   fields:
     text: Subvencions per al pagament del lloguer per a persones grans
     i18n:
+      text_en: Rent subsidies for elderly people
       text_es: Subvenciones para el pago del alquiler para personas mayores
 - model: frontend.translations
   pk: HG_077_02_import
   fields:
     text: Fins a 3600 €
     i18n:
+      text_en: Up to €3600
       text_es: Hasta 3600 €
 - model: frontend.translations
   pk: HG_077_02_title
@@ -203,6 +227,8 @@
     text: Prestacions econòmiques d’especial urgència davant la pèrdua de l’habitatge
       per desnonament o execució hipotecària
     i18n:
+      text_en: Aid for the payment of rent and mortgage debts in the event of loss
+        of housing caused by eviction or foreclosure
       text_es: Prestaciones económicas de especial urgencia ante la pérdida de la
         vivienda por desahucio o ejecución hipotecaria
 - model: frontend.translations
@@ -210,6 +236,7 @@
   fields:
     text: Fins a 4.500 € /any
     i18n:
+      text_en: Up to €4,500/year
       text_es: Hasta 4.500 € /año
 - model: frontend.translations
   pk: HG_077_03_title
@@ -217,6 +244,7 @@
     text: Prestacions econòmiques d’especial urgència per al pagament de quotes d'amortització
       hipotecària
     i18n:
+      text_en: Aid for mortgage payment
       text_es: Prestaciones económicas de especial urgencia para el pago de cuotas
         de amortización hipotecaria
 - model: frontend.translations
@@ -224,6 +252,7 @@
   fields:
     text: Fins a 200 € /mes
     i18n:
+      text_en: Up to €200/month
       text_es: Hasta 200 € /mes
 - model: frontend.translations
   pk: HG_077_04_01_title
@@ -231,6 +260,7 @@
     text: Ajut complementari a les prestacions econòmiques d’especial urgència per
       al pagament de deutes del lloguer
     i18n:
+      text_en: Supplementary aid for the payment of rent debts
       text_es: Ayuda complementaria a las prestaciones económicas de especial urgencia
         para el pago de deudas del alquiler
 - model: frontend.translations
@@ -238,6 +268,7 @@
   fields:
     text: Fins a 3.000 € /any
     i18n:
+      text_en: Up to €3,000/year
       text_es: Hasta 3.000 € /año
 - model: frontend.translations
   pk: HG_077_04_title
@@ -245,6 +276,7 @@
     text: Prestacions econòmiques d’especial urgència per al pagament de deutes del
       lloguer
     i18n:
+      text_en: Aid for the payment of rent debts
       text_es: Prestaciones económicas de especial urgencia para el pago de deudas
         del alquiler
 - model: frontend.translations
@@ -264,6 +296,7 @@
   fields:
     text: Ingrés mínim vital
     i18n:
+      text_en: Minimum living income
       text_es: Ingreso mínimo vital
 - model: frontend.translations
   pk: RE_03_00_import
@@ -281,28 +314,25 @@
     text: Nova ajuda
     i18n: null
 - model: frontend.translations
-  pk: Resultats unitat de convivencia
-  fields:
-    text: ''
-    i18n:
-      text_es: ''
-- model: frontend.translations
   pk: TA_01_00_00_amount
   fields:
     text: Bonificació valorada en 20 €/mes
     i18n:
+      text_en: Discount valued at €20/month
       text_es: Bonificación valorada en 20 €/mes
 - model: frontend.translations
   pk: TA_01_00_00_title
   fields:
     text: 'T-16: Targeta de transport públic per als nens i nenes de 4 a 16 anys.'
     i18n:
+      text_en: 'T-16: Public transport card for children aged 4 to 16.'
       text_es: 'T-16: Tarjeta de transporte público para niños y niñas de 4 a 16 años.'
 - model: frontend.translations
   pk: TA_02_00_00_amount
   fields:
     text: Bonificació valorada en 15,05 €/mes
     i18n:
+      text_en: Discount valued at €15.05/month
       text_es: Bonificación valorada en 15,05 €/mes
 - model: frontend.translations
   pk: TA_02_00_00_title
@@ -310,14 +340,10 @@
     text: 'T-usual bonificada: Targeta de transport amb un descompte aplicat sobre
       el preu de compra habitual.'
     i18n:
+      text_en: 'Discounted T-usual: Transport card with discount applied to the usual
+        purchase price.'
       text_es: 'T-usual bonificada: Tarjeta de transporte con descuento aplicado sobre
         el precio de compra habitual.'
-- model: frontend.translations
-  pk: Unitat de convivencia
-  fields:
-    text: ''
-    i18n:
-      text_es: ''
 - model: frontend.translations
   pk: Unitat familiar
   fields:
@@ -329,30 +355,50 @@
   fields:
     text: 'A partir de la informació que ens has facilitat, t''informem que:'
     i18n:
+      text_en: 'On the basis of the information you have provided us, we inform you
+        that:'
       text_es: 'A partir de la información que nos has facilitado, te informamos que:'
+- model: frontend.translations
+  pk: admin_profesional
+  fields:
+    text: Marca aquesta casella si ets un/a professional
+    i18n:
+      text_en: __NOT_TRANSLATED__
+      text_es: Marca esta casilla si eres un/a profesional
+- model: frontend.translations
+  pk: admin_professional
+  fields:
+    text: Marca aquesta casella si ets un/a professional
+    i18n:
+      text_en: __NOT_TRANSLATED__
+      text_es: Marca esta casilla si eres un/a profesional
 - model: frontend.translations
   pk: afegir_convivent
   fields:
     text: Si vols afegir un altre membre que convisqui amb tu, clica aquí
     i18n:
+      text_en: If you would like to add another person living with you, click here
       text_es: Si quieres añadir otra persona que convive contigo, haz clic aquí
 - model: frontend.translations
   pk: ajudes_a_les_que_opta_habitatge
   fields:
     text: 'Ajudes per a l''habitatge:'
     i18n:
+      text_en: 'Housing grants:'
       text_es: 'Ayudas para la vivienda:'
 - model: frontend.translations
   pk: ajudes_a_les_que_opta_persona
   fields:
     text: 'Ajudes de les quals podria ser beneficiari/ària:'
     i18n:
+      text_en: 'Grants for which you may be eligible:'
       text_es: 'Ayudas de las que podría ser beneficiario/a:'
 - model: frontend.translations
   pk: ajudes_a_les_que_podria_optar
   fields:
     text: Ajudes a les quals podries optar
     i18n:
+      text_en: 'Grants for which you may be eligible:'
       text_es: Ayudas a las que podrías optar
 - model: frontend.translations
   pk: alta_ss_12_mesos
@@ -360,6 +406,8 @@
     text: Has estat donat d’alta a la Seguretat Social almenys 12 mesos (continuats
       o no) des de que vius de manera independent?
     i18n:
+      text_en: Have you been registered with Social Security for at least 12 months
+        (continuous or not) since you have been living independently?
       text_es: Has estado dado de alta en la Seguridad Social al menos 12 meses (continuados
         o no) desde que vives de modo independiente?
 - model: frontend.translations
@@ -367,108 +415,126 @@
   fields:
     text: Altre personal de l'Ajuntament de Barcelona
     i18n:
+      text_en: Other Barcelona City Council staff
       text_es: Otro personal del Ayuntamiento de Barcelona
 - model: frontend.translations
   pk: altres
   fields:
     text: Altres
     i18n:
+      text_en: Other
       text_es: Otros
 - model: frontend.translations
   pk: altres_documents_identitat
   fields:
     text: Altres
     i18n:
+      text_en: Other
       text_es: Otros
 - model: frontend.translations
   pk: altres_familiars
   fields:
     text: Altres familiars
     i18n:
+      text_en: Other family members
       text_es: Otros familiares
 - model: frontend.translations
   pk: altres_grups_de_proves
   fields:
     text: Altres
     i18n:
+      text_en: Other
       text_es: Otros
 - model: frontend.translations
   pk: altres_municipis_catalans
   fields:
     text: Altres municipis catalans
     i18n:
+      text_en: Other Catalan municipalities
       text_es: Otros municipios catalanes
 - model: frontend.translations
   pk: altres_situacions
   fields:
-    text: Altres situacions
+    text: Altres
     i18n:
-      text_es: Otras situaciones
+      text_en: Other
+      text_es: Otras
 - model: frontend.translations
   pk: altri_jornada_parcial
   fields:
     text: Contracte de treball a jornada parcial
     i18n:
+      text_en: Part-time employment contract
       text_es: Contrato de trabajo a jornada parcial
 - model: frontend.translations
   pk: anterior
   fields:
     text: Anterior
     i18n:
+      text_en: Previous
       text_es: Anterior
 - model: frontend.translations
   pk: any
   fields:
     text: any
     i18n:
+      text_en: year
       text_es: año
 - model: frontend.translations
   pk: anys
   fields:
     text: anys
     i18n:
+      text_en: years
       text_es: años
 - model: frontend.translations
   pk: anys_d_empadronament
   fields:
     text: Anys d'empadronament
     i18n:
+      text_en: years registered in the municipal register
       text_es: Años de empadronamiento
 - model: frontend.translations
   pk: anys_d_empadronament_text_llarg
   fields:
     text: Si el període d'empadronament és inferior a un any, indicar '0'.
     i18n:
+      text_en: If the period of registration is less than one year, indicate “0”.
       text_es: Si el periodo de empadronamiento es inferior a un año, indicar '0'.
 - model: frontend.translations
   pk: anys_empadronament_inferiors_a_edat
   fields:
     text: Els anys d'empadronament han de ser iguals o inferiors a l'edat.
     i18n:
+      text_en: The years of registration must be equal to or less than the age.
       text_es: Los años de empadronamiento deben ser iguales o inferiores a la edad.
 - model: frontend.translations
   pk: anys_empadronat_a_barcelona_second_feminine
   fields:
     text: Quants anys fa que estàs empadronada a Barcelona?
     i18n:
+      text_en: How many years have you been registered in Barcelona?
       text_es: ¿Cuántos años hace que estás empadronada en Barcelona?
 - model: frontend.translations
   pk: anys_empadronat_a_barcelona_second_masculine
   fields:
     text: Quants anys fa que estàs empadronat a Barcelona?
     i18n:
+      text_en: How many years have you been registered in Barcelona?
       text_es: ¿Cuántos años hace que estás empadronado en Barcelona?
 - model: frontend.translations
   pk: anys_empadronat_a_barcelona_third_feminine
   fields:
     text: Quants anys fa que està empadronada a Barcelona?
     i18n:
+      text_en: How many years has the person been registered in Barcelona?
       text_es: ¿Cuántos años hace que está empadronada en Barcelona?
 - model: frontend.translations
   pk: anys_empadronat_a_barcelona_third_masculine
   fields:
     text: Quants anys fa que està empadronat a Barcelona?
     i18n:
+      text_en: How many years has the person been registered in Barcelona?
       text_es: ¿Cuántos años hace que está empadronado en Barcelona?
 - model: frontend.translations
   pk: anys_empadronat_a_catalunya_second_feminine
@@ -524,6 +590,8 @@
     text: Estàs essent atès en l'actualitat pel servei de mediació de la Xarxa d'Oficines
       d'Habitatge de Barcelona?
     i18n:
+      text_en: Are you currently being assisted by the mediation service of the Barcelona
+        Housing Offices Network?
       text_es: ¿Estás siendo atendido en la actualidad por el servicio de mediación
         de la Xarxa d'Oficines d'Habitatge de Barcelona?
 - model: frontend.translations
@@ -531,24 +599,28 @@
   fields:
     text: Aturada
     i18n:
+      text_en: Unemployed
       text_es: Sin empleo
 - model: frontend.translations
   pk: aturat_masculine
   fields:
     text: Aturat
     i18n:
+      text_en: Unemployed
       text_es: Sin empleo
 - model: frontend.translations
   pk: avi_feminine
   fields:
     text: Àvia
     i18n:
+      text_en: Grandmother
       text_es: Abuela
 - model: frontend.translations
   pk: avi_masculine
   fields:
     text: Avi
     i18n:
+      text_en: Grandfather
       text_es: Abuelo
 - model: frontend.translations
   pk: avis_ajudes_a_les_que_podria_optar
@@ -559,6 +631,7 @@
       a la pràctica, pots trobar ajudes incompatibles entre sí. <1/>Informa-te’n clicant
       sobre cada ajuda.
     i18n:
+      text_en: 'Below is a list of all the subsidies for which you may be eligible. '
       text_es: A continuación se mostrará el conjunto de ayudas a las que podrías
         optar. Te informamos que la concesión de una de ellas puede variar los umbrales
         de ingresos y/o requisitos de otras ayudas a las que también optas. Por tanto,
@@ -575,12 +648,14 @@
   fields:
     text: Barcelona
     i18n:
+      text_en: Barcelona
       text_es: Barcelona
 - model: frontend.translations
   pk: beneficiari_de_prestacio_residencial
   fields:
     text: Beneficiari/ària de prestació residencial
     i18n:
+      text_en: Recipient of housing benefit
       text_es: Beneficiario/a de prestación residencial
 - model: frontend.translations
   pk: beneficiari_de_prestacio_residencial_second_feminine
@@ -588,6 +663,8 @@
     text: Ets beneficiària d’una prestació pública o privada de servei residencial
       permanent?
     i18n:
+      text_en: Are you receiving a public or private permanent residential service
+        benefit?
       text_es: ¿Eres beneficiaria de una prestación pública o privada de servicio
         residencial permanente?
 - model: frontend.translations
@@ -596,6 +673,8 @@
     text: Ets beneficiari d’una prestació pública o privada de servei residencial
       permanent?
     i18n:
+      text_en: Are you receiving a public or private permanent residential service
+        benefit?
       text_es: ¿Eres beneficiario de una prestación pública o privada de servicio
         residencial permanente?
 - model: frontend.translations
@@ -604,6 +683,8 @@
     text: La persona ha d'estar ingressada en un centre sociosanitari, comunitat terapèutica,
       geriàtrica o similars.
     i18n:
+      text_en: The person must be admitted to a socio-health centre, therapeutic community,
+        geriatric home or similar.
       text_es: La persona debe estar ingresada en un centro sociosanitario, comunidad
         terapéutica, geriátrica o similares
 - model: frontend.translations
@@ -612,6 +693,8 @@
     text: És beneficiària d’una prestació pública o privada de servei residencial
       permanent?
     i18n:
+      text_en: Is the person receiving a public or private permanent residential service
+        benefit?
       text_es: ¿Es beneficiaria de una prestación pública o privada de servicio residencial
         permanente?
 - model: frontend.translations
@@ -619,13 +702,24 @@
   fields:
     text: És beneficiari d’una prestació pública o privada de servei residencial permanent?
     i18n:
+      text_en: Is the person receiving a public or private permanent residential service
+        benefit?
       text_es: ¿Es beneficiario de una prestación pública o privada de servicio residencial
         permanente?
+- model: frontend.translations
+  pk: benefits_subtitle
+  fields:
+    text: 'A partir de la informació que ens has facilitat, t''informem de les ajudes
+      a què podries optar:'
+    i18n:
+      text_es: 'A partir de la información que nos has facilitado, te informamos de
+        las ayudas a las que podrías optar:'
 - model: frontend.translations
   pk: calculant_ajuts
   fields:
     text: Calculant ajudes...
     i18n:
+      text_en: Calculating subsidies...
       text_es: Calculando ayudas ...
 - model: frontend.translations
   pk: cancelar
@@ -638,42 +732,49 @@
   fields:
     text: Sense relació familiar
     i18n:
+      text_en: No family relationship
       text_es: Sin relación familiar
 - model: frontend.translations
   pk: carregant
   fields:
     text: Carregant...
     i18n:
+      text_en: Loading...
       text_es: Cargando...
 - model: frontend.translations
   pk: cessio_habitacio
   fields:
     text: Visc en una habitació en cessió d'ús
     i18n:
+      text_en: I live in a room on an assignment basis
       text_es: Vivo en una habitación de cesión de uso
 - model: frontend.translations
   pk: cliqui_per_afegir
   fields:
     text: Si vols afegir un altra persona que convisqui amb tu, clica aquí
     i18n:
+      text_en: If you would like to add another person living with you, click here
       text_es: Si quieres añadir otra persona que convive contigo haz clic aquí
 - model: frontend.translations
   pk: cobra_algun_tipus_de_pensio_no_contributiva
   fields:
     text: Prestacions no contributives
     i18n:
+      text_en: Non-contributory benefits
       text_es: Prestaciones no contributivas
 - model: frontend.translations
   pk: cobra_algun_tipus_de_pensio_no_contributiva_second
   fields:
     text: Cobres algun tipus de pensió no contributiva?
     i18n:
+      text_en: Do you receive any kind of non-contributory pension?
       text_es: ¿Cobras algún tipo de pensión no contributiva?
 - model: frontend.translations
   pk: cobra_algun_tipus_de_pensio_no_contributiva_third
   fields:
     text: Cobra algun tipus de pensió no contributiva?
     i18n:
+      text_en: Do the person receive any kind of non-contributory pension?
       text_es: ¿Cobra algún tipo de pensión no contributiva?
 - model: frontend.translations
   pk: codi_postal_empadronament
@@ -686,60 +787,88 @@
   fields:
     text: Indica el codi postal on es troba l'habitatge
     i18n:
+      text_en: Enter the postcode where the dwelling is located
       text_es: Indica el código postal dónde se encuentra la vivienda
 - model: frontend.translations
   pk: comentaris_o_millores
   fields:
     text: Comentaris o millores
     i18n:
+      text_en: Comments or suggestions for improvement
       text_es: Comentarios o mejoras
+- model: frontend.translations
+  pk: comunitarios
+  fields:
+    text: La residència legal i efectiva a Espanya és un dels requisits habituals
+      perquè les persones puguin accedir a la majoria d’ajudes de les administracions
+      públiques. En aquest desplegable et preguntem sobre els documents que permeten
+      acreditar la residència. <link1>Llegeix la FAQ “Com s’acredita la residència
+      legal a Espanya?”</link1>
+    i18n:
+      text_en: Legal and effective residency in Spain is one of the usual requirements
+        for people to be able to access most of the public administrations' aid. In
+        this dropdown we ask you about the documents that allow to prove the residence.
+        <link2>Read the FAQ "How to prove legal residence in Spain?"</link2>
+      text_es: La residéncia legal y efectiva en España es uno de los requisitos habituales
+        para que las personas puedan acceder a la mayoría de ayudas de las administraciones
+        públicas. En este desplegable te preguntamos sobre los documentos que permiten
+        acreditar la residencia. Lee la <link2>FAQ "Cómo se acredita la residencia
+        legas en España?"</link2>
 - model: frontend.translations
   pk: convocatoria_entre
   fields:
     text: Convocatòria entre <1>{{from}}</1> i <2>{{to}}</2>
     i18n:
+      text_en: Call for applications between <1>{{from}}</1> and <3>{{to}}</3>.
       text_es: Convocatoria entre <1>{{from}}</1> y <3>{{to}}</3>
 - model: frontend.translations
   pk: convocatoria_finalitzada
   fields:
     text: Convocatòria finalitzada
     i18n:
+      text_en: Call for applications closed
       text_es: Convocatoria finalizada
 - model: frontend.translations
   pk: convocatoria_permanent
   fields:
     text: Convocatòria permanent
     i18n:
+      text_en: permanent call for applications
       text_es: convocatoria permanente
 - model: frontend.translations
   pk: correu_electronic_invalid
   fields:
     text: Correu electrònic invàlid
     i18n:
+      text_en: Invalid email address
       text_es: Correo electrónico inválido
 - model: frontend.translations
   pk: cunyat_feminine
   fields:
     text: Cunyada
     i18n:
+      text_en: Sister-in-law
       text_es: Cuñada
 - model: frontend.translations
   pk: cunyat_masculine
   fields:
     text: Cunyat
     i18n:
+      text_en: Brother-in-law
       text_es: Cuñado
 - model: frontend.translations
   pk: custodia
   fields:
     text: Custodia
     i18n:
+      text_en: Custody
       text_es: Custodia
 - model: frontend.translations
   pk: custodies
   fields:
     text: Tipus de custòdia
     i18n:
+      text_en: Type of custody
       text_es: Tipo de custodia
 - model: frontend.translations
   pk: custodies_text_llarg
@@ -760,6 +889,21 @@
       emancipades que no estiguin en potestat parental.</0><1> Les persones incapacitades,
       si ho determina una sentència.</1></4>'
     i18n:
+      text_en: '<0> Guardianship and custody </0> Guardianship and custody means living
+        with, caring for and assisting the children. This can be attributed to one
+        of the parents, shared between the parents or to a third person. Before deciding
+        on the custody and guardianship arrangement, the judge must consider the report
+        of the Public Prosecutor and hear the children who have sufficient judgement
+        where it is deemed necessary. A supporting document is required. <2> Tutorship
+        </2> Tutorship is the main institution in the protection of incapacitated
+        persons, to whom it has to ensure the protection, administration and safeguarding
+        of rights and wealth. Normally, it is the authority vested in a natural or
+        legal person, called a tutor, to take care of a person and his or her property
+        because he or she is a minor or has been declared incompetent. The functions
+        conferred are: personal care, administration of wealth and legal representation.
+        A supporting document is required. The persons to be placed in tutorship are:
+        <4> <0> Unemancipated minors who are not under parental authority. </0> <1>
+        Incapacitated persons, if determined by a judgment. </1> </4>'
       text_es: '<0> Guarda y custodia </0> Como guarda y custodia se entiende vivir
         con los hijos o hijas, cuidarlos y asistirlos. Se puede atribuir a una de
         las personas progenitoras, compartida entre ambas o una tercera persona. Antes
@@ -781,42 +925,55 @@
   fields:
     text: Llegeix abans de continuar
     i18n:
+      text_en: Read before continuing
       text_es: Leer antes de continuar
+- model: frontend.translations
+  pk: de_pagina_de
+  fields:
+    text: de
+    i18n:
+      text_es: de
 - model: frontend.translations
   pk: dependencia_grau_0
   fields:
     text: Sense reconeixement de dependència i amb necessitats de suport continuat
     i18n:
+      text_en: Without recognition of dependency and with ongoing support needs
       text_es: Sin reconocimiento de dependencia y con necesidades de apoyo continuado
 - model: frontend.translations
   pk: dependencia_grau_1
   fields:
     text: Grau I (Dependència moderada)
     i18n:
+      text_en: Grade I (Moderate dependency)
       text_es: Grado I (Dependencia moderada)
 - model: frontend.translations
   pk: dependencia_grau_2
   fields:
     text: Grau II (Dependència severa)
     i18n:
+      text_en: Grade II (Severe dependency)
       text_es: Grado II (Dependencia severa)
 - model: frontend.translations
   pk: dependencia_grau_3
   fields:
     text: Grau III (Gran dependència)
     i18n:
+      text_en: Grade III (High dependency)
       text_es: Grado III (Gran dependencia)
 - model: frontend.translations
   pk: descripcio_persona
   fields:
     text: '{{edat}} anys és {{rol_traduit}}'
     i18n:
+      text_en: '{{edat}} years old is {{el_teu_traduit}} {{rol_traduit}}'
       text_es: '{{edat}} años es {{el_teu_traduit}} {{rol_traduit}}'
 - model: frontend.translations
   pk: detalls
   fields:
     text: 'Detalls:'
     i18n:
+      text_en: 'Details:'
       text_es: 'Detalles:'
 - model: frontend.translations
   pk: discapacitat_persones_no_unitat_familiar
@@ -824,6 +981,8 @@
     text: Alguna d'aquestes persones té reconeguda una gran dependència o una discapacitat
       igual o superior al 65%?
     i18n:
+      text_en: Do any of these people have a recognised dependency or disability of
+        65% or more?
       text_es: ¿Alguna de estas personas tiene reconocida una dependencia o una discapacidad
         igual o superior al 65%?
 - model: frontend.translations
@@ -831,6 +990,7 @@
   fields:
     text: Família monoparental
     i18n:
+      text_en: Single-parent family
       text_es: Familia monoparental
 - model: frontend.translations
   pk: disposa_de_carnet_familia_monoparental_text_llarg
@@ -843,6 +1003,14 @@
       col·lectiu per a tota la família, també dona dret a la possessió d’un títol
       individual per a cada una de les persones membres que en són beneficiàries.
     i18n:
+      text_en: A single-parent family (both special category and general category)
+        is defined as a family consisting of one or more children under the age of
+        21, or under the age of 26 if they are studying, who live together and are
+        financially dependent on a single person. <1> Status of single-parent family
+        </1> The status of single-parent family confers various benefits, tax advantages
+        and allowances. Along with the collective status for the whole family, it
+        also confers the right to hold an individual status for each of the members
+        who are beneficiaries.
       text_es: Se entiende por familia monoparental (tanto de categoría especial como
         de categoría general) la familia formada por un hijo o hija o más, menores
         de 21 años, o de 26 años, si estudian, que conviven y dependen económicamente
@@ -856,180 +1024,212 @@
   fields:
     text: DNI
     i18n:
+      text_en: DNI (Spanish national identity document)
       text_es: DNI
 - model: frontend.translations
   pk: domicili_i_patrimoni
   fields:
     text: Domicili i Patrimoni
     i18n:
+      text_en: Home and wealth
       text_es: Domicilio y patrimonio
 - model: frontend.translations
   pk: edat
   fields:
     text: Edat
     i18n:
+      text_en: Age
       text_es: Edad
 - model: frontend.translations
   pk: edat_second
   fields:
     text: Edat
     i18n:
+      text_en: Age
       text_es: Edad
 - model: frontend.translations
   pk: edat_text_llarg
   fields:
     text: Si l'edat de la persona és inferior a 1 any, indicar '0'.
     i18n:
+      text_en: If the age of the person is less than 1 year, indicate “0”.
       text_es: Si la edad de la persona es inferior a 1 año, indicar '0'.
 - model: frontend.translations
   pk: edat_third
   fields:
     text: Edat
     i18n:
+      text_en: Age
       text_es: Edad
 - model: frontend.translations
   pk: el_resultat_es_correcte
   fields:
     text: El resultat de la simulació és correcte?
     i18n:
+      text_en: Is the result of the simulation correct?
       text_es: ¿El resultado de la simulación es correcto?
 - model: frontend.translations
   pk: el_teu_feminine
   fields:
     text: la teva
     i18n:
+      text_en: you
       text_es: tu
 - model: frontend.translations
   pk: el_teu_masculine
   fields:
     text: el teu
     i18n:
+      text_en: you
       text_es: tu
 - model: frontend.translations
   pk: eliminar
   fields:
     text: Eliminar
     i18n:
+      text_en: Delete
       text_es: Eliminar
 - model: frontend.translations
   pk: eliminar_registre
   fields:
     text: Aquesta acció eliminarà aquest registre
     i18n:
+      text_en: This action will delete this record
       text_es: Esta acción eliminará este registro
 - model: frontend.translations
   pk: empadronat_a_esp
   fields:
     text: Altres municipis de l'estat espanyol
     i18n:
+      text_en: Other municipalities of the state of Spain
       text_es: Otros municipios del estado español
 - model: frontend.translations
   pk: en_els_ultims_12_mesos_ha_fet_baixa_voluntaria_de_la_feina_second
   fields:
     text: Has deixat la feina de forma voluntària en els darrers 12 mesos?
     i18n:
+      text_en: Have you left work voluntarily in the last 12 months?
       text_es: ¿Has dejado el trabajo de forma voluntaria en los últimos 12 meses?
 - model: frontend.translations
   pk: en_els_ultims_12_mesos_ha_fet_baixa_voluntaria_de_la_feina_third
   fields:
     text: Ha deixat la feina de forma voluntària en els darrers 12 mesos?
     i18n:
+      text_en: Has the person left work voluntarily in the last 12 months?
       text_es: ¿Ha dejado el trabajo de forma voluntaria en los últimos 12 meses?
 - model: frontend.translations
   pk: entitat_tercer_sector
   fields:
     text: Entitat del tercer sector
     i18n:
+      text_en: Third sector entity
       text_es: Entidad del tercer sector
 - model: frontend.translations
   pk: error_fent_la_peticio
   fields:
     text: Error fent la petició
     i18n:
+      text_en: Error making the request
       text_es: Error haciendo la petición
 - model: frontend.translations
   pk: es_avi_feminine
   fields:
     text: la teva àvia
     i18n:
+      text_en: your grandmother
       text_es: tu abuela
 - model: frontend.translations
   pk: es_avi_masculine
   fields:
     text: el teu avi
     i18n:
+      text_en: your grandfather
       text_es: tu abuelo
 - model: frontend.translations
   pk: es_cunyat_feminine
   fields:
     text: la teva cunyada
     i18n:
+      text_en: your sister-in-law
       text_es: tu cuñada
 - model: frontend.translations
   pk: es_cunyat_masculine
   fields:
     text: el teu cunyat
     i18n:
+      text_en: your brother-in-law
       text_es: tu cuñado
 - model: frontend.translations
   pk: es_escolaritzat_entre_P3_i_4rt_ESO_feminine
   fields:
     text: És escolaritzada entre P3 i 4rt d'ESO a la ciutat de Barcelona?
     i18n:
+      text_en: Does the child attend school between P3 and year 4 of ESO in Barcelona
+        city?
       text_es: ¿Está escolarizada entre P3 y 4º de ESO en la ciudad de Barcelona?
 - model: frontend.translations
   pk: es_escolaritzat_entre_P3_i_4rt_ESO_masculine
   fields:
     text: És escolaritzat entre P3 i 4rt d'ESO a la ciutat de Barcelona?
     i18n:
+      text_en: Does the child attend school between P3 and year 4 of ESO in Barcelona
+        city?
       text_es: ¿Está escolarizado entre P3 y 4º de ESO en la ciudad de Barcelona?
 - model: frontend.translations
   pk: es_fill_feminine
   fields:
     text: la teva filla
     i18n:
+      text_en: your daughter
       text_es: tu hija
 - model: frontend.translations
   pk: es_fill_masculine
   fields:
     text: el teu fill
     i18n:
+      text_en: your son
       text_es: tu hijo
 - model: frontend.translations
   pk: es_fillastre_feminine
   fields:
     text: la teva fillastra
     i18n:
+      text_en: your stepdaughter
       text_es: tu hijastra
 - model: frontend.translations
   pk: es_fillastre_masculine
   fields:
     text: el teu fillastre
     i18n:
+      text_en: your stepson
       text_es: tu hijastro
 - model: frontend.translations
   pk: es_gendre_feminine
   fields:
     text: la teva jove
     i18n:
+      text_en: your daughter-in-law
       text_es: tu nuera
 - model: frontend.translations
   pk: es_gendre_masculine
   fields:
     text: el teu gendre
     i18n:
+      text_en: your son-in-law
       text_es: tu yerno
 - model: frontend.translations
   pk: es_germa_feminine
   fields:
     text: la teva germana
     i18n:
+      text_en: your sister
       text_es: tu hermana
 - model: frontend.translations
   pk: es_germa_masculine
   fields:
     text: el teu germà
     i18n:
+      text_en: your brother
       text_es: tu hermano
 - model: frontend.translations
   pk: es_infant_acollit_feminine
@@ -1038,24 +1238,28 @@
 
       '
     i18n:
+      text_en: foster child
       text_es: menor en acogida
 - model: frontend.translations
   pk: es_infant_acollit_masculine
   fields:
     text: infant acollit
     i18n:
+      text_en: foster child
       text_es: menor en acogida
 - model: frontend.translations
   pk: es_net_feminine
   fields:
     text: la teva neta
     i18n:
+      text_en: your granddaughter
       text_es: tu nieta
 - model: frontend.translations
   pk: es_net_masculine
   fields:
     text: el teu net
     i18n:
+      text_en: your grandson
       text_es: tu nieto
 - model: frontend.translations
   pk: es_ocupant_dun_habitatge_gestionat_per_lagencia_de_lhabitatge
@@ -1063,6 +1267,8 @@
     text: Aquest habitatge és gestionat per l’Agència de l’Habitatge de Catalunya
       o l’Institut Municipal de l'Habitatge i Rehabilitació de Barcelona?
     i18n:
+      text_en: Is this dwelling managed by the Catalan Housing Agency or the Municipal
+        Institute of Housing and Renovation of Barcelona?
       text_es: ¿Esta vivienda está gestionada por la Agencia de la Vivienda de Cataluña
         o el Instituto Municipal de la Vivienda y Rehabilitación de Barcelona?
 - model: frontend.translations
@@ -1070,54 +1276,64 @@
   fields:
     text: Ets òrfena dels dos progenitors?
     i18n:
+      text_en: Have you lost both parents?
       text_es: ¿Eres huérfana de ambos progenitores?
 - model: frontend.translations
   pk: es_orfe_dels_dos_progenitors_masculine
   fields:
     text: És orfe dels dos progenitors?
     i18n:
+      text_en: Have you lost both parents?
       text_es: ¿Es huérfano de ambos progenitores?
 - model: frontend.translations
   pk: es_pare_feminine
   fields:
     text: la teva mare
     i18n:
+      text_en: your mother
       text_es: tu madre
 - model: frontend.translations
   pk: es_pare_masculine
   fields:
     text: el teu pare
     i18n:
+      text_en: your father
       text_es: tu padre
 - model: frontend.translations
   pk: es_parella_feminine
   fields:
     text: la teva parella
     i18n:
+      text_en: your partner
       text_es: tu pareja
 - model: frontend.translations
   pk: es_parella_masculine
   fields:
     text: la teva parella
     i18n:
+      text_en: your partner
       text_es: tu pareja
 - model: frontend.translations
   pk: es_sogre_feminine
   fields:
     text: la teva sogra
     i18n:
+      text_en: your mother-in-law
       text_es: tu suegra
 - model: frontend.translations
   pk: es_sogre_masculine
   fields:
     text: el teu sogre
     i18n:
+      text_en: your father-in-law
       text_es: tu suegro
 - model: frontend.translations
   pk: es_troba_en_erto_second
   fields:
     text: Et trobes o t'has trobat en Expedient Temporal de Regulació d'Ocupació (ERTO)?
     i18n:
+      text_en: Are you or have you ever been placed on ERTE  (Temporary Employment
+        Regulation Files)?
       text_es: Te encuentras o te has encontrado en Expediente Temporal de Regulación
         de Ocupación (ERTO)?
 - model: frontend.translations
@@ -1125,6 +1341,8 @@
   fields:
     text: Es troba o s'ha trobat en Expedient Temporal de Regulació d'Ocupació (ERTO)?
     i18n:
+      text_en: Is the person or has the person ever been placed on ERTE (Temporary
+        Employment Regulation Files)?
       text_es: Se encuentra o se ha encontrado en Expedient Temporal de Regulació
         d'Ocupació (ERTO)?
 - model: frontend.translations
@@ -1132,66 +1350,77 @@
   fields:
     text: Ets una persona divorciada legalment?
     i18n:
+      text_en: Are you legally divorced?
       text_es: ¿Estás divorciada legalmente?
 - model: frontend.translations
   pk: es_una_persona_divorciada_second_masculine
   fields:
     text: Ets divorciat legalment?
     i18n:
+      text_en: Are you legally divorced?
       text_es: ¿Estás divorciado legalmente?
 - model: frontend.translations
   pk: es_una_persona_divorciada_third_feminine
   fields:
     text: És una persona divorciada legalment?
     i18n:
+      text_en: Is the person legally divorced?
       text_es: ¿Es una persona divorciada legalmente?
 - model: frontend.translations
   pk: es_una_persona_divorciada_third_masculine
   fields:
     text: És divorciat legalment?
     i18n:
+      text_en: Is the person legally divorced?
       text_es: ¿Está divorciado legalmente?
 - model: frontend.translations
   pk: estudiant
   fields:
     text: Estudiant o pràctiques sense remunerar
     i18n:
+      text_en: Studying or unpaid internships
       text_es: Estudiando o prácticas sin remunerar
 - model: frontend.translations
   pk: existeix_deute_en_el_pagament_de_la_hipoteca
   fields:
     text: Tens alguna quota de la hipoteca que no has pogut pagar?
     i18n:
+      text_en: Do you have a mortgage instalment that you have not been able to pay?
       text_es: ¿Tienes alguna cuota de la hipoteca que no has podido pagar?
 - model: frontend.translations
   pk: existeix_deute_en_el_pagament_del_lloguer
   fields:
     text: Existeix un deute en el pagament del lloguer?
     i18n:
+      text_en: Is the rent in arrears?
       text_es: ¿Existe una deuda en el pago del alquiler?
 - model: frontend.translations
   pk: existeix_una_parella
   fields:
     text: 'Existeix una parella de:'
     i18n:
+      text_en: 'There is a partner from:'
       text_es: 'Existe una pareja de:'
 - model: frontend.translations
   pk: faciliti_correu_electronic
   fields:
     text: Facilita el teu correu electrònic
     i18n:
+      text_en: Provide your email address
       text_es: Facilita tu correo electrónico
 - model: frontend.translations
   pk: falten_dades
   fields:
     text: Falten dades per a executar la simulació
     i18n:
+      text_en: Data is needed to run the simulation
       text_es: Faltan datos para ejecutar la simulación
 - model: frontend.translations
   pk: familia_de
   fields:
     text: 'Família de:'
     i18n:
+      text_en: 'Family of:'
       text_es: 'Familia de:'
 - model: frontend.translations
   pk: familia_usuaria_css
@@ -1200,20 +1429,32 @@
       serveis socials o servei especialitzat de l'Ajuntament de Barcelona des d'abans
       del 31/12/{{previous_year}}?
     i18n:
+      text_en: Has this family been a user of social services with follow-up in a
+        Social Services centre or specialised service of Barcelona City Council since
+        before 31/12/{previous_year}?
       text_es: ¿Esta familia es usuaria de servicios sociales en seguimiento en un
         centro de Servicios Sociales o servicio especializado del Ayuntamiento de
         Barcelona desde antes del 31/12/{previous_year}?
+- model: frontend.translations
+  pk: familiar_ue
+  fields:
+    text: Targeta de familiar de ciutadà de la Unió Europea
+    i18n:
+      text_en: European Union citizen's family card
+      text_es: Tarjeta de familiar de ciudadano de la Unión Europea
 - model: frontend.translations
   pk: families_nombroses_o_amb_menors
   fields:
     text: Famílies nombroses o amb menors
     i18n:
+      text_en: Large families or with minors
       text_es: Familias numerosas o con menores
 - model: frontend.translations
   pk: families_reagrupades
   fields:
     text: Famílies reagrupades
     i18n:
+      text_en: Reunified families
       text_es: Familias reagrupadas
 - model: frontend.translations
   pk: families_reagrupades_text_llarg
@@ -1224,6 +1465,10 @@
       familiars. Els familiars reagrupats per part de persones estrangeres residents
       a l’Estat espanyol constitueixen una unitat familiar reagrupada. '
     i18n:
+      text_en: According to Article 16 of the Alien Status Act, resident aliens have
+        the right to family life and family privacy. In exercise of this right, resident
+        aliens may reunify certain family members. Family members reunified by foreign
+        nationals resident in Spain are considered a reunified family unit.
       text_es: Según el artículo 16 de la Ley de extranjería, las personas extranjeras
         residentes tienen derecho a la vida en familia y a la intimidad familiar.
         En ejercicio de este derecho, las personas extranjeras residentes pueden reagrupar
@@ -1234,42 +1479,50 @@
   fields:
     text: Femení
     i18n:
+      text_en: Feminine
       text_es: Femenino
 - model: frontend.translations
   pk: fill_feminine
   fields:
     text: Filla
     i18n:
+      text_en: Daughter
       text_es: Hija
 - model: frontend.translations
   pk: fill_masculine
   fields:
     text: Fill
     i18n:
+      text_en: Son
       text_es: Hijo
 - model: frontend.translations
   pk: fillastre_feminine
   fields:
     text: Fillastra (o filla de la parella actual)
     i18n:
+      text_en: Stepdaughter (or daughter of current partner)
       text_es: Hijastra (o hija de la pareja actual)
 - model: frontend.translations
   pk: fillastre_masculine
   fields:
     text: Fillastre (o fill de la parella actual)
     i18n:
+      text_en: Stepson (or son of current partner)
       text_es: Hijastro (o hijo de la pareja actual)
 - model: frontend.translations
   pk: gaudeix_de_prestacio_contributiva_o_subsidi_desocupacio
   fields:
     text: Prestacions contributives
     i18n:
+      text_en: Contributory benefits
       text_es: Prestaciones contributivas
 - model: frontend.translations
   pk: gaudeix_de_prestacio_contributiva_o_subsidi_desocupacio_second
   fields:
     text: Gaudeixes actualment d’una prestació contributiva o subsidi per desocupació?
     i18n:
+      text_en: Are you currently receiving a contributory benefit or unemployment
+        benefit?
       text_es: ¿Disfrutas actualmente de una prestación contributiva o subsidio por
         desempleo?
 - model: frontend.translations
@@ -1285,6 +1538,14 @@
       entre d’altres.</4><5>Són ajudes assistencials que es concedeixen a persones
       demandants d’ocupació i amb manca d’ingressos.</5>
     i18n:
+      text_en: What are the main contributory benefits?</0><1>Unemployment, maternity
+        and paternity, retirement, permanent disability and death.</1><2>They are
+        generally subject to the fulfilment of a minimum period of social security
+        contributions, provided that the other requirements are met.</2><3>What are
+        the main unemployment benefits?</3><4>The over 52s, exhaustion of contributory
+        benefits, insufficient contributions, discontinuous permanent workers, extraordinary
+        unemployment benefit (SED), released from prison, returned emigrants, among
+        others.</4><5>These are welfare benefits granted to jobseekers with no income.</5>,
       text_es: <0>¿Cuáles son las principales prestaciones contributivas?</0><1>Paro,
         maternidad y paternidad, jubilación, incapacidad permanente y defunción.</1><2>Generalmente
         están supeditadas al cumplimiento de un período mínimo de cotización en la
@@ -1299,6 +1560,8 @@
   fields:
     text: Gaudeix actualment d’una prestació contributiva o subsidi per desocupació?
     i18n:
+      text_en: Is the person currently receiving a contributory benefit or unemployment
+        benefit?
       text_es: ¿Disfruta actualmente de una prestación contributiva o subsidio por
         desempleo?
 - model: frontend.translations
@@ -1306,36 +1569,42 @@
   fields:
     text: Nora (parella del meu fill/a)
     i18n:
+      text_en: Daughter-in-law (my son/daughter’s partner)
       text_es: Nuera (pareja de mi hijo/a)
 - model: frontend.translations
   pk: gendre_masculine
   fields:
     text: Gendre (parella del meu fill/a)
     i18n:
+      text_en: Son-in-law (my son/daughter’s partner)
       text_es: Yerno (pareja de mi hijo/a)
 - model: frontend.translations
   pk: germa_feminine
   fields:
     text: Germana
     i18n:
+      text_en: Sister
       text_es: Hermana
 - model: frontend.translations
   pk: germa_masculine
   fields:
     text: Germà
     i18n:
+      text_en: Brother
       text_es: Hermano
 - model: frontend.translations
   pk: gracies_per_informar
   fields:
     text: Gràcies per informar del resultat de la simulació
     i18n:
+      text_en: Thank you for reporting the result of the simulation.
       text_es: Gracias por informar del resultado de la simulación
 - model: frontend.translations
   pk: grau_de_dependencia
   fields:
     text: Grau de dependència
     i18n:
+      text_en: Degree of dependency
       text_es: Grado de dependencia
 - model: frontend.translations
   pk: grau_de_dependencia_text_llarg
@@ -1349,6 +1618,13 @@
       per accedir a les prestacions econòmiques i de serveis socials reconegudes per
       la Llei de la dependència.
     i18n:
+      text_en: Dependency is a permanent state of people who, for reasons of age,
+        illness or disability and related to the lack or loss of physical, mental,
+        intellectual or sensory autonomy, need to be cared for by another person or
+        require significant assistance in order to carry out basic activities of day-to-day
+        living. The official recognition of the situation of dependency in one of
+        the established degrees is a basic requirement for accessing the economic
+        benefits and social services recognised by the Dependency Act. ,
       text_es: 'La dependencia es un estado de carácter permanente en el que se encuentran
         las personas que, por razones derivadas de la edad, la enfermedad o la discapacidad
         y relacionadas con la falta o pérdida de autonomía física, mental, intelectual
@@ -1362,6 +1638,7 @@
   fields:
     text: Grau de discapacitat
     i18n:
+      text_en: Degree of disability
       text_es: Grado de discapacidad
 - model: frontend.translations
   pk: grau_de_discapacitat_text_llarg
@@ -1698,9 +1975,10 @@
 - model: frontend.translations
   pk: informacio_sobre_el_padro
   fields:
-    text: Informació sobre el padró
+    text: Dades de residència
     i18n:
-      text_es: Información sobre el padrón
+      text_en: Residence information
+      text_es: Datos de residencia
 - model: frontend.translations
   pk: informacio_sobre_la_familia
   fields:
@@ -1858,17 +2136,12 @@
     i18n:
       text_es: ¿Está inscrito como demandante de empleo?
 - model: frontend.translations
-  pk: jubilat_feminine
+  pk: jubilat
   fields:
-    text: Jubilada, prejubilada
+    text: Pensió de jubilació
     i18n:
-      text_es: Jubilada, prejubilada
-- model: frontend.translations
-  pk: jubilat_masculine
-  fields:
-    text: Jubilat, prejubilada
-    i18n:
-      text_es: Jubilado, prejubilado
+      text_en: Retirement pension
+      text_es: Pensión de jubilación
 - model: frontend.translations
   pk: know_ingressos_bruts_persones_no_unitat_familiar
   fields:
@@ -2044,6 +2317,29 @@
     text: Més informació
     i18n:
       text_es: Más información
+- model: frontend.translations
+  pk: mobilitat_reduida
+  fields:
+    text: Superes el barem de mobilitat reduïda?
+    i18n:
+      text_en: Do you exceed the scale of reduced mobility?
+      text_es: Superas el baremo de movilidad reducida?
+- model: frontend.translations
+  pk: mobilitat_reduida_text_llarg
+  fields:
+    text: L'entitat acreditadora és l'Institut Català d'Assistència i Serveis Socials
+      (ICASS)
+    i18n:
+      text_en: The accrediting entity is Institut Català d'Assistència i Serveis Socials
+        (ICASS)
+      text_es: La entidad acreditadora es el Institut Català d'Assistència i Serveis
+        Socials (ICASS)
+- model: frontend.translations
+  pk: modificar_dades
+  fields:
+    text: Modificar dades
+    i18n:
+      text_es: Modificar datos
 - model: frontend.translations
   pk: municipi_empadronament_actual
   fields:
@@ -2255,6 +2551,24 @@
     i18n:
       text_es: Pago único
 - model: frontend.translations
+  pk: pagina_de
+  fields:
+    text: Pàgina
+    i18n:
+      text_es: Página
+- model: frontend.translations
+  pk: pagina_of_text
+  fields:
+    text: de
+    i18n:
+      text_es: de
+- model: frontend.translations
+  pk: pagina_text
+  fields:
+    text: Pàgina
+    i18n:
+      text_es: Página
+- model: frontend.translations
   pk: pare_feminine
   fields:
     text: Mare
@@ -2287,9 +2601,10 @@
 - model: frontend.translations
   pk: passaport
   fields:
-    text: Passaport
+    text: Només passaport
     i18n:
-      text_es: Pasaporte
+      text_en: Passport only
+      text_es: Solo pasaporte
 - model: frontend.translations
   pk: patrimoni_rang_1
   fields:
@@ -2330,30 +2645,34 @@
   pk: percep_ajut_serveis_socials_municipals_second
   fields:
     text: Perceps algun ajut dels serveis socials del teu Ajuntament per un import
-      inferior a 1080 € mensuals?
+      inferior a 1134 € mensuals?
     i18n:
+      text_en: ''
       text_es: ¿Percibes alguna ayuda de los servicios sociales de tu Ayuntamiento
-        por un importe inferior a 1080 € mensuales?
+        por un importe inferior a 1134 € mensuales?
 - model: frontend.translations
   pk: percep_ajut_serveis_socials_municipals_third
   fields:
     text: Percep algun ajut dels serveis socials del seu Ajuntament per un import
-      inferior a 1080 € mensuals?
+      inferior a 1134 € mensuals?
     i18n:
+      text_en: ''
       text_es: ¿Percibe alguna ayuda de los servicios sociales de su Ayuntamiento
-        por un importe inferior a 1080 € mensuales?
+        por un importe inferior a 1134 € mensuales?
 - model: frontend.translations
-  pk: percep_prestacio_menys_de_1080_second
+  pk: percep_prestacio_menys_de_salari_minim_second
   fields:
-    text: Aquesta prestació o subsidi és inferior a 1080€ mensuals?
+    text: Aquesta prestació o subsidi és inferior a 1134€ mensuals?
     i18n:
-      text_es: Esta prestación o subsidio es inferior a 1080€ mensuales?
+      text_en: ''
+      text_es: Esta prestación o subsidio es inferior a 1134 € mensuales?
 - model: frontend.translations
-  pk: percep_prestacio_menys_de_1080_third
+  pk: percep_prestacio_menys_de_salari_minim_third
   fields:
-    text: Aquesta prestació o subsidi és inferior a 1080€ mensuals?
+    text: Aquesta prestació o subsidi és inferior a 1134€ mensuals?
     i18n:
-      text_es: Esta prestación o subsidio es inferior a 1080€ mensuales?
+      text_en: ''
+      text_es: Esta prestación o subsidio es inferior a 1134€ mensuales?
 - model: frontend.translations
   pk: percep_prestacions_incompatibles_amb_la_feina_second
   fields:
@@ -2376,14 +2695,6 @@
     text: Personal
     i18n:
       text_es: Personal
-- model: frontend.translations
-  pk: persones_benefits_subtitle
-  fields:
-    text: A partir de la informació que ens has facilitat, t'informem de les ajudes
-      a què podries optar
-    i18n:
-      text_es: A partir de la información que nos has facilitado, te informamos de
-        las ayudas a las que podrías optar
 - model: frontend.translations
   pk: persones_desc_report
   fields:
@@ -2440,6 +2751,8 @@
     text: Persona {{nombre_persona}} - Prem aquí per a introduir la informació d'aquesta
       persona
     i18n:
+      text_en: Persona {{nombre_persona}} – Pulsa aquí para introducir la información
+        de esta persona
       text_es: Persona {{nombre_persona}} - Pulsa aquí para introducir la información
         de esta persona
 - model: frontend.translations
@@ -2447,6 +2760,7 @@
   fields:
     text: Professional serveis socials
     i18n:
+      text_en: Social services professional
       text_es: Profesional servicios sociales
 - model: frontend.translations
   pk: proper_contracte_de_lloguer
@@ -2454,6 +2768,8 @@
     text: Has signat un contracte de lloguer per al teu nou habitatge o estàs en procés
       de fer-ho en els propers 60 dies?
     i18n:
+      text_en: Have you signed a lease for your new home or are you going to do so
+        in the next 60 days?
       text_es: ¿Has firmado un contrato de alquiler para tu nueva vivienda o estás
         en proceso de hacerlo en los próximos 60 días?
 - model: frontend.translations
@@ -2461,18 +2777,21 @@
   fields:
     text: Propera convocatòria entre <1>{{from}}</1> i <2>{{to}}</2>
     i18n:
+      text_en: Next call for applications between <1> {{from}}</1> and <3> {{to}}</3>.
       text_es: Próxima convocatoria entre <1> {{from}}</1> y <3> {{to}}</3>
 - model: frontend.translations
   pk: propietari_hipoteca
   fields:
     text: Visc en un habitatge de propietat amb hipoteca
     i18n:
+      text_en: I live in a home that I own with a mortgage
       text_es: Vivo en una vivienda de propiedad con hipoteca
 - model: frontend.translations
   pk: prove_de_centre_tutelat
   fields:
     text: ¿Provens d'un centre assistencial de protecció de menors?
     i18n:
+      text_en: Do you come from a child welfare centre?
       text_es: ¿Provienes de un centro asistencial de protección de menores?
 - model: frontend.translations
   pk: quantes_persones_viuen_en_el_domicili
@@ -2480,6 +2799,8 @@
     text: Quantes persones formen part de la teva unitat familiar i viuen al teu domicili?
       (amb tu inclòs/a)
     i18n:
+      text_en: How many people are in your household and living at your address? (yourself
+        included)
       text_es: ¿Cuántas personas forman parte de tu unidad familiar y viven en tu
         domicilio? (incluyéndote a ti)
 - model: frontend.translations
@@ -2487,30 +2808,56 @@
   fields:
     text: 'Qui té la guarda i custòdia o tutela legal de:'
     i18n:
+      text_en: 'Who has legal custody or guardianship of:'
       text_es: 'Quién tiene la guarda y custodia o tutela legal de:'
 - model: frontend.translations
   pk: recover_identificador_simulacio
   fields:
     text: 'Identificador de la simulació:'
     i18n:
+      text_en: 'Simulation identifier:'
       text_es: 'Identificador de la simulación:'
 - model: frontend.translations
   pk: recuperar_button
   fields:
     text: Recuperar
     i18n:
+      text_en: Recover
       text_es: Recuperar
 - model: frontend.translations
   pk: recuperar_simulacio_title
   fields:
     text: Recuperar simulació
     i18n:
+      text_en: Recover simulation
       text_es: Recuperar simulación
+- model: frontend.translations
+  pk: registre_ciutadans
+  fields:
+    text: Inscrit al registre de ciutadà de la Unió Europea
+    i18n:
+      text_en: Registered as a citizen of the European Union
+      text_es: Inscrito en el registro de ciudadano de la Unión Europea
+- model: frontend.translations
+  pk: registre_ciutadans_feminine
+  fields:
+    text: Inscrita al registre de ciutadà de la Unió Europea
+    i18n:
+      text_en: Registered as a citizen of the European Union
+      text_es: Inscrita en el registro de ciudadano de la Unión Europea
+- model: frontend.translations
+  pk: registre_ciutadans_masculine
+  fields:
+    text: Inscrit al registre de ciutadà de la Unió Europea
+    i18n:
+      text_en: Registered as a citizen of the European Union
+      text_es: Inscrito en el registro de ciudadano de la Unión Europea
 - model: frontend.translations
   pk: relacio_de_parentiu_amb_el_propietari
   fields:
     text: Vincle de parentiu per consanguinitat
     i18n:
+      text_en: Kinship by blood relationship
       text_es: Vínculo de parentesco por consanguinidad
 - model: frontend.translations
   pk: relacio_de_parentiu_amb_el_propietari_multiple
@@ -2518,6 +2865,7 @@
     text: Alguna persona que conviu en aquest habitatge té relació de parentiu amb
       el propietari de l'habitatge?
     i18n:
+      text_en: Is anyone living in this dwelling related to the owner of the dwelling?
       text_es: ¿Alguna persona que convive en esta vivienda tiene relación de parentesco
         con el propietario de la vivienda?
 - model: frontend.translations
@@ -2525,6 +2873,7 @@
   fields:
     text: Tens relació de parentiu amb el propietari de l'habitatge?
     i18n:
+      text_en: Are you related to the owner of the property?
       text_es: ¿Tienes relación de parentesco con el propietario de la vivienda?
 - model: frontend.translations
   pk: relacio_de_parentiu_amb_el_propietari_text_llarg
@@ -2545,6 +2894,21 @@
       dels parents consanguinis d'una persona són parents per afinitat d'aquesta persona
       en la mateixa línia i grau que el parent consanguini del qual són cònjuges.</3>
     i18n:
+      text_en: Consanguineous kinship, or simply consanguinity, is the relationship
+        between persons united by blood, i.e. having at least one common ancestor.
+        In consanguinity, proximity is determined by the number of generations separating
+        two relatives and is measured in degrees. Each degree corresponds to the separation
+        between a person and his or her parents, sons or daughters. <1/> These blood
+        relationships are organised in degrees of kinship. </0> <2> Kinship by affinity
+        </2> <3> Affinity is the bond established between one spouse and the blood
+        relatives of the other or, reciprocally, between a person and the spouses
+        of his or her blood relatives. The degree and line of affinity are determined
+        according to the degree and line of consanguinity. In other words, a person
+        is related by affinity to all blood relatives of the spouse in the same line
+        and degree as the spouse is related by blood to these blood relatives. Reciprocally,
+        spouses of blood relatives of a person are related by affinity to that person
+        in the same line and degree as the blood relative to whom they are spouses.
+        </3>,
       text_es: <0> El parentesco por consanguinidad, o simplemente la consanguinidad,
         es la relación entre personas unidas por un vínculo de sangre, es decir, que
         tienen al menos un ascendiente común. En el parentesco por consanguinidad,
@@ -2567,18 +2931,21 @@
   fields:
     text: Relacions familiars
     i18n:
+      text_en: Family relations
       text_es: Relaciones familiares
 - model: frontend.translations
   pk: relacio_parentiu_feminine
   fields:
     text: Aquesta persona és la teva...
     i18n:
+      text_en: This person is your...
       text_es: Esta persona es tu...
 - model: frontend.translations
   pk: relacio_parentiu_masculine
   fields:
     text: Aquesta persona és el teu...
     i18n:
+      text_en: This person is your...
       text_es: Esta persona es tu...
 - model: frontend.translations
   pk: relacio_parentiu_text_llarg
@@ -2606,12 +2973,14 @@
   fields:
     text: Aquest camp és requerit
     i18n:
+      text_en: This is a required field
       text_es: Este campo es obligatorio
 - model: frontend.translations
   pk: result_error
   fields:
     text: No s'ha pogut realitzar la simulació, provi més tard
     i18n:
+      text_en: Simulation failed. Please try again later
       text_es: No se ha podido realizar la simulación, pruebe más tarde
 - model: frontend.translations
   pk: resultat_esperat
@@ -2619,6 +2988,8 @@
     text: Indiqui quin és el resultat esperat (ajuda que esperava rebre, persones
       que l'haurien de rebre, ..)
     i18n:
+      text_en: Indicate what the expected result is (subsidy you expected to receive,
+        people who should receive it, ...).
       text_es: Indique cuál es el resultado esperado (ayuda que esperaba recibir,
         personas que la deberían de recibir, ...)
 - model: frontend.translations
@@ -2626,24 +2997,28 @@
   fields:
     text: Resultat de la simulació
     i18n:
+      text_en: Family unit subsidies
       text_es: Resultado de la simulación
 - model: frontend.translations
   pk: retrieve_simulation_error
   fields:
     text: Hi ha hagut un error al carregar la simulació.
     i18n:
+      text_en: There was an error loading the simulation.
       text_es: Ha habido un error al cargar la simulación.
 - model: frontend.translations
   pk: seguent
   fields:
     text: Següent
     i18n:
+      text_en: Next
       text_es: Siguiente
 - model: frontend.translations
   pk: sense_documents
   fields:
     text: Sense documents
     i18n:
+      text_en: No documents
       text_es: Sin documentos
 - model: frontend.translations
   pk: sentirse_sol
@@ -2680,6 +3055,7 @@
   fields:
     text: Sexe
     i18n:
+      text_en: Gender
       text_es: Sexo
 - model: frontend.translations
   pk: sexe_text_llarg
@@ -2691,6 +3067,13 @@
       el seu gènere i “nom sentit” en tots els documents d’àmbit municipal en els
       quals calgui informar del sexe.
     i18n:
+      text_en: In accordance with the regulations in force and in order to calculate
+        the different types of subsidies, where required in the Sex section, the information
+        officially stated on the valid DNI (Spanish National Identity Card) must be
+        selected. <1/> Barcelona City Council, in response to sexual and gender diversity,
+        is working to ensure that everyone can express, if they so wish, their gender
+        and meaningful name in all municipal documents in which it is necessary to
+        provide information about their sex.
       text_es: Para el cálculo de las diferentes ayudas, y según marca la normativa
         vigente, es necesario que en el apartado “Sexo” se seleccione el dato que
         consta oficialmente en el DNI en vigor. <1/> El Ayuntamiento de Barcelona,
@@ -2703,6 +3086,7 @@
   fields:
     text: Sí
     i18n:
+      text_en: 'Yes'
       text_es: Sí
 - model: frontend.translations
   pk: si_vol_saber_si_reuneix_requisits
@@ -2710,43 +3094,51 @@
     text: Si vols saber si reuneixes tots els requisits necessaris per accedir a aquest
       ajut, clica aquí
     i18n:
+      text_en: If you want to know if you meet all the necessary requirements to access
+        this subsidy, click here.
       text_es: Si quieres saber si reúnes todos los requisitos necesarios para acceder
         a esta ayuda, pincha aquí
 - model: frontend.translations
   pk: situacio_laboral_second
   fields:
-    text: Indica la teva situació laboral
+    text: Indica la teva situació laboral / Principal font d'ingressos
     i18n:
-      text_es: Indica tu situación laboral
+      text_en: Indicate your employment status / Main source of income
+      text_es: Indica tu situación laboral / Principal fuente de ingresos
 - model: frontend.translations
   pk: situacio_laboral_third
   fields:
     text: Indica la seva situació laboral
     i18n:
+      text_en: Indicates their employment status
       text_es: Indica su situación laboral
 - model: frontend.translations
   pk: situacio_laboral_title
   fields:
     text: Situació laboral
     i18n:
+      text_en: Employment status
       text_es: Situación laboral
 - model: frontend.translations
   pk: situacio_personal
   fields:
     text: Situació personal
     i18n:
+      text_en: Personal situation
       text_es: Situación personal
 - model: frontend.translations
   pk: situacio_respecte_habitatge
   fields:
     text: Quina és la teva situació respecte a l’habitatge?
     i18n:
+      text_en: What is your housing situation?
       text_es: ¿Cuál es tu situación respecto a la vivienda?
 - model: frontend.translations
   pk: situacions_respecte_lhabitatge
   fields:
     text: Situacions respecte a l’habitatge
     i18n:
+      text_en: Housing situations
       text_es: Situaciones respecto a la vivienda
 - model: frontend.translations
   pk: situacions_respecte_lhabitatge_text_llarg
@@ -2755,6 +3147,9 @@
       per un temps determinat a canvi del pagament d’un preu equiparable a un lloguer
       tou.
     i18n:
+      text_en: <0> Assignment of use </0> This is a contract whereby the use of a
+        dwelling or a room is ceded for a certain period of time in exchange for the
+        payment of a price comparable to a soft rent.
       text_es: <0> Cesión de uso </0> Es un contrato por el que se cede el uso de
         una vivienda o una habitación por un tiempo determinado a cambio del pago
         de un precio comparable a un alquiler blando.
@@ -2763,54 +3158,77 @@
   fields:
     text: Sogra
     i18n:
+      text_en: Mother-in-law
       text_es: Suegra
 - model: frontend.translations
   pk: sogre_masculine
   fields:
     text: Sogre
     i18n:
+      text_en: Father-in-law
       text_es: Suegro
+- model: frontend.translations
+  pk: sollicitud_asil
+  fields:
+    text: Sol·licitud d'asil en tràmit / Targeta vermella
+    i18n:
+      text_en: Asylum application in progress / Red card
+      text_es: Solicitud de asilo en trámite / Tarjeta roja
+- model: frontend.translations
+  pk: sovi
+  fields:
+    text: SOVI
+    i18n:
+      text_en: SOVI
+      text_es: SOVI
 - model: frontend.translations
   pk: tasques_de_llar
   fields:
     text: Tasques de la llar
     i18n:
+      text_en: Household chores
       text_es: Tareas del hogar
 - model: frontend.translations
   pk: te_algun_grau_de_dependencia_reconegut_second
   fields:
     text: Tens reconeguda una situació de dependència?
     i18n:
+      text_en: Do you have a recognised dependency status?
       text_es: Tienes reconocida una situación de dependencia?
 - model: frontend.translations
   pk: te_algun_grau_de_dependencia_reconegut_third
   fields:
     text: Té reconeguda una situació de dependència?
     i18n:
+      text_en: Does the person have a recognised dependency status?
       text_es: Tiene reconocida una situación de dependencia?
 - model: frontend.translations
   pk: te_algun_grau_de_discapacitat_reconegut_second
   fields:
     text: Tens algun grau de discapacitat reconegut?
     i18n:
+      text_en: Do you have a recognised degree of disability?
       text_es: ¿Tienes algún grado de discapacidad reconocido?
 - model: frontend.translations
   pk: te_algun_grau_de_discapacitat_reconegut_third
   fields:
     text: Té algun grau de discapacitat reconegut?
     i18n:
+      text_en: Does the person have a recognised degree of disability?
       text_es: ¿Tiene algún grado de discapacidad reconocido?
 - model: frontend.translations
   pk: te_carnet_familia_numerosa
   fields:
     text: Té el carnet de família nombrosa?
     i18n:
+      text_en: Does the person have a large family card?
       text_es: ¿Tiene el carnet de familia numerosa?
 - model: frontend.translations
   pk: te_carnet_monoparental
   fields:
     text: Té el carnet de família monoparental?
     i18n:
+      text_en: Does the person have a single parent card?
       text_es: ¿Tiene el carnet de familia monoparental?
 - model: frontend.translations
   pk: temps_empadronament_bcn_superior_a_cat
@@ -2818,6 +3236,9 @@
     text: El temps d'empadronament a Barcelona no pot ésser superior a l'empadronament
       a Catalunya.
     i18n:
+      text_en: The length of time you have been registered as a resident in Barcelona
+        cannot exceed the length of time you have been registered as a resident in
+        Catalonia.
       text_es: El tiempo de empadronamiento en Barcelona no puede ser superior al
         empadronamiento en Cataluña.
 - model: frontend.translations
@@ -2825,6 +3246,7 @@
   fields:
     text: Treballem de manera permanent per actualitzar les ajudes econòmiques.<1/><1/>
     i18n:
+      text_en: We work continuously to update the economic subsidies.<1/><1/>
       text_es: Trabajamos de forma continuada para actualizar las ayudas económicas.<1/><1/>
 - model: frontend.translations
   pk: text_avis_inci_simulacio
@@ -2836,6 +3258,12 @@
       qual cosa no es requereix cap consentiment. <1/><1/>Aquesta pàgina web és informativa
       i no tramita les sol·licituds. <1/><1/>Pots començar la simulació.
     i18n:
+      text_en: From this point on, we will ask you a series of questions about yourself
+        and the members of your household, which are necessary to find out what subsidies
+        you are eligible for. <1/><1/>We inform you that the data you enter for the
+        simulation cannot identify the people who use it, so no consent is required.
+        <1/><1/>This website is for information purposes only and does not process
+        applications. <1/><1/>You may start the simulation.,
       text_es: A partir de este momento te formularemos una serie de preguntas personales
         y también sobre los miembros de tu hogar que son necesarias para conocer las
         ayudas a las que puedes optar. <1/><1/>Te informamos que los datos que incorpores
@@ -2843,28 +3271,39 @@
         lo que no se requiere ningún consentimiento. <1/><1/>Esta página web es informativa
         y no tramita las solicitudes. <1/><1/>Puedes empezar la simulación.
 - model: frontend.translations
+  pk: tie
+  fields:
+    text: Targeta Identificació Estranger (TIE)
+    i18n:
+      text_en: Foreigner's identity card (TIE)
+      text_es: Tarjeta de identidad de extranjero (TIE)
+- model: frontend.translations
   pk: tinc_alguna_propietat_a_part_habitatge_habitual_i_disposo_dusdefruit
   fields:
     text: Usdefruit
     i18n:
+      text_en: __NOT_TRANSLATED__
       text_es: Usufructo
 - model: frontend.translations
   pk: tinc_alguna_propietat_a_part_habitatge_habitual_i_disposo_dusdefruit_help
   fields:
     text: Usdefruit
     i18n:
+      text_en: Usufruct
       text_es: Usufructo
 - model: frontend.translations
   pk: tinc_alguna_propietat_a_part_habitatge_habitual_i_disposo_dusdefruit_multiple
   fields:
     text: Aquesta/es persona/es disposa/en de l’usdefruit d’aquesta propietat?
     i18n:
+      text_en: Does this person(s) have the usufruct of this property?
       text_es: ¿Esta/s persona/s dispone/n del usufructo de esta propiedad?
 - model: frontend.translations
   pk: tinc_alguna_propietat_a_part_habitatge_habitual_i_disposo_dusdefruit_one
   fields:
     text: Disposes de l’usdefruit d’aquesta propietat?
     i18n:
+      text_en: Do you have the usufruct of this property?
       text_es: ¿Dispones del usufructo de esta propiedad?
 - model: frontend.translations
   pk: tinc_alguna_propietat_a_part_habitatge_habitual_i_disposo_dusdefruit_text_llarg
@@ -2897,6 +3336,8 @@
     text: Alguna persona que conviu amb tu té alguna propietat a part de l'habitatge
       habitual?
     i18n:
+      text_en: Does anyone living with you have any property other than the habitual
+        residence?
       text_es: ¿Alguna persona que convive contigo tiene alguna propiedad aparte de
         la vivienda habitual?
 - model: frontend.translations
@@ -2904,51 +3345,60 @@
   fields:
     text: Tens alguna propietat a part de l'habitatge habitual?
     i18n:
+      text_en: Do you own any property other than your habitual residence?
       text_es: ¿Tienes alguna propiedad aparte de la vivienda habitual?
 - model: frontend.translations
   pk: tipus_document_identitat
   fields:
-    text: Tipus de document d'identitat
+    text: Tipus de document
     i18n:
-      text_es: Tipo de documento de identidad
+      text_en: Documentation type
+      text_es: Tipo de documento
 - model: frontend.translations
   pk: tipus_document_identitat_text_llarg
   fields:
-    text: 'El tipus de document d’identitat és un requisit que pot determinar l’accés
-      a alguns ajuts. Si es disposa de més d’un document d’identitat cal seguir el  criteri
-      següent: <1> <1>En cas de disposar de DNI i algun altre document d’identitat,
-      seleccionar DNI</1> <1>En cas de disposar de NIE i algun altre document d’identitat
-      (que no sigui el DNI), seleccionar NIE</1></1>'
+    text: La residència legal i efectiva a Espanya és un dels requisits habituals
+      perquè les persones puguin accedir a la majoria d’ajudes de les administracions
+      públiques. En aquest desplegable et preguntem sobre els documents que permeten
+      acreditar la residència. <link1>Llegeix la FAQ “Com s’acredita la residència
+      legal a Espanya?”</link1>
     i18n:
-      text_es: 'El tipo de documento de identidad es un requisito que puede determinar
-        el acceso a algunas ayudas. Si se dispone de más de un documento de identidad
-        es necesario utilizar el siguiente criterio: <1> <1> En caso de disponer de
-        DNI y algún otro documento de identidad, seleccionar DNI </1> <1> En caso
-        de disponer de NIE y algún otro documento de identidad (que no sea el DNI),
-        seleccionar NIE. </1> </1>'
+      text_en: Legal and effective residency in Spain is one of the usual requirements
+        for people to be able to access most of the public administrations' aid. In
+        this dropdown we ask you about the documents that allow to prove the residence.
+        <link2>Read the FAQ "How to prove legal residence in Spain?"</link2>
+      text_es: La residéncia legal y efectiva en España es uno de los requisitos habituales
+        para que las personas puedan acceder a la mayoría de ayudas de las administraciones
+        públicas. En este desplegable te preguntamos sobre los documentos que permiten
+        acreditar la residencia. Lee la <link2>FAQ "Cómo se acredita la residencia
+        legas en España?"</link2>
 - model: frontend.translations
   pk: titol_second
   fields:
     text: Informació sobre tu
     i18n:
+      text_en: Information about you
       text_es: Información sobre ti
 - model: frontend.translations
   pk: titol_third
   fields:
     text: Informació sobre la família
     i18n:
+      text_en: Information about the family
       text_es: Información sobre la familia
 - model: frontend.translations
   pk: titular_contracte_de_lloguer
   fields:
     text: Qui és el titular del contracte de lloguer?
     i18n:
+      text_en: Who is the signatory on the lease?
       text_es: ¿Quién es el titular del contrato de alquiler?
 - model: frontend.translations
   pk: titular_contracte_de_lloguer_help
   fields:
     text: Titular del contracte de lloguer
     i18n:
+      text_en: Signatory of the lease
       text_es: Titular del contrato de alquiler
 - model: frontend.translations
   pk: titular_contracte_de_lloguer_text_llarg
@@ -2956,6 +3406,8 @@
     text: En cas que hi hagi més d'un titular cal escollir-ne només un, preferentment
       aquell que visqui a l'habitatge.
     i18n:
+      text_en: If there is more than one signatory, one should be chosen, with preference
+        given to the one who resides in the dwelling.
       text_es: En caso de que haya más de un titular, debe escogerse uno con preferencia
         por el que resida en la vivienda.
 - model: frontend.translations
@@ -2964,6 +3416,8 @@
     text: Quant temps fa que {{titularContracteLloguer.nom}} està empadronada en aquest
       habitatge?
     i18n:
+      text_en: How long has {{titularContracteLloguer.nom}} been registered in this
+        dwelling?
       text_es: ¿Cuánto tiempo hace que {{titularContracteLloguer.nom}} está empadronada
         en esta vivienda?
 - model: frontend.translations
@@ -2972,6 +3426,8 @@
     text: Quant temps fa que {{titularContracteLloguer.nom}} està empadronat en aquest
       habitatge?
     i18n:
+      text_en: How long has {{titularContracteLloguer.nom}} been registered in this
+        dwelling?
       text_es: ¿Cuánto tiempo hace que {{titularContracteLloguer.nom}} está empadronado
         en esta vivienda?
 - model: frontend.translations
@@ -2979,6 +3435,7 @@
   fields:
     text: Quant de temps fa que la persona titular està empadronada a l'habitatge?
     i18n:
+      text_en: How long has the signatory been registered in this dwelling?
       text_es: ¿Cuánto tiempo hace que la persona titular está empadronada en esta
         vivienda?
 - model: frontend.translations
@@ -2986,12 +3443,14 @@
   fields:
     text: Qui és el titular de la hipoteca?
     i18n:
+      text_en: Who holds the mortgage?
       text_es: ¿Quién es el titular de la hipoteca?
 - model: frontend.translations
   pk: titular_hipoteca_help
   fields:
     text: Titular del contracte d'hipoteca
     i18n:
+      text_en: Holder of the mortgage contract
       text_es: Titular del contrato de hipoteca
 - model: frontend.translations
   pk: titular_hipoteca_temps_empadronat_feminine
@@ -2999,6 +3458,8 @@
     text: Quant temps fa que {{titularContracteHipoteca.nom}} està empadronada en
       aquest habitatge?
     i18n:
+      text_en: How long has {{titularContracteHipoteca.nom}} been registered in this
+        dwelling?
       text_es: ¿Cuánto tiempo hace que {{titularContracteHipoteca.nom}} está empadronada
         en esta vivienda?
 - model: frontend.translations
@@ -3007,6 +3468,8 @@
     text: Quant temps fa que {{titularContracteHipoteca.nom}} està empadronat en aquest
       habitatge?
     i18n:
+      text_en: How long has {{titularContracteHipoteca.nom}} been registered in this
+        dwelling?
       text_es: ¿Cuánto tiempo hace que {{titularContracteHipoteca.nom}} está empadronado
         en esta vivienda?
 - model: frontend.translations
@@ -3014,6 +3477,7 @@
   fields:
     text: Quant de temps fa que la persona titular està empadronada a l'habitatge?
     i18n:
+      text_en: How long has the signatory been registered in this dwelling?
       text_es: ¿Cuánto tiempo hace que la persona titular está empadronada en esta
         vivienda?
 - model: frontend.translations
@@ -3022,6 +3486,8 @@
     text: En cas que hi hagi més d'un titular cal escollir-ne només un, preferentment
       aquell que visqui a l'habitatge.
     i18n:
+      text_en: If there is more than one signatory, one should be chosen, with preference
+        given to the one who resides in the dwelling.
       text_es: En caso de que haya más de un titular, debe escogerse uno con preferencia
         por el que resida en la vivienda.
 - model: frontend.translations
@@ -3029,48 +3495,43 @@
   fields:
     text: Tornar
     i18n:
+      text_en: Back
       text_es: Volver
 - model: frontend.translations
   pk: treball_compte_propi
   fields:
     text: Treball per compte propi
     i18n:
+      text_en: Self-employed work
       text_es: Trabajo por cuenta propia
 - model: frontend.translations
   pk: treball_per_compte_daltri
   fields:
     text: Contracte de treball a jornada completa
     i18n:
+      text_en: Full-time employment contract
       text_es: Contrato de trabajo a jornada completa
 - model: frontend.translations
   pk: uc_benefits_subtitle
   fields:
-    text: Ajudes relatives a l'habitatge per la unitat familiar
+    text: 'Ajudes relatives a l''habitatge per la unitat familiar:'
     i18n:
-      text_es: Ayudas relativas a la vivienda para la unidad familiar
-- model: frontend.translations
-  pk: uc_desc_report
-  fields:
-    text: ''
-    i18n:
-      text_es: ''
+      text_en: On the basis of the information you have provided, we would like to
+        inform you of the subsidies for which you may be eligible.
+      text_es: 'Ayudas relativas a la vivienda para la unidad familiar:'
 - model: frontend.translations
   pk: una_persona_que_no_conviu
   fields:
     text: Una persona que no conviu
     i18n:
+      text_en: A person who lives alone
       text_es: Una persona que no convive
-- model: frontend.translations
-  pk: unitat de convivencia
-  fields:
-    text: ''
-    i18n:
-      text_es: ''
 - model: frontend.translations
   pk: validar
   fields:
     text: Validar
     i18n:
+      text_en: Validate
       text_es: Validar
 - model: frontend.translations
   pk: valor_de_patrimoni
@@ -3078,6 +3539,8 @@
     text: Indica quin és el valor del patrimoni de la teva unitat de convivència (sense
       incloure l’habitatge habitual)
     i18n:
+      text_en: Indicate the value of the assets of your household (not including the
+        main residence).
       text_es: Indica el valor del patrimonio de tu unidad de convivencia (sin incluir
         la vivienda habitual)
 - model: frontend.translations
@@ -3085,6 +3548,7 @@
   fields:
     text: Com calcular el valor del patrimoni de la teva unitat de convivència?
     i18n:
+      text_en: How do you calculate the value of your household’s assets?
       text_es: ¿Cómo calcular el valor del patrimonio de tu unidad de convivencia?
 - model: frontend.translations
   pk: valor_de_patrimoni_text_llarg
@@ -3099,6 +3563,15 @@
       de convivència, pel valor de la darrera declaració tributària i aplicant el
       percentatge corresponent.</4></1>'
     i18n:
+      text_en: 'You have to add up the current valuation of the assets that make up
+        your wealth, except for your habitual residence. For example:  <1><0>Antonio
+        says:Real estate (dwellings, car parks, storerooms, land), according to its
+        cadastral value</0><1>Bank accounts and deposits, by value as at 31 December.</1><2>Financial
+        assets (investment funds, shares, etc.), at their value at 31 December.</2><3>Antonio
+        says:Pension and similar funds, by value as at 31 December.</3><4>Antonio
+        says:Value of shares in companies in which any of the members of the household
+        have a direct or indirect shareholding, based on the value of the last tax
+        declaration and applying the corresponding percentage.</4></1>,'
       text_es: 'Tienes que sumar la valoración actual de los activos que constituyen
         tu patrimonio, excepto la vivienda habitual. Por ejemplo:  <1><0>Inmuebles
         (viviendas, parkings, trasteros, terrenos), de acuerdo con su valor catastral</0><1>Cuentas
@@ -3113,18 +3586,21 @@
   fields:
     text: Veure resultats
     i18n:
+      text_en: See results
       text_es: Ver resultados
 - model: frontend.translations
   pk: victima_violencia_de_genere
   fields:
     text: Víctima de violència de gènere o domèstica
     i18n:
+      text_en: 'Victim of gender-based violence '
       text_es: Víctima de violencia de género o doméstica
 - model: frontend.translations
   pk: victima_violencia_de_genere_second
   fields:
     text: Ets víctima de violència de gènere o domèstica?
     i18n:
+      text_en: Are you a victim of gender-based violence?
       text_es: ¿Eres víctima violencia de género o doméstica?
 - model: frontend.translations
   pk: victima_violencia_de_genere_text_llarg
@@ -3160,48 +3636,56 @@
   fields:
     text: És víctima violència de gènere o domèstica?
     i18n:
+      text_en: Is the person a victim of gender-based violence?
       text_es: ¿Es víctima violencia de género o doméstica?
 - model: frontend.translations
   pk: victima_violencia_domestica_second
   fields:
     text: Ets víctima de violència domèstica?
     i18n:
+      text_en: Are you a victim of gender-based violence?
       text_es: ¿Eres víctima violencia doméstica?
 - model: frontend.translations
   pk: victima_violencia_domestica_third
   fields:
     text: És víctima violència domèstica?
     i18n:
+      text_en: Is the person a victim of gender-based violence?
       text_es: ¿Es víctima violencia doméstica?
 - model: frontend.translations
   pk: vida_independent
   fields:
     text: Vius de manera independent?
     i18n:
+      text_en: Do you live independently?
       text_es: Vives de forma independiente?
 - model: frontend.translations
   pk: vida_independent_1
   fields:
     text: Sí, des de fa més d’un any
     i18n:
+      text_en: Yes, for more than a year
       text_es: Sí, desde hace más de un año
 - model: frontend.translations
   pk: vida_independent_2
   fields:
     text: Sí, des de fa més de dos anys
     i18n:
+      text_en: Yes, for more than two years
       text_es: Sí, desde hace más de dos años
 - model: frontend.translations
   pk: vida_independent_ajuda
   fields:
     text: Què significa viure de manera independent?
     i18n:
+      text_en: What does it mean to live independently?
       text_es: ¿Qué significa vivir de forma independente?
 - model: frontend.translations
   pk: vida_independent_no
   fields:
     text: 'No'
     i18n:
+      text_en: 'No'
       text_es: 'No'
 - model: frontend.translations
   pk: vida_independent_text_llarg
@@ -3211,6 +3695,11 @@
       domicili habitual per ser víctima de violència de gènere, s’hagin iniciat tràmits
       de separació o divorci o altres circumstàncies que es determinin.
     i18n:
+      text_en: Proof must be provided that the address in Spain has been different
+        from that of the parents, guardians or foster carers during the period indicated,
+        unless the habitual address has been abandoned due to being a victim of gender-based
+        violence, separation or divorce proceedings have been initiated, or other
+        circumstances to be determined.
       text_es: Hay que acreditar que el domicilio en España ha sido distinto al de
         los progenitores, tutores o acogedores durante el período indicado, salvo
         que se haya abandonado el domicilio habitual por ser víctima de violencia
@@ -3221,10 +3710,19 @@
   fields:
     text: Visc de lloguer
     i18n:
+      text_en: I live in rented accommodation
       text_es: Vivo de alquiler
+- model: frontend.translations
+  pk: viudetat
+  fields:
+    text: Pensió de viudetat
+    i18n:
+      text_en: Widow's or widower's pension
+      text_es: Pensión de viudedad
 - model: frontend.translations
   pk: voste
   fields:
     text: 'Tu: {{nom}}'
     i18n:
+      text_en: 'Tú: {{nom}}'
       text_es: 'Tú: {{nom}}'
