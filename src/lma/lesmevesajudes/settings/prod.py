@@ -23,10 +23,12 @@ ALLOWED_HOSTS = [
     "lesmevesajudes-bck.ocp.ajuntament.bcn",
     "lesmevesajudes.int.ocp.bcn.cat",
     "lesmevesajudes.pre.ocp.bcn.cat",
+    "lesmevesajudes-bck.pre.ocp.bcn.cat",
     "lesmevesajudes.ocp.bcn.cat",
     "lesmevesajudes.barcelona.cat",
     "lesmevesajudes-pre.bcn.cat",
 ]
+s
 CORS_ALLOWED_ORIGINS = [
     "http://127.0.0.1:3000",
     "http://lesmevesajudes-bck.int.ocp.ajuntament.bcn",
