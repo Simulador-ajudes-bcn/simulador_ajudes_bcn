@@ -7,7 +7,7 @@ info:
     name: AGPL
     url: https://www.gnu.org/licenses/agpl-3.0
   title: Les meves ajudes
-  version: 1.1.12
+  version: 1.1.13
 host: 127.0.0.1:3001
 basePath: /
 schemes:
@@ -191,10 +191,56 @@ definitions:
     title: InputFormSchema
     type: object
   Language:
-    description: An enumeration.
+    description: 'A collection of name/value pairs.
+
+
+      Access them by:
+
+
+      - attribute access::
+
+
+      >>> Language.CAT
+
+      <Language.CAT: ''ca''>
+
+
+      - value lookup:
+
+
+      >>> Language(''ca'')
+
+      <Language.CAT: ''ca''>
+
+
+      - name lookup:
+
+
+      >>> Language[''CAT'']
+
+      <Language.CAT: ''ca''>
+
+
+      Enumerations can be iterated over, and know how many members they have:
+
+
+      >>> len(Language)
+
+      3
+
+
+      >>> list(Language)
+
+      [<Language.CAT: ''ca''>, <Language.ESP: ''es''>, <Language.EN: ''en''>]
+
+
+      Methods can be added to enumerations, and members can have their own
+
+      attributes -- see the documentation for details.'
     enum:
     - ca
     - es
+    - en
     title: Language
   PersonaSchema:
     properties:
@@ -267,6 +313,13 @@ definitions:
       membre_de_familia_reagrupada:
         title: Membre De Familia Reagrupada
         type: boolean
+      mobilitat_reduida:
+        title: Mobilitat Reduida
+        type: boolean
+      municipi_atm:
+        default: false
+        title: Municipi Atm
+        type: boolean
       municipi_empadronament:
         title: Municipi Empadronament
         type: string
@@ -276,8 +329,8 @@ definitions:
       percep_ajut_serveis_socials_municipals:
         title: Percep Ajut Serveis Socials Municipals
         type: boolean
-      percep_prestacio_menys_de_1080:
-        title: Percep Prestacio Menys De 1080
+      percep_prestacio_menys_de_salari_minim:
+        title: Percep Prestacio Menys De Salari Minim
         type: boolean
       percep_prestacions_incompatibles_amb_la_feina:
         title: Percep Prestacions Incompatibles Amb La Feina
@@ -329,6 +382,7 @@ definitions:
         title: Codi Postal Habitatge
         type: string
       demarcacio_de_lhabitatge:
+        default: desconeguda
         title: Demarcacio De Lhabitatge
         type: string
       discapacitat_persones_no_unitat_familiar:
@@ -409,15 +463,16 @@ definitions:
       valor_de_patrimoni:
         title: Valor De Patrimoni
         type: string
-      zona_de_lhabitatge:
-        title: Zona De Lhabitatge
-        type: string
     title: ResidenciaSchema
     type: object
   SimulationRequestSchema:
     properties:
       form:
         $ref: '#/definitions/InputFormSchema'
+      is_professional:
+        default: false
+        title: Is Professional
+        type: boolean
       language:
         $ref: '#/definitions/Language'
       parent_simulation_id:

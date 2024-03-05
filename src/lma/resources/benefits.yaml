@@ -235,7 +235,7 @@
     amount: null
     url: /ca/ajudes/prestacions-econòmiques-d’especial-urgència-afrontar-el-pagament-de-quotes-de-lloguer-covid
     conditions: null
-    enabled: true
+    enabled: false
     from_date: null
     to_date: null
     i18n:
@@ -542,10 +542,11 @@
   fields:
     title: Servei públic de Transport Especial per a persones amb discapacitat
     amount: null
-    url: null
+    url: /ca/ajudes/servei-públic-de-transport-especial-persones-amb-discapacitat
     conditions: null
     enabled: true
     from_date: null
     to_date: null
     i18n:
+      url_es: /es/ayudas/servicio-público-de-transporte-especial-para-personas-con-discapacidad
       title_es: Servicio público de Transporte Especial para personas con discapacidad

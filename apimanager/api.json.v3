@@ -10,7 +10,7 @@
       "name": "AGPL",
       "url": "https://www.gnu.org/licenses/agpl-3.0"
     },
-    "version": "1.1.12"
+    "version": "1.1.13"
   },
   "servers": [
     {
@@ -234,10 +234,11 @@
       "Language": {
         "enum": [
           "ca",
-          "es"
+          "es",
+          "en"
         ],
         "title": "Language",
-        "description": "An enumeration."
+        "description": "A collection of name/value pairs.\n\nAccess them by:\n\n- attribute access::\n\n>>> Language.CAT\n<Language.CAT: 'ca'>\n\n- value lookup:\n\n>>> Language('ca')\n<Language.CAT: 'ca'>\n\n- name lookup:\n\n>>> Language['CAT']\n<Language.CAT: 'ca'>\n\nEnumerations can be iterated over, and know how many members they have:\n\n>>> len(Language)\n3\n\n>>> list(Language)\n[<Language.CAT: 'ca'>, <Language.ESP: 'es'>, <Language.EN: 'en'>]\n\nMethods can be added to enumerations, and members can have their own\nattributes -- see the documentation for details."
       },
       "PersonaSchema": {
         "properties": {
@@ -293,6 +294,11 @@
             "type": "string",
             "title": "Codi Postal Empadronament"
           },
+          "municipi_atm": {
+            "type": "boolean",
+            "title": "Municipi Atm",
+            "default": false
+          },
           "situacio_laboral": {
             "type": "string",
             "title": "Situacio Laboral"
@@ -333,9 +339,9 @@
             "type": "boolean",
             "title": "Gaudeix De Prestacio Contributiva O Subsidi Desocupacio"
           },
-          "percep_prestacio_menys_de_1080": {
+          "percep_prestacio_menys_de_salari_minim": {
             "type": "boolean",
-            "title": "Percep Prestacio Menys De 1080"
+            "title": "Percep Prestacio Menys De Salari Minim"
           },
           "percep_prestacions_incompatibles_amb_la_feina": {
             "type": "boolean",
@@ -372,6 +378,10 @@
           "grau_dependencia": {
             "type": "integer",
             "title": "Grau Dependencia"
+          },
+          "mobilitat_reduida": {
+            "type": "boolean",
+            "title": "Mobilitat Reduida"
           },
           "victima_violencia_de_genere": {
             "type": "boolean",
@@ -452,7 +462,8 @@
           },
           "demarcacio_de_lhabitatge": {
             "type": "string",
-            "title": "Demarcacio De Lhabitatge"
+            "title": "Demarcacio De Lhabitatge",
+            "default": "desconeguda"
           },
           "es_ocupant_dun_habitatge_gestionat_per_lagencia_de_lhabitatge": {
             "type": "boolean",
@@ -530,10 +541,6 @@
             "type": "string",
             "title": "Titular Hipoteca Id"
           },
-          "zona_de_lhabitatge": {
-            "type": "string",
-            "title": "Zona De Lhabitatge"
-          },
           "ates_pel_servei_de_mediacio_de_barcelona": {
             "type": "boolean",
             "title": "Ates Pel Servei De Mediacio De Barcelona"
@@ -604,6 +611,11 @@
           },
           "form": {
             "$ref": "#/components/schemas/InputFormSchema"
+          },
+          "is_professional": {
+            "type": "boolean",
+            "title": "Is Professional",
+            "default": false
           }
         },
         "type": "object",

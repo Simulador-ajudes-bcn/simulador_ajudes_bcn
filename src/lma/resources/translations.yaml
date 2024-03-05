@@ -363,14 +363,14 @@
   fields:
     text: Marca aquesta casella si ets un/a professional
     i18n:
-      text_en: __NOT_TRANSLATED__
+      text_en: Check this box if you are a professional worker
       text_es: Marca esta casilla si eres un/a profesional
 - model: frontend.translations
   pk: admin_professional
   fields:
     text: Marca aquesta casella si ets un/a professional
     i18n:
-      text_en: __NOT_TRANSLATED__
+      text_en: Check this box if you are a professional worker
       text_es: Marca esta casilla si eres un/a profesional
 - model: frontend.translations
   pk: afegir_convivent
@@ -2714,6 +2714,7 @@
   fields:
     text: Unitat familiar
     i18n:
+      text_en: Your household
       text_es: Unidad familiar
 - model: frontend.translations
   pk: persones_que_coviuen
@@ -2726,24 +2727,28 @@
   fields:
     text: Fa dos anys o més que estàs empadronada a Catalunya?
     i18n:
+      text_en: Have you been registered in Catalonia for two years or more?
       text_es: ¿Llevas dos años o más empadronada en Cataluña?
 - model: frontend.translations
   pk: porta_dos_anys_o_mes_empadronat_a_catalunya_second_masculine
   fields:
     text: Fa dos anys o més que estàs empadronat a Catalunya?
     i18n:
+      text_en: Have you been registered in Catalonia for two years or more?
       text_es: ¿Llevas dos años o más empadronado en Cataluña?
 - model: frontend.translations
   pk: porta_dos_anys_o_mes_empadronat_a_catalunya_third_feminine
   fields:
     text: Fa dos anys o més que està empadronada a Catalunya?
     i18n:
+      text_en: Have you been registered in Catalonia for two years or more?
       text_es: ¿Lleva dos años o más empadronada en Cataluña?
 - model: frontend.translations
   pk: porta_dos_anys_o_mes_empadronat_a_catalunya_third_masculine
   fields:
     text: Fa dos anys o més que està empadronat a Catalunya?
     i18n:
+      text_en: Have you been registered in Catalonia for two years or more?
       text_es: ¿Lleva dos años o más empadronado en Cataluña?
 - model: frontend.translations
   pk: premi_per_introduir_dades
@@ -3282,7 +3287,7 @@
   fields:
     text: Usdefruit
     i18n:
-      text_en: __NOT_TRANSLATED__
+      text_en: Usufruct
       text_es: Usufructo
 - model: frontend.translations
   pk: tinc_alguna_propietat_a_part_habitatge_habitual_i_disposo_dusdefruit_help
@@ -3366,7 +3371,7 @@
       text_en: Legal and effective residency in Spain is one of the usual requirements
         for people to be able to access most of the public administrations' aid. In
         this dropdown we ask you about the documents that allow to prove the residence.
-        <link2>Read the FAQ "How to prove legal residence in Spain?"</link2>
+        <link3>Read the FAQ "How to prove legal residence in Spain?"</link3>
       text_es: La residéncia legal y efectiva en España es uno de los requisitos habituales
         para que las personas puedan acceder a la mayoría de ayudas de las administraciones
         públicas. En este desplegable te preguntamos sobre los documentos que permiten
@@ -3724,5 +3729,5 @@
   fields:
     text: 'Tu: {{nom}}'
     i18n:
-      text_en: 'Tú: {{nom}}'
+      text_en: 'You: {{nom}}'
       text_es: 'Tú: {{nom}}'
