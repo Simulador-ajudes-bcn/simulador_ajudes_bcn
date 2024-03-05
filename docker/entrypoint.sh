@@ -8,6 +8,11 @@ python manage.py migrate
 if [ -z $DEVENV ]; then
 # It is not DEV environment
 
+echo ">>> Production mode"
+echo $DJANGO_SETTINGS_MODULE
+echo $DB_USER
+echo $DB_HOST
+
 python manage.py flushbenefits
 python manage.py loaddata --format yaml resources/benefits.yaml
 python manage.py flushtranslations
