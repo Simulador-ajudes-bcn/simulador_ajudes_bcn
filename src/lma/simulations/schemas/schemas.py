@@ -91,6 +91,7 @@ class PersonaSchema(BaseModel):
     def __init__(self, **data):
         super().__init__(**data)
         self.__fields_set__.add("municipi_atm")
+        self.__fields_set__.add("porta_dos_anys_o_mes_empadronat_a_catalunya")
         # To understand this, take a look when setting municipi_atm in the root validator
 
     @root_validator
