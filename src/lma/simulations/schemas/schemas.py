@@ -110,6 +110,8 @@ class PersonaSchema(BaseModel):
             values["municipi_atm"] = municipi and municipi.is_atm
             # It is required to add this into the __fields_set__ list; if not it won't appear when
             #  generate a dict excluding unset values. I do it into the __init__ of this class.
+        else:
+            values["municipi_atm"] = False
         return values
 
 
