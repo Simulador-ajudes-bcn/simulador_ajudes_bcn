@@ -170,7 +170,7 @@ def get_custodia(value, params):
     return "-"
 
 
-PERSONES_EXCLUDE_FIELDS = ["id", "nom", "is_the_person_in_front_of_the_computer"]
+PERSONES_EXCLUDE_FIELDS = ["id", "nom", "is_the_person_in_front_of_the_computer", "municipi_atm"]
 
 # Fields which are not on the persona schema but should be found.
 PERSONES_EXTRA_FIELDS = [
@@ -186,6 +186,7 @@ KEY_CONVERSION = {
     "sentirse_sol_feminine": "sentirse_sol_third_feminine",
     "titular_contracte_de_lloguer_id": "titular_contracte_de_lloguer_help",
     "titular_hipoteca_id": "titular_hipoteca_help",
+    "titular_habitatge_id": "titular_habitatge_help",
     "porta_dos_anys_o_mes_empadronat_a_catalunya": "porta_dos_anys_o_mes_empadronat_a_catalunya_third",
     "membre_de_familia_reagrupada": "membre_de_familia_reagrupada_third",
     "es_una_persona_divorciada": "es_una_persona_divorciada_third",
@@ -211,6 +212,8 @@ KEY_CONVERSION = {
     "relacio_habitatge": "situacio_respecte_habitatge",
     "carnet_familia_nombrosa": "te_carnet_familia_numerosa",
     "carnet_familia_monoparental": "te_carnet_monoparental",
+    "percep_prestacio_menys_de_salari_minim": "percep_prestacio_menys_de_salari_minim_third",
+    "anys_empadronat_a_catalunya": "anys_empadronat_a_catalunya_third"
 }
 
 VALUES_PREFIX = {}
@@ -266,6 +269,7 @@ VALUE_CONVERSION_FUNC = {
     "valor_de_patrimoni": lambda x, _: f"patrimoni_rang_{x}",
     "titular_contracte_de_lloguer_id": get_nom_titular,
     "titular_hipoteca_id": get_nom_titular,
+    "titular_habitatge_id": get_nom_titular,
     "edat": get_anys,
     "anys_empadronat_a_barcelona": get_anys,
     "relacio_parentiu": get_relacio_parentiu,
@@ -289,6 +293,7 @@ VALUE_TRANSLATION_REQUIRED = [
     "grau_dependencia",
     "titular_contracte_lloguer_temps_empadronat",
     "titular_hipoteca_temps_empadronat",
+    "titular_habitatge_temps_empadronat",
     "zona_de_lhabitatge",
     "municipi_empadronament",
     "tipus_document_identitat",
