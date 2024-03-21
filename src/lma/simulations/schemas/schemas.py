@@ -161,9 +161,11 @@ class ResidenciaSchema(BaseModel):
         bool
     ] = Field(default=None)
     titular_contracte_lloguer_temps_empadronat: t.Optional[str] = Field(default=None)
+    titular_habitatge_temps_empadronat: t.Optional[str] = Field(default=None)
     titular_hipoteca_temps_empadronat: t.Optional[str] = Field(default=None)
     titular_contracte_de_lloguer_id: t.Optional[str] = Field(default=None)
     titular_hipoteca_id: t.Optional[str] = Field(default=None)
+    titular_habitatge_id: t.Optional[str] = Field(default=None)
     ates_pel_servei_de_mediacio_de_barcelona: t.Optional[bool] = Field(default=None)
     valor_de_patrimoni: t.Optional[str] = Field(default=None)
     relacio_habitatge: t.Optional[str] = Field(default=None)

@@ -156,6 +156,9 @@ def parse_persones(form_input):
         persona["titular_hipoteca"] = (
             residence_data.get("titular_hipoteca_id", "") == persona_id
         )
+        persona["titular_habitatge"] = (
+            residence_data.get("titular_habitatge_id", "") == persona_id
+        )
         persona["treballa_per_compte_propi"] = (
             persona.get("situacio_laboral", "") == "treball_compte_propi"
         )
@@ -172,6 +175,10 @@ def parse_persones(form_input):
         if persona["titular_contracte_de_lloguer"]:
             persona["temps_empadronat_habitatge_actual"] = residence_data.get(
                 "titular_contracte_lloguer_temps_empadronat", "no_empadronat"
+            )
+        if persona["titular_habitatge"]:
+            persona["temps_empadronat_habitatge_actual"] = residence_data.get(
+                "titular_habitatge_temps_empadronat", "no_empadronat"
             )
         tie_equivalences = ["tie", "registre_ciutadans", "sollicitud_asil", "NIE"]
         if persona["tipus_document_identitat"] in tie_equivalences:
