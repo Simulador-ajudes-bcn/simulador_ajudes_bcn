@@ -184,9 +184,9 @@
   pk: GG_270_00
   fields:
     title: Renda garantida de ciutadania (RGC)
-    amount: A partir de 717,10 €
+    amount: null
     url: /ca/ajudes/renda-garantida-de-ciutadania-rgc
-    conditions: null
+    conditions: Es necessari presentar documentació de sol·licitut de l’IMV
     enabled: true
     from_date: null
     to_date: null
@@ -194,8 +194,7 @@
       url_es: /es/ayudas/renta-garantizada-de-ciudadanía-rgc
       title_en: Guaranteed Citizenship Income (RGC)
       title_es: Renta garantizada de ciudadanía (RGC)
-      amount_en: From €717.10
-      amount_es: A partir de 717,10 €
+      conditions_es: Es necesario presentar documentación de solicitud del IMV
 - model: simulations.benefit
   pk: HA_01_00
   fields:

@@ -7,7 +7,7 @@ info:
     name: AGPL
     url: https://www.gnu.org/licenses/agpl-3.0
   title: Les meves ajudes
-  version: 1.1.13
+  version: 1.1.14
 host: 127.0.0.1:3001
 basePath: /
 schemes:
@@ -453,6 +453,12 @@ definitions:
         type: string
       titular_contracte_lloguer_temps_empadronat:
         title: Titular Contracte Lloguer Temps Empadronat
+        type: string
+      titular_habitatge_id:
+        title: Titular Habitatge Id
+        type: string
+      titular_habitatge_temps_empadronat:
+        title: Titular Habitatge Temps Empadronat
         type: string
       titular_hipoteca_id:
         title: Titular Hipoteca Id

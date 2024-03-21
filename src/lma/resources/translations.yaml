@@ -3444,6 +3444,48 @@
       text_es: ¿Cuánto tiempo hace que la persona titular está empadronada en esta
         vivienda?
 - model: frontend.translations
+  pk: titular_habitatge
+  fields:
+    text: Titular de l'habitatge
+    i18n:
+      text_en: House holder
+      text_es: Titular de la vivienda
+- model: frontend.translations
+  pk: titular_habitatge_help
+  fields:
+    text: Titular de l'habitatge
+    i18n:
+      text_en: House holder
+      text_es: Titular de la vivienda
+- model: frontend.translations
+  pk: titular_habitatge_temps_empadronat_feminine
+  fields:
+    text: Quant temps fa que {{titularContracteHipoteca.nom}} està empadronada en
+      aquest habitatge?
+    i18n:
+      text_en: How long has {{titularContracteHipoteca.nom}} been registered in this
+        dwelling?
+      text_es: ¿Cuánto tiempo hace que {{titularContracteHipoteca.nom}} está empadronada
+        en esta vivienda?
+- model: frontend.translations
+  pk: titular_habitatge_temps_empadronat_masculine
+  fields:
+    text: Quant temps fa que {{titularContracteHipoteca.nom}} està empadronat en aquest
+      habitatge?
+    i18n:
+      text_en: How long has {{titularContracteHipoteca.nom}} been registered in this
+        dwelling?
+      text_es: ¿Cuánto tiempo hace que {{titularContracteHipoteca.nom}} está empadronado
+        en esta vivienda?
+- model: frontend.translations
+  pk: titular_habitatge_temps_empadronat_report
+  fields:
+    text: Quant de temps fa que la persona titular està empadronada a l'habitatge?
+    i18n:
+      text_en: How long has the signatory been registered in this dwelling?
+      text_es: ¿Cuánto tiempo hace que la persona titular está empadronada en esta
+        vivienda?
+- model: frontend.translations
   pk: titular_hipoteca
   fields:
     text: Qui és el titular de la hipoteca?
@@ -3460,23 +3502,19 @@
 - model: frontend.translations
   pk: titular_hipoteca_temps_empadronat_feminine
   fields:
-    text: Quant temps fa que {{titularContracteHipoteca.nom}} està empadronada en
-      aquest habitatge?
+    text: Quant temps fa que {{titularHabitatge.nom}} està empadronada en aquest habitatge?
     i18n:
-      text_en: How long has {{titularContracteHipoteca.nom}} been registered in this
-        dwelling?
-      text_es: ¿Cuánto tiempo hace que {{titularContracteHipoteca.nom}} está empadronada
-        en esta vivienda?
+      text_en: How long has {{titularHabitatge.nom}} been registered in this dwelling?
+      text_es: ¿Cuánto tiempo hace que {{titularHabitatge.nom}} está empadronada en
+        esta vivienda?
 - model: frontend.translations
   pk: titular_hipoteca_temps_empadronat_masculine
   fields:
-    text: Quant temps fa que {{titularContracteHipoteca.nom}} està empadronat en aquest
-      habitatge?
+    text: Quant temps fa que {{titularHabitatge.nom}} està empadronat en aquest habitatge?
     i18n:
-      text_en: How long has {{titularContracteHipoteca.nom}} been registered in this
-        dwelling?
-      text_es: ¿Cuánto tiempo hace que {{titularContracteHipoteca.nom}} está empadronado
-        en esta vivienda?
+      text_en: How long has {{titularHabitatge.nom}} been registered in this dwelling?
+      text_es: ¿Cuánto tiempo hace que {{titularHabitatge.nom}} está empadronado en
+        esta vivienda?
 - model: frontend.translations
   pk: titular_hipoteca_temps_empadronat_report
   fields:
