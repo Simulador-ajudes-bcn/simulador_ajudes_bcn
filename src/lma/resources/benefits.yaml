@@ -10,6 +10,7 @@
     from_date: null
     to_date: null
     i18n:
+      url_en: /en/help/prestacions-econòmiques-durgència-social-les-famílies-de-barcelona-amb-infants-io-adolescents
       url_es: /es/ayudas/prestaciones-económicas-de-urgencia-social-las-familias-de-barcelona-con-niños-y-o
       title_en: Social emergency economic benefits for families in Barcelona with
         children and/or adolescents under 16 years of age, in a situation of vulnerability.
@@ -31,6 +32,7 @@
     from_date: null
     to_date: null
     i18n:
+      url_en: /en/help/prestacions-econòmiques-durgència-social-les-famílies-de-barcelona-amb-infants-io-adolescents
       url_es: /es/ayudas/prestaciones-económicas-de-urgencia-social-las-familias-de-barcelona-con-niños-y-o
       title_en: Social emergency economic benefits for families in Barcelona with
         children and/or adolescents under 16 years of age, in a situation of vulnerability.
@@ -51,6 +53,7 @@
     from_date: 2023-05-15
     to_date: 2023-06-16
     i18n:
+      url_en: /en/help/ajuts-de-menjador-escolar
       url_es: /es/ayudas/ayudas-de-comedor-escolar
       title_en: Individual school meals grants
       title_es: Ayudas de comedor escolar
@@ -95,6 +98,7 @@
     from_date: null
     to_date: null
     i18n:
+      url_en: /en/help/targeta-rosa-metropolitana
       url_es: /es/ayudas/tarjeta-rosa-metropolitana
       title_en: Metropolitan Pink Card
       title_es: Targeta rosa metropolitana
@@ -111,6 +115,7 @@
     from_date: null
     to_date: null
     i18n:
+      url_en: /en/help/targeta-rosa-metropolitana
       url_es: /es/ayudas/tarjeta-rosa-metropolitana
       title_en: Metropolitan Pink Card
       title_es: Targeta rosa metropolitana
@@ -127,6 +132,7 @@
     from_date: null
     to_date: null
     i18n:
+      url_en: /en/help/renda-activa-d’inserció
       url_es: /es/ayudas/renta-activa-de-inserción
       title_en: Active insertion income for people with disabilities
       title_es: Renta activa de inserción para personas con discapacidad
@@ -143,6 +149,7 @@
     from_date: null
     to_date: null
     i18n:
+      url_en: /en/help/renda-activa-d’inserció
       url_es: /es/ayudas/renta-activa-de-inserción
       title_en: Active insertion income for returning migrants
       title_es: Renta activa de inserción para emigrantes retornados
@@ -159,6 +166,7 @@
     from_date: null
     to_date: null
     i18n:
+      url_en: /en/help/renda-activa-d’inserció
       url_es: /es/ayudas/renta-activa-de-inserción
       title_en: Active insertion income for victims of gender violence
       title_es: Renta activa de inserción para víctimas de violencia de género o doméstica
@@ -175,6 +183,7 @@
     from_date: null
     to_date: null
     i18n:
+      url_en: /en/help/renda-activa-d’inserció
       url_es: /es/ayudas/renta-activa-de-inserción
       title_en: Active insertion income for the long-term unemployed
       title_es: Renta activa de inserción parados de larga duración
@@ -191,9 +200,11 @@
     from_date: null
     to_date: null
     i18n:
+      url_en: /en/help/renda-garantida-de-ciutadania-rgc
       url_es: /es/ayudas/renta-garantizada-de-ciudadanía-rgc
       title_en: Guaranteed Citizenship Income (RGC)
       title_es: Renta garantizada de ciudadanía (RGC)
+      conditions_en: It is necessary to present the IMV application documentation
       conditions_es: Es necesario presentar documentación de solicitud del IMV
 - model: simulations.benefit
   pk: HA_01_00
@@ -206,8 +217,9 @@
     from_date: null
     to_date: null
     i18n:
+      url_en: /en/help/prestacions-econòmiques-durgència-social-derivades-de-la-mediació-barcelona
       url_es: /es/ayudas/prestaciones-económicas-de-urgencia-social-derivadas-de-la-mediación-en-barcelona
-      title_en: 'Municipal aid derived from mediation in Barcelona city '
+      title_en: Municipal aid derived from mediation in Barcelona city
       title_es: Prestaciones económicas de urgencia social derivadas de la mediación
         en Barcelona
 - model: simulations.benefit
@@ -222,6 +234,7 @@
     from_date: null
     to_date: null
     i18n:
+      url_en: /en/help/prestacions-econòmiques-d’especial-urgència-al-pagament-de-quotes-damortització-hipotecària
       url_es: /es/ayudas/prestaciones-económicas-de-especial-urgencia-para-el-pago-de-cuotas-de-amortización
       title_en: Aid for mortgage payment
       title_es: Prestaciones económicas de especial urgencia para el pago de cuotas
@@ -254,6 +267,7 @@
     from_date: null
     to_date: null
     i18n:
+      url_en: /en/help/prestacions-econòmiques-d’especial-urgència-al-pagament-de-deutes-del-lloguer
       url_es: /es/ayudas/prestaciones-económicas-de-especial-urgencia-para-el-pago-de-deudas-del-alquiler
       title_en: Aid for the payment of rent debts
       title_es: Prestaciones económicas de especial urgencia para el pago de deudas
@@ -264,13 +278,14 @@
     title: Ajut complementari a les prestacions econòmiques d’especial urgència per
       al pagament de deutes del lloguer
     amount: null
-    url: /ca/ajudes/prestacions-econòmiques-d’especial-urgència-al-pagament-de-deutes-del-lloguer
+    url: /ca/ajudes/prestacions-econòmiques-d’especial-urgència-al-pagament-de-deutes-del-lloguer-barcelona
     conditions: Complement ajut
     enabled: true
     from_date: null
     to_date: null
     i18n:
-      url_es: /es/ayudas/prestaciones-económicas-de-especial-urgencia-para-el-pago-de-deudas-del-alquiler
+      url_en: /en/help/prestacions-econòmiques-d’especial-urgència-al-pagament-de-deutes-del-lloguer
+      url_es: /es/ayudas/prestaciones-económicas-de-especial-urgencia-para-el-pago-de-deudas-del-alquiler-barcelona
       title_en: Supplementary aid for the payment of rent debts
       title_es: Ayuda complementaria a las prestaciones económicas de especial urgencia
         para el pago de deudas del alquiler
@@ -288,6 +303,7 @@
     from_date: null
     to_date: null
     i18n:
+      url_en: /en/help/prestacions-econòmiques-d’especial-urgència-davant-la-pèrdua-de-l’habitatge-desnonament-o
       url_es: /es/ayudas/prestaciones-económicas-de-especial-urgencia-ante-la-pérdida-de-la-vivienda-por-desahucio-o
       title_en: Aid for the payment of rent and mortgage debts in the event of loss
         of housing caused by eviction or foreclosure
@@ -302,11 +318,12 @@
     url: /lesmevesajudes/ca/ajudes/subvencions-al-pagament-del-lloguer-persones-grans
     conditions: null
     enabled: true
-    from_date: null
-    to_date: null
+    from_date: 2024-02-27
+    to_date: 2024-03-27
     i18n:
+      url_en: /en/help/subvencions-al-pagament-del-lloguer-o-preu-de-cessió-dhabitatge-o-habitació-destinades-persones
       url_es: /lesmevesajudes/es/ayudas/subvenciones-para-el-pago-del-alquiler-para-personas-mayores
-      title_en: 'Rent payment subsidies for persons aged 65 and over '
+      title_en: Rent payment subsidies for persons aged 65 and over
       title_es: Subvenciones para el pago del alquiler o precio de cesión de vivienda
         o habitación destinadas a personas de 65 o más años
 - model: simulations.benefit
@@ -321,6 +338,7 @@
     from_date: null
     to_date: null
     i18n:
+      url_en: /en/help/subvencions-al-pagament-del-lloguer-o-preu-de-cessió-d’habitatge-o-habitació-destinades
       url_es: /es/ayudas/subvenciones-para-el-pago-del-alquiler-o-precio-de-cesión-de-vivienda-o-habitación-0
       title_en: Rent payment subsidies for persons aged between 36 and 64
       title_es: Subvenciones para el pago del alquiler o precio de cesión de vivienda
@@ -334,9 +352,10 @@
     url: /ca/ajudes/subvencions-al-pagament-del-lloguer-o-preu-de-cessió-dhabitatge-o-habitació-destinades-0
     conditions: null
     enabled: true
-    from_date: null
-    to_date: null
+    from_date: 2024-03-11
+    to_date: 2024-04-12
     i18n:
+      url_en: /en/help/subvencions-al-pagament-del-lloguer-o-preu-de-cessió-dhabitatge-o-habitació-destinades-0
       url_es: /es/ayudas/subvenciones-para-el-pago-del-alquiler-o-precio-de-cesión-de-vivienda-o-habitación-1
       title_en: Rent payment subsidies for persons aged 35 or younger
       title_es: Subvenciones para el pago del alquiler o precio de cesión de vivienda
@@ -354,6 +373,7 @@
     from_date: null
     to_date: null
     i18n:
+      url_en: /en/help/bonificacions-de-limpost-sobre-béns-immobles-ibi-famílies-nombroses-la-ciutat-de-barcelona
       url_es: /es/ayudas/bonificaciones-del-impuesto-sobre-bienes-inmuebles-ibi-para-familias-numerosas-en-la-ciudad
       title_en: Landed property tax (IBI) reductions for large families in Barcelona
         city
@@ -373,6 +393,7 @@
     from_date: null
     to_date: null
     i18n:
+      url_en: /en/help/programa-respir-plus
       url_es: /es/ayudas/programa-respir-plus
       title_en: Respir Plus programme
       title_es: Programa Respir Plus
@@ -387,6 +408,7 @@
     from_date: null
     to_date: null
     i18n:
+      url_en: /en/help/bo-social-elèctric
       url_es: /es/ayudas/bono-social-eléctrico
       title_es: Bono social eléctrico
 - model: simulations.benefit
@@ -401,8 +423,11 @@
     from_date: null
     to_date: null
     i18n:
+      url_en: /en/help/bo-social-tèrmic
       url_es: /es/ayudas/bono-social-térmico
       title_es: Bono social térmico
+      conditions_en: For beneficiaries of the social electricity bonus on the previous
+        December 31
       conditions_es: Para beneficiarios del bono social de eléctrico el 31 diciembre
         anterior
 - model: simulations.benefit
@@ -417,8 +442,10 @@
     from_date: null
     to_date: null
     i18n:
+      url_en: /en/help/tarifa-social-del-canon-de-laigua
       url_es: /es/ayudas/tarifa-social-del-canon-del-agua
       title_es: Tarifa social del canon del agua
+      conditions_en: Bonus applied to the water fee, in order to reduce its cost
       conditions_es: Bonificación que se aplica al canon del agua, a fin de reducir
         su valor
 - model: simulations.benefit
@@ -433,11 +460,12 @@
     from_date: null
     to_date: null
     i18n:
+      url_en: /en/help/títol-de-família-nombrosa
       url_es: /es/ayudas/título-de-familia-numerosa
       title_en: Large family certificate
       title_es: Título de familia numerosa
       conditions_en: Enables you to benefit from advantages with regard to various
-        institutions, entities and commercial establishments.
+        commercial establishments
       conditions_es: Permite disfrutar de ventajas frente a diversas instituciones,
         entidades y establecimientos comercia
 - model: simulations.benefit
@@ -452,11 +480,12 @@
     from_date: null
     to_date: null
     i18n:
+      url_en: /en/help/títol-de-família-monoparental
       url_es: /es/ayudas/título-de-familia-monoparental
       title_en: Single-parent family certificate
       title_es: Título familia monoparental
       conditions_en: Enables you to benefit from advantages with regard to various
-        institutions, entities and commercial establishments.
+        commercial establishments
       conditions_es: Permite disfrutar de ventajas frente a diversas instituciones,
         entidades y establecimientos comercia
 - model: simulations.benefit
@@ -470,6 +499,7 @@
     from_date: 2023-03-31
     to_date: 2023-05-15
     i18n:
+      url_en: /en/help/prestació-datenció-social-les-persones-amb-discapacitat-pua
       url_es: /es/ayudas/prestación-de-atención-social-las-personas-con-discapacidad-pua
       title_es: Prestación de atención social a las personas con discapacidad (PUA)
 - model: simulations.benefit
@@ -483,6 +513,7 @@
     from_date: null
     to_date: null
     i18n:
+      url_en: /en/help/ingrés-mínim-vital-imv
       url_es: /es/ayudas/ingreso-mínimo-vital-imv/es/ayudas/ingreso-m%C3%ADnimo-vital-imv
       title_en: Minimum living income
       title_es: Ingreso mínimo vital
@@ -497,6 +528,7 @@
     from_date: null
     to_date: null
     i18n:
+      url_en: /en/help/ingrés-mínim-vital-imv-–-complement-d’ajuda-la-infantesa
       url_es: /es/ayudas/ingreso-mínimo-vital-imv-–-complemento-de-ayuda-para-la-infancia
       title_en: Child Income Support Supplement to the Minimum Living Income
       title_es: Complemento de ayuda para la infancia del Ingreso Mínimo Vital
@@ -513,6 +545,7 @@
     from_date: null
     to_date: null
     i18n:
+      url_en: /en/help/targeta-de-transport-públic-t-16-als-nens-i-nenes
       url_es: /es/ayudas/tarjeta-de-transporte-público-t-16-para-ninos-y-niñas
       title_en: 'T-16: Public transport card for children aged 4 to 16'
       title_es: Tarjeta de transporte público T-16 para ninos y niñas
@@ -530,6 +563,7 @@
     from_date: null
     to_date: null
     i18n:
+      url_en: /en/help/bonificació-de-la-targeta-t-usual-de-transport-persones-en-situació-datur
       url_es: /es/ayudas/bonificación-de-la-tarjeta-t-usual-de-transporte-para-personas-en-situación-de-desempleo
       title_en: Subsidised T-usual card for unemployed persons
       title_es: Bonificación de la tarjeta T-usual de transporte para personas en
@@ -547,5 +581,6 @@
     from_date: null
     to_date: null
     i18n:
+      url_en: /en/help/servei-públic-de-transport-especial-persones-amb-discapacitat
       url_es: /es/ayudas/servicio-público-de-transporte-especial-para-personas-con-discapacidad
       title_es: Servicio público de Transporte Especial para personas con discapacidad

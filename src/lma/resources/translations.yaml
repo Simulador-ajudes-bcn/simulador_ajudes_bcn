@@ -4,8 +4,10 @@
     text: Prestacions econòmiques d'urgència social les famílies de barcelona amb
       infants i/o adolescents per a famílies monoparentals.
     i18n:
-      text_en: Social emergency economic benefits for families in Barcelona with children
-        and/or adolescents for single-parent families.
+      text_en: Prestacions econòmiques d'urgència social les famílies de barcelona
+        amb infants i/o adolescents per a famílies monoparentals (Social emergency
+        economic benefits for families in Barcelona with children and/or adolescents
+        for single-parent families)
       text_es: Prestaciones económicas de urgencia social las familias de barcelona
         con niños y/o adolescentes para familias monoparentales
 - model: frontend.translations
@@ -14,8 +16,9 @@
     text: Prestacions econòmiques d'urgència social les famílies de barcelona amb
       infants i/o adolescents
     i18n:
-      text_en: Social emergency economic benefits for families in Barcelona with children
-        and/or adolescents
+      text_en: Prestacions econòmiques d'urgència social les famílies de barcelona
+        amb infants i/o adolescents (Social emergency economic benefits for families
+        in Barcelona with children and/or adolescents)
       text_es: Prestaciones económicas de urgencia social las familias de barcelona
         con niños y/o adolescentes
 - model: frontend.translations
@@ -23,6 +26,7 @@
   fields:
     text: Custodia
     i18n:
+      text_en: Custody
       text_es: Custodia
 - model: frontend.translations
   pk: EG_233_mensual_amount
@@ -36,7 +40,8 @@
   fields:
     text: Ajuts de menjador escolar de Barcelona
     i18n:
-      text_en: School dinner grants
+      text_en: Ajuts de menjador escolar de Barcelona (School dinner grants in Barcelona
+        city)
       text_es: Ayudas de comedor escolar
 - model: frontend.translations
   pk: GA_234_01_import
@@ -74,7 +79,7 @@
   fields:
     text: Targeta rosa metropolitana
     i18n:
-      text_en: Metropolitan Pink Card
+      text_en: Targeta rosa metropolitana (Metropolitan Pink Card)
       text_es: Targeta rosa metropolitana
 - model: frontend.translations
   pk: GA_246_02_import
@@ -88,6 +93,7 @@
   fields:
     text: Targeta rosa metropolitana
     i18n:
+      text_en: Metropolitan Pink Card
       text_es: Targeta rosa metropolitana
 - model: frontend.translations
   pk: GE_051
@@ -101,35 +107,40 @@
   fields:
     text: Renda activa d'inserció per a aturats de llarga durada
     i18n:
-      text_en: Active insertion income for the long-term unemployed
+      text_en: Renda activa d'inserció per a aturats de llarga durada (Active insertion
+        income for the long-term unemployed)
       text_es: Renta activa de inserción parados de larga duración
 - model: frontend.translations
   pk: GE_051_01_mensual_title
   fields:
     text: Renda activa d'inserció per a persones amb discapacitat
     i18n:
-      text_en: Active insertion income for people with disabilities
+      text_en: Renda activa d'inserció per a persones amb discapacitat (Active insertion
+        income for people with disabilities)
       text_es: Renta activa de inserción para personas con discapacidad
 - model: frontend.translations
   pk: GE_051_02_mensual_title
   fields:
     text: Renda activa d'inserció per a emigrants retornats
     i18n:
-      text_en: Active insertion income for returning migrants
+      text_en: Renda activa d'inserció per a emigrants retornats (Active insertion
+        income for returning migrants)
       text_es: Renta activa de inserción para emigrantes retornados
 - model: frontend.translations
   pk: GE_051_03_mensual_title
   fields:
     text: Renda activa d'inserció per a víctimes de violència de gènere o domèstica
     i18n:
-      text_en: Active insertion income for victims of gender violence
+      text_en: Renda activa d'inserció per a víctimes de violència de gènere o domèstica
+        (Active insertion income for victims of gender violence)
       text_es: Renta activa de inserción para víctimas de violencia de género o doméstica
 - model: frontend.translations
   pk: GE_051_04_mensual_title
   fields:
     text: Renda activa d'inserció per a aturats de llarga durada
     i18n:
-      text_en: Active insertion income for the long-term unemployed
+      text_en: Renda activa d'inserció per a aturats de llarga durada (Active insertion
+        income for the long-term unemployed)
       text_es: Renta activa de inserción parados de larga duración
 - model: frontend.translations
   pk: GG_270_import
@@ -143,7 +154,7 @@
   fields:
     text: Renda garantida de ciutadania (RGC)
     i18n:
-      text_en: Guaranteed Citizenship Income (RGC)
+      text_en: Renda garantida de ciutadania (Guaranteed Citizenship Income)
       text_es: Renta garantizada de ciudadanía (RGC)
 - model: frontend.translations
   pk: HC_01_00_00_import
@@ -157,7 +168,9 @@
   fields:
     text: Prestacions econòmiques d'urgència social derivades de la mediació a Barcelona
     i18n:
-      text_en: Social emergency economic benefits derived from mediation in Barcelona
+      text_en: Prestacions econòmiques d'urgència social derivades de la mediació
+        a Barcelona (Social emergency economic benefits derived from mediation in
+        Barcelona)
       text_es: Prestaciones económicas de urgencia social derivadas de la mediación
         en Barcelona
 - model: frontend.translations
@@ -212,7 +225,8 @@
   fields:
     text: Subvencions per al pagament del lloguer per a persones grans
     i18n:
-      text_en: Rent subsidies for elderly people
+      text_en: Subvencions per al pagament del lloguer per a persones grans (Rent
+        subsidies for elderly people)
       text_es: Subvenciones para el pago del alquiler para personas mayores
 - model: frontend.translations
   pk: HG_077_02_import
@@ -227,8 +241,9 @@
     text: Prestacions econòmiques d’especial urgència davant la pèrdua de l’habitatge
       per desnonament o execució hipotecària
     i18n:
-      text_en: Aid for the payment of rent and mortgage debts in the event of loss
-        of housing caused by eviction or foreclosure
+      text_en: Prestacions econòmiques d’especial urgència davant la pèrdua de l’habitatge
+        per desnonament o execució hipotecària (Aid for the payment of rent and mortgage
+        debts in the event of loss of housing caused by eviction or foreclosure)
       text_es: Prestaciones económicas de especial urgencia ante la pérdida de la
         vivienda por desahucio o ejecución hipotecaria
 - model: frontend.translations
@@ -244,7 +259,8 @@
     text: Prestacions econòmiques d’especial urgència per al pagament de quotes d'amortització
       hipotecària
     i18n:
-      text_en: Aid for mortgage payment
+      text_en: Prestacions econòmiques d’especial urgència per al pagament de quotes
+        d'amortització hipotecària (Aid for mortgage payment)
       text_es: Prestaciones económicas de especial urgencia para el pago de cuotas
         de amortización hipotecaria
 - model: frontend.translations
@@ -260,7 +276,9 @@
     text: Ajut complementari a les prestacions econòmiques d’especial urgència per
       al pagament de deutes del lloguer
     i18n:
-      text_en: Supplementary aid for the payment of rent debts
+      text_en: Ajut complementari a les prestacions econòmiques d’especial urgència
+        per al pagament de deutes del lloguer (Supplementary aid for the payment of
+        rent debts)
       text_es: Ayuda complementaria a las prestaciones económicas de especial urgencia
         para el pago de deudas del alquiler
 - model: frontend.translations
@@ -276,7 +294,8 @@
     text: Prestacions econòmiques d’especial urgència per al pagament de deutes del
       lloguer
     i18n:
-      text_en: Aid for the payment of rent debts
+      text_en: Prestacions econòmiques d’especial urgència per al pagament de deutes
+        del lloguer (Aid for the payment of rent debts)
       text_es: Prestaciones económicas de especial urgencia para el pago de deudas
         del alquiler
 - model: frontend.translations
@@ -284,6 +303,7 @@
   fields:
     text: Només s'admeten valors entre 0 i 100
     i18n:
+      text_en: Only values between 0 and 100 are accepted
       text_es: Únicamente se admiten valores entre 0 y 100
 - model: frontend.translations
   pk: Persones
@@ -296,7 +316,7 @@
   fields:
     text: Ingrés mínim vital
     i18n:
-      text_en: Minimum living income
+      text_en: Ingrés mínim vital (Minimum living income)
       text_es: Ingreso mínimo vital
 - model: frontend.translations
   pk: RE_03_00_import
@@ -325,7 +345,8 @@
   fields:
     text: 'T-16: Targeta de transport públic per als nens i nenes de 4 a 16 anys.'
     i18n:
-      text_en: 'T-16: Public transport card for children aged 4 to 16.'
+      text_en: 'T-16: Targeta de transport públic per als nens i nenes de 4 a 16 anys
+        (T-16: Public transport card for children aged 4 to 16)'
       text_es: 'T-16: Tarjeta de transporte público para niños y niñas de 4 a 16 años.'
 - model: frontend.translations
   pk: TA_02_00_00_amount
@@ -340,8 +361,9 @@
     text: 'T-usual bonificada: Targeta de transport amb un descompte aplicat sobre
       el preu de compra habitual.'
     i18n:
-      text_en: 'Discounted T-usual: Transport card with discount applied to the usual
-        purchase price.'
+      text_en: 'T-usual bonificada: Targeta de transport amb un descompte aplicat
+        sobre el preu de compra habitual (Discounted T-usual: Transport card with
+        discount applied to the usual purchase price)'
       text_es: 'T-usual bonificada: Tarjeta de transporte con descuento aplicado sobre
         el precio de compra habitual.'
 - model: frontend.translations
@@ -349,6 +371,7 @@
   fields:
     text: Dades introduïdes
     i18n:
+      text_en: Information provided
       text_es: Datos introducidos
 - model: frontend.translations
   pk: a_partir_de_la_informacio_facilitada_linformem_que
@@ -363,14 +386,14 @@
   fields:
     text: Marca aquesta casella si ets un/a professional
     i18n:
-      text_en: Check this box if you are a professional worker
+      text_en: Check this box if you are a social care professional
       text_es: Marca esta casilla si eres un/a profesional
 - model: frontend.translations
   pk: admin_professional
   fields:
     text: Marca aquesta casella si ets un/a professional
     i18n:
-      text_en: Check this box if you are a professional worker
+      text_en: Check this box if you are a social care professional
       text_es: Marca esta casilla si eres un/a profesional
 - model: frontend.translations
   pk: afegir_convivent
@@ -541,48 +564,56 @@
   fields:
     text: Quants anys fa que estàs empadronada a Catalunya?
     i18n:
+      text_en: How many years have you been registered in Catalonia?
       text_es: ¿Quants anys fa que estàs empadronada a Catalunya?
 - model: frontend.translations
   pk: anys_empadronat_a_catalunya_second_masculine
   fields:
     text: Quants anys fa que estàs empadronat a Catalunya?
     i18n:
+      text_en: How many years have you been registered in Catalonia?
       text_es: ¿Cuántos años hace que estás empadronado en Cataluña?
 - model: frontend.translations
   pk: anys_empadronat_a_catalunya_third_feminine
   fields:
     text: Quants anys fa que està empadronada a Catalunya?
     i18n:
+      text_en: How many years has this person been registered in Catalonia?
       text_es: ¿Cuántos años hace que está empadronada en Cataluña?
 - model: frontend.translations
   pk: anys_empadronat_a_catalunya_third_masculine
   fields:
     text: Quants anys fa que està empadronat a Catalunya?
     i18n:
+      text_en: How many years has this person been registered in Catalonia?
       text_es: ¿Cuántos años hace que está empadronado en Cataluña?
 - model: frontend.translations
   pk: anys_empadronat_a_catanlunya_second_feminine
   fields:
     text: Quants anys fa que estàs empadronada a Catalunya?
     i18n:
+      text_en: How many years have you been registered in Catalonia?
       text_es: ¿Quants anys fa que estàs empadronada a Catalunya?
 - model: frontend.translations
   pk: anys_empadronat_a_catanlunya_second_masculine
   fields:
     text: Quants anys fa que estàs empadronat a Catalunya?
     i18n:
+      text_en: How many years have you been registered in Catalonia?
       text_es: ¿Cuántos años hace que estás empadronado en Cataluña?
 - model: frontend.translations
   pk: anys_empadronat_a_catanlunya_third_feminine
   fields:
     text: Quants anys fa que està empadronada a Catalunya?
     i18n:
+      text_en: How many years has this person been registered in Catalonia?
       text_es: ¿Cuántos años hace que está empadronada en Cataluña?
 - model: frontend.translations
   pk: anys_empadronat_a_catanlunya_third_masculine
   fields:
     text: Quants anys fa que està empadronat a Catalunya?
     i18n:
+      text_en: How many years has this person been registered in Catalonia?
       text_es: ¿Cuántos años hace que está empadronado en Cataluña?
 - model: frontend.translations
   pk: ates_pel_servei_de_mediacio_de_barcelona
@@ -712,6 +743,8 @@
     text: 'A partir de la informació que ens has facilitat, t''informem de les ajudes
       a què podries optar:'
     i18n:
+      text_en: 'On the basis of the information you have provided, we would like to
+        inform you of the subsidies for which you may be eligible:'
       text_es: 'A partir de la información que nos has facilitado, te informamos de
         las ayudas a las que podrías optar:'
 - model: frontend.translations
@@ -726,6 +759,7 @@
   fields:
     text: Cancel·lar
     i18n:
+      text_en: Cancel
       text_es: Cancelar
 - model: frontend.translations
   pk: cap_relacio_parentiu
@@ -781,6 +815,7 @@
   fields:
     text: Quin és el codi postal del teu domicili?
     i18n:
+      text_en: Enter the postcode where the dwelling is located
       text_es: ¿Cual es el codigo postal de tu domicilio?
 - model: frontend.translations
   pk: codi_postal_habitatge
@@ -932,6 +967,7 @@
   fields:
     text: de
     i18n:
+      text_en: of
       text_es: de
 - model: frontend.translations
   pk: dependencia_grau_0
@@ -1649,77 +1685,105 @@
       pels quals es valoraran tant les discapacitats que presenti la persona com els
       factors socials complementaris relatius, entre d'altres, al seu entorn familiar
       i a una situació laboral, educativa i cultural que dificultin la integració
-      social.\n\nCal acreditar el grau de discapacitat mitjançant el certificat de
-      reconeixement de la discapacitat. És un document administratiu que acredita
+      social.\r\n\r\nCal acreditar el grau de discapacitat mitjançant el certificat
+      de reconeixement de la discapacitat. És un document administratiu que acredita
       legalment el grau de discapacitat i facilita l'accés a diversos drets, serveis,
       programes i prestacions que tenen com a objecte compensar els desavantatges
       socials derivats de la discapacitat o de les barreres socials que limiten la
-      participació plena i efectiva en la societat.\n\nLa condició de persona amb
-      una discapacitat de grau igual o superior al 33% s’acredita amb algun dels documents
-      següents:\n<1>\n<2>\tResolució o certificat expedit per l'Institut de Gent Gran
-      i Serveis Socials (IMSERSO) o l'òrgan competent de la comunitat autònoma.</2>\n<2>\tResolució
-      de l’Institut Nacional de la Seguretat Social (INSS) on es reconegui la condició
-      de pensionista per incapacitat permanent total, absoluta o gran invalidesa.</2>\n<2>\t
-      Resolució del Ministeri d’Hisenda i Administracions Públiques o del Ministeri
-      de Defensa on es reconegui una pensió de jubilació per incapacitat permanent
-      per al servei o inutilitat.</2>\n</1>"
+      participació plena i efectiva en la societat.\r\n\r\nLa condició de persona
+      amb una discapacitat de grau igual o superior al 33% s’acredita amb algun dels
+      documents següents:\r\n<1>\r\n<2>\tResolució o certificat expedit per l'Institut
+      de Gent Gran i Serveis Socials (IMSERSO) o l'òrgan competent de la comunitat
+      autònoma.</2>\r\n<2>\tResolució de l’Institut Nacional de la Seguretat Social
+      (INSS) on es reconegui la condició de pensionista per incapacitat permanent
+      total, absoluta o gran invalidesa.</2>\r\n<2>\t Resolució del Ministeri d’Hisenda
+      i Administracions Públiques o del Ministeri de Defensa on es reconegui una pensió
+      de jubilació per incapacitat permanent per al servei o inutilitat.</2>\r\n</1>"
     i18n:
+      text_en: "\"The degree of disability certifies the condition of disability and
+        the access to the benefits that derive from it. It responds to unified technical
+        criteria, established by means of the scales approved by Royal Decree 1971/1999,
+        of 23 December, which assess both the disabilities that the person presents
+        and the complementary social factors relating to, by way of example, their
+        family environment and an employment, educational and cultural situation that
+        makes social integration difficult. \r\n\r\nThe degree of disability must
+        be accredited by means of the disability certificate. It is an administrative
+        document that legally accredits the degree of disability and facilitates access
+        to various rights, services, programmes and benefits aimed at redressing social
+        disadvantages arising from disability or social barriers that limit full and
+        effective participation in society.\r\n\r\nThe condition of being a person
+        with a disability of a degree equal to or greater than 33% is demonstrated
+        by one of the following documents: <1>\r\n<2> Resolution or certificate issued
+        by the Spanish Institute for the Elderly and Social Services (IMSERSO) or
+        the competent body of the Autonomous Community. </2>\r\n<2> Resolution of
+        the National Institute of Social Security (INSS) recognising the condition
+        of pensioner for total permanent disability, absolute disability or severe
+        disability. </2>\r\n<2> Resolution of the Ministry of Finance and Public Administrations
+        or the Ministry of Defence recognising a retirement pension for permanent
+        incapacity for service or unfitness. </2> \r\n</1>"
       text_es: "El grado de discapacidad acredita la condición de discapacidad y el
         acceso a las ayudas que se derivan. Responde a unos criterios técnicos unificados,
         fijados mediante los baremos aprobados por el Real Decreto 1971/1999, de 23
         de diciembre, por los cuales se valoraran tanto las discapacidades que presente
         la persona como los factores sociales complementarios relativos, entre otros,
         su entorno familiar y una situación laboral, educativa y cultural que dificulten
-        la integración social. \n\nSe debe acreditar el grado de discapacidad mediante
-        el certificado de reconocimiento de la discapacidad. Es un documento administrativo
-        que acredita legalmente el grado de discapacidad y facilita el acceso a varios
-        derechos, servicios, programas y prestaciones que tiene como objeto compensar
-        las desventajas sociales derivadas de la discapacidad o de las barreras sociales
-        que limitan la participación plena y efectiva en la sociedad.\n\nLa condición
-        de persona con una discapacidad de grado igual o superior al 33% se acredita
-        con alguno de los siguientes documentos: <1>\n<2> Resolución o certificado
-        expedido por el Instituto de la Mayores y Servicios Sociales (IMSERSO) o el
-        órgano competente de la comunidad autónoma. </2>\n<2> Resolución del Instituto
-        Nacional de la Seguridad Social (INSS) donde se reconozca la condición de
-        pensionista por incapacidad permanente total, absoluta o gran invalidez. </2>\n<2>
-        Resolución del Ministerio de Hacienda y Administraciones Públicas o del Ministerio
-        de Defensa donde se reconozca una pensión de jubilación por incapacidad permanente
-        para el servicio o inutilidad. </2> \n</1>\n"
+        la integración social. \r\n\r\nSe debe acreditar el grado de discapacidad
+        mediante el certificado de reconocimiento de la discapacidad. Es un documento
+        administrativo que acredita legalmente el grado de discapacidad y facilita
+        el acceso a varios derechos, servicios, programas y prestaciones que tiene
+        como objeto compensar las desventajas sociales derivadas de la discapacidad
+        o de las barreras sociales que limitan la participación plena y efectiva en
+        la sociedad.\r\n\r\nLa condición de persona con una discapacidad de grado
+        igual o superior al 33% se acredita con alguno de los siguientes documentos:
+        <1>\r\n<2> Resolución o certificado expedido por el Instituto de la Mayores
+        y Servicios Sociales (IMSERSO) o el órgano competente de la comunidad autónoma.
+        </2>\r\n<2> Resolución del Instituto Nacional de la Seguridad Social (INSS)
+        donde se reconozca la condición de pensionista por incapacidad permanente
+        total, absoluta o gran invalidez. </2>\r\n<2> Resolución del Ministerio de
+        Hacienda y Administraciones Públicas o del Ministerio de Defensa donde se
+        reconozca una pensión de jubilación por incapacidad permanente para el servicio
+        o inutilidad. </2> \r\n</1>"
 - model: frontend.translations
   pk: grau_dependencia
   fields:
     text: Indica quin és el grau de dependència
     i18n:
+      text_en: Indicate the degree of dependency
       text_es: Indica cuál es el grado de dependencia
 - model: frontend.translations
   pk: grau_discapacitat
   fields:
     text: Indica quin és el grau de discapacitat, expressat en percentatge
     i18n:
+      text_en: Indicate the degree of disability, expressed as a percentage
       text_es: Indica cuál es el grado de discapacidad, expresado en porcentaje
 - model: frontend.translations
   pk: grup_de_proves
   fields:
     text: Grup de proves
     i18n:
+      text_en: Test group
       text_es: Grupo de pruebas
 - model: frontend.translations
   pk: ha_pagat_12_mesos_daquesta_hipoteca
   fields:
     text: Has pagat com a mínim 12 quotes d’aquesta hipoteca?
     i18n:
+      text_en: Have you paid at least 12 repayments on this mortgage?
       text_es: ¿Has pagado como mínimo 12 cuotas de esta hipoteca?
 - model: frontend.translations
   pk: ha_pagat_almenys_3_quotes_del_lloguer
   fields:
     text: S'han pagat almenys 3 quotes de lloguer des de la signatura del contracte?
     i18n:
+      text_en: Have 3 or more rent payments been made since the lease was signed?
       text_es: ¿Se han pagado 3 o más cuotas de alquiler desde la firma del contrato?
 - model: frontend.translations
   pk: ha_participat_en_un_proces_de_mediacio
   fields:
     text: Procés de mediació en l’habitatge
     i18n:
+      text_en: Housing mediation process
       text_es: Proceso de mediación en la vivienda
 - model: frontend.translations
   pk: ha_participat_en_un_proces_de_mediacio_text_llarg
@@ -1740,6 +1804,19 @@
       en la capacitat d’adoptar, en cada cas concret, una solució òptima per a les
       dues parts.</2>
     i18n:
+      text_en: <0> Barcelona City Council and the Generalitat de Catalunya, through
+        the Barcelona Housing Consortium, provide citizens with mediation and advice
+        tools with the aim of guaranteeing the dignified use of housing for all. </0>
+        <1> These information services enable citizens to know and understand their
+        situation and to receive the advice and support they need. The housing offices
+        offer a mediation service between the landlord (landlady) and the tenant (tenant)
+        in cases where, due to financial difficulties (non-payment, debt, lawsuit,
+        etc.), the latter may be exposed to eviction. </1> <2> The purpose of mediation
+        is to reach a series of agreements between the parties that will enable them
+        not only to settle outstanding debts, but also to prevent and avoid future
+        indebtedness. Wherever possible, efforts should be made to ensure that the
+        tenant maintains the same dwelling. The success of mediation lies in the ability
+        to adopt, in each individual case, an optimal solution for both parties. </2>
       text_es: <0> El Ayuntamiento de Barcelona y la Generalitat de Cataluña, mediante
         el Consorcio de la Vivienda de Barcelona, ​​ponen al servicio de la ciudadanía
         unas herramientas de mediación y asesoramiento con el objetivo de garantizar
@@ -1761,6 +1838,8 @@
     text: Has perdut el teu habitatge habitual degut a una execució hipotecària o
       desnonament en els últims 2 anys?
     i18n:
+      text_en: Have you lost your habitual residence due to foreclosure or eviction
+        in the last two years?
       text_es: ¿Has perdido tu vivienda habitual debido a una ejecución hipotecaria
         o desahucio en los últimos 2 años?
 - model: frontend.translations
@@ -1769,6 +1848,8 @@
     text: Heu rebut una oferta per accedir a un habitatge de parc públic de lloguer
       i no l'heu acceptada?
     i18n:
+      text_en: Have you received an offer of public rental housing and not accepted
+        it?
       text_es: ¿Habéis recibido una oferta para acceder a una vivienda de parque público
         de alquiler y no la habéis aceptado?
 - model: frontend.translations
@@ -1777,6 +1858,8 @@
     text: Has rebut una oferta per accedir a un habitatge de parc públic de lloguer
       i no l'has acceptada?
     i18n:
+      text_en: Have you received an offer of public rental housing and not accepted
+        it?
       text_es: ¿Has recibido una oferta para acceder a una vivienda de parque público
         de alquiler y no la has aceptado?
 - model: frontend.translations
@@ -1784,30 +1867,35 @@
   fields:
     text: Se us ha notificat una demanda de desnonament per aquest habitatge?
     i18n:
+      text_en: Have you been served with an eviction notice for this property?
       text_es: ¿Se os ha notificado una demanda de desahucio por esta vivienda?
 - model: frontend.translations
   pk: ha_treballat_a_l_estranger_6_mesos
   fields:
     text: Treball a l'estranger
     i18n:
+      text_en: Working abroad
       text_es: Trabajo en el extranjero
 - model: frontend.translations
   pk: ha_treballat_a_l_estranger_6_mesos_i_ha_retornat_en_els_ultims_12_mesos_second
   fields:
     text: Has tornat d’aquest període de treball en els darrers 12 mesos?
     i18n:
+      text_en: Have you returned from this period of work in the last 12 months?
       text_es: ¿Has vuelto de este periodo de trabajo en los últimos 12 meses?
 - model: frontend.translations
   pk: ha_treballat_a_l_estranger_6_mesos_i_ha_retornat_en_els_ultims_12_mesos_third
   fields:
     text: Ha tornat d’aquest període de treball en els darrers 12 mesos?
     i18n:
+      text_en: Has the person returned from this period of work in the last 12 months?
       text_es: ¿Ha vuelto de este periodo de trabajo en los últimos 12 meses?
 - model: frontend.translations
   pk: ha_treballat_a_l_estranger_6_mesos_second
   fields:
     text: Has treballat a l’estranger un mínim de 6 mesos?
     i18n:
+      text_en: Have you worked abroad for at least 6 months?
       text_es: ¿Has trabajado en el extranjero un mínimo de 6 meses?
 - model: frontend.translations
   pk: ha_treballat_a_l_estranger_6_mesos_text_llarg
@@ -1823,6 +1911,17 @@
       què consti la data de retorn i el temps treballat al país d''emigració. </1>
       </1>'
     i18n:
+      text_en: 'Proof must be provided with the following documentation: <1> <1> If
+        you are returning from a country that is a member of the European Union or
+        the European Economic Area, form U1 or E-301. </1> <1> In the case of emigrants
+        from Switzerland, the certificate from the Swiss Labour Attaché’s Office or
+        the U1 form. </1> <1> For Australia, the liaison form. </1> <1> In the case
+        of returning from a country that is not a member of the European Union or
+        the European Economic Area or with which there is no agreement on unemployment
+        protection, the certificate issued by the areas and provincial offices of
+        Labour and Social Affairs of the delegations or sub-delegations of the Government
+        stating the date of return and the time worked in the country of emigration.
+        </1> </1>'
       text_es: 'Se deberá acreditar aportando la siguiente documentación: <1> <1>
         En caso de volver de un país miembro de la Unión Europea o del Espacio Económico
         Europeo, el formulario U1 o E-301. </1> <1> En el caso de los emigrantes de
@@ -1839,67 +1938,78 @@
   fields:
     text: Ha treballat a l’estranger un mínim de 6 mesos?
     i18n:
+      text_en: Has the person worked abroad for at least 6 months?
       text_es: ¿Ha trabajado en el extranjero un mínimo de 6 meses?
 - model: frontend.translations
   pk: habitatge_en_cessio_dus
   fields:
     text: Visc en un habitatge en cessió d'ús
     i18n:
+      text_en: I live in a dwelling on a cession basis
       text_es: Vivo en una vivienda en cesión de uso
 - model: frontend.translations
   pk: habitatge_en_propietat
   fields:
     text: Visc en un habitatge de propietat totalment pagat
     i18n:
+      text_en: I live in a fully paid-for property
       text_es: Vivo en una vivienda de propiedad totalmente pagada
 - model: frontend.translations
   pk: hi_ha_hagut_una_errada
   fields:
     text: Hi ha hagut un error informant del resultat de la simulació.
     i18n:
+      text_en: There has been an error reporting the result of the simulation.
       text_es: Ha habido un error informando del resultado de la simulación.
 - model: frontend.translations
   pk: housing
   fields:
     text: Habitatge
     i18n:
+      text_en: Housing
       text_es: Vivienda
 - model: frontend.translations
   pk: i
   fields:
     text: i
     i18n:
+      text_en: and
       text_es: y
 - model: frontend.translations
   pk: identificador_simulacio
   fields:
     text: Identificador simulació
     i18n:
+      text_en: Simulation Identifier
       text_es: Identificador simulación
 - model: frontend.translations
   pk: import_de_la_hipoteca
   fields:
     text: Quina és la quota mensual de la teva hipoteca?
     i18n:
+      text_en: What is your monthly mortgage payment?
       text_es: ¿Cuál es la cuota mensual de tu hipoteca?
 - model: frontend.translations
   pk: import_del_lloguer
   fields:
     text: Quin és l’import mensual d’aquest lloguer?
     i18n:
+      text_en: What is the monthly amount of this rent?
       text_es: ¿Cuál es el importe mensual de este alquiler?
 - model: frontend.translations
   pk: import_deute_en_el_pagament_del_lloguer
   fields:
     text: Indica l'import del deute en el pagament del lloguer
     i18n:
+      text_en: Enter the amount of rent arrears
       text_es: Indica el importe de la deuda en el pago del alquiler
 - model: frontend.translations
   pk: import_deute_en_el_pagament_del_lloguer_12_mesos
   fields:
     text: Indica l'import del deute acumulat en el pagament del lloguer en els darrers
-      12mesos
+      12 mesos
     i18n:
+      text_en: Enter the amount of accumulated rent arrears in the last 12 months
       text_es: Indica el importe de la deuda acumulada en el pago del alquiler en
         los últimos 12 meses
 - model: frontend.translations
@@ -1907,113 +2017,126 @@
   fields:
     text: Indica l'import del deute en el pagament de la hipoteca
     i18n:
+      text_en: Enter the amount of mortgage arrears
       text_es: Indica el importe de la deuda en el pago de la hipoteca
 - model: frontend.translations
   pk: imprimir
   fields:
     text: Descarregar
     i18n:
+      text_en: Download
       text_es: Descargar
 - model: frontend.translations
   pk: incapacitat_permanent_feminine
   fields:
     text: Incapacitat permanent total, absoluta o gran invalidesa
     i18n:
+      text_en: 'Permanent disability: total, absolute or severe disability'
       text_es: Incapacidad permanente total, absoluta o gran invalidez
 - model: frontend.translations
   pk: incapacitat_permanent_masculine
   fields:
     text: Incapacitat permanent total, absoluta o gran invalidesa
     i18n:
+      text_en: 'Permanent disability: total, absolute or severe disability'
       text_es: Incapacidad permanente total, absoluta o gran invalidez
 - model: frontend.translations
   pk: infant_acollit
   fields:
     text: Infant en acolliment
     i18n:
+      text_en: Child in foster care
       text_es: Niño en acogida
 - model: frontend.translations
   pk: infant_acollit_feminine
   fields:
-    text: 'Menor en acolliment
-
-      '
+    text: Menor en acolliment
     i18n:
+      text_en: Foster child
       text_es: Menor en acogida
 - model: frontend.translations
   pk: infant_acollit_masculine
   fields:
-    text: 'Infant acollit
-
-      '
+    text: Infant acollit
     i18n:
+      text_en: Foster child
       text_es: Menor en acogida
 - model: frontend.translations
   pk: informacio_domicili_habitual
   fields:
     text: Informació del domicili habitual
     i18n:
+      text_en: Information on the habitual place of residence
       text_es: Información del domicilio habitual
 - model: frontend.translations
   pk: informacio_patrimoni_i_domicili_habitual
   fields:
     text: Afegeix informació del teu patrimoni i domicili habitual
     i18n:
+      text_en: Add information about your wealth and your habitual place of residence
       text_es: Agrega información de tu patrimonio y de tu domicilio habitual
 - model: frontend.translations
   pk: informacio_patrimonial
   fields:
     text: Informació patrimonial
     i18n:
+      text_en: Information on wealth
       text_es: Información patrimonial
 - model: frontend.translations
   pk: informacio_personal
   fields:
     text: Informació personal
     i18n:
+      text_en: Personal information
       text_es: Información personal
 - model: frontend.translations
   pk: informacio_sobre_el_padro
   fields:
     text: Dades de residència
     i18n:
-      text_en: Residence information
+      text_en: Information on the municipal register of residents
       text_es: Datos de residencia
 - model: frontend.translations
   pk: informacio_sobre_la_familia
   fields:
     text: Informació sobre la família
     i18n:
+      text_en: Information about the family
       text_es: Información sobre la familia
 - model: frontend.translations
   pk: informar
   fields:
     text: Informar
     i18n:
+      text_en: Report
       text_es: Informar
 - model: frontend.translations
   pk: informar_resultat_simulacio
   fields:
     text: Informar del resultat de la simulació
     i18n:
+      text_en: Report the result of the simulation
       text_es: Informar del resultado de la simulación
 - model: frontend.translations
   pk: ingressos_bruts
   fields:
     text: Ingressos
     i18n:
+      text_en: Revenue
       text_es: Ingresos
 - model: frontend.translations
   pk: ingressos_bruts_persones_no_unitat_familiar
   fields:
     text: Quins van ser els ingressos anuals d'aquestes persones l’any passat?
     i18n:
+      text_en: What was the annual income of these people last year?
       text_es: ¿Cuales fueron los ingresos anuales de estas personas el año pasado?
 - model: frontend.translations
   pk: ingressos_bruts_second
   fields:
     text: Indica els teus ingressos anuals de l’any passat
     i18n:
+      text_en: Indicate your annual income for last year
       text_es: Indica tus ingresos anuales del año pasado
 - model: frontend.translations
   pk: ingressos_bruts_text_llarg
@@ -2024,6 +2147,11 @@
       de qualsevol activitat econòmica</5><6>Patrimoni, a excepció de l’habitatge
       habitual</6></1>
     i18n:
+      text_en: 'Own income is considered to be income generated by: <1> <0> Work income
+        </0> <1> Pensions or social benefits </1> <2> Earnings from wealth</2> <3>
+        Income from movable and immovable capital </3> <4> Capital gains </4> <5>
+        Income from any economic activity </5> <6> Wealth, with the exception of the
+        habitual residence </6> </1>'
       text_es: 'Se consideran ingresos propios los que se generan por: <1> <0> Rendimiento
         del trabajo </0> <1> Pensiones o prestaciones sociales </1> <2> Ganancias
         patrimoniales </2> <3> Rendimiento del capital mobiliario e inmobiliario </3>
@@ -2034,30 +2162,35 @@
   fields:
     text: Indica els ingressos anuals d’aquesta persona de l’any passat
     i18n:
+      text_en: Enter this person’s annual income for the past year
       text_es: Indica los ingresos anuales del año pasado de esta persona
 - model: frontend.translations
   pk: ingressos_bruts_ultims_sis_mesos_second
   fields:
     text: Indica la suma dels teus ingressos dels últims sis mesos
     i18n:
+      text_en: Enter the sum of your income for the last six months
       text_es: Indica la suma de tus ingresos de los últimos seis meses
 - model: frontend.translations
   pk: ingressos_bruts_ultims_sis_mesos_third
   fields:
     text: Indica la suma dels ingressos dels últims sis mesos d'aquesta persona
     i18n:
+      text_en: Enter the sum of this person’s income for the last six months
       text_es: Indica la suma de los ingresos de los últimos seis meses de esta persona
 - model: frontend.translations
   pk: ingressos_title
   fields:
     text: Ingressos
     i18n:
+      text_en: Revenue
       text_es: Ingresos
 - model: frontend.translations
   pk: inscrit_com_a_demandant_docupacio
   fields:
     text: Inscrita com a demandant d'ocupació
     i18n:
+      text_en: Registered as a jobseeker
       text_es: Inscrita como demandante de empleo
 - model: frontend.translations
   pk: inscrit_com_a_demandant_docupacio_mes_de_12_mesos_second_feminine
@@ -2065,6 +2198,8 @@
     text: Has estat inscrita de forma continuada com a demandant d'ocupació els darrers
       12 mesos?
     i18n:
+      text_en: Have you been continuously registered as a jobseeker for the last 12
+        months?
       text_es: ¿Has estado inscrita de forma continuada como demandante de empleo
         los últimos 12 meses?
 - model: frontend.translations
@@ -2073,6 +2208,8 @@
     text: Has estat inscrit de forma continuada com a demandant d'ocupació els darrers
       12 mesos?
     i18n:
+      text_en: Have you been continuously registered as a jobseeker for the last 12
+        months?
       text_es: ¿Has estado inscrito de forma continuada como demandante de empleo
         los últimos 12 meses?
 - model: frontend.translations
@@ -2081,6 +2218,8 @@
     text: Ha estat inscrita de forma continuada com a demandant d'ocupació més de
       12 mesos?
     i18n:
+      text_en: Has this person been continuously registered as a jobseeker for more
+        than 12 months?
       text_es: ¿Ha estado inscrita de forma continuada como demandante de empleo más
         de 12 meses?
 - model: frontend.translations
@@ -2089,6 +2228,8 @@
     text: Ha estat inscrit de forma continuada com a demandant d'ocupació més de 12
       mesos?
     i18n:
+      text_en: Has this person been continuously registered as a jobseeker for more
+        than 12 months?
       text_es: ¿Ha estado inscrito de forma continuada como demandante de empleo más
         de 12 meses?
 - model: frontend.translations
@@ -2096,12 +2237,14 @@
   fields:
     text: Estàs inscrita com a demandant d’ocupació?
     i18n:
+      text_en: Are you registered as a jobseeker?
       text_es: ¿Estás inscrita como demandante de empleo?
 - model: frontend.translations
   pk: inscrit_com_a_demandant_docupacio_second_masculine
   fields:
     text: Estàs inscrit com a demandant d’ocupació?
     i18n:
+      text_en: Are you registered as a jobseeker?
       text_es: ¿Estás inscrito como demandante de empleo?
 - model: frontend.translations
   pk: inscrit_com_a_demandant_docupacio_text_llarg
@@ -2115,6 +2258,13 @@
       a demandant d’ocupació, la persona rep el document d'alta i de renovació de
       la demanda d'ocupació (denominat DARDO).
     i18n:
+      text_en: Person registered at the Labour offices. Registration as a jobseeker
+        is the first step to access all the services of the Catalan Unemployment Office.
+        This registration is free and voluntary, with the exception of persons receiving
+        unemployment benefits, for whom it is compulsory. People who are unemployed
+        and those who, despite being in work, want to improve their job, can register.
+        Once the person has registered as a jobseeker, he/she receives the document
+        for registration and renewal of the jobseeker’s claim (known as DARDE).
       text_es: Persona incsrita en las oficinas de Trabajo. La inscripción como demandante
         de empleo es el paso previo para acceder a todos los servicios del Servicio
         de Ocupación de Cataluña. Esta inscripción es gratuita y voluntaria, con la
@@ -2128,12 +2278,14 @@
   fields:
     text: Està inscrita com a demandant d’ocupació?
     i18n:
+      text_en: Is the person registered as a jobseeker?
       text_es: ¿Está inscrita como demandante de empleo?
 - model: frontend.translations
   pk: inscrit_com_a_demandant_docupacio_third_masculine
   fields:
     text: Està inscrit com a demandant d’ocupació?
     i18n:
+      text_en: Is the person registered as a jobseeker?
       text_es: ¿Está inscrito como demandante de empleo?
 - model: frontend.translations
   pk: jubilat
@@ -2147,6 +2299,7 @@
   fields:
     text: Saps quins van ser els ingressos anuals d'aquestes persones l’any passat?
     i18n:
+      text_en: What was the annual income of these people last year?
       text_es: ¿Sabes cuales fueron los ingresos anuales de estas personas el año
         pasado?
 - model: frontend.translations
@@ -2262,60 +2415,70 @@
   fields:
     text: Visc de lloguer en una habitació
     i18n:
+      text_en: I live in a rented room
       text_es: Vivo de alquiler en una habitación
 - model: frontend.translations
   pk: masculi
   fields:
     text: Masculí
     i18n:
+      text_en: Masculine
       text_es: Masculino
 - model: frontend.translations
   pk: maxim_12_mesos
   fields:
     text: Màxim 12 mesos
     i18n:
+      text_en: Maximum 12 months
       text_es: Máximo 12 meses
 - model: frontend.translations
   pk: maxim_6_mesos
   fields:
     text: Ajuda mensual, màxim 6 mesos
     i18n:
+      text_en: Monthly benefit, maximum 6 months
       text_es: Ayuda mensual, máximo 6 meses
 - model: frontend.translations
   pk: maxim_8_mesos
   fields:
     text: Màxim 8 mesos
     i18n:
+      text_en: Maximum 8 months
       text_es: Máximo 8 meses
 - model: frontend.translations
   pk: membre_de_familia_reagrupada_second
   fields:
     text: Ets membre d'una família reagrupada?
     i18n:
+      text_en: Are you a member of a reunified family?
       text_es: ¿Eres miembro de una familia reagrupada?
 - model: frontend.translations
   pk: membre_de_familia_reagrupada_third
   fields:
     text: És membre d'una família reagrupada?
     i18n:
+      text_en: Is this person a member of a reunified family?
       text_es: ¿Es miembro de una familia reagrupada?
 - model: frontend.translations
   pk: menys_nou_mesos
   fields:
     text: Menys de 9 mesos
     i18n:
+      text_en: Less than 9 months
       text_es: Menos de 9 meses
 - model: frontend.translations
   pk: mes
   fields:
     text: mes
     i18n:
+      text_en: month
       text_es: mes
 - model: frontend.translations
   pk: mes_informacio
   fields:
     text: Més informació
     i18n:
+      text_en: More information
       text_es: Más información
 - model: frontend.translations
   pk: mobilitat_reduida
@@ -2339,12 +2502,14 @@
   fields:
     text: Modificar dades
     i18n:
+      text_en: Modify your information
       text_es: Modificar datos
 - model: frontend.translations
   pk: municipi_empadronament_actual
   fields:
     text: Municipi d'empadronament
     i18n:
+      text_en: Municipality of registration in the municipal register
       text_es: Municipio de empadronamiento
 - model: frontend.translations
   pk: municipi_empadronament_actual_text_llarg
@@ -2359,132 +2524,154 @@
   fields:
     text: En quin municipi estàs empadronada actualment?
     i18n:
+      text_en: In which municipality are you currently registered?
       text_es: ¿En qué municipio estás empadronada actualmente?
 - model: frontend.translations
   pk: municipi_empadronament_second_masculine
   fields:
     text: En quin municipi estàs empadronat actualment?
     i18n:
+      text_en: In which municipality are you currently registered?
       text_es: ¿En qué municipio estás empadronado actualmente?
 - model: frontend.translations
   pk: municipi_empadronament_third_feminine
   fields:
     text: En quin municipi està empadronada actualment?
     i18n:
+      text_en: In which municipality is this person currently registered?
       text_es: ¿En qué municipio está empadronada actualmente?
 - model: frontend.translations
   pk: municipi_empadronament_third_masculine
   fields:
     text: En quin municipi està empadronat actualment?
     i18n:
+      text_en: In which municipality is this person currently registered?
       text_es: ¿En qué municipio está empadronado actualmente?
 - model: frontend.translations
   pk: municipis_atm
   fields:
     text: Altres municipis del sistema tarifari integrat de l'ATM
     i18n:
+      text_en: ''
       text_es: Otros municipios del sistema tarifario integrado ATM
 - model: frontend.translations
   pk: net_feminine
   fields:
     text: Neta
     i18n:
+      text_en: Your granddaughter
       text_es: Nieta
 - model: frontend.translations
   pk: net_masculine
   fields:
     text: Net
     i18n:
+      text_en: Your grandson
       text_es: Nieto
 - model: frontend.translations
   pk: netejar
   fields:
     text: Netejar
     i18n:
+      text_en: Clear
       text_es: Limpiar
 - model: frontend.translations
   pk: nie
   fields:
     text: NIE
     i18n:
+      text_en: NIE
       text_es: NIE
 - model: frontend.translations
   pk: ningu_mes
   fields:
     text: Ningú més
     i18n:
+      text_en: No one else
       text_es: Nadie más
 - model: frontend.translations
   pk: 'no'
   fields:
     text: 'No'
     i18n:
+      text_en: 'No'
       text_es: 'No'
 - model: frontend.translations
   pk: no_benefits
   fields:
     text: No s'han trobat ajudes
     i18n:
+      text_en: No subsidies have been found
       text_es: No s'han trobat ajudes
 - model: frontend.translations
   pk: no_conviu
   fields:
     text: Una persona que no viu a l'habitatge
     i18n:
+      text_en: A person who does not live in the dwelling
       text_es: Una persona que no vive en la vivienda
 - model: frontend.translations
   pk: no_empadronat_a_esp_feminine
   fields:
     text: No estic empadronada a l'estat espanyol
     i18n:
+      text_en: I am not registered in the Spanish state
       text_es: No estic empadronada a l'estat espanyol
 - model: frontend.translations
   pk: no_empadronat_a_esp_masculine
   fields:
     text: No estic empadronat  a l'estat espanyol
     i18n:
+      text_en: I am not registered in the Spanish state
       text_es: No estoy empadronado en el estado español
 - model: frontend.translations
   pk: no_empadronat_feminine
   fields:
     text: No està empadronada
     i18n:
+      text_en: Not registered
       text_es: No está empadronada
 - model: frontend.translations
   pk: no_empadronat_masculine
   fields:
     text: No està empadronat
     i18n:
+      text_en: Not registered
       text_es: No está empadronado
 - model: frontend.translations
   pk: no_es_contemplen_edats_superiors_a_120
   fields:
     text: No es contemplen edats superiors als 120 anys
     i18n:
+      text_en: No age over 120 years is considered
       text_es: No se contemplan edades superiores a los 120 años
 - model: frontend.translations
   pk: no_opta_a_cap_ajuda
   fields:
     text: No opta a cap ajuda
     i18n:
+      text_en: Not eligible for any subsidy
       text_es: No opta a ninguna ayuda
 - model: frontend.translations
   pk: no_te_habitatge_fix
   fields:
     text: No tinc un habitatge fix
     i18n:
+      text_en: I have no fixed abode
       text_es: No tengo una vivienda fija
 - model: frontend.translations
   pk: nom
   fields:
     text: Nom
     i18n:
+      text_en: Name
       text_es: Nombre
 - model: frontend.translations
   pk: nom_second
   fields:
     text: Identifica’t amb un nom
     i18n:
+      text_en: Identify yourself with a name
       text_es: Identifícate con un nombre
 - model: frontend.translations
   pk: nom_text_llarg
@@ -2492,6 +2679,8 @@
     text: Aquesta dada es farà servir només perquè l'aplicació es pugui referir a
       la persona. No ha de permetre'n la identificació.
     i18n:
+      text_en: This data shall be used only to enable the application to refer to
+        the person. It should not allow identification.
       text_es: Este dato se utilizará solo para que la aplicación pueda referirse
         a la persona. No debe permitir la identificación.
 - model: frontend.translations
@@ -2499,6 +2688,7 @@
   fields:
     text: Identifica aquesta persona amb un nom
     i18n:
+      text_en: Identify this person with a name
       text_es: Identifica a esta persona con un nombre
 - model: frontend.translations
   pk: nota_resultat
@@ -2509,6 +2699,11 @@
       i la seva tramitació, et recomanem que consultis el <1>llistat d'ajudes</1>
       i que visitis els webs a on es tramita cadascuna de les ajudes.
     i18n:
+      text_en: Some of the subsidies published in the simulator can be applied for
+        throughout the year, but others are available for a limited period of time.
+        For details of the characteristics, requirements and for more information
+        on the subsidies and their procedures, we recommend that you consult the <1>list
+        of subsidies</1> and visit the websites where the subsidies are processed.
       text_es: Alguna de las ayudas publicadas en el simulador se pueden solicitar
         durante todo el año, pero otras se convocan en periodos limitados. Para conocer
         el detalle de las características, requisitos y para obtener más información
@@ -2519,84 +2714,98 @@
   fields:
     text: Nova simulació
     i18n:
+      text_en: New simulation
       text_es: Nueva simulación
 - model: frontend.translations
   pk: nou_mesos_o_mes
   fields:
     text: 9 mesos o més
     i18n:
+      text_en: 9 months or more
       text_es: 9 meses o más
 - model: frontend.translations
   pk: number_persones_no_unitat_familiar
   fields:
     text: Quantes persones?
     i18n:
+      text_en: How many people?
       text_es: ¿Cuántas personas?
 - model: frontend.translations
   pk: opcional
   fields:
     text: Opcional
     i18n:
+      text_en: Optional
       text_es: Opcional
 - model: frontend.translations
   pk: opcional_text_llarg
   fields:
     text: Aquesta opció només està disponible si les dades ho requereixen
     i18n:
+      text_en: This option is only available if the data requires it
       text_es: Esta opción solo está disponible si los datos lo requieren
 - model: frontend.translations
   pk: pagament_unic
   fields:
     text: Pagament únic
     i18n:
+      text_en: One-off payment
       text_es: Pago único
 - model: frontend.translations
   pk: pagina_de
   fields:
     text: Pàgina
     i18n:
+      text_en: Page
       text_es: Página
 - model: frontend.translations
   pk: pagina_of_text
   fields:
     text: de
     i18n:
+      text_en: of
       text_es: de
 - model: frontend.translations
   pk: pagina_text
   fields:
     text: Pàgina
     i18n:
+      text_en: Page
       text_es: Página
 - model: frontend.translations
   pk: pare_feminine
   fields:
     text: Mare
     i18n:
+      text_en: Your mother
       text_es: Madre
 - model: frontend.translations
   pk: pare_masculine
   fields:
     text: Pare
     i18n:
+      text_en: Your father
       text_es: Padre
 - model: frontend.translations
   pk: parella
   fields:
     text: Cònjugue / Parella
     i18n:
+      text_en: Spouse/Partner
       text_es: Cónyuge / Pareja
 - model: frontend.translations
   pk: parella_feminine
   fields:
     text: Parella
     i18n:
+      text_en: Your partner
       text_es: Pareja
 - model: frontend.translations
   pk: parella_masculine
   fields:
     text: Parella
     i18n:
+      text_en: Your partner
       text_es: Pareja
 - model: frontend.translations
   pk: passaport
@@ -2610,36 +2819,42 @@
   fields:
     text: Menys de  20.353,62 €
     i18n:
+      text_en: Less than  20.353,62 €
       text_es: Menos de  20.353,62 €
 - model: frontend.translations
   pk: patrimoni_rang_2
   fields:
     text: Entre  20.353,62 € i 28.495,07 €
     i18n:
+      text_en: Between  20.353,62 € and 28.495,07 €
       text_es: Entre  20.353,62 € y 28.495,07 €
 - model: frontend.translations
   pk: patrimoni_rang_3
   fields:
     text: Entre 28.495,07 € i  36.636,52 €
     i18n:
+      text_en: Between 28.495,07 € and 36.636,52 €
       text_es: Entre 28.495,07 € y  36.636,52 €
 - model: frontend.translations
   pk: patrimoni_rang_4
   fields:
     text: Entre  36.636,52 € i 44.777,96 €
     i18n:
+      text_en: Between  36.636,52 € and 44.777,96 €
       text_es: Entre  36.636,52 € y 44.777,96 €
 - model: frontend.translations
   pk: patrimoni_rang_5
   fields:
     text: Entre 44.777,96 € i 52.919,41 €
     i18n:
+      text_en: Between 44.777,96 € and 52.919,41 €
       text_es: Entre 44.777,96 € y 52.919,41 €
 - model: frontend.translations
   pk: patrimoni_rang_6
   fields:
     text: Més de 52.919,41 €
     i18n:
+      text_en: More than 52.919,41 €
       text_es: Más de 52.919,41 €
 - model: frontend.translations
   pk: percep_ajut_serveis_socials_municipals_second
@@ -2647,7 +2862,8 @@
     text: Perceps algun ajut dels serveis socials del teu Ajuntament per un import
       inferior a 1134 € mensuals?
     i18n:
-      text_en: ''
+      text_en: Do you receive any subsidy and/or benefit from your city council's
+        social services which is less than 1134 € per month?
       text_es: ¿Percibes alguna ayuda de los servicios sociales de tu Ayuntamiento
         por un importe inferior a 1134 € mensuales?
 - model: frontend.translations
@@ -2656,7 +2872,8 @@
     text: Percep algun ajut dels serveis socials del seu Ajuntament per un import
       inferior a 1134 € mensuals?
     i18n:
-      text_en: ''
+      text_en: Does this person receive any subsidy and/or benefit from your city
+        council's social services which is less than 1134 € per month?
       text_es: ¿Percibe alguna ayuda de los servicios sociales de su Ayuntamiento
         por un importe inferior a 1134 € mensuales?
 - model: frontend.translations
@@ -2664,14 +2881,16 @@
   fields:
     text: Aquesta prestació o subsidi és inferior a 1134€ mensuals?
     i18n:
-      text_en: ''
+      text_en: Is this social security subsidy and/or benefit less than 1134€ per
+        month?
       text_es: Esta prestación o subsidio es inferior a 1134 € mensuales?
 - model: frontend.translations
   pk: percep_prestacio_menys_de_salari_minim_third
   fields:
     text: Aquesta prestació o subsidi és inferior a 1134€ mensuals?
     i18n:
-      text_en: ''
+      text_en: Is this social security subsidy and/or benefit less than 1134€ per
+        month?
       text_es: Esta prestación o subsidio es inferior a 1134€ mensuales?
 - model: frontend.translations
   pk: percep_prestacions_incompatibles_amb_la_feina_second
@@ -2679,6 +2898,8 @@
     text: Perceps alguna ajuda i/o prestació econòmica de la seguretat social que
       no et permeti treballar?
     i18n:
+      text_en: Do you receive any social security subsidies and/or benefits that do
+        not allow you to work?
       text_es: ¿Percibes alguna ayuda y/o prestación económica de la seguridad social
         que no te permita trabajar?
 - model: frontend.translations
@@ -2687,6 +2908,8 @@
     text: Percep alguna ajuda i/o prestació econòmica de la seguretat social que no
       li permeti treballar?
     i18n:
+      text_en: Does this person receive any social security subsidies and/or benefits
+        that do not allow them to work?
       text_es: ¿Percibe alguna ayuda y/o prestación económica de la seguridad social
         que no le permita trabajar?
 - model: frontend.translations
@@ -2694,12 +2917,14 @@
   fields:
     text: Personal
     i18n:
+      text_en: Personal
       text_es: Personal
 - model: frontend.translations
   pk: persones_desc_report
   fields:
     text: La simulació s'ha calculat en funció d'aquestes dades
     i18n:
+      text_en: Information provided in the simulation
       text_es: La simulación se ha calculado en función a estos datos
 - model: frontend.translations
   pk: persones_no_unitat_familiar
@@ -2707,6 +2932,7 @@
     text: En el teu domicili hi ha empadronades persones que no formen part de la
       teva unitat familiar?
     i18n:
+      text_en: Are there people in your home who are not part of your family unit?
       text_es: ¿En tu domicilio hay personas que no forman parte de tu unidad familiar
         familiar?
 - model: frontend.translations
@@ -2721,6 +2947,7 @@
   fields:
     text: Persones que viuen amb tu en el mateix domicili
     i18n:
+      text_en: People living with you at the same address
       text_es: Personas que viven contigo en el mismo domicilio
 - model: frontend.translations
   pk: porta_dos_anys_o_mes_empadronat_a_catalunya_second_feminine
@@ -2756,8 +2983,8 @@
     text: Persona {{nombre_persona}} - Prem aquí per a introduir la informació d'aquesta
       persona
     i18n:
-      text_en: Persona {{nombre_persona}} – Pulsa aquí para introducir la información
-        de esta persona
+      text_en: Persona {{nombre_persona}} – If you would like to add another person
+        living with you, click here
       text_es: Persona {{nombre_persona}} - Pulsa aquí para introducir la información
         de esta persona
 - model: frontend.translations
@@ -2958,21 +3185,29 @@
     text: "<0>Infant en acolliment</0> L'acolliment familiar és una de les formes
       d'ajut i protecció a infants i adolescents que es troben en una situació familiar
       que fa que hagin de viure fora de la seva família. L'acolliment ofereix una
-      alternativa a aquests infants. \n\nÉs una mesura temporal per oferir als infants
-      el millor entorn possible per créixer fins que la seva família resolgui els
-      problemes que li impedeixen ocupar-se'n. \n\nL'acolliment familiar d'un infant
-      comporta confiar temporalment la guarda d'una persona menor a una família o
-      persona sola, sense que hi hagi finalitat adoptiva. Cal un document acreditatiu.\n"
+      alternativa a aquests infants. \r\n\r\nÉs una mesura temporal per oferir als
+      infants el millor entorn possible per créixer fins que la seva família resolgui
+      els problemes que li impedeixen ocupar-se'n. \r\n\r\nL'acolliment familiar d'un
+      infant comporta confiar temporalment la guarda d'una persona menor a una família
+      o persona sola, sense que hi hagi finalitat adoptiva. Cal un document acreditatiu."
     i18n:
+      text_en: "<0> Foster child </0> Foster care is one of the forms of help and
+        protection for children and adolescents who find themselves in a family situation
+        that means they have to live away from their family. Foster care offers an
+        alternative for these children. \r\n\r\nIt is a temporary measure to provide
+        children with the best possible environment to grow up in until their family
+        resolves the problems that prevent them from taking care of them.\r\n\r\nFoster
+        care entails temporarily entrusting the care of a child to a family or a single
+        person, without any intention of adoption. A supporting document is required."
       text_es: "<0> Niño en acogida </0> La acogida familiar es una de las formas
         de ayuda y protección a niños y niñas y adolescentes que se encuentran en
         una situación familiar que hace que deban vivir fuera de su familia. La acogida
-        ofrece una alternativa a estos niños y niñas. \n\nEs una medida temporal para
-        ofrecer a los niños el mejor entorno posible para crecer hasta que su familia
-        resuelva los problemas que le impiden ocuparse.\n\nEl acogimiento familiar
-        de un niño conlleva confiar temporalmente la guarda de una persona menor a
-        una familia o persona sola, sin que haya fines adoptivos. Es necesario un
-        documento acreditativo."
+        ofrece una alternativa a estos niños y niñas. \r\n\r\nEs una medida temporal
+        para ofrecer a los niños el mejor entorno posible para crecer hasta que su
+        familia resuelva los problemas que le impiden ocuparse.\r\n\r\nEl acogimiento
+        familiar de un niño conlleva confiar temporalmente la guarda de una persona
+        menor a una familia o persona sola, sin que haya fines adoptivos. Es necesario
+        un documento acreditativo."
 - model: frontend.translations
   pk: requerit
   fields:
@@ -3324,17 +3559,28 @@
       i gaudi per a tota la vida) sense afectar els drets hereditaris de les persones
       descendents, que amb el temps acabaran adquirint la seva herència.</1>
     i18n:
+      text_en: "<0> An in rem right of enjoyment over something that belongs to another,
+        which grants the usufructuary the right to use it and to receive all the fruits,
+        although with the limitations of having to conserve the form and substance.
+        Usufruct is an in rem right, which means that it is independent of who has
+        the bare ownership. The owner may sell the thing and the usufructuary will
+        remain in his or her position, even if the owner changes. </0> \r\n<1> The
+        usufruct is always temporary, whether for life or for an exact term. It is
+        a very common right in inheritances, since it has the characteristic that
+        it gives protection to the spouse (he/she has the use and enjoyment for life)
+        without affecting the inheritance rights of the descendants, who will eventually
+        acquire their inheritance. </1>"
       text_es: "<0> Derecho real de disfrute sobre algo ajeno, que otorga a la persona
         usufructuaria las facultades de usarla y percibir todos los frutos, si bien
         con las limitaciones de tener que conservar la forma y la sustancia. El usufructo
         es un derecho real, lo que implica que es independiente de quien tenga la
         nuda propiedad. La persona propietaria puede vender la cosa y la usufructuaria
-        continuará en su posición, aunque el dueño o dueña cambie. </0> \n<1> El usufructo
-        siempre es temporal, ya sea vitalicio como si tiene un plazo exacto. Es un
-        derecho muy habitual en herencias, dado que tiene la característica que da
-        protección al cónyuge (tiene el uso y disfrute para toda la vida) sin afectar
-        los derechos hereditarios de las personas descendientes, que con el tiempo
-        acabarán adquiriendo su herencia . </1>"
+        continuará en su posición, aunque el dueño o dueña cambie. </0> \r\n<1> El
+        usufructo siempre es temporal, ya sea vitalicio como si tiene un plazo exacto.
+        Es un derecho muy habitual en herencias, dado que tiene la característica
+        que da protección al cónyuge (tiene el uso y disfrute para toda la vida) sin
+        afectar los derechos hereditarios de las personas descendientes, que con el
+        tiempo acabarán adquiriendo su herencia . </1>"
 - model: frontend.translations
   pk: tinc_alguna_propietat_a_part_habitatge_habitual_multiple
   fields:
@@ -3357,7 +3603,7 @@
   fields:
     text: Tipus de document
     i18n:
-      text_en: Documentation type
+      text_en: Type of identity document
       text_es: Tipo de documento
 - model: frontend.translations
   pk: tipus_document_identitat_text_llarg
@@ -3655,12 +3901,25 @@
       exercida pel seu cònjuge, excònjuge, parella de fet o exparella, encara que
       no hagin conviscut.</0><1>És víctima de violència domèstica l'home que pateixi
       violència exercida pel seu cònjuge, excònjuge, parella o exparella, pares o
-      fills, i la dona que pateixi violència exercida pels seus pares o fills. \n\nPer
+      fills, i la dona que pateixi violència exercida pels seus pares o fills. \r\n\r\nPer
       acreditar la condició de víctima s’ha d’aportar una sentència judicial, una
       ordre de protecció judicial, un informe del Ministeri Fiscal o un informe dels
       serveis socials de l'Administració pública competent (autonòmica o local) o
       la casa d'acollida, on s'indiqui que es rep assistència per aquesta circumstància.</1>"
     i18n:
+      text_en: "<0> A victim of gender violence, according to Organic Law 1/2004,
+        of 28 December, on Comprehensive Protection Measures against Gender Violence,
+        is a woman who is or has been subjected to acts of physical or psychological
+        violence, aggression against sexual freedom, threats, coercion or deprivation
+        of freedom exercised by her spouse, ex-spouse, common-law partner or ex-partner,
+        even if they have not lived together. </0> <1> A victim of domestic violence
+        is a man who suffers violence by his spouse, ex-spouse, partner or ex-partner,
+        parents or children, and a woman who suffers violence by her parents or children.
+        \r\n\r\nIn order to demonstrate the status of victim, a court ruling, a court
+        protection order, a report from the Public Prosecutor’s Office or a report
+        from the social services of the competent public administration (regional
+        or local) or the shelter home must be provided, indicating that assistance
+        is being received due to this circumstance. </1>"
       text_es: "<0> Se considera víctima de violencia de género, según la Ley Orgánica
         1/2004, de 28 de diciembre, de Medidas de Protección Integral contra la Violencia
         de Género, la mujer que es o ha sido objeto de actos de violencia física o
@@ -3669,7 +3928,7 @@
         aunque no hayan convivido. </0> <1> Es víctima de violencia doméstica del
         hombre que sufra violencia ejercida por su cónyuge, ex cónyuge, pareja o ex
         pareja, padres o hijos, y la mujer que sufra violencia ejercida por los sus
-        padres o hijos. \n\nPara acreditar la condición de víctima se debe aportar
+        padres o hijos. \r\n\r\nPara acreditar la condición de víctima se debe aportar
         una sentencia judicial, una orden de protección judicial, un informe del Ministerio
         Fiscal o un informe de los servicios sociales de la Administración pública
         competente (autonómica o local) o la casa de acogida, donde se indique que
