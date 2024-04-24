@@ -70,6 +70,7 @@ def parse_familia(custodia_data, persones, all_people_id_in_custodies_data):
         persona_id
         for persona_id in id_persones_in_familia
         if persona_id not in id_custodiants
+        and persona_id not in id_menors
         and is_valid_sustentador(persones[persona_id])
     ]
     current_family_found = id_custodiants + id_sustentadors + id_menors
@@ -181,7 +182,7 @@ def parse_persones(form_input):
                 "titular_habitatge_temps_empadronat", "no_empadronat"
             )
         tie_equivalences = ["tie", "registre_ciutadans", "sollicitud_asil", "NIE"]
-        if persona["tipus_document_identitat"] in tie_equivalences:
+        if persona.get("tipus_document_identitat") in tie_equivalences:
             persona["tipus_document_identitat"] = "tie"
     return form_input
 
@@ -219,7 +220,9 @@ def parse_custodias(form_input):
     """
 
     def get_couple(custodia):
-        values = [v for v in custodia.values() if v not in NO_CUSTODIA]
+        custodia_values = list(set(custodia.values()))
+        custodia_values = custodia_values if len(custodia_values) == 2 else custodia_values + ["ningu_mes"]
+        values = [v for v in custodia_values if v not in NO_CUSTODIA]
         values.sort()
         return values
 
