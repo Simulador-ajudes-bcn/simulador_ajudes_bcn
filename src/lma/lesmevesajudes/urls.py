@@ -17,7 +17,7 @@ Including another URLconf
 
 from django.contrib import admin
 from django.urls import path, include
-from .views import HomeView, ExportView
+from .views import ExportView
 from django.views.generic import RedirectView
 
 

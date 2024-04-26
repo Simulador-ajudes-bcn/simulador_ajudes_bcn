@@ -7,6 +7,7 @@ class Benefit(models.Model):
     class Meta:
         verbose_name = "Ajuda"
         verbose_name_plural = "Ajudes"
+        ordering = ["code"]
 
     code = models.CharField(
         max_length=50, null=False, blank=False, primary_key=True, verbose_name="Codi"

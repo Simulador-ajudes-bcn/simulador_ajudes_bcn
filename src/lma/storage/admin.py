@@ -1,9 +1,10 @@
 from django.contrib import admin
 from .models import Simulations, BrokenRequest
-from .idgenerator import encode_hashid
+from .idgenerator import encode_hashid, decode_hashid
 from django.utils.safestring import mark_safe
 from django.urls import reverse
 from django.utils.safestring import SafeString
+from django.http import HttpResponseRedirect
 import json
 
 
@@ -33,6 +34,7 @@ class SimulationsAdmin(admin.ModelAdmin):
         "get_result",
         "get_attached_data",
     ]
+    change_list_template = "storage/admin/benefits_changelist.html"
 
     def get_queryset(self, request):
         qs = Simulations.ext_objects.get_queryset()
@@ -47,6 +49,26 @@ class SimulationsAdmin(admin.ModelAdmin):
         return f"{len(obj.persones)}"
 
     n_persones.short_description = "Persones"
+
+    def get_urls(self):
+        """
+        This attaches the tables to the url namespace of the entity in the admin site
+        """
+        from django.urls import path
+
+        urls = super().get_urls()
+        custom_urls = [
+            path(
+                "by_hid",
+                self.admin_site.admin_view(self.by_hid),
+                name="by_hid",
+            ),
+        ]
+        return custom_urls + urls
+
+    def by_hid(self, request, *args, **kwargs):
+        pk = decode_hashid(request.POST["hid"])
+        return HttpResponseRedirect(redirect_to=reverse("admin:storage_simulations_change", args=[pk]))
 
     def has_add_permission(self, request):
         return False
