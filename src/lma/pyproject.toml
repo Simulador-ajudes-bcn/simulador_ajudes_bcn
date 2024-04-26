@@ -4,6 +4,7 @@ version = "1.1.15"
 description = ""
 authors = ["alfred <alfredgg@yahoo.es>"]
 readme = "README.md"
+package-mode = false
 
 [tool.poetry.dependencies]
 python = "^3.11"
