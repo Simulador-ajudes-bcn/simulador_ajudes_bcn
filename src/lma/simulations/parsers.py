@@ -160,6 +160,15 @@ def parse_persones(form_input):
         persona["titular_habitatge"] = (
             residence_data.get("titular_habitatge_id", "") == persona_id
         )
+        persona["titular_contracte_de_llum"] = (
+                residence_data.get("titular_contracte_de_llum", "") == persona_id
+        )
+        persona["titular_contracte_daigua"] = (
+                residence_data.get("titular_contracte_daigua", "") == persona_id
+        )
+        persona["titular_contracte_de_gas"] = (
+                residence_data.get("titular_contracte_de_gas", "") == persona_id
+        )
         persona["treballa_per_compte_propi"] = (
             persona.get("situacio_laboral", "") == "treball_compte_propi"
         )

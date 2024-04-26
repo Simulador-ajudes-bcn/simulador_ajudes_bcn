@@ -176,6 +176,9 @@ class ResidenciaSchema(BaseModel):
     know_ingressos_bruts_persones_no_unitat_familiar: t.Optional[bool] = Field(
         default=None
     )
+    titular_contracte_de_llum: t.Optional[str] = Field(default=None)
+    titular_contracte_daigua: t.Optional[str] = Field(default=None)
+    titular_contracte_de_gas: t.Optional[str] = Field(default=None)
 
     validate_ints = validator("*", pre=True, allow_reuse=True)(ensure_valid_int)
 
