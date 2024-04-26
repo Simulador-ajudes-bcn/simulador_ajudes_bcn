@@ -18,10 +18,11 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path, include
 from .views import HomeView, ExportView
+from django.views.generic import RedirectView
 
 
 urlpatterns = [
-    path("", HomeView.as_view(), name="home"),
+    path("", RedirectView.as_view(url="/admin"), name="home"),
     path("export/<item>", ExportView.as_view(), name="export"),
     path("admin/", admin.site.urls),
     path("dashboard/", include("dashboard.urls")),
