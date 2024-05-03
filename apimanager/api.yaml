@@ -448,8 +448,17 @@ definitions:
       tinc_alguna_propietat_a_part_habitatge_habitual_i_disposo_dusdefruit:
         title: Tinc Alguna Propietat A Part Habitatge Habitual I Disposo Dusdefruit
         type: boolean
+      titular_contracte_daigua:
+        title: Titular Contracte Daigua
+        type: string
+      titular_contracte_de_gas:
+        title: Titular Contracte De Gas
+        type: string
       titular_contracte_de_lloguer_id:
         title: Titular Contracte De Lloguer Id
+        type: string
+      titular_contracte_de_llum:
+        title: Titular Contracte De Llum
         type: string
       titular_contracte_lloguer_temps_empadronat:
         title: Titular Contracte Lloguer Temps Empadronat

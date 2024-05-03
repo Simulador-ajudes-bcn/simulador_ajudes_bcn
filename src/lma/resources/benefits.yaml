@@ -261,14 +261,14 @@
     title: Prestacions econòmiques d’especial urgència per al pagament de deutes del
       lloguer
     amount: null
-    url: /ca/ajudes/prestacions-econòmiques-d’especial-urgència-al-pagament-de-deutes-del-lloguer
+    url: /ca/ajudes/prestacions-econòmiques-d’especial-urgència-al-pagament-de-deutes-del-lloguer-barcelona
     conditions: null
     enabled: true
     from_date: null
     to_date: null
     i18n:
       url_en: /en/help/prestacions-econòmiques-d’especial-urgència-al-pagament-de-deutes-del-lloguer
-      url_es: /es/ayudas/prestaciones-económicas-de-especial-urgencia-para-el-pago-de-deudas-del-alquiler
+      url_es: /es/ayudas/prestaciones-económicas-de-especial-urgencia-para-el-pago-de-deudas-del-alquiler-barcelona
       title_en: Aid for the payment of rent debts
       title_es: Prestaciones económicas de especial urgencia para el pago de deudas
         del alquiler
@@ -280,7 +280,7 @@
     amount: null
     url: /ca/ajudes/prestacions-econòmiques-d’especial-urgència-al-pagament-de-deutes-del-lloguer-barcelona
     conditions: Complement ajut
-    enabled: true
+    enabled: false
     from_date: null
     to_date: null
     i18n:
@@ -557,14 +557,14 @@
     title: Bonificació de la targeta T-usual de transport per a persones en situació
       d'atur
     amount: null
-    url: /ca/ajudes/bonificació-de-la-targeta-t-usual-de-transport-persones-en-situació-datur
+    url: /ca/ajudes/bonificació-de-la-targeta-t-usual-de-transport-persones-en-situació-datur-0
     conditions: 'Preu targeta: 5,30 €'
     enabled: true
     from_date: null
     to_date: null
     i18n:
       url_en: /en/help/bonificació-de-la-targeta-t-usual-de-transport-persones-en-situació-datur
-      url_es: /es/ayudas/bonificación-de-la-tarjeta-t-usual-de-transporte-para-personas-en-situación-de-desempleo
+      url_es: /es/ayudas/bonificación-de-la-tarjeta-t-usual-de-transporte-para-personas-en-situación-de-desempleo-0
       title_en: Subsidised T-usual card for unemployed persons
       title_es: Bonificación de la tarjeta T-usual de transporte para personas en
         situación de desempleo
@@ -584,3 +584,36 @@
       url_en: /en/help/servei-públic-de-transport-especial-persones-amb-discapacitat
       url_es: /es/ayudas/servicio-público-de-transporte-especial-para-personas-con-discapacidad
       title_es: Servicio público de Transporte Especial para personas con discapacidad
+- model: simulations.benefit
+  pk: TA_05_00
+  fields:
+    title: 'T-usual FM/FN: Targeta de transport públic per a membres de famílies monoparentals
+      i famílies nombroses'
+    amount: null
+    url: /ca/ajudes/t-usual-fmfn-targeta-de-transport-públic-membres-de-famílies-monoparentals-i-famílies
+    conditions: null
+    enabled: true
+    from_date: null
+    to_date: null
+    i18n:
+      url_en: /ca/ajudes/t-usual-fmfn-targeta-de-transport-públic-membres-de-famílies-monoparentals-i-famílies
+      url_es: /es/ayudas/t-usual-fmfn-tarjeta-de-transporte-público-para-miembros-de-familias-monoparentales-y
+      title_en: 'T-usual FM/FN: Targeta de transport públic per a membres de famílies
+        monoparentals i famílies nombroses'
+      title_es: 'T-usual FM/FN: Tarjeta de transporte público para miembros de familias
+        monoparentales y familias numerosas'
+- model: simulations.benefit
+  pk: TA_06_00
+  fields:
+    title: 'T-jove: Targeta de transport públic per a menors de 30 anys'
+    amount: null
+    url: /ca/ajudes/t-jove-targeta-de-transport-públic-menors-de-30-anys
+    conditions: null
+    enabled: true
+    from_date: null
+    to_date: null
+    i18n:
+      url_en: /ca/ajudes/t-jove-targeta-de-transport-públic-menors-de-30-anys
+      url_es: /es/ayudas/t-jove-tarjeta-de-transporte-público-para-menores-de-30-años
+      title_en: 'T-jove: Targeta de transport públic per a menors de 30 anys'
+      title_es: 'T-jove: Tarjeta de transporte público para menores de 30 años'

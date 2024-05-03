@@ -580,6 +580,18 @@
           "know_ingressos_bruts_persones_no_unitat_familiar": {
             "type": "boolean",
             "title": "Know Ingressos Bruts Persones No Unitat Familiar"
+          },
+          "titular_contracte_de_llum": {
+            "type": "string",
+            "title": "Titular Contracte De Llum"
+          },
+          "titular_contracte_daigua": {
+            "type": "string",
+            "title": "Titular Contracte Daigua"
+          },
+          "titular_contracte_de_gas": {
+            "type": "string",
+            "title": "Titular Contracte De Gas"
           }
         },
         "type": "object",

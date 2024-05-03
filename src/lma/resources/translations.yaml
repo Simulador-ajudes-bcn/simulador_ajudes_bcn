@@ -2104,6 +2104,13 @@
       text_en: Information about the family
       text_es: Información sobre la familia
 - model: frontend.translations
+  pk: informacio_suministraments
+  fields:
+    text: Informació dels subministraments
+    i18n:
+      text_en: Information on home utilities
+      text_es: Información de los suministros
+- model: frontend.translations
   pk: informar
   fields:
     text: Informar
@@ -2597,6 +2604,13 @@
       text_en: 'No'
       text_es: 'No'
 - model: frontend.translations
+  pk: no_aigua
+  fields:
+    text: No tinc contracte de subministrament d'aigua
+    i18n:
+      text_en: I do not hold a water contract
+      text_es: No tengo contrato de suministro de agua
+- model: frontend.translations
   pk: no_benefits
   fields:
     text: No s'han trobat ajudes
@@ -2645,6 +2659,20 @@
     i18n:
       text_en: No age over 120 years is considered
       text_es: No se contemplan edades superiores a los 120 años
+- model: frontend.translations
+  pk: no_gas
+  fields:
+    text: No tinc contracte de subministrament de gas
+    i18n:
+      text_en: I do not hold a natural gas contract
+      text_es: No tengo contrato de suministro de gas
+- model: frontend.translations
+  pk: no_llum
+  fields:
+    text: No tinc contracte d'electricitat
+    i18n:
+      text_en: I do not hold an electricity contract
+      text_es: No tengo contrato de luz
 - model: frontend.translations
   pk: no_opta_a_cap_ajuda
   fields:
@@ -3638,6 +3666,20 @@
       text_en: Information about the family
       text_es: Información sobre la familia
 - model: frontend.translations
+  pk: titular_contracte_daigua
+  fields:
+    text: Qui és el titular del contracte de subministrament d'aigua?
+    i18n:
+      text_en: Who is the contract holder for water supply?
+      text_es: ¿Quién es el titular del contrato de suministro de agua?
+- model: frontend.translations
+  pk: titular_contracte_de_gas
+  fields:
+    text: Qui és el titular del contracte de subministrament de gas natural?
+    i18n:
+      text_en: Who is the contract holder for natural gas supply?
+      text_es: ¿Quién es el titular del contrato para el suministro de gas natural?
+- model: frontend.translations
   pk: titular_contracte_de_lloguer
   fields:
     text: Qui és el titular del contracte de lloguer?
@@ -3661,6 +3703,13 @@
         given to the one who resides in the dwelling.
       text_es: En caso de que haya más de un titular, debe escogerse uno con preferencia
         por el que resida en la vivienda.
+- model: frontend.translations
+  pk: titular_contracte_de_llum
+  fields:
+    text: Qui és el titular del contracte de subministrament elèctric?
+    i18n:
+      text_en: Who is the contract holder for electricity supply?
+      text_es: ¿Quién es el titular del contrato de suministro eléctrico?
 - model: frontend.translations
   pk: titular_contracte_lloguer_temps_empadronat_feminine
   fields:
