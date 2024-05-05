@@ -13,13 +13,13 @@ from pathlib import Path
 class Command(BaseCommand):
     requires_migrations_checks = False
 
-    def construct_base_open_api(self) -> OpenAPI:
+    def construct_base_open_api(self, **kwargs) -> OpenAPI:
         return OpenAPI.parse_obj(
             {
                 "info": {
                     "title": "Les meves ajudes",
                     "description": "Simulation creator for benefits.",
-                    "version": version("lesmevesajudes"),
+                    "version": kwargs.get("api_version") or version("lesmevesajudes"),
                     "contact": dict(email="info@jamgo.coop"),
                     "license": dict(
                         name="AGPL", url="https://www.gnu.org/licenses/agpl-3.0"
@@ -183,9 +183,10 @@ class Command(BaseCommand):
 
     def add_arguments(self, parser):
         parser.add_argument("--output", help="", required=False)
+        parser.add_argument("--api-version", required=False)
 
     def handle(self, *args, **options):
-        open_api = self.construct_base_open_api()
+        open_api = self.construct_base_open_api(**options)
         open_api.openapi = "3.0.0"
         # This last line is a patch for being able to use api-spec-converter and obtaining the v2
         open_api = construct_open_api_with_schema_class(open_api)
