@@ -30,6 +30,9 @@ ALLOWED_HOSTS = [
     "lesmevesajudes.ocp.bcn.cat",
     "lesmevesajudes.barcelona.cat",
     "lesmevesajudes-pre.bcn.cat",
+
+    "lmadashboard.ajuntament.bcn",
+    "lmadashboard-pre.ajuntament.bcn",
 ]
 
 CORS_ALLOWED_ORIGINS = [
@@ -51,4 +54,7 @@ CORS_ALLOWED_ORIGINS = [
 
     "http://lesmevesajudes.barcelona.cat",
     "https://lesmevesajudes-pre.bcn.cat",
+
+    "https://lmadashboard.ajuntament.bcn",
+    "https://lmadashboard-pre.ajuntament.bcn",
 ]
