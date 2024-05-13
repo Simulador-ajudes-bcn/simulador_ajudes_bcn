@@ -50,8 +50,8 @@
     url: /ca/ajudes/ajuts-de-menjador-escolar
     conditions: null
     enabled: true
-    from_date: 2023-05-15
-    to_date: 2023-06-16
+    from_date: 2024-05-15
+    to_date: 2024-06-16
     i18n:
       url_en: /en/help/ajuts-de-menjador-escolar
       url_es: /es/ayudas/ayudas-de-comedor-escolar
