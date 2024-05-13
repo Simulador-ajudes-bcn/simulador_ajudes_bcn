@@ -15,6 +15,7 @@ class SimulationsAdmin(admin.ModelAdmin):
         "get_parent_hid_field",
         "created_at",
         "download_report",
+        "options",
         "get_simulation",
         "get_result",
         "get_attached_data",
@@ -63,12 +64,19 @@ class SimulationsAdmin(admin.ModelAdmin):
                 self.admin_site.admin_view(self.by_hid),
                 name="by_hid",
             ),
+            path(
+                "re_execute/<simulation_id>",
+                self.admin_site.admin_view(self.re_execute),
+                name="re_execute",
+            ),
         ]
         return custom_urls + urls
 
     def by_hid(self, request, *args, **kwargs):
         pk = decode_hashid(request.POST["hid"])
-        return HttpResponseRedirect(redirect_to=reverse("admin:storage_simulations_change", args=[pk]))
+        return HttpResponseRedirect(
+            redirect_to=reverse("admin:storage_simulations_change", args=[pk])
+        )
 
     def has_add_permission(self, request):
         return False
@@ -102,6 +110,28 @@ class SimulationsAdmin(admin.ModelAdmin):
         )
 
     download_report.short_description = "Report"
+
+    def options(self, obj):
+        if obj is None:
+            return ""
+        url = reverse("admin:re_execute", args=[obj.pk])
+        return SafeString(f'<a href="{url}" class="button">🔁 Re-Executa</a>')
+
+    options.short_description = "Opcions"
+
+    def re_execute(self, request, simulation_id, *args, **kwargs):
+        from simulations.views import SimulationsView
+        from simulations.schemas.schemas import SimulationRequestSchema, InputFormSchema
+
+        simulation = Simulations.objects.get(pk=simulation_id)
+        result = SimulationsView.do_simulation(
+            SimulationRequestSchema(form=InputFormSchema(**simulation.simulation))
+        )
+        simulation.result = result
+        simulation.save()
+
+        url = reverse("admin:storage_simulations_change", args=[simulation_id])
+        return HttpResponseRedirect(redirect_to=url)
 
     def get_parent_hid_field(self, obj):
         if not obj or not obj.parent:

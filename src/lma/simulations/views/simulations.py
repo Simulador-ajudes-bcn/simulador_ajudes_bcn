@@ -45,6 +45,12 @@ class SimulationsView(BenefitsParserMixin, View):
         parsed_data = parse(form_data)
         return OpenfiscaInputDataSchema(**parsed_data).dict(exclude_unset=True)
 
+    @classmethod
+    def do_simulation(cls, request_data):
+        input_data = SimulationsView.parse_form(request_data.form)
+        result = openfisca_calculate(tax_benefit_system, input_data)
+        return result
+
     def store_simulation(self, request_data, result):
         simulation, hashid = storage.store(
             request_data.form.dict(exclude_unset=True),
@@ -58,8 +64,7 @@ class SimulationsView(BenefitsParserMixin, View):
         hashid = None
         try:
             request_data = SimulationRequestSchema(**json.loads(request.body))
-            input_data = SimulationsView.parse_form(request_data.form)
-            result = openfisca_calculate(tax_benefit_system, input_data)
+            result = SimulationsView.do_simulation(request_data)
             simulation, hashid = self.store_simulation(request_data, result)
             logging.info(f"New simulation stored: {hashid}")
             with override(request_data.language.value):

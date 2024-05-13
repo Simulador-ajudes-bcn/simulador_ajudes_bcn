@@ -2306,7 +2306,7 @@
   fields:
     text: Saps quins van ser els ingressos anuals d'aquestes persones l’any passat?
     i18n:
-      text_en: What was the annual income of these people last year?
+      text_en: Do you know the annual income of these people during last year?
       text_es: ¿Sabes cuales fueron los ingresos anuales de estas personas el año
         pasado?
 - model: frontend.translations
@@ -3049,10 +3049,24 @@
 - model: frontend.translations
   pk: prove_de_centre_tutelat
   fields:
+    text: Provens d'un centre assistencial de protecció de menors?
+    i18n:
+      text_en: Do you come from a child welfare centre?
+      text_es: ¿Provienes de un centro asistencial de protección de menores?
+- model: frontend.translations
+  pk: prove_de_centre_tutelat_second
+  fields:
     text: ¿Provens d'un centre assistencial de protecció de menors?
     i18n:
       text_en: Do you come from a child welfare centre?
       text_es: ¿Provienes de un centro asistencial de protección de menores?
+- model: frontend.translations
+  pk: prove_de_centre_tutelat_third
+  fields:
+    text: Prové d'un centre assistencial de protecció de menors?
+    i18n:
+      text_en: Do you come from a child welfare centre?
+      text_es: ¿Proviene de un centro asistencial de protección de menores?
 - model: frontend.translations
   pk: quantes_persones_viuen_en_el_domicili
   fields:
@@ -4039,6 +4053,13 @@
       text_en: 'No'
       text_es: 'No'
 - model: frontend.translations
+  pk: vida_independent_second
+  fields:
+    text: Vius de manera independent?
+    i18n:
+      text_en: Do you live independently?
+      text_es: Vives de forma independiente?
+- model: frontend.translations
   pk: vida_independent_text_llarg
   fields:
     text: Cal acreditar que el domicili a Espanya ha estat diferent al dels progenitors,
@@ -4056,6 +4077,13 @@
         que se haya abandonado el domicilio habitual por ser víctima de violencia
         de género, se hayan iniciado trámites de separación o divorcio u otros circunstancias
         que se determinen.
+- model: frontend.translations
+  pk: vida_independent_third
+  fields:
+    text: Viu de manera independent?
+    i18n:
+      text_en: Do you live independently?
+      text_es: Vive de forma independiente?
 - model: frontend.translations
   pk: visc_de_lloguer
   fields:
