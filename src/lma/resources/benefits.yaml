@@ -46,7 +46,7 @@
   pk: EG_233_00
   fields:
     title: Ajuts de menjador escolar de Barcelona
-    amount: Entre 4,84 - 6,91 €/dia
+    amount: Entre 5,07€ - 7,25€ €/dia
     url: /ca/ajudes/ajuts-de-menjador-escolar
     conditions: null
     enabled: true
@@ -57,8 +57,8 @@
       url_es: /es/ayudas/ayudas-de-comedor-escolar
       title_en: Individual school meals grants
       title_es: Ayudas de comedor escolar
-      amount_en: Between €4.84 - €6.91 €/day
-      amount_es: Entre 4,84 - 6,91 € /día
+      amount_en: Between €5.07 - €7.25 /day
+      amount_es: Entre 5,07€ - 7,25€ /día
 - model: simulations.benefit
   pk: GA_234_01
   fields:
