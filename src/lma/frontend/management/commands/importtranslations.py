@@ -17,6 +17,7 @@ EXAMPLE: python manage.py importtranslations en /home/alfred/Desktop/questions_s
             choices=["benefits", "translations"],
             help="Description of your argument here",
         )
+        parser.add_argument("--add", help="Add if not exists", action="store_true")
 
     def import_benefits(self, values, lang):
         for value in values:
@@ -31,16 +32,26 @@ EXAMPLE: python manage.py importtranslations en /home/alfred/Desktop/questions_s
             except Benefit.DoesNotExist:
                 self.stdout.write(self.style.ERROR(f"Benefit not found: {code}"))
 
-    def import_translations(self, values, lang):
+    def import_translations(self, values, lang, **options):
         for value in values:
             code, text = value["CODE"], value["TEXT"]
             if not code or not text:
                 continue
             try:
-                translation = Translations.objects.get(identifier=code)
+                created, translation = (
+                    options.get("add")
+                    and Translations.objects.get_or_create(identifier=code)
+                ) or False, Translations.objects.get(identifier=code)
                 setattr(translation, f"text_{lang}", text)
                 translation.save()
-                self.stdout.write(self.style.SUCCESS(f"Updated translation: {code}"))
+                if created:
+                    self.stdout.write(
+                        self.style.SUCCESS(f"Created translation: {code}")
+                    )
+                else:
+                    self.stdout.write(
+                        self.style.SUCCESS(f"Updated translation: {code}")
+                    )
             except Translations.DoesNotExist:
                 self.stdout.write(self.style.ERROR(f"Translation not found: {code}"))
 
@@ -54,4 +65,4 @@ EXAMPLE: python manage.py importtranslations en /home/alfred/Desktop/questions_s
             if transtype == "benefits":
                 self.import_benefits(values, lang)
             else:
-                self.import_translations(values, lang)
+                self.import_translations(values, lang, **options)
