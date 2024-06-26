@@ -19,6 +19,7 @@ from django.contrib import admin
 from django.urls import path, include
 from .views import ExportView
 from django.views.generic import RedirectView
+from dashboard.views import PublicStatsView
 
 
 urlpatterns = [
@@ -28,4 +29,5 @@ urlpatterns = [
     path("dashboard/", include("dashboard.urls")),
     path("lesmevesajudes/", include("simulations.urls")),
     path("frontend/", include("frontend.urls")),
+    path("stats/", PublicStatsView.as_view(), name="stats"),
 ]

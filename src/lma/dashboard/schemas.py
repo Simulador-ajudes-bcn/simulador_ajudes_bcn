@@ -31,6 +31,19 @@ class YearlyStatsSchema(Stats):
     year: int
 
 
+class PublicStatsSchema(BaseModel):
+    year: int
+    count: o_int = Field(default=0)
+    has_benefits_count: o_int = Field(default=0)
+    without_benefits_count: o_int = Field(default=0)
+
+
+class PublicStatsResponse(BaseModel):
+    stats: t.List[PublicStatsSchema]
+    total: int
+    benefits: int
+
+
 period_stats_list = t.Union[
     t.List[DailyStatsSchema], t.List[MonthlyStatsSchema], t.List[YearlyStatsSchema]
 ]

@@ -14,6 +14,7 @@ class BenefitsAdmin(admin.ModelAdmin):
     fields = [
         "code",
         "enabled",
+        "secondary",
         "title",
         "title_es",
         "title_en",
@@ -34,6 +35,7 @@ class BenefitsAdmin(admin.ModelAdmin):
         "code",
         "get_data",
         "enabled",
+        "is_primary",
         "has_title",
         "has_amount",
         "has_url",
@@ -62,6 +64,13 @@ class BenefitsAdmin(admin.ModelAdmin):
         )
 
     get_data.short_description = "Informació de l'ajuda"
+
+    def is_primary(self, obj):
+        if obj is None:
+            return None
+        return "✅" if not obj.secondary else "❌"
+
+    is_primary.short_description = "Primaria"
 
     def has_title(self, obj):
         if obj is None:

@@ -161,13 +161,13 @@ def parse_persones(form_input):
             residence_data.get("titular_habitatge_id", "") == persona_id
         )
         persona["titular_contracte_de_llum"] = (
-                residence_data.get("titular_contracte_de_llum", "") == persona_id
+            residence_data.get("titular_contracte_de_llum", "") == persona_id
         )
         persona["titular_contracte_daigua"] = (
-                residence_data.get("titular_contracte_daigua", "") == persona_id
+            residence_data.get("titular_contracte_daigua", "") == persona_id
         )
         persona["titular_contracte_de_gas"] = (
-                residence_data.get("titular_contracte_de_gas", "") == persona_id
+            residence_data.get("titular_contracte_de_gas", "") == persona_id
         )
         persona["treballa_per_compte_propi"] = (
             persona.get("situacio_laboral", "") == "treball_compte_propi"
@@ -230,7 +230,11 @@ def parse_custodias(form_input):
 
     def get_couple(custodia):
         custodia_values = list(set(custodia.values()))
-        custodia_values = custodia_values if len(custodia_values) == 2 else custodia_values + ["ningu_mes"]
+        custodia_values = (
+            custodia_values
+            if len(custodia_values) == 2
+            else custodia_values + ["ningu_mes"]
+        )
         values = [v for v in custodia_values if v not in NO_CUSTODIA]
         values.sort()
         return values

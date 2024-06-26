@@ -27,6 +27,11 @@ class Benefit(models.Model):
     from_date = models.DateField(null=True, blank=True, verbose_name="Des del")
     to_date = models.DateField(null=True, blank=True, verbose_name="Fins al")
     i18n = TranslationField(fields=("title", "amount", "url", "conditions"))
+    secondary = models.BooleanField(
+        default=False,
+        verbose_name="Implementació auxiliar",
+        help_text="Si està marcat significa que no és una ajuda, sinó una implamentació secundaria.",
+    )
 
     def to_result(self, target):
         extra = {}

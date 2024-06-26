@@ -170,7 +170,12 @@ def get_custodia(value, params):
     return "-"
 
 
-PERSONES_EXCLUDE_FIELDS = ["id", "nom", "is_the_person_in_front_of_the_computer", "municipi_atm"]
+PERSONES_EXCLUDE_FIELDS = [
+    "id",
+    "nom",
+    "is_the_person_in_front_of_the_computer",
+    "municipi_atm",
+]
 
 # Fields which are not on the persona schema but should be found.
 PERSONES_EXTRA_FIELDS = [
@@ -213,7 +218,7 @@ KEY_CONVERSION = {
     "carnet_familia_nombrosa": "te_carnet_familia_numerosa",
     "carnet_familia_monoparental": "te_carnet_monoparental",
     "percep_prestacio_menys_de_salari_minim": "percep_prestacio_menys_de_salari_minim_third",
-    "anys_empadronat_a_catalunya": "anys_empadronat_a_catalunya_third"
+    "anys_empadronat_a_catalunya": "anys_empadronat_a_catalunya_third",
 }
 
 VALUES_PREFIX = {}

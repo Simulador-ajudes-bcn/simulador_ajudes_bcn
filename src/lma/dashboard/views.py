@@ -7,6 +7,8 @@ from .schemas import (
     DailyStatsSchema,
     MonthlyStatsSchema,
     YearlyStatsSchema,
+    PublicStatsResponse,
+    PublicStatsSchema,
 )
 from .models import StatsDaily, StatsMonthly, StatsYearly
 from simulations.models import Benefit
@@ -61,3 +63,18 @@ class StatsYearlyView(StatsView):
 
     def get_schema_params(self, instance):
         return dict(year=instance.year)
+
+
+class PublicStatsView(StatsYearlyView):
+    schema = PublicStatsSchema
+
+    def get(self, request, *args, **kwargs):
+        stats = self.get_stats()
+        total = sum(mesures.count for mesures in stats)
+        return JsonResponse(
+            PublicStatsResponse(
+                stats=stats,
+                total=total,
+                benefits=Benefit.objects.filter(enabled=True, secondary=False).count(),
+            ).dict()
+        )
