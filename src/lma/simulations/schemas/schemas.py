@@ -85,7 +85,10 @@ class PersonaSchema(BaseModel):
     beneficiari_de_prestacio_residencial: t.Optional[bool] = Field(default=None)
     sentirse_sol: t.Optional[bool] = Field(default=None)
     is_the_person_in_front_of_the_computer: t.Optional[bool] = Field(default=None)
-
+    estudis_propers: t.Optional[str] = Field(default=None)
+    estudis_necessitat_especifica: t.Optional[str] = Field(default=None)
+    estudis_actuals: t.Optional[str] = Field(default=None)
+    
     validate_ints = validator("*", pre=True, allow_reuse=True)(ensure_valid_int)
 
     def __init__(self, **data):

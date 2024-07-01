@@ -434,6 +434,13 @@
       text_es: Has estado dado de alta en la Seguridad Social al menos 12 meses (continuados
         o no) desde que vives de modo independiente?
 - model: frontend.translations
+  pk: altes_capacitats
+  fields:
+    text: Altes capacitats
+    i18n:
+      text_en: Gifted students
+      text_es: Altas capacidades
+- model: frontend.translations
   pk: altre_personal_de_l_ajuntament_de_barcelona
   fields:
     text: Altre personal de l'Ajuntament de Barcelona
@@ -461,6 +468,13 @@
     i18n:
       text_en: Other family members
       text_es: Otros familiares
+- model: frontend.translations
+  pk: altres_fp
+  fields:
+    text: Altres programes formatius de formació professional
+    i18n:
+      text_en: Other professional training programs
+      text_es: Otros programas formativos de formación profesional
 - model: frontend.translations
   pk: altres_grups_de_proves
   fields:
@@ -616,6 +630,13 @@
       text_en: How many years has this person been registered in Catalonia?
       text_es: ¿Cuántos años hace que está empadronado en Cataluña?
 - model: frontend.translations
+  pk: art
+  fields:
+    text: Ensenyaments artístics professionals
+    i18n:
+      text_en: Professional art studies
+      text_es: Enseñanzas artísticas profesionales
+- model: frontend.translations
   pk: ates_pel_servei_de_mediacio_de_barcelona
   fields:
     text: Estàs essent atès en l'actualitat pel servei de mediació de la Xarxa d'Oficines
@@ -681,6 +702,13 @@
     i18n:
       text_en: Barcelona
       text_es: Barcelona
+- model: frontend.translations
+  pk: batxillerat
+  fields:
+    text: Batxillerat
+    i18n:
+      text_en: Baccalaureate
+      text_es: Bachillerato
 - model: frontend.translations
   pk: beneficiari_de_prestacio_residencial
   fields:
@@ -782,6 +810,27 @@
     i18n:
       text_en: I live in a room on an assignment basis
       text_es: Vivo en una habitación de cesión de uso
+- model: frontend.translations
+  pk: cfg
+  fields:
+    text: Cicles formatius de grau mitjà i superior
+    i18n:
+      text_en: Intermediate and advanced vocational training courses,
+      text_es: Ciclos de Formación Profesional de grado medio y superior
+- model: frontend.translations
+  pk: cfgb
+  fields:
+    text: Cicles Formatius de Grau Bàsic
+    i18n:
+      text_en: Basic vocational training
+      text_es: Formación profesional de grado básico
+- model: frontend.translations
+  pk: cfp
+  fields:
+    text: Cicles de Formació Professional de grau mitjà i de grau superior
+    i18n:
+      text_en: Intermediate and advanced vocational training courses
+      text_es: Ciclos formativos de grado medio y superior
 - model: frontend.translations
   pk: cliqui_per_afegir
   fields:
@@ -891,6 +940,16 @@
     i18n:
       text_en: Brother-in-law
       text_es: Cuñado
+- model: frontend.translations
+  pk: curs
+  fields:
+    text: Cursos d’accés i cursos de preparació per a les proves d’accés a la formació
+      professional
+    i18n:
+      text_en: Access courses and preparation courses for access tests to professional
+        training
+      text_es: Cursos de acceso y cursos de preparación para las pruebas de acceso
+        a la formación profesional
 - model: frontend.translations
   pk: custodia
   fields:
@@ -1410,12 +1469,49 @@
       text_en: Is the person legally divorced?
       text_es: ¿Está divorciado legalmente?
 - model: frontend.translations
+  pk: esports
+  fields:
+    text: Ensenyaments esportius
+    i18n:
+      text_en: Sport studies
+      text_es: Enseñanzas deportivas
+- model: frontend.translations
   pk: estudiant
   fields:
     text: Estudiant o pràctiques sense remunerar
     i18n:
       text_en: Studying or unpaid internships
       text_es: Estudiando o prácticas sin remunerar
+- model: frontend.translations
+  pk: estudis_actuals
+  fields:
+    text: Estàs cursant actualment algun dels següents estudis?
+    i18n:
+      text_en: Are you currently studying any of the following studies?
+      text_es: ¿Estás cursando actualmente alguno de los siguientes estudios?
+- model: frontend.translations
+  pk: estudis_necessitat_especifica
+  fields:
+    text: Tens alguna de les següents necessitats específiques de suport educatiu?
+    i18n:
+      text_en: Do you have any of the following specific educational support needs?
+      text_es: ¿Tienes alguna de las siguientes necesidades específicas de apoyo educativo?
+- model: frontend.translations
+  pk: estudis_propers
+  fields:
+    text: Tens previst cursar algun dels següents estudis els propers anys?
+    i18n:
+      text_en: Are you planning to study any of the following courses in the coming
+        years?
+      text_es: ¿Tienes previsto cursar alguno de los siguientes estudios en los próximos
+        años?
+- model: frontend.translations
+  pk: estudisprevists
+  fields:
+    text: Sí que ho tinc previst, però encara no sé quins
+    i18n:
+      text_en: I do plan to, but I don't know which ones yet
+      text_es: Sí lo tengo previsto, pero todavía no sé cuáles
 - model: frontend.translations
   pk: existeix_deute_en_el_pagament_de_la_hipoteca
   fields:
@@ -1545,6 +1641,13 @@
     i18n:
       text_en: Stepson (or son of current partner)
       text_es: Hijastro (o hijo de la pareja actual)
+- model: frontend.translations
+  pk: fp
+  fields:
+    text: Programes de formació per a la transició a la vida adulta
+    i18n:
+      text_en: “Preparing for adulthood” programmes
+      text_es: Programas de formación para la transición a la vida adulta
 - model: frontend.translations
   pk: gaudeix_de_prestacio_contributiva_o_subsidi_desocupacio
   fields:
@@ -1982,6 +2085,13 @@
     i18n:
       text_en: Simulation Identifier
       text_es: Identificador simulación
+- model: frontend.translations
+  pk: idiomes
+  fields:
+    text: Estudis d’idiomes realitzats en escoles oficials
+    i18n:
+      text_en: Language courses taught at official language schools
+      text_es: Estudios de idiomas realizados en escuelas oficiales
 - model: frontend.translations
   pk: import_de_la_hipoteca
   fields:
@@ -2625,6 +2735,13 @@
       text_en: A person who does not live in the dwelling
       text_es: Una persona que no vive en la vivienda
 - model: frontend.translations
+  pk: no_curs
+  fields:
+    text: No tinc previst cursar cap d’aquests estudis
+    i18n:
+      text_en: I do not plan to pursue any of these studies
+      text_es: No tengo previsto cursar ninguno de estos estudios
+- model: frontend.translations
   pk: no_empadronat_a_esp_feminine
   fields:
     text: No estic empadronada a l'estat espanyol
@@ -2674,6 +2791,13 @@
       text_en: I do not hold an electricity contract
       text_es: No tengo contrato de luz
 - model: frontend.translations
+  pk: no_necessitat
+  fields:
+    text: No en tinc cap
+    i18n:
+      text_en: I do not have any
+      text_es: No tengo ninguna
+- model: frontend.translations
   pk: no_opta_a_cap_ajuda
   fields:
     text: No opta a cap ajuda
@@ -2687,6 +2811,13 @@
     i18n:
       text_en: I have no fixed abode
       text_es: No tengo una vivienda fija
+- model: frontend.translations
+  pk: noestudisprevists
+  fields:
+    text: No tinc previst cursar cap d’aquests estudis
+    i18n:
+      text_en: I do not plan to pursue any of these studies
+      text_es: No tengo previsto cursar ninguno de estos estudios
 - model: frontend.translations
   pk: nom
   fields:
@@ -3250,6 +3381,13 @@
         familiar de un niño conlleva confiar temporalmente la guarda de una persona
         menor a una familia o persona sola, sin que haya fines adoptivos. Es necesario
         un documento acreditativo."
+- model: frontend.translations
+  pk: religio
+  fields:
+    text: Estudis religiosos superiors
+    i18n:
+      text_en: Advanced religious studies
+      text_es: Estudios religiosos superiores
 - model: frontend.translations
   pk: requerit
   fields:
@@ -3850,6 +3988,27 @@
       text_en: Back
       text_es: Volver
 - model: frontend.translations
+  pk: transtorns_autista
+  fields:
+    text: Trastorns de l’espectre autista
+    i18n:
+      text_en: Autism spectrum disorders
+      text_es: Trastornos del espectro autista
+- model: frontend.translations
+  pk: transtorns_comunicacio
+  fields:
+    text: Trastorns greus de la comunicació
+    i18n:
+      text_en: Serious communication disorders
+      text_es: Trastornos graves de la comunicación
+- model: frontend.translations
+  pk: transtorns_conducta
+  fields:
+    text: Trastorns greus de conducta
+    i18n:
+      text_en: Serious behavioral disorders
+      text_es: Trastornos graves de conducta
+- model: frontend.translations
   pk: treball_compte_propi
   fields:
     text: Treball per compte propi
@@ -3878,6 +4037,13 @@
     i18n:
       text_en: A person who lives alone
       text_es: Una persona que no convive
+- model: frontend.translations
+  pk: universitari
+  fields:
+    text: Estudis universitaris
+    i18n:
+      text_en: University studies
+      text_es: Estudios universitarios
 - model: frontend.translations
   pk: validar
   fields:

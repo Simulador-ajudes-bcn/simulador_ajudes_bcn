@@ -10,7 +10,7 @@
       "name": "AGPL",
       "url": "https://www.gnu.org/licenses/agpl-3.0"
     },
-    "version": "1.1.16"
+    "version": "1.1.17"
   },
   "servers": [
     {
@@ -186,6 +186,27 @@
         },
         "deprecated": false
       }
+    },
+    "/stats": {
+      "get": {
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Stats",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicStatsResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found"
+          }
+        },
+        "deprecated": false
+      }
     }
   },
   "components": {
@@ -230,6 +251,60 @@
         },
         "type": "object",
         "title": "ErrorResponseSchema"
+      },
+      "PublicStatsSchema": {
+        "properties": {
+          "year": {
+            "type": "integer",
+            "title": "Year"
+          },
+          "count": {
+            "type": "integer",
+            "title": "Count",
+            "default": 0
+          },
+          "has_benefits_count": {
+            "type": "integer",
+            "title": "Has Benefits Count",
+            "default": 0
+          },
+          "without_benefits_count": {
+            "type": "integer",
+            "title": "Without Benefits Count",
+            "default": 0
+          }
+        },
+        "type": "object",
+        "required": [
+          "year"
+        ],
+        "title": "PublicStatsSchema"
+      },
+      "PublicStatsResponse": {
+        "properties": {
+          "stats": {
+            "items": {
+              "$ref": "#/components/schemas/PublicStatsSchema"
+            },
+            "type": "array",
+            "title": "Stats"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "benefits": {
+            "type": "integer",
+            "title": "Benefits"
+          }
+        },
+        "type": "object",
+        "required": [
+          "stats",
+          "total",
+          "benefits"
+        ],
+        "title": "PublicStatsResponse"
       },
       "Language": {
         "enum": [
@@ -410,6 +485,18 @@
           "is_the_person_in_front_of_the_computer": {
             "type": "boolean",
             "title": "Is The Person In Front Of The Computer"
+          },
+          "estudis_propers": {
+            "type": "string",
+            "title": "Estudis Propers"
+          },
+          "estudis_necessitat_especifica": {
+            "type": "string",
+            "title": "Estudis Necessitat Especifica"
+          },
+          "estudis_actuals": {
+            "type": "string",
+            "title": "Estudis Actuals"
           }
         },
         "type": "object",
@@ -640,7 +727,6 @@
         },
         "type": "object",
         "required": [
-          "language",
           "form"
         ],
         "title": "SimulationRequestSchema"

@@ -7,7 +7,7 @@ info:
     name: AGPL
     url: https://www.gnu.org/licenses/agpl-3.0
   title: Les meves ajudes
-  version: 1.1.16
+  version: 1.1.17
 host: 127.0.0.1:3001
 basePath: /
 schemes:
@@ -99,6 +99,19 @@ paths:
           description: Simulation
           schema:
             $ref: '#/definitions/SimulationResponseSchema'
+        '404':
+          description: Not found
+      deprecated: false
+  /stats:
+    get:
+      produces:
+      - application/json
+      parameters: []
+      responses:
+        '200':
+          description: Stats
+          schema:
+            $ref: '#/definitions/PublicStatsResponse'
         '404':
           description: Not found
       deprecated: false
@@ -277,6 +290,15 @@ definitions:
       esta_o_ha_estat_en_erto:
         title: Esta O Ha Estat En Erto
         type: boolean
+      estudis_actuals:
+        title: Estudis Actuals
+        type: string
+      estudis_necessitat_especifica:
+        title: Estudis Necessitat Especifica
+        type: string
+      estudis_propers:
+        title: Estudis Propers
+        type: string
       gaudeix_de_prestacio_contributiva_o_subsidi_desocupacio:
         title: Gaudeix De Prestacio Contributiva O Subsidi Desocupacio
         type: boolean
@@ -372,6 +394,46 @@ definitions:
         title: Vida Independent
         type: integer
     title: PersonaSchema
+    type: object
+  PublicStatsResponse:
+    properties:
+      benefits:
+        title: Benefits
+        type: integer
+      stats:
+        items:
+          $ref: '#/definitions/PublicStatsSchema'
+        title: Stats
+        type: array
+      total:
+        title: Total
+        type: integer
+    required:
+    - stats
+    - total
+    - benefits
+    title: PublicStatsResponse
+    type: object
+  PublicStatsSchema:
+    properties:
+      count:
+        default: 0
+        title: Count
+        type: integer
+      has_benefits_count:
+        default: 0
+        title: Has Benefits Count
+        type: integer
+      without_benefits_count:
+        default: 0
+        title: Without Benefits Count
+        type: integer
+      year:
+        title: Year
+        type: integer
+    required:
+    - year
+    title: PublicStatsSchema
     type: object
   ResidenciaSchema:
     properties:
@@ -494,7 +556,6 @@ definitions:
         title: Parent Simulation Id
         type: string
     required:
-    - language
     - form
     title: SimulationRequestSchema
     type: object

@@ -7,6 +7,7 @@ from openapi_schema_pydantic.util import (
 )
 from simulations.schemas import schemas
 from simulations.schemas import error_responses as error_schemas
+from dashboard.schemas import PublicStatsResponse
 from pathlib import Path
 
 
@@ -160,6 +161,25 @@ class Command(BaseCommand):
                             },
                         }
                     },
+                    "/stats": {
+                        "get": {
+                            "parameters": [
+                            ],
+                            "responses": {
+                                "200": {
+                                    "description": "Stats",
+                                    "content": {
+                                        "application/json": {
+                                            "schema": PydanticSchema(
+                                                schema_class=PublicStatsResponse
+                                            )
+                                        }
+                                    },
+                                },
+                                "404": {"description": "Not found"},
+                            },
+                        },
+                    }
                 },
                 "components": {
                     "schemas": {
