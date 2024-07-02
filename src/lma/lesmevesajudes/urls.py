@@ -29,5 +29,5 @@ urlpatterns = [
     path("dashboard/", include("dashboard.urls")),
     path("lesmevesajudes/", include("simulations.urls")),
     path("frontend/", include("frontend.urls")),
-    path("stats/", PublicStatsView.as_view(), name="stats"),
+    path("stats", PublicStatsView.as_view(), name="stats"),
 ]

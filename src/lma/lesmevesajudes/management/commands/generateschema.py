@@ -163,8 +163,6 @@ class Command(BaseCommand):
                     },
                     "/stats": {
                         "get": {
-                            "parameters": [
-                            ],
                             "responses": {
                                 "200": {
                                     "description": "Stats",
