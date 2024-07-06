@@ -65,13 +65,15 @@ class SimulationsView(BenefitsParserMixin, View):
         try:
             request_data = SimulationRequestSchema(**json.loads(request.body))
             result = SimulationsView.do_simulation(request_data)
-            simulation, hashid = self.store_simulation(request_data, result)
-            logging.info(f"New simulation stored: {hashid}")
+            simulation, hashid = None, None
+            if "test" not in request.GET.keys():
+                simulation, hashid = self.store_simulation(request_data, result)
+                logging.info(f"New simulation stored: {hashid}")
             with override(request_data.language.value):
                 return JsonResponse(
                     data=SimulationResponseSchema(
-                        simulation_id=hashid,
-                        time=simulation.updated_at,
+                        simulation_id=hashid or "test",
+                        time=simulation and simulation.updated_at,
                         benefits=self.get_given_benefits(result),
                         parent_simulation_id=request_data.parent_simulation_id,
                         form=request_data.form.dict(exclude_unset=True),
