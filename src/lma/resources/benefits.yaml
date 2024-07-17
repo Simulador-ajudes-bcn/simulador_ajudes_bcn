@@ -598,6 +598,22 @@
       amount_es: Entre 57,50 € y 115 € / mes
     secondary: false
 - model: simulations.benefit
+  pk: RG_02_00
+  fields:
+    title: Complement de pensions, prestacions i altres ajuts estatals
+    amount: null
+    url: /ca/ajudes/complement-de-pensions-prestacions-i-altres-ajuts-estatals
+    conditions: null
+    enabled: true
+    from_date: null
+    to_date: null
+    i18n:
+      url_en: /en/help/complement-de-pensions-prestacions-i-altres-ajuts-estatals
+      url_es: /es/ayudas/complemento-de-pensiones-prestaciones-y-otras-ayudas-estatales
+      title_en: Complement de pensions, prestacions i altres ajuts estatals
+      title_es: Complemento de pensiones, prestaciones y otras ayudas estatales
+    secondary: false
+- model: simulations.benefit
   pk: TA_01_00
   fields:
     title: Targeta de transport públic T-16 per als nens i nenes

@@ -88,7 +88,7 @@ class PersonaSchema(BaseModel):
     estudis_propers: t.Optional[str] = Field(default=None)
     estudis_necessitat_especifica: t.Optional[str] = Field(default=None)
     estudis_actuals: t.Optional[str] = Field(default=None)
-    
+
     validate_ints = validator("*", pre=True, allow_reuse=True)(ensure_valid_int)
 
     def __init__(self, **data):

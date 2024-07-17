@@ -177,7 +177,7 @@ class Command(BaseCommand):
                                 "404": {"description": "Not found"},
                             },
                         },
-                    }
+                    },
                 },
                 "components": {
                     "schemas": {

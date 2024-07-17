@@ -731,7 +731,7 @@ description = "OpenFisca tax and benefit system for Barcelona"
 optional = false
 python-versions = ">=3.10,<4.0"
 files = [
-    {file = "openfisca_barcelona-2.0.0-py3-none-any.whl", hash = "sha256:f70ce9ac8244c5ced91502284a5e3df81a4b94b53a283fa95c97ec5e2649935f"},
+    {file = "openfisca_barcelona-2.0.0-py3-none-any.whl", hash = "sha256:d90fbd0f76c50418fb5d2164a1731b25ea2e40cc9f0de3a9b42a93efe014255a"},
 ]
 
 [package.dependencies]
