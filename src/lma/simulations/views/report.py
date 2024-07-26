@@ -17,27 +17,53 @@ from django.templatetags.l10n import localize
 
 
 """
-The aim of this module is to create a report for a simulation. The aesthetics of the report is based
-on tables. So a Table class is here to help you create that visual structure.
+The aim of this module is to create a report for a simulation. 
+
+Tables: The aesthetics of the report is based on tables. So a Table class is here to help you 
+create that visual structure.
+Records are those columns after the first one in the table.
+Record fields are the first column rows of the table. This first column identifies the record value 
+showing a name.
+
+* If you need to convert or translate from a non readable value to a readable one add a function 
+helper
+* If you want to explicitly exclude fields from your tables, just find the list table_EXCLUDE_FIELDS
+* If you want to add new fields to your table which are composed from others, just find the list 
+table_EXTRA_FIELDS
+* If you do not want to show a record name using its field name but another one that fits better 
+look for the dictionary KEY_CONVERSION
+* VALUES_PREFIX and VALUES_SUFIX are constant string values for being shown before or after the 
+record value 
+* If you do not want to use the given value but another one, there is an equivalence table in form 
+of record_name: dictionary_equivalences in VALUE_CONVERSION_DICT 
+* If the conversion you need to do is not direct you will need a helper function to transform one 
+value to another. Find the equivalences dictionary for each field in VALUE_CONVERSION_FUNC
+* Do not try to translate a value if it's required, just use the VALUE_TRANSLATION_REQUIRED list
+* If the value is a number, you probably need to give it a human readable form. Add its field to the 
+LOCALIZE_VALUES list
+
 """
 
 
-MAX_COLUMN_PER_TABLE = 5
+MAX_COLUMN_PER_TABLE = 5  # Which column number is the limit before splitting a table
 
 
 @dataclass(frozen=True)
 class Table:
     title: str = field(default="")
-    logo: str = field(default="")
+    logo: str = field(default="")  # Image or icon shown with the title
     subtitle: str = field(default="")
-    top_left_cell: str = field(default="")
+    top_left_cell: str = field(default="")  # Title for the records field name column
     header_labels: t.List[str] = field(default_factory=list)
-    left_labels: t.List[str] = field(default_factory=list)
-    columns: t.List[t.List[str]] = field(default_factory=list)
+    left_labels: t.List[str] = field(
+        default_factory=list
+    )  # Record fields (first column)
+    columns: t.List[t.List[str]] = field(default_factory=list)  # Column values
     add_headers: bool = field(default=True)
-    no_rows_text: str = field(default="")
+    no_rows_text: str = field(default="")  # Empty value
 
     def check(self):
+        # This raises an exception if your table built is wrong
         wrong_columns = [
             len(column) != len(self.left_labels) for column in self.columns
         ]
@@ -92,6 +118,11 @@ class Table:
             )
             for i in range(n_tables)
         ]
+
+
+# FUNCTION HELPERS ------------------------------------------------------------
+# The next functions are helpers to find those right values for non-standard
+# value fields
 
 
 def get_nom_titular(value, params):
@@ -170,11 +201,15 @@ def get_custodia(value, params):
     return "-"
 
 
+# -----------------------------------------------------------------------------
+
+# Fields that we do not want into the "persones" table
 PERSONES_EXCLUDE_FIELDS = [
     "id",
     "nom",
     "is_the_person_in_front_of_the_computer",
     "municipi_atm",
+    "situacio_laboral_init"
 ]
 
 # Fields which are not on the persona schema but should be found.
@@ -185,7 +220,7 @@ PERSONES_EXTRA_FIELDS = [
 ]
 RESIDENCIA_EXCLUDE_FIELDS = ["demarcacio_de_lhabitatge", "zona_de_lhabitatge"]
 
-# For searching for other different keys instead of the giving one
+# For searching for another different keys instead of the given one. ℹ️ For record field names
 KEY_CONVERSION = {
     "sentirse_sol_masculine": "sentirse_sol_third_masculine",
     "sentirse_sol_feminine": "sentirse_sol_third_feminine",
@@ -226,14 +261,17 @@ VALUES_PREFIX = {}
 # Characters to append to values for these giving keys.
 VALUES_SUFFIX = {
     "grau_discapacitat": "%",
-    "ingressos_bruts_ultims_sis_mesos": "€",
-    "ingressos_bruts": "€",
-    "import_del_lloguer": "€",
-    "import_deute_en_el_pagament_del_lloguer": "€",
-    "import_de_la_hipoteca": "€",
-    "import_deute_en_el_pagament_hipoteca": "€",
-    "ingressos_bruts_persones_no_unitat_familiar": "€",
+    "ingressos_bruts_ultims_sis_mesos": " €",
+    "ingressos_bruts": " €",
+    "import_del_lloguer": " €",
+    "import_deute_en_el_pagament_del_lloguer": " €",
+    "import_de_la_hipoteca": " €",
+    "import_deute_en_el_pagament_hipoteca": " €",
+    "ingressos_bruts_persones_no_unitat_familiar": " €",
 }
+
+# Dictionary keys are those fields from a given record. Dictionary values are another dict which
+# makes the desired override of the value, from a given value to the desired one
 VALUE_CONVERSION_DICT = {
     "demarcacio_de_lhabitatge": {
         "barcelona_ciutat": "barcelona",
@@ -257,7 +295,7 @@ VALUE_CONVERSION_DICT = {
         "treball_compte_propi": "treball_compte_propi",
         "treball_compte_daltri_jornada_complerta": "treball_per_compte_daltri",
         "treball_compte_daltri_jornada_parcial": "altri_jornada_parcial",
-        "aturat": "aturat",
+        "aturat": "aturat_third",
         "tasques_de_la_llar": "tasques_de_llar",
         "estudiant": "estudiant",
         "jubilat": "jubilat",
@@ -281,6 +319,9 @@ VALUE_CONVERSION_FUNC = {
     "carnet_familia_nombrosa": get_carnet_familia_nombrosa,
     "carnet_familia_monoparental": get_carnet_familia_monoparental,
     "custodia": get_custodia,
+    "titular_contracte_de_llum": get_nom_titular,
+    "titular_contracte_daigua": get_nom_titular,
+    "titular_contracte_de_gas": get_nom_titular,
 }
 LOCALIZE_VALUES = [
     "ingressos_bruts_ultims_sis_mesos",
@@ -307,6 +348,11 @@ VALUE_TRANSLATION_REQUIRED = [
 
 
 class ReportSimulationView(PdfView):
+    """
+    This view can only be obtained from a GET method. It already mounts a PDF file and returns it.
+    You mainly need to set the template path.
+    """
+
     template_name = "simulations/report/report.html"
     simulation: Optional[InputFormSchema] = None
     benefits: Optional[t.List[t.Dict[str, str]]] = None
@@ -324,7 +370,10 @@ class ReportSimulationView(PdfView):
         return None
 
     def get_report_keys(self, item_list, all_fields, exclude_fields):
-        # Obtains valid keys for the dict. Valid keys are those from PERSONES_FIELD_ORDER with valid value in some persona values
+        """
+        Obtains valid keys for the dict. Valid keys are those from PERSONES_FIELD_ORDER with valid
+        value in some persona values
+        """
         keys_with_values = set(
             [
                 key
@@ -379,6 +428,10 @@ class ReportSimulationView(PdfView):
         bool_false_repr="✕",
         **conversion_function_args,
     ):
+        """
+        Computes the value for the given record.
+        """
+
         if value is None and key not in PERSONES_EXTRA_FIELDS:
             return "-"
         if key in VALUE_CONVERSION_DICT:
@@ -413,17 +466,26 @@ class ReportSimulationView(PdfView):
         return f"{prefix}{value}{suffix}"
 
     def get_report_values(self, item_dict, keys, **kwargs):
+        """
+        Will return values (those selected by "keys" parameter) for a person or unitat de
+        convivencia record stored in item_dict. For that, this function calls get_report_value,
+        adding extra parameters from the given kwargs
+        """
+        requires_translation = lambda key: key in VALUE_TRANSLATION_REQUIRED
+        translation_suffix = (
+            "masculine"
+            if "sexe" in item_dict and item_dict["sexe"] == "home"
+            else "feminine"
+        )
         return [
             self.get_report_value(
-                key,
-                item_dict.get(key, None),
-                key in VALUE_TRANSLATION_REQUIRED,
-                translation_suffix="masculine"
-                if "sexe" in item_dict and item_dict["sexe"] == "home"
-                else "feminine",
+                key=key,
+                value=item_dict.get(key, None),
+                has_translation=requires_translation,
+                translation_suffix=translation_suffix,
                 current_item=item_dict,
                 **kwargs,
-            )  # Yes, I know, sorry u_u
+            )
             for key in keys
         ]
 
