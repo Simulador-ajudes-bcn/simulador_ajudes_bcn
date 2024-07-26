@@ -7,7 +7,7 @@ info:
     name: AGPL
     url: https://www.gnu.org/licenses/agpl-3.0
   title: Les meves ajudes
-  version: 1.1.21
+  version: 1.1.23
 host: 127.0.0.1:3001
 basePath: /
 schemes:
@@ -375,6 +375,9 @@ definitions:
       situacio_laboral:
         title: Situacio Laboral
         type: string
+      situacio_laboral_init:
+        title: Situacio Laboral Init
+        type: string
       te_algun_grau_de_dependencia_reconegut:
         title: Te Algun Grau De Dependencia Reconegut
         type: boolean
@@ -580,7 +583,6 @@ definitions:
         type: string
     required:
     - simulation_id
-    - time
     - benefits
     title: SimulationResponseSchema
     type: object

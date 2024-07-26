@@ -77,6 +77,39 @@
       title_es: Ayudas para alumnos con necesidad específica de apoyo educativo
     secondary: false
 - model: simulations.benefit
+  pk: EA_04_00
+  fields:
+    title: Beques de caràcter general per estudis universitaris
+    amount: null
+    url: /ca/ajudes/beques-de-caràcter-general-estudis-universitaris
+    conditions: null
+    enabled: false
+    from_date: 2024-03-19
+    to_date: 2024-05-10
+    i18n:
+      url_es: es/ayudas/becas-de-carácter-general-por-estudios-universitarios
+      title_en: Beques de caràcter general per estudis universitaris
+      title_es: Becas de carácter general por estudios universitarios
+    secondary: false
+- model: simulations.benefit
+  pk: EG_01_00
+  fields:
+    title: Val escolar
+    amount: 60€
+    url: /ca/ajudes/val-escolar
+    conditions: null
+    enabled: true
+    from_date: 2024-06-01
+    to_date: 2024-11-30
+    i18n:
+      url_en: /en/help/val-escolar
+      url_es: /es/ayudas/val-escolar
+      title_en: School voucher
+      title_es: Val escolar
+      amount_en: €60
+      amount_es: 60€
+    secondary: false
+- model: simulations.benefit
   pk: EG_233_00
   fields:
     title: Ajuts de menjador escolar de Barcelona

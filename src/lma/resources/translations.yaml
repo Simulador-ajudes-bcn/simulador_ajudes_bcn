@@ -654,6 +654,13 @@
       text_es: ¿Estás siendo atendido en la actualidad por el servicio de mediación
         de la Xarxa d'Oficines d'Habitatge de Barcelona?
 - model: frontend.translations
+  pk: aturat
+  fields:
+    text: Està a l'atur
+    i18n:
+      text_en: Unemployed
+      text_es: Está en paro
+- model: frontend.translations
   pk: aturat_second
   fields:
     text: Estic a l'atur
@@ -1164,6 +1171,13 @@
       text_en: Age
       text_es: Edad
 - model: frontend.translations
+  pk: educacio_especial
+  fields:
+    text: Educació especial
+    i18n:
+      text_en: Special education
+      text_es: Educación especial
+- model: frontend.translations
   pk: el_resultat_es_correcte
   fields:
     text: El resultat de la simulació és correcte?
@@ -1482,6 +1496,13 @@
     i18n:
       text_en: Sport studies
       text_es: Enseñanzas deportivas
+- model: frontend.translations
+  pk: estic_treballant
+  fields:
+    text: Està treballant
+    i18n:
+      text_en: Employed
+      text_es: Está trabajando
 - model: frontend.translations
   pk: estic_treballant_second
   fields:
@@ -3615,6 +3636,13 @@
       text_en: Employment status
       text_es: Situación laboral
 - model: frontend.translations
+  pk: situacio_laboral_init
+  fields:
+    text: Principal font d'ingressos
+    i18n:
+      text_en: Main source of income
+      text_es: Principal fuente de ingresos
+- model: frontend.translations
   pk: situacio_laboral_init_second
   fields:
     text: Indica la teva situació laboral / Principal font d'ingressos
@@ -4362,10 +4390,11 @@
 - model: frontend.translations
   pk: vida_independent
   fields:
-    text: Vius de manera independent?
+    text: Vius fora del domicili dels teus progenitors, tutors o acollidors?
     i18n:
-      text_en: Do you live independently?
-      text_es: Vives de forma independiente?
+      text_en: Do you live away from your parent's, guardian's or foster's family
+        home?
+      text_es: Vives fuera del domicilio de tus progenitores, tutores o acogedores?
 - model: frontend.translations
   pk: vida_independent_1
   fields:
@@ -4397,10 +4426,11 @@
 - model: frontend.translations
   pk: vida_independent_second
   fields:
-    text: Vius de manera independent?
+    text: Vius fora del domicili dels teus progenitors, tutors o acollidors?
     i18n:
-      text_en: Do you live independently?
-      text_es: Vives de forma independiente?
+      text_en: Do you live away from your parent's, guardian's or foster's family
+        home?
+      text_es: Vives fuera del domicilio de tus progenitores, tutores o acogedores?
 - model: frontend.translations
   pk: vida_independent_text_llarg
   fields:
@@ -4422,10 +4452,11 @@
 - model: frontend.translations
   pk: vida_independent_third
   fields:
-    text: Viu de manera independent?
+    text: Vius fora del domicili dels teus progenitors, tutors o acollidors?
     i18n:
-      text_en: Do you live independently?
-      text_es: Vive de forma independiente?
+      text_en: Do you live away from your parent's, guardian's or foster's family
+        home?
+      text_es: Vives fuera del domicilio de tus progenitores, tutores o acogedores?
 - model: frontend.translations
   pk: visc_de_lloguer
   fields:
