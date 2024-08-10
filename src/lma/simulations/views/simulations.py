@@ -97,7 +97,7 @@ class SimulationsView(BenefitsParserMixin, View):
         logging.error(f"❌ Errors: {repr(errors)}")
 
         storage.models.BrokenRequest.objects.create(
-            request=str(request.body), error=str(errors)
+            request=request.body.decode('utf-8'), error=str(errors)
         )
 
         return JsonResponse(data=dict(errors=errors, simulation=hashid), status=status)

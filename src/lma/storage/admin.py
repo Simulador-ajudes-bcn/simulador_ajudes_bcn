@@ -196,7 +196,8 @@ class BrokenRequestAdmin(admin.ModelAdmin):
         if not obj:
             return None
         try:
-            return mark_safe(f"<pre>{json.dumps(obj.request, indent=2)}</pre>")
+            formatted_json = json.dumps(json.loads(obj.request), indent=2)
+            return html(Pre(formatted_json))
         except Exception:
             return mark_safe(obj.request)
 
