@@ -6,6 +6,10 @@ from django.urls import reverse
 from django.utils.safestring import SafeString
 from django.http import HttpResponseRedirect
 import json
+from fastcore.xml import *
+
+
+html = lambda x: mark_safe(to_xml(x))
 
 
 @admin.register(Simulations)
@@ -105,9 +109,9 @@ class SimulationsAdmin(admin.ModelAdmin):
         if obj is None:
             return ""
         url = reverse("report_simulation", args=["ca", obj.hashid])
-        return SafeString(
-            f'<a href="{url}" target="_blank">Download</a> | <a href="{url}?html=1" target="_blank">HTML</a>'
-        )
+        download_pdf = to_xml(A("Download", href=url, target="_blank"))
+        download_html = to_xml(A("HTML", href=f"{url}?html=1", target="_blank"))
+        return SafeString(f"{download_pdf} | {download_html}")
 
     download_report.short_description = "Report"
 
@@ -136,23 +140,25 @@ class SimulationsAdmin(admin.ModelAdmin):
     def get_parent_hid_field(self, obj):
         if not obj or not obj.parent:
             return "-"
-        return mark_safe(
-            f'<a href="{reverse("admin:storage_simulations_change", args=[obj.parent.pk])}">{encode_hashid(obj.parent.pk)}</a>'
-        )
+        url = reverse("admin:storage_simulations_change", args=[obj.parent.pk])
+        link = A(encode_hashid(obj.parent.pk), href=url)
+        return html(link)
 
     get_parent_hid_field.short_description = "Pare"
 
     def get_simulation(self, obj):
         if not obj:
             return None
-        return mark_safe(f"<pre>{json.dumps(obj.simulation, indent=2)}</pre>")
+        formatted_json = f"<pre>{json.dumps(obj.simulation, indent=2)}</pre>"
+        return html(Pre(formatted_json))
 
     get_simulation.short_description = "Petició"
 
     def get_result(self, obj):
         if not obj:
             return None
-        return mark_safe(f"<pre>{json.dumps(obj.result, indent=2)}</pre>")
+        formatted_json = json.dumps(obj.result, indent=2)
+        return html(Pre(formatted_json))
 
     get_result.short_description = "Resultat d'Openfisca"
 
@@ -161,7 +167,8 @@ class SimulationsAdmin(admin.ModelAdmin):
             return None
         if not obj.attached_data:
             return ""
-        return mark_safe(f"<pre>{json.dumps(obj.attached_data, indent=2)}</pre>")
+        formatted_json = json.dumps(obj.attached_data, indent=2)
+        return html(Pre(formatted_json))
 
     get_attached_data.short_description = "Informació adicional"
 

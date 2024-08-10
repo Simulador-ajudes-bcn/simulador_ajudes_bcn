@@ -22,6 +22,7 @@ openapi-schema-pydantic = "^1.2.4"
 uwsgi = "^2.0.22"
 uwsgi-chunked = "^0.1.8"
 weasyprint = "^60.1"
+fastcore = "^1.6.4"
 
 
 [build-system]
