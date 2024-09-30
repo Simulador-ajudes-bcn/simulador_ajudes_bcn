@@ -9,9 +9,11 @@ from .schemas import (
     YearlyStatsSchema,
     PublicStatsResponse,
     PublicStatsSchema,
+    PublicBenefitSchema,
 )
 from .models import StatsDaily, StatsMonthly, StatsYearly
 from simulations.models import Benefit
+from django.utils.translation import override
 
 
 @method_decorator(csrf_exempt, name="dispatch")
@@ -71,10 +73,15 @@ class PublicStatsView(StatsYearlyView):
     def get(self, request, *args, **kwargs):
         stats = self.get_stats()
         total = sum(mesures.count for mesures in stats)
+        benefits = list(Benefit.objects.filter(enabled=True).all())
+        n_benefits = Benefit.objects.filter(enabled=True, secondary=False).count()
+        with override(request.GET.get("lang", "ca")):
+            benefits = [
+                PublicBenefitSchema(code=benefit.code, title=benefit.title_i18n)
+                for benefit in benefits
+            ]
         return JsonResponse(
             PublicStatsResponse(
-                stats=stats,
-                total=total,
-                benefits=Benefit.objects.filter(enabled=True, secondary=False).count(),
+                stats=stats, total=total, benefits=n_benefits, benefits_list=benefits
             ).dict()
         )

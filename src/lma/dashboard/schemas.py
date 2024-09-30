@@ -38,10 +38,16 @@ class PublicStatsSchema(BaseModel):
     without_benefits_count: o_int = Field(default=0)
 
 
+class PublicBenefitSchema(BaseModel):
+    title: str
+    code: str
+
+
 class PublicStatsResponse(BaseModel):
     stats: t.List[PublicStatsSchema]
     total: int
     benefits: int
+    benefits_list: t.List[PublicBenefitSchema] = Field(default_factory=list)
 
 
 period_stats_list = t.Union[

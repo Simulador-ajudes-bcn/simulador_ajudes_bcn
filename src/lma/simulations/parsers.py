@@ -178,7 +178,9 @@ def parse_persones(form_input):
         persona["ha_esgotat_prestacio_de_desocupacio"] = not persona.get(
             "gaudeix_de_prestacio_contributiva_o_subsidi_desocupacio", False
         )
-        persona["situacio_laboral"] = persona.get("situacio_laboral", persona.get("situacio_laboral_init"))
+        persona["situacio_laboral"] = persona.get(
+            "situacio_laboral", persona.get("situacio_laboral_init")
+        )
         if persona["titular_hipoteca"]:
             persona["temps_empadronat_habitatge_actual"] = residence_data.get(
                 "titular_hipoteca_temps_empadronat", "no_empadronat"

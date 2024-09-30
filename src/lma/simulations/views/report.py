@@ -209,7 +209,7 @@ PERSONES_EXCLUDE_FIELDS = [
     "nom",
     "is_the_person_in_front_of_the_computer",
     "municipi_atm",
-    "situacio_laboral_init"
+    "situacio_laboral_init",
 ]
 
 # Fields which are not on the persona schema but should be found.
