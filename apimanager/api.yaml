@@ -7,7 +7,7 @@ info:
     name: AGPL
     url: https://www.gnu.org/licenses/agpl-3.0
   title: Les meves ajudes
-  version: 1.1.23
+  version: 1.1.26
 host: 127.0.0.1:3001
 basePath: /
 schemes:
@@ -204,52 +204,7 @@ definitions:
     title: InputFormSchema
     type: object
   Language:
-    description: 'A collection of name/value pairs.
-
-
-      Access them by:
-
-
-      - attribute access::
-
-
-      >>> Language.CAT
-
-      <Language.CAT: ''ca''>
-
-
-      - value lookup:
-
-
-      >>> Language(''ca'')
-
-      <Language.CAT: ''ca''>
-
-
-      - name lookup:
-
-
-      >>> Language[''CAT'']
-
-      <Language.CAT: ''ca''>
-
-
-      Enumerations can be iterated over, and know how many members they have:
-
-
-      >>> len(Language)
-
-      3
-
-
-      >>> list(Language)
-
-      [<Language.CAT: ''ca''>, <Language.ESP: ''es''>, <Language.EN: ''en''>]
-
-
-      Methods can be added to enumerations, and members can have their own
-
-      attributes -- see the documentation for details.'
+    description: An enumeration.
     enum:
     - ca
     - es
@@ -398,11 +353,29 @@ definitions:
         type: integer
     title: PersonaSchema
     type: object
+  PublicBenefitSchema:
+    properties:
+      code:
+        title: Code
+        type: string
+      title:
+        title: Title
+        type: string
+    required:
+    - title
+    - code
+    title: PublicBenefitSchema
+    type: object
   PublicStatsResponse:
     properties:
       benefits:
         title: Benefits
         type: integer
+      benefits_list:
+        items:
+          $ref: '#/definitions/PublicBenefitSchema'
+        title: Benefits List
+        type: array
       stats:
         items:
           $ref: '#/definitions/PublicStatsSchema'
