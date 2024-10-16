@@ -3,18 +3,26 @@ from .schemas.schemas import BenefitResult
 from modeltrans.fields import TranslationField
 
 
-class Organization(models.Model):
+class Organisation(models.Model):
     class Meta:
         verbose_name = "Organisme"
         verbose_name_plural = "Organismes"
+
     name = models.CharField(max_length=50, null=False, blank=False, unique=True)
+
+    def __str__(self):
+        return self.name
 
 
 class Category(models.Model):
     class Meta:
         verbose_name = "Categoria"
         verbose_name_plural = "Categories"
+
     name = models.CharField(max_length=50, null=False, blank=False, unique=True)
+
+    def __str__(self):
+        return self.name
 
 
 class Benefit(models.Model):
@@ -47,7 +55,7 @@ class Benefit(models.Model):
         help_text="Si està marcat significa que no és una ajuda, sinó una implamentació secundaria.",
     )
     organisation = models.ForeignKey(
-        Organization, null=True, blank=True, on_delete=models.SET_NULL, verbose_name="Organisme"
+        Organisation, null=True, blank=True, on_delete=models.SET_NULL, verbose_name="Organisme"
     )
     category = models.ForeignKey(
         Category, null=True, blank=True, on_delete=models.SET_NULL, verbose_name="Categoría"
