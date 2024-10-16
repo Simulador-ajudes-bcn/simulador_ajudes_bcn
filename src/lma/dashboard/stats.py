@@ -63,7 +63,7 @@ def append_stats(stats1, stats2):
         count=stats1.count + stats2.count,
         has_benefits_count=stats1.has_benefits_count + stats2.has_benefits_count,
         without_benefits_count=stats1.without_benefits_count
-                               + stats2.without_benefits_count,
+        + stats2.without_benefits_count,
         benefits=total_benefits,
     )
 

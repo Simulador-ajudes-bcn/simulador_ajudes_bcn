@@ -40,6 +40,7 @@ class PublicStatsSchema(BaseModel):
     """
     Specific stats schema for data available to the public.
     """
+
     year: int
     count: o_int = Field(default=0)
     has_benefits_count: o_int = Field(default=0)
@@ -50,6 +51,7 @@ class PublicBenefitSchema(BaseModel):
     """
     Schema for benefits data available to the public.
     """
+
     title: t.Optional[str] = Field(default="")
     code: str
 
@@ -58,6 +60,7 @@ class PublicStatsResponse(BaseModel):
     """
     Stats data schema available to the public. This is the response body.
     """
+
     stats: t.List[PublicStatsSchema]
     total: int
     benefits: int
@@ -73,5 +76,6 @@ class StatsResponse(BaseModel):
     """
     Stats schema for data available to the public.
     """
+
     stats: period_stats_list
     labels: t.List[BenefitLabel]

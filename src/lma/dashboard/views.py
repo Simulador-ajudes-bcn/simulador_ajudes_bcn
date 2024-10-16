@@ -71,6 +71,7 @@ class PublicStatsView(StatsYearlyView):
     """
     This is the view in charge of managing public stats. Those which are read by the front-end.
     """
+
     schema = PublicStatsSchema
 
     def get(self, request, *args, **kwargs):

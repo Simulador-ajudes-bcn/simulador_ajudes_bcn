@@ -9,11 +9,12 @@ class StatsMiddleware:
     and if that response status is 200 and if the request had a related action, it
     stores that action.
     """
+
     def __init__(self, get_response):
         self.get_response = get_response
         self.url_action_names = {
             "report_simulation": ActionChoices.pdf_generation,
-            "recover": ActionChoices.simulation_recovery
+            "recover": ActionChoices.simulation_recovery,
         }
 
     def __call__(self, request):

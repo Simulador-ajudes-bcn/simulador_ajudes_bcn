@@ -3,6 +3,14 @@ from .schemas.schemas import BenefitResult
 from modeltrans.fields import TranslationField
 
 
+class Organization(models.Model):
+    name = models.CharField(max_length=50, null=False, blank=False, unique=True)
+
+
+class Category(models.Model):
+    name = models.CharField(max_length=50, null=False, blank=False, unique=True)
+
+
 class Benefit(models.Model):
     class Meta:
         verbose_name = "Ajuda"
@@ -31,6 +39,12 @@ class Benefit(models.Model):
         default=False,
         verbose_name="Implementació auxiliar",
         help_text="Si està marcat significa que no és una ajuda, sinó una implamentació secundaria.",
+    )
+    organisation = models.ForeignKey(
+        Organization, null=True, on_delete=models.SET_NULL, verbose_name="Organització"
+    )
+    category = models.ForeignKey(
+        Category, null=True, on_delete=models.SET_NULL, verbose_name="Categoría"
     )
 
     def to_result(self, target):
