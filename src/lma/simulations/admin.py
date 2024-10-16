@@ -1,11 +1,21 @@
 from django.contrib import admin
-from .models import Benefit
+from .models import Benefit, Category, Organization
 from importlib import resources
 from pathlib import Path
 import yaml
 from django.utils.safestring import SafeString
 from django.templatetags.l10n import localize
 from datetime import datetime
+
+
+@admin.register(Category)
+class CategoryAdmin(admin.ModelAdmin):
+    fields = ["name"]
+
+
+@admin.register(Organization)
+class OrganizationAdmin(admin.ModelAdmin):
+    fields = ["name"]
 
 
 @admin.register(Benefit)
@@ -29,6 +39,8 @@ class BenefitsAdmin(admin.ModelAdmin):
         "conditions_en",
         "from_date",
         "to_date",
+        "organisation",
+        "category"
     ]
     readonly_fields = ["code"]
     list_display = [

@@ -47,7 +47,9 @@ class Action(models.Model):
         db_table = "stats_actions"
 
     created_at = models.DateTimeField(auto_now_add=True)
-    action = models.CharField(max_length=10, choices=ActionChoices.choices, null=False, blank=False)
+    action = models.CharField(
+        max_length=10, choices=ActionChoices.choices, null=False, blank=False
+    )
 
 
 def update_cascade(simulation_stats, simulation_date):
@@ -84,7 +86,7 @@ def append_action_stats(action):
     """
     stats_property_name = {
         ActionChoices.pdf_generation: "pdf_generations",
-        ActionChoices.simulation_recovery: "simulations_recovered"
+        ActionChoices.simulation_recovery: "simulations_recovered",
     }
     name = stats_property_name[action.action]
     action_date = action.created_at.date()
