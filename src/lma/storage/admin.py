@@ -149,7 +149,7 @@ class SimulationsAdmin(admin.ModelAdmin):
     def get_simulation(self, obj):
         if not obj:
             return None
-        formatted_json = f"<pre>{json.dumps(obj.simulation, indent=2)}</pre>"
+        formatted_json = f"{json.dumps(obj.simulation, indent=2)}"
         return html(Pre(formatted_json))
 
     get_simulation.short_description = "Petició"

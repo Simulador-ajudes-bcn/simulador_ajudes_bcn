@@ -67,7 +67,7 @@ def get_ranges_dict(elements, key, range_value):
         return f"{ini_value}-{end_value}"
 
     numeric_values = [element.get(key) for element in elements]
-    values = [get_dict_key(value) for value in numeric_values]
+    values = [get_dict_key(value or 0) for value in numeric_values]
     counter = Counter(values)
     return dict(counter)
 
@@ -76,7 +76,7 @@ def get_counter_dict(elements, key):
     """
     Returns a dict with keys and sum of elements with the same indicated key
     """
-    values = [element.get(key) for element in elements]
+    values = [element.get(key) for element in elements if element.get(key) is not None]
     counter = Counter(values)
     return dict(counter)
 
@@ -123,14 +123,24 @@ def simulation_to_stats(simulation):
     simulation_benefits = get_given_benefits(simulation)
     has_benefits = any(simulation_benefits.values())
     has_benefits_count, without_benefits_count = (1, 0) if has_benefits else (0, 1)
+
+    if simulation.simulation.get("residencia") is None:
+        # This is old version
+        return Stats(
+            count=1,
+            has_benefits_count=has_benefits_count,
+            without_benefits_count=without_benefits_count,
+            benefits=simulation_benefits,
+        )
     people = simulation.simulation["persones"].values()
-    living = simulation.simulation["residencia"]
+    living = simulation.simulation.get("residencia") or list(simulation.simulation.get("unitats_de_convivencia").values())[0]
     income_list = [
         p.get("ingressos_bruts") for p in people if p.get("ingressos_bruts") is not None
     ]
     disability = 1 if exists_any(people, "grau_discapacitat", lambda x: x > 0) else 0
     dependency = 1 if exists_any(people, "grau_dependencia", lambda x: x > 0) else 0
-    professional = 1 if simulation.attached_data.get("is_professional", False) else 0
+    attached_data = simulation.attached_data or {}
+    professional = 1 if attached_data.get("is_professional", False) else 0
 
     return Stats(
         count=1,
@@ -145,9 +155,9 @@ def simulation_to_stats(simulation):
         municipality=get_counter_dict(people, "municipi_empadronament"),
         employment_situation=get_counter_dict(people, "situacio_laboral"),
         income=get_ranges_dict(people, "ingressos_bruts", 5000),
-        average_income=statistics.mean(income_list),
+        average_income=statistics.mean(income_list) if income_list else 0,
         living_type={living["relacio_habitatge"]: 1},
-        family_type={get_family_type(simulation): 1},
+        family_type={get_family_type(simulation).value: 1},
         disability_family_count=disability,
         dependency_family_count=dependency,
     )

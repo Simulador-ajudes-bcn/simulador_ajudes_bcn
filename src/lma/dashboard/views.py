@@ -20,9 +20,10 @@ from django.utils.translation import override
 class BaseStatsView(View):
     model = None
     schema = None
+    order = []
 
     def get(self, request, *args, **kwargs):
-        limit = request.GET.get("limit", 100)
+        limit = int(request.GET.get("limit", 100))
         stats = self.get_stats(limit=limit)
         labels = [
             dict(
@@ -38,7 +39,7 @@ class BaseStatsView(View):
         return JsonResponse(StatsResponse(stats=stats, labels=labels).dict())
 
     def get_queryset(self, queryset):
-        return queryset.all()
+        return queryset.order_by(*self.order).all()
 
     def get_schema_params(self, instance):
         return dict()
@@ -54,6 +55,7 @@ class BaseStatsView(View):
 class StatsDailyView(BaseStatsView):
     model = StatsDaily
     schema = DailyStatsSchema
+    order = ["-day"]
 
     def get_schema_params(self, instance):
         return dict(day=instance.day)
@@ -62,6 +64,7 @@ class StatsDailyView(BaseStatsView):
 class StatsMonthlyView(BaseStatsView):
     model = StatsMonthly
     schema = MonthlyStatsSchema
+    order = ["-year", "-month"]
 
     def get_schema_params(self, instance):
         return dict(month=instance.month, year=instance.year)
@@ -70,6 +73,7 @@ class StatsMonthlyView(BaseStatsView):
 class StatsYearlyView(BaseStatsView):
     model = StatsYearly
     schema = YearlyStatsSchema
+    order = ["-year"]
 
     def get_schema_params(self, instance):
         return dict(year=instance.year)

@@ -11,7 +11,8 @@ class Command(BaseCommand):
         StatsMonthly.objects.all().delete()
         StatsYearly.objects.all().delete()
 
-        daily_stats = stats.find_daily_stats(Simulations.objects.order_by("created_at"))
+        # TODO: Add actions stats for recalculate
+        daily_stats = stats.find_daily_stats(Simulations.objects.order_by("-created_at"))
         StatsDaily.objects.bulk_create(
             StatsDaily(day=day, stats=day_values)
             for day, day_values in daily_stats.items()
