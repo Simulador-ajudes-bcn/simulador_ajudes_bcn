@@ -11,6 +11,7 @@ class Stats(BaseModel):
     has_benefits_count: o_int = Field(default=0)
     without_benefits_count: o_int = Field(default=0)
     benefits: t.Optional[t.Dict[str, int]] = Field(default_factory=dict)
+    professional_count: o_int = Field(default=0)
 
 
 class BenefitLabel(BaseModel):
@@ -32,6 +33,9 @@ class YearlyStatsSchema(Stats):
 
 
 class PublicStatsSchema(BaseModel):
+    """
+    Specific stats schema for data available to the public.
+    """
     year: int
     count: o_int = Field(default=0)
     has_benefits_count: o_int = Field(default=0)
@@ -39,11 +43,17 @@ class PublicStatsSchema(BaseModel):
 
 
 class PublicBenefitSchema(BaseModel):
-    title: str
+    """
+    Schema for benefits data available to the public.
+    """
+    title: t.Optional[str] = Field(default="")
     code: str
 
 
 class PublicStatsResponse(BaseModel):
+    """
+    Stats data schema available to the public. This is the response body.
+    """
     stats: t.List[PublicStatsSchema]
     total: int
     benefits: int
@@ -56,5 +66,8 @@ period_stats_list = t.Union[
 
 
 class StatsResponse(BaseModel):
+    """
+    Stats schema for data available to the public.
+    """
     stats: period_stats_list
     labels: t.List[BenefitLabel]

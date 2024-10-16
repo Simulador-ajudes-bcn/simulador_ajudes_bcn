@@ -17,7 +17,7 @@ from django.utils.translation import override
 
 
 @method_decorator(csrf_exempt, name="dispatch")
-class StatsView(View):
+class BaseStatsView(View):
     model = None
     schema = None
 
@@ -43,7 +43,7 @@ class StatsView(View):
         ]
 
 
-class StatsDailyView(StatsView):
+class StatsDailyView(BaseStatsView):
     model = StatsDaily
     schema = DailyStatsSchema
 
@@ -51,7 +51,7 @@ class StatsDailyView(StatsView):
         return dict(day=instance.day)
 
 
-class StatsMonthlyView(StatsView):
+class StatsMonthlyView(BaseStatsView):
     model = StatsMonthly
     schema = MonthlyStatsSchema
 
@@ -59,7 +59,7 @@ class StatsMonthlyView(StatsView):
         return dict(month=instance.month, year=instance.year)
 
 
-class StatsYearlyView(StatsView):
+class StatsYearlyView(BaseStatsView):
     model = StatsYearly
     schema = YearlyStatsSchema
 
