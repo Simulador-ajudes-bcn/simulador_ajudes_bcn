@@ -63,6 +63,7 @@ class PersonaSchema(BaseModel):
     ] = Field(default=None)
     ingressos_bruts: t.Optional[int] = Field(default=None)
     ingressos_bruts_ultims_sis_mesos: t.Optional[int] = Field(default=None)
+    ingressos_bruts_ultims_dos_mesos: t.Optional[int] = Field(default=None)
     gaudeix_de_prestacio_contributiva_o_subsidi_desocupacio: t.Optional[bool] = Field(
         default=None
     )
@@ -104,7 +105,19 @@ class PersonaSchema(BaseModel):
             values["porta_dos_anys_o_mes_empadronat_a_catalunya"] = (
                 anys_empadronat_a_catalunya >= 2
             )
-        # I have been thinking about where to place this. To add it into the PersonaSchema would
+
+        ingressos_bruts_ultims_dos_mesos = values.get("ingressos_bruts_ultims_dos_mesos")
+        ingressos_bruts_ultims_sis_mesos = values.get("ingressos_bruts_ultims_sis_mesos")
+        if ingressos_bruts_ultims_dos_mesos is not None and ingressos_bruts_ultims_sis_mesos is None:
+            values["ingressos_bruts_ultims_sis_mesos"] = ingressos_bruts_ultims_dos_mesos * 3
+        elif ingressos_bruts_ultims_dos_mesos is None and ingressos_bruts_ultims_sis_mesos is not None:
+            values["ingressos_bruts_ultims_dos_mesos"] = ingressos_bruts_ultims_sis_mesos / 3
+        else:
+            values["ingressos_bruts_ultims_sis_mesos"] = 0
+            values["ingressos_bruts_ultims_dos_mesos"] = 0
+
+
+            # I have been thinking about where to place this. To add it into the PersonaSchema would
         #  override its value if it's passed. To add it in the parser would have forced me to
         #  add a dependency to models. I did not want here that dependence either. I decided to
         #  let parsers just for moving data and converting a datatype to another, here is the data

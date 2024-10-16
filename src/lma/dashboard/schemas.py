@@ -4,19 +4,23 @@ from datetime import date
 
 
 o_int: t.Type = t.Optional[int]
+o_stats_dict = t.Optional[t.Dict[str, int]]
 
 
 class Stats(BaseModel):
     count: o_int = Field(default=0)
     has_benefits_count: o_int = Field(default=0)
     without_benefits_count: o_int = Field(default=0)
-    benefits: t.Optional[t.Dict[str, int]] = Field(default_factory=dict)
+    benefits: o_stats_dict = Field(default_factory=dict)
     professional_count: o_int = Field(default=0)
+    pdf_generations: o_int = Field(default=0)
+    simulations_recovered: o_int = Field(default=0)
 
 
 class BenefitLabel(BaseModel):
     code: str
     name: str
+    enabled: bool
 
 
 class DailyStatsSchema(Stats):

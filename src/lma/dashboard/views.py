@@ -24,7 +24,7 @@ class BaseStatsView(View):
     def get(self, request, *args, **kwargs):
         stats = self.get_stats()
         labels = [
-            dict(code=benefit.code, name=benefit.title)
+            dict(code=benefit.code, name=benefit.title, enabled=benefit.enabled)
             for benefit in Benefit.objects.all()
         ]
         return JsonResponse(StatsResponse(stats=stats, labels=labels).dict())
