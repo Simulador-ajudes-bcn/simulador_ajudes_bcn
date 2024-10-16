@@ -15,12 +15,26 @@ class Stats(BaseModel):
     professional_count: o_int = Field(default=0)
     pdf_generations: o_int = Field(default=0)
     simulations_recovered: o_int = Field(default=0)
+    people_count: o_stats_dict = Field(default_factory=dict)
+    ages: o_stats_dict = Field(default_factory=dict)
+    genders: o_stats_dict = Field(default_factory=dict)
+    documentation: o_stats_dict = Field(default_factory=dict)
+    municipality: o_stats_dict = Field(default_factory=dict)
+    employment_situation: o_stats_dict = Field(default_factory=dict)
+    income: o_stats_dict = Field(default_factory=dict)
+    average_income: o_int = Field(default=0)
+    living_type: o_stats_dict = Field(default_factory=dict)
+    family_type: o_stats_dict = Field(default_factory=dict)
+    disability_family_count: o_int = Field(default=0)
+    dependency_family_count: o_int = Field(default=0)
 
 
 class BenefitLabel(BaseModel):
     code: str
     name: str
-    enabled: bool
+    enabled: bool = Field(default=True)
+    categories: t.Optional[t.List[str]] = Field(default_factory=list)
+    organisation: t.Optional[str] = Field(default="")
 
 
 class DailyStatsSchema(Stats):

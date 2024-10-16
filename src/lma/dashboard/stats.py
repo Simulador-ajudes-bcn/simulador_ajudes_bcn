@@ -1,10 +1,21 @@
 from .schemas import Stats
 import functools
 from django.core.paginator import Paginator
+from collections import Counter
+from enum import Enum
+import statistics
 
 """
 Functions for stats calculations
 """
+
+
+class FamilyTypes(Enum):
+    monoparental = "monoparental"
+    nombrosa = "nombrosa"
+    monoparental_nombrosa = "monoparental i nombrosa"
+    adults = "adults"
+    familia = "familia"
 
 
 def accumulate_benefits(value1, value2):
@@ -17,6 +28,11 @@ def accumulate_benefits(value1, value2):
         benefit: value1.get(benefit, 0) + value2.get(benefit, 0)
         for benefit in tax_benefit_system_data["benefits"]
     }
+
+
+def accumulate_dict_values(dict1, dict2):
+    keys = set(list(dict1.keys()) + list(dict2.keys()))
+    return {key: dict1.get(key, 0) + dict2.get(key, 0) for key in keys}
 
 
 def get_given_benefits(simulation):
@@ -39,6 +55,67 @@ def get_given_benefits(simulation):
     return total_results
 
 
+def get_ranges_dict(elements, key, range_value):
+    """
+    Given a list of dict elements, a key for that dict, and the range length. It
+    finds a new dict where the keys are those ranges and values is the total sum
+    """
+
+    def get_dict_key(value):
+        end_value = (int(value / range_value) + 1) * range_value
+        ini_value = end_value - range_value
+        return f"{ini_value}-{end_value}"
+
+    numeric_values = [element.get(key) for element in elements]
+    values = [get_dict_key(value) for value in numeric_values]
+    counter = Counter(values)
+    return dict(counter)
+
+
+def get_counter_dict(elements, key):
+    """
+    Returns a dict with keys and sum of elements with the same indicated key
+    """
+    values = [element.get(key) for element in elements]
+    counter = Counter(values)
+    return dict(counter)
+
+
+def get_family_type(simulation):
+    """
+    Given a simulation it returns the family type
+    """
+    families = simulation.simulation.get("families", [])
+    people = simulation.simulation.get("persones").values()
+    is_monoparental = any(f.get("te_carnet_monoparental", False) for f in families)
+    is_nombrosa = any(f.get("te_carnet_monoparental", False) for f in families)
+    is_only_adults = all([p["edat"] >= 18 for p in people])
+
+    if is_monoparental and is_nombrosa:
+        return FamilyTypes.monoparental_nombrosa
+    if is_monoparental:
+        return FamilyTypes.monoparental
+    if is_nombrosa:
+        return FamilyTypes.nombrosa
+    if is_only_adults:
+        return FamilyTypes.adults
+    return FamilyTypes.familia
+
+
+def exists_any(elements, key, check_function):
+    """
+    Given a list of dict elements, a key for that dict, and a check function. It returns
+    True if there is any of those elements that accomplish the check function.
+    """
+    for element in elements:
+        value = element.get(key)
+        if value is None:
+            continue
+        if check_function(value):
+            return True
+    return False
+
+
 def simulation_to_stats(simulation):
     """
     Converts a simulation to stats data
@@ -46,11 +123,33 @@ def simulation_to_stats(simulation):
     simulation_benefits = get_given_benefits(simulation)
     has_benefits = any(simulation_benefits.values())
     has_benefits_count, without_benefits_count = (1, 0) if has_benefits else (0, 1)
+    people = simulation.simulation["persones"].values()
+    living = simulation.simulation["residencia"]
+    income_list = [
+        p.get("ingressos_bruts") for p in people if p.get("ingressos_bruts") is not None
+    ]
+    disability = 1 if exists_any(people, "grau_discapacitat", lambda x: x > 0) else 0
+    dependency = 1 if exists_any(people, "grau_dependencia", lambda x: x > 0) else 0
+    professional = 1 if simulation.attached_data.get("is_professional", False) else 0
+
     return Stats(
         count=1,
         has_benefits_count=has_benefits_count,
         without_benefits_count=without_benefits_count,
         benefits=simulation_benefits,
+        professionals_count=professional,
+        people_count={str(len(people)): 1},
+        ages=get_ranges_dict(people, "edat", 10),
+        genders=get_counter_dict(people, "sexe"),
+        documentation=get_counter_dict(people, "tipus_document_identitat"),
+        municipality=get_counter_dict(people, "municipi_empadronament"),
+        employment_situation=get_counter_dict(people, "situacio_laboral"),
+        income=get_ranges_dict(people, "ingressos_bruts", 5000),
+        average_income=statistics.mean(income_list),
+        living_type={living["relacio_habitatge"]: 1},
+        family_type={get_family_type(simulation): 1},
+        disability_family_count=disability,
+        dependency_family_count=dependency,
     )
 
 
@@ -65,6 +164,30 @@ def append_stats(stats1, stats2):
         without_benefits_count=stats1.without_benefits_count
         + stats2.without_benefits_count,
         benefits=total_benefits,
+        professional_count=stats1.professional_count + stats2.professional_count,
+        pdf_generations=stats1.pdf_generations + stats2.pdf_generations,
+        simulations_recovered=stats1.simulations_recovered
+        + stats2.simulations_recovered,
+        people_count=accumulate_dict_values(stats1.people_count, stats2.people_count),
+        ages=accumulate_dict_values(stats1.ages, stats2.ages),
+        genders=accumulate_dict_values(stats1.genders, stats2.genders),
+        documentation=accumulate_dict_values(
+            stats1.documentation, stats2.documentation
+        ),
+        municipality=accumulate_dict_values(stats1.municipality, stats2.municipality),
+        employment_situation=accumulate_dict_values(
+            stats1.employment_situation, stats2.employment_situation
+        ),
+        income=accumulate_dict_values(stats1.income, stats2.income),
+        average_income=statistics.mean(
+            [stats1.average_income] + [stats2.average_income]
+        ),
+        living_type=accumulate_dict_values(stats1.living_type, stats2.living_type),
+        family_type=accumulate_dict_values(stats1.family_type, stats2.family_type),
+        disability_family_count=stats1.disability_family_count
+        + stats2.disability_family_count,
+        dependency_family_count=stats1.dependency_family_count
+        + stats2.dependency_family_count,
     )
 
 

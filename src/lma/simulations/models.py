@@ -55,10 +55,18 @@ class Benefit(models.Model):
         help_text="Si està marcat significa que no és una ajuda, sinó una implamentació secundaria.",
     )
     organisation = models.ForeignKey(
-        Organisation, null=True, blank=True, on_delete=models.SET_NULL, verbose_name="Organisme"
+        Organisation,
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        verbose_name="Organisme",
     )
     category = models.ForeignKey(
-        Category, null=True, blank=True, on_delete=models.SET_NULL, verbose_name="Categoría"
+        Category,
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        verbose_name="Categoría",
     )
 
     def to_result(self, target):

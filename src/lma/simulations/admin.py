@@ -40,7 +40,7 @@ class BenefitsAdmin(admin.ModelAdmin):
         "from_date",
         "to_date",
         "organisation",
-        "category"
+        "category",
     ]
     readonly_fields = ["code"]
     list_display = [
