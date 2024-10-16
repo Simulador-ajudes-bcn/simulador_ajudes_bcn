@@ -22,9 +22,17 @@ class BaseStatsView(View):
     schema = None
 
     def get(self, request, *args, **kwargs):
-        stats = self.get_stats()
+        limit = request.GET.get("limit", 100)
+        stats = self.get_stats(limit=limit)
         labels = [
-            dict(code=benefit.code, name=benefit.title, enabled=benefit.enabled)
+            dict(
+                code=benefit.code,
+                name=benefit.title,
+                enabled=benefit.enabled,
+                categories=[category.name for category in benefit.categories.all()],
+                organisation=(benefit.organisation and benefit.organisation.name)
+                or None,
+            )
             for benefit in Benefit.objects.all()
         ]
         return JsonResponse(StatsResponse(stats=stats, labels=labels).dict())
@@ -35,8 +43,8 @@ class BaseStatsView(View):
     def get_schema_params(self, instance):
         return dict()
 
-    def get_stats(self):
-        instances = self.get_queryset(self.model.objects)
+    def get_stats(self, limit=100):
+        instances = self.get_queryset(self.model.objects)[:limit]
         return [
             self.schema(**instance.stats.dict(), **self.get_schema_params(instance))
             for instance in instances

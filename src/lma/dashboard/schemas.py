@@ -1,4 +1,4 @@
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, validator, root_validator
 import typing as t
 from datetime import date
 
@@ -31,7 +31,7 @@ class Stats(BaseModel):
 
 class BenefitLabel(BaseModel):
     code: str
-    name: str
+    name: t.Optional[str] = Field(default=None)
     enabled: bool = Field(default=True)
     categories: t.Optional[t.List[str]] = Field(default_factory=list)
     organisation: t.Optional[str] = Field(default="")
