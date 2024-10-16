@@ -61,12 +61,10 @@ class Benefit(models.Model):
         on_delete=models.SET_NULL,
         verbose_name="Organisme",
     )
-    category = models.ForeignKey(
+    categories = models.ManyToManyField(
         Category,
-        null=True,
         blank=True,
-        on_delete=models.SET_NULL,
-        verbose_name="Categoría",
+        verbose_name="Categoríes",
     )
 
     def to_result(self, target):
