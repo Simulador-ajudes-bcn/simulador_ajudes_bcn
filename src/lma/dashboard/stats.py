@@ -133,7 +133,10 @@ def simulation_to_stats(simulation):
             benefits=simulation_benefits,
         )
     people = simulation.simulation["persones"].values()
-    living = simulation.simulation.get("residencia") or list(simulation.simulation.get("unitats_de_convivencia").values())[0]
+    living = (
+        simulation.simulation.get("residencia")
+        or list(simulation.simulation.get("unitats_de_convivencia").values())[0]
+    )
     income_list = [
         p.get("ingressos_bruts") for p in people if p.get("ingressos_bruts") is not None
     ]
