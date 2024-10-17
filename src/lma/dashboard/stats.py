@@ -4,6 +4,7 @@ from django.core.paginator import Paginator
 from collections import Counter, defaultdict
 from enum import Enum
 import statistics
+from datetime import datetime
 
 
 """
@@ -234,7 +235,13 @@ the stats data of an stats model.
 
 
 def get_action_stats(actions):
-    action_stats_day = [(action.to_stats(), action.created_at.date(),) for action in actions]
+    action_stats_day = [
+        (
+            action.to_stats(),
+            action.created_at.date(),
+        )
+        for action in actions
+    ]
     stats = defaultdict(Stats)
     for instance, key in action_stats_day:
         stats[key] = append_stats(stats[key], instance)
@@ -249,7 +256,7 @@ def find_stats(queryset, get_key, get_stats, initial_stats=None):
         for instance in page.object_list:
             key = get_key(instance)
             stats[key] = append_stats(stats[key], get_stats(instance))
-        print(f"Paginated stats: {idx}/{pages.num_pages}")
+        print(f"{datetime.now().isoformat()} Paginated stats: {idx}/{pages.num_pages}")
     return stats
 
 
@@ -260,7 +267,9 @@ def find_daily_stats(simulations_queryset, initial_stats=None):
     def get_stats(simulation):
         return simulation_to_stats(simulation)
 
-    return find_stats(simulations_queryset, get_date, get_stats, initial_stats=initial_stats)
+    return find_stats(
+        simulations_queryset, get_date, get_stats, initial_stats=initial_stats
+    )
 
 
 def find_monthly_stats(daily_stats_queryset):

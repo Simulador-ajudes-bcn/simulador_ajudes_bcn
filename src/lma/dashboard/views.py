@@ -10,13 +10,17 @@ from .schemas import (
     PublicStatsResponse,
     PublicStatsSchema,
     PublicBenefitSchema,
-    Stats
+    Stats,
 )
 from .models import StatsDaily, StatsMonthly, StatsYearly
 from simulations.models import Benefit
 from django.utils.translation import override
 from .stats import append_stats
 from functools import reduce
+from datetime import datetime, timedelta
+from multiprocessing import Process
+import subprocess
+import os
 
 
 @method_decorator(csrf_exempt, name="dispatch")
@@ -39,7 +43,11 @@ class BaseStatsView(View):
             )
             for benefit in Benefit.objects.all()
         ]
-        return JsonResponse(StatsResponse(stats=stats, labels=labels, totals=self.get_total_stats()).dict())
+        return JsonResponse(
+            StatsResponse(
+                stats=stats, labels=labels, totals=self.get_total_stats()
+            ).dict()
+        )
 
     def get_queryset(self, queryset):
         return queryset.order_by(*self.order).all()
@@ -58,7 +66,6 @@ class BaseStatsView(View):
         all_yearly_stats = [instance.stats for instance in StatsYearly.objects.all()]
         initial = Stats()
         return reduce(lambda a, b: append_stats(a, b), all_yearly_stats, initial)
-
 
 
 class StatsDailyView(BaseStatsView):
@@ -110,3 +117,38 @@ class PublicStatsView(StatsYearlyView):
                 stats=stats, total=total, benefits=n_benefits, benefits_list=benefits
             ).dict()
         )
+
+
+class RecalculateStatsView(View):
+    @property
+    def is_recalculating(self):
+        now = datetime.now()
+        if os.path.exists("recalculating_stats"):
+            with open("recalculating_stats") as f:
+                started_time = datetime.fromisoformat(f.read())
+                return (started_time + timedelta(minutes=30)) > now, started_time
+        return False, None
+
+    @classmethod
+    def recalculate(cls):
+        try:
+            with open("recalculating_stats", "w") as f:
+                f.write(datetime.now().isoformat())
+            # In this way we should not have problems with database
+            process = subprocess.Popen(["python", "manage.py", "recalculatestats"])
+            process.wait()
+        except Exception:
+            pass
+        finally:
+            os.remove("recalculating_stats")
+
+    def get(self, request, *args, **kwargs):
+        is_recalculating, date = self.is_recalculating
+        if is_recalculating:
+            return JsonResponse(
+                dict(status=f"Already recalculating. {date.isoformat()}")
+            )
+
+        Process(target=RecalculateStatsView.recalculate).start()
+
+        return JsonResponse(dict(status="Start recalculation"))

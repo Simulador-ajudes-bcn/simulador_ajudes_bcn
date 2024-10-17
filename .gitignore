@@ -10,3 +10,4 @@ node_modules
 **/__pycache__/*
 **/.sass-cache/*
 openfisca_barcelona
+recalculating_stats
