@@ -10,10 +10,13 @@ from .schemas import (
     PublicStatsResponse,
     PublicStatsSchema,
     PublicBenefitSchema,
+    Stats
 )
 from .models import StatsDaily, StatsMonthly, StatsYearly
 from simulations.models import Benefit
 from django.utils.translation import override
+from .stats import append_stats
+from functools import reduce
 
 
 @method_decorator(csrf_exempt, name="dispatch")
@@ -36,7 +39,7 @@ class BaseStatsView(View):
             )
             for benefit in Benefit.objects.all()
         ]
-        return JsonResponse(StatsResponse(stats=stats, labels=labels).dict())
+        return JsonResponse(StatsResponse(stats=stats, labels=labels, totals=self.get_total_stats()).dict())
 
     def get_queryset(self, queryset):
         return queryset.order_by(*self.order).all()
@@ -50,6 +53,12 @@ class BaseStatsView(View):
             self.schema(**instance.stats.dict(), **self.get_schema_params(instance))
             for instance in instances
         ]
+
+    def get_total_stats(self):
+        all_yearly_stats = [instance.stats for instance in StatsYearly.objects.all()]
+        initial = Stats()
+        return reduce(lambda a, b: append_stats(a, b), all_yearly_stats, initial)
+
 
 
 class StatsDailyView(BaseStatsView):

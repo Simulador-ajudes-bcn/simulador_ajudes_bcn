@@ -93,3 +93,4 @@ class StatsResponse(BaseModel):
 
     stats: period_stats_list
     labels: t.List[BenefitLabel]
+    totals: Stats
