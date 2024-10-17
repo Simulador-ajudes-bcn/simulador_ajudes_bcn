@@ -1,9 +1,10 @@
 from .schemas import Stats
 import functools
 from django.core.paginator import Paginator
-from collections import Counter
+from collections import Counter, defaultdict
 from enum import Enum
 import statistics
+
 
 """
 Functions for stats calculations
@@ -232,28 +233,34 @@ the stats data of an stats model.
 """
 
 
-def find_stats(queryset, get_key, get_stats):
-    stats = {}
+def get_action_stats(actions):
+    action_stats_day = [(action.to_stats(), action.created_at.date(),) for action in actions]
+    stats = defaultdict(Stats)
+    for instance, key in action_stats_day:
+        stats[key] = append_stats(stats[key], instance)
+    return stats
+
+
+def find_stats(queryset, get_key, get_stats, initial_stats=None):
+    stats = initial_stats or defaultdict(Stats)
     pages = Paginator(queryset.all(), 500)
 
     for idx, page in enumerate(pages):
         for instance in page.object_list:
             key = get_key(instance)
-            current_stats = stats.get(key, Stats())
-            updated_stats = append_stats(current_stats, get_stats(instance))
-            stats[key] = updated_stats
+            stats[key] = append_stats(stats[key], get_stats(instance))
         print(f"Paginated stats: {idx}/{pages.num_pages}")
     return stats
 
 
-def find_daily_stats(simulations_queryset):
+def find_daily_stats(simulations_queryset, initial_stats=None):
     def get_date(simulation):
         return simulation.created_at.date()
 
     def get_stats(simulation):
         return simulation_to_stats(simulation)
 
-    return find_stats(simulations_queryset, get_date, get_stats)
+    return find_stats(simulations_queryset, get_date, get_stats, initial_stats=initial_stats)
 
 
 def find_monthly_stats(daily_stats_queryset):

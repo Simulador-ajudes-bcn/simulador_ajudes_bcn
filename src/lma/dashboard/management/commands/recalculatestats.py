@@ -1,6 +1,6 @@
 from django.core.management.base import BaseCommand
 from dashboard import stats
-from dashboard.models import StatsDaily, StatsMonthly, StatsYearly
+from dashboard.models import StatsDaily, StatsMonthly, StatsYearly, Action
 from storage.models import Simulations
 from datetime import timedelta
 
@@ -11,9 +11,10 @@ class Command(BaseCommand):
         StatsMonthly.objects.all().delete()
         StatsYearly.objects.all().delete()
 
-        # TODO: Add actions stats for recalculate
+        action_stats = stats.get_action_stats(Action.objects.order_by("-created_at").all())
         daily_stats = stats.find_daily_stats(
-            Simulations.objects.order_by("-created_at")
+            Simulations.objects.order_by("-created_at"),
+            initial_stats=action_stats
         )
         StatsDaily.objects.bulk_create(
             StatsDaily(day=day, stats=day_values)
