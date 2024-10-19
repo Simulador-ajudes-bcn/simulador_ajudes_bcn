@@ -1,4 +1,4 @@
-from .schemas import Stats
+from .schemas import StatsSchema
 import functools
 from django.core.paginator import Paginator
 from collections import Counter, defaultdict
@@ -128,7 +128,7 @@ def simulation_to_stats(simulation):
 
     if simulation.simulation.get("residencia") is None:
         # This is old version
-        return Stats(
+        return StatsSchema(
             count=1,
             has_benefits_count=has_benefits_count,
             without_benefits_count=without_benefits_count,
@@ -147,7 +147,7 @@ def simulation_to_stats(simulation):
     attached_data = simulation.attached_data or {}
     professional = 1 if attached_data.get("is_professional", False) else 0
 
-    return Stats(
+    return StatsSchema(
         count=1,
         has_benefits_count=has_benefits_count,
         without_benefits_count=without_benefits_count,
@@ -173,7 +173,7 @@ def append_stats(stats1, stats2):
     Given two stats data instances it combines them into one.
     """
     total_benefits = accumulate_benefits(stats1.benefits, stats2.benefits)
-    return Stats(
+    return StatsSchema(
         count=stats1.count + stats2.count,
         has_benefits_count=stats1.has_benefits_count + stats2.has_benefits_count,
         without_benefits_count=stats1.without_benefits_count
@@ -242,14 +242,14 @@ def get_action_stats(actions):
         )
         for action in actions
     ]
-    stats = defaultdict(Stats)
+    stats = defaultdict(StatsSchema)
     for instance, key in action_stats_day:
         stats[key] = append_stats(stats[key], instance)
     return stats
 
 
 def find_stats(queryset, get_key, get_stats, initial_stats=None):
-    stats = initial_stats or defaultdict(Stats)
+    stats = initial_stats or defaultdict(StatsSchema)
     pages = Paginator(queryset.all(), 500)
 
     for idx, page in enumerate(pages):

@@ -1,6 +1,6 @@
 from django.db import models
 from django_pydantic_field import SchemaField
-from .schemas import Stats as StatsSchema
+from .schemas import StatsSchema
 from . import stats
 
 

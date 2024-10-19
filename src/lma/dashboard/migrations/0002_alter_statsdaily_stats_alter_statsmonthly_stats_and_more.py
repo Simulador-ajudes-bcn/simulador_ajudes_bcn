@@ -15,21 +15,21 @@ class Migration(migrations.Migration):
             model_name="statsdaily",
             name="stats",
             field=django_pydantic_field.fields.PydanticSchemaField(
-                config=None, default=dict, schema=dashboard.schemas.Stats
+                config=None, default=dict, schema=dashboard.schemas.StatsSchema
             ),
         ),
         migrations.AlterField(
             model_name="statsmonthly",
             name="stats",
             field=django_pydantic_field.fields.PydanticSchemaField(
-                config=None, default=dict, schema=dashboard.schemas.Stats
+                config=None, default=dict, schema=dashboard.schemas.StatsSchema
             ),
         ),
         migrations.AlterField(
             model_name="statsyearly",
             name="stats",
             field=django_pydantic_field.fields.PydanticSchemaField(
-                config=None, default=dict, schema=dashboard.schemas.Stats
+                config=None, default=dict, schema=dashboard.schemas.StatsSchema
             ),
         ),
     ]

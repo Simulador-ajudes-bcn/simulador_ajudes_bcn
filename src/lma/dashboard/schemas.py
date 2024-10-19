@@ -5,13 +5,24 @@ from datetime import date
 
 o_int: t.Type = t.Optional[int]
 o_stats_dict = t.Optional[t.Dict[str, int]]
+o_labels_dict = t.Optional[t.Dict[str, str]]
 
 
-class Stats(BaseModel):
+class BenefitsStatsSchema(BaseModel):
+    date: date
+    benefit: str
+    count: int
+
+
+class BenefitsStatsResponseSchema(BaseModel):
+    stats: t.List[BenefitsStatsSchema]
+    labels: o_labels_dict
+
+
+class BaseStatsSchema(BaseModel):
     count: o_int = Field(default=0)
     has_benefits_count: o_int = Field(default=0)
     without_benefits_count: o_int = Field(default=0)
-    benefits: o_stats_dict = Field(default_factory=dict)
     professional_count: o_int = Field(default=0)
     pdf_generations: o_int = Field(default=0)
     simulations_recovered: o_int = Field(default=0)
@@ -29,24 +40,35 @@ class Stats(BaseModel):
     dependency_family_count: o_int = Field(default=0)
 
 
-class BenefitLabel(BaseModel):
+class StatsSchema(BaseStatsSchema):
+    benefits: o_stats_dict = Field(default_factory=dict)
+
+
+class BenefitSchema(BaseModel):
     code: str
     name: t.Optional[str] = Field(default=None)
     enabled: bool = Field(default=True)
+    secondary: bool = Field(default=False)
     categories: t.Optional[t.List[str]] = Field(default_factory=list)
     organisation: t.Optional[str] = Field(default="")
 
 
-class DailyStatsSchema(Stats):
+class BenefitCategorySchema(BaseModel):
+    code: str
+    name: str
+    category: str
+
+
+class DailyStatsSchema(BaseStatsSchema):
     day: date
 
 
-class MonthlyStatsSchema(Stats):
+class MonthlyStatsSchema(BaseStatsSchema):
     month: int
     year: int
 
 
-class YearlyStatsSchema(Stats):
+class YearlyStatsSchema(BaseStatsSchema):
     year: int
 
 
@@ -70,7 +92,7 @@ class PublicBenefitSchema(BaseModel):
     code: str
 
 
-class PublicStatsResponse(BaseModel):
+class PublicStatsResponseSchema(BaseModel):
     """
     Stats data schema available to the public. This is the response body.
     """
@@ -84,13 +106,3 @@ class PublicStatsResponse(BaseModel):
 period_stats_list = t.Union[
     t.List[DailyStatsSchema], t.List[MonthlyStatsSchema], t.List[YearlyStatsSchema]
 ]
-
-
-class StatsResponse(BaseModel):
-    """
-    Stats schema for data available to the public.
-    """
-
-    stats: period_stats_list
-    labels: t.List[BenefitLabel]
-    totals: Stats

@@ -27,7 +27,7 @@ class Migration(migrations.Migration):
                 (
                     "stats",
                     django_pydantic_field.fields.PydanticSchemaField(
-                        config=None, schema=dashboard.schemas.Stats
+                        config=None, schema=dashboard.schemas.StatsSchema
                     ),
                 ),
             ],
@@ -51,7 +51,7 @@ class Migration(migrations.Migration):
                 (
                     "stats",
                     django_pydantic_field.fields.PydanticSchemaField(
-                        config=None, schema=dashboard.schemas.Stats
+                        config=None, schema=dashboard.schemas.StatsSchema
                     ),
                 ),
             ],
@@ -76,7 +76,7 @@ class Migration(migrations.Migration):
                 (
                     "stats",
                     django_pydantic_field.fields.PydanticSchemaField(
-                        config=None, schema=dashboard.schemas.Stats
+                        config=None, schema=dashboard.schemas.StatsSchema
                     ),
                 ),
             ],
