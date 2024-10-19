@@ -83,6 +83,6 @@ def append_simulation_stats(simulation):
 
 
 def append_action_stats(action):
-    action_stats = stats.action_to_stats(action)
+    action_stats = action.to_stats()
     action_date = action.created_at.date()
     update_cascade(action_stats, action_date)

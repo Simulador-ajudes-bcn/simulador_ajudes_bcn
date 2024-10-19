@@ -7,7 +7,7 @@ urlpatterns = [
     path(
         "translations/<lang>",
         views.TranslationsView.as_view(),
-        name="recover",
+        name="translations",
     ),
     path(
         "export",
