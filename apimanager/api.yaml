@@ -7,7 +7,7 @@ info:
     name: AGPL
     url: https://www.gnu.org/licenses/agpl-3.0
   title: Les meves ajudes
-  version: 1.1.26
+  version: 1.1.27
 host: 127.0.0.1:3001
 basePath: /
 schemes:
@@ -111,7 +111,7 @@ paths:
         '200':
           description: Stats
           schema:
-            $ref: '#/definitions/PublicStatsResponse'
+            $ref: '#/definitions/PublicStatsResponseSchema'
         '404':
           description: Not found
       deprecated: false
@@ -275,6 +275,9 @@ definitions:
       ingressos_bruts:
         title: Ingressos Bruts
         type: integer
+      ingressos_bruts_ultims_dos_mesos:
+        title: Ingressos Bruts Ultims Dos Mesos
+        type: integer
       ingressos_bruts_ultims_sis_mesos:
         title: Ingressos Bruts Ultims Sis Mesos
         type: integer
@@ -342,6 +345,9 @@ definitions:
       tipus_document_identitat:
         title: Tipus Document Identitat
         type: string
+      tipus_vehicle:
+        title: Tipus Vehicle
+        type: string
       victima_violencia_de_genere:
         title: Victima Violencia De Genere
         type: boolean
@@ -354,19 +360,21 @@ definitions:
     title: PersonaSchema
     type: object
   PublicBenefitSchema:
+    description: Schema for benefits data available to the public.
     properties:
       code:
         title: Code
         type: string
       title:
+        default: ''
         title: Title
         type: string
     required:
-    - title
     - code
     title: PublicBenefitSchema
     type: object
-  PublicStatsResponse:
+  PublicStatsResponseSchema:
+    description: Stats data schema available to the public. This is the response body.
     properties:
       benefits:
         title: Benefits
@@ -388,9 +396,10 @@ definitions:
     - stats
     - total
     - benefits
-    title: PublicStatsResponse
+    title: PublicStatsResponseSchema
     type: object
   PublicStatsSchema:
+    description: Specific stats schema for data available to the public.
     properties:
       count:
         default: 0
@@ -465,6 +474,10 @@ definitions:
       ingressos_bruts_persones_no_unitat_familiar:
         title: Ingressos Bruts Persones No Unitat Familiar
         type: integer
+      is_pregnant:
+        default: false
+        title: Is Pregnant
+        type: boolean
       know_ingressos_bruts_persones_no_unitat_familiar:
         title: Know Ingressos Bruts Persones No Unitat Familiar
         type: boolean

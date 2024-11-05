@@ -10,7 +10,7 @@
       "name": "AGPL",
       "url": "https://www.gnu.org/licenses/agpl-3.0"
     },
-    "version": "1.1.26"
+    "version": "1.1.27"
   },
   "servers": [
     {
@@ -195,7 +195,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PublicStatsResponse"
+                  "$ref": "#/components/schemas/PublicStatsResponseSchema"
                 }
               }
             }
@@ -277,13 +277,15 @@
         "required": [
           "year"
         ],
-        "title": "PublicStatsSchema"
+        "title": "PublicStatsSchema",
+        "description": "Specific stats schema for data available to the public."
       },
       "PublicBenefitSchema": {
         "properties": {
           "title": {
             "type": "string",
-            "title": "Title"
+            "title": "Title",
+            "default": ""
           },
           "code": {
             "type": "string",
@@ -292,12 +294,12 @@
         },
         "type": "object",
         "required": [
-          "title",
           "code"
         ],
-        "title": "PublicBenefitSchema"
+        "title": "PublicBenefitSchema",
+        "description": "Schema for benefits data available to the public."
       },
-      "PublicStatsResponse": {
+      "PublicStatsResponseSchema": {
         "properties": {
           "stats": {
             "items": {
@@ -328,7 +330,8 @@
           "total",
           "benefits"
         ],
-        "title": "PublicStatsResponse"
+        "title": "PublicStatsResponseSchema",
+        "description": "Stats data schema available to the public. This is the response body."
       },
       "Language": {
         "enum": [
@@ -438,6 +441,10 @@
             "type": "integer",
             "title": "Ingressos Bruts Ultims Sis Mesos"
           },
+          "ingressos_bruts_ultims_dos_mesos": {
+            "type": "integer",
+            "title": "Ingressos Bruts Ultims Dos Mesos"
+          },
           "gaudeix_de_prestacio_contributiva_o_subsidi_desocupacio": {
             "type": "boolean",
             "title": "Gaudeix De Prestacio Contributiva O Subsidi Desocupacio"
@@ -525,6 +532,10 @@
           "estudis_actuals": {
             "type": "string",
             "title": "Estudis Actuals"
+          },
+          "tipus_vehicle": {
+            "type": "string",
+            "title": "Tipus Vehicle"
           }
         },
         "type": "object",
@@ -707,6 +718,11 @@
           "titular_contracte_de_gas": {
             "type": "string",
             "title": "Titular Contracte De Gas"
+          },
+          "is_pregnant": {
+            "type": "boolean",
+            "title": "Is Pregnant",
+            "default": false
           }
         },
         "type": "object",
