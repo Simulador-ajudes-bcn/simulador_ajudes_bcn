@@ -254,6 +254,7 @@ KEY_CONVERSION = {
     "carnet_familia_monoparental": "te_carnet_monoparental",
     "percep_prestacio_menys_de_salari_minim": "percep_prestacio_menys_de_salari_minim_third",
     "anys_empadronat_a_catalunya": "anys_empadronat_a_catalunya_third",
+    "is_pregnant": "embarac"
 }
 
 VALUES_PREFIX = {}
@@ -268,6 +269,7 @@ VALUES_SUFFIX = {
     "import_de_la_hipoteca": " €",
     "import_deute_en_el_pagament_hipoteca": " €",
     "ingressos_bruts_persones_no_unitat_familiar": " €",
+    "ingressos_bruts_ultims_dos_mesos": " €"
 }
 
 # Dictionary keys are those fields from a given record. Dictionary values are another dict which

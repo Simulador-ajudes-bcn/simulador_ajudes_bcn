@@ -90,6 +90,7 @@ class PersonaSchema(BaseModel):
     estudis_propers: t.Optional[str] = Field(default=None)
     estudis_necessitat_especifica: t.Optional[str] = Field(default=None)
     estudis_actuals: t.Optional[str] = Field(default=None)
+    tipus_vehicle: t.Optional[str] = Field(default=None)
 
     validate_ints = validator("*", pre=True, allow_reuse=True)(ensure_valid_int)
 
@@ -135,7 +136,9 @@ class PersonaSchema(BaseModel):
         #  add a dependency to models. I did not want here that dependence either. I decided to
         #  let parsers just for moving data and converting a datatype to another, here is the data
         #  cleaning and a forecast for not given data. To deduce if is a municipi_atm is a forecast.
-        if codi_postal := values.get("codi_postal_empadronament"):
+        if values.get("municipi_empadronament") in ["empadronat_a_esp", "no_empadronat_a_esp"]:
+            values["municipi_atm"] = False
+        elif codi_postal := values.get("codi_postal_empadronament"):
             municipi = Municipi.objects.filter(postal_code=codi_postal).first()
             values["municipi_atm"] = municipi and municipi.is_atm
             # It is required to add this into the __fields_set__ list; if not it won't appear when
@@ -209,6 +212,7 @@ class ResidenciaSchema(BaseModel):
     titular_contracte_de_llum: t.Optional[str] = Field(default=None)
     titular_contracte_daigua: t.Optional[str] = Field(default=None)
     titular_contracte_de_gas: t.Optional[str] = Field(default=None)
+    is_pregnant: t.Optional[bool] = Field(default=False)
 
     validate_ints = validator("*", pre=True, allow_reuse=True)(ensure_valid_int)
 
