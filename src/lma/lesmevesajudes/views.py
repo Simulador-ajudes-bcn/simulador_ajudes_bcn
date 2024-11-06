@@ -9,7 +9,12 @@ class HomeView(View):
 
 
 class ExportView(GenericExportView):
-    items = {"translations": "frontend.Translations", "benefits": "simulations.Benefit"}
+    items = {
+        "translations": "frontend.Translations",
+        "benefits": "simulations.Benefit",
+        "categories": "simulations.Category",
+        "organisations": "simulations.Organisation",
+    }
 
     def get_filename(self, request, *args, **kwargs):
         return kwargs["item"]

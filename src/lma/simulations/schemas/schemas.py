@@ -136,7 +136,10 @@ class PersonaSchema(BaseModel):
         #  add a dependency to models. I did not want here that dependence either. I decided to
         #  let parsers just for moving data and converting a datatype to another, here is the data
         #  cleaning and a forecast for not given data. To deduce if is a municipi_atm is a forecast.
-        if values.get("municipi_empadronament") in ["empadronat_a_esp", "no_empadronat_a_esp"]:
+        if values.get("municipi_empadronament") in [
+            "empadronat_a_esp",
+            "no_empadronat_a_esp",
+        ]:
             values["municipi_atm"] = False
         elif codi_postal := values.get("codi_postal_empadronament"):
             municipi = Municipi.objects.filter(postal_code=codi_postal).first()

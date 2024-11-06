@@ -1,0 +1,40 @@
+- model: simulations.category
+  pk: 1
+  fields:
+    name: Altres
+- model: simulations.category
+  pk: 2
+  fields:
+    name: Educació
+- model: simulations.category
+  pk: 3
+  fields:
+    name: Gent gran
+- model: simulations.category
+  pk: 4
+  fields:
+    name: Habitatge
+- model: simulations.category
+  pk: 5
+  fields:
+    name: Infància
+- model: simulations.category
+  pk: 6
+  fields:
+    name: Joves
+- model: simulations.category
+  pk: 7
+  fields:
+    name: Persones amb discapacitat
+- model: simulations.category
+  pk: 8
+  fields:
+    name: Rendes mínimes
+- model: simulations.category
+  pk: 9
+  fields:
+    name: Subministraments
+- model: simulations.category
+  pk: 10
+  fields:
+    name: Transport

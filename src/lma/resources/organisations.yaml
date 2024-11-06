@@ -1,0 +1,16 @@
+- model: simulations.organisation
+  pk: 1
+  fields:
+    name: Municipal
+- model: simulations.organisation
+  pk: 2
+  fields:
+    name: Consorci
+- model: simulations.organisation
+  pk: 3
+  fields:
+    name: Generalitat Catalunya
+- model: simulations.organisation
+  pk: 4
+  fields:
+    name: Administració General de l'Estat
