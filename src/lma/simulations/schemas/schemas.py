@@ -61,8 +61,10 @@ class PersonaSchema(BaseModel):
     ha_treballat_a_l_estranger_6_mesos_i_ha_retornat_en_els_ultims_12_mesos: t.Optional[
         bool
     ] = Field(default=None)
+    ha_fet_irpf: t.Optional[bool] = Field(default=False)
+    te_certificat_irpf: t.Optional[bool] = Field(default=False)
     ingressos_bruts: t.Optional[int] = Field(default=None)
-    ingressos_bruts_ultims_sis_mesos: t.Optional[int] = Field(default=None)
+    ingressos_bruts_ultims_sos_mesos: t.Optional[int] = Field(default=None)
     ingressos_bruts_ultims_dos_mesos: t.Optional[int] = Field(default=None)
     gaudeix_de_prestacio_contributiva_o_subsidi_desocupacio: t.Optional[bool] = Field(
         default=None
@@ -98,7 +100,10 @@ class PersonaSchema(BaseModel):
         super().__init__(**data)
         self.__fields_set__.add("municipi_atm")
         self.__fields_set__.add("porta_dos_anys_o_mes_empadronat_a_catalunya")
-        # To understand this, take a look when setting municipi_atm in the root validator
+        self.__fields_set__.add("ingressos_bruts_ultims_sis_mesos")
+        # To understand this, take a look when setting municipi_atm in the root validator... But,
+        # basically, if you do not add as set files then, when parsed, it cleans the input. So
+        # these fields do not appear.
 
     @root_validator
     def fill_deprecated_values(cls, values):
@@ -142,12 +147,16 @@ class PersonaSchema(BaseModel):
         ]:
             values["municipi_atm"] = False
         elif codi_postal := values.get("codi_postal_empadronament"):
-            municipi = Municipi.objects.filter(postal_code=codi_postal).first()
-            values["municipi_atm"] = municipi and municipi.is_atm
-            # It is required to add this into the __fields_set__ list; if not it won't appear when
-            #  generate a dict excluding unset values. I do it into the __init__ of this class.
+            if codi_postal == "08000":
+                values["municipi_atm"] = True
+            else:
+                municipi = Municipi.objects.filter(postal_code=codi_postal).first()
+                values["municipi_atm"] = municipi and municipi.is_atm
+                # It is required to add this into the __fields_set__ list; if not it won't appear when
+                #  generate a dict excluding unset values. I do it into the __init__ of this class.
         else:
             values["municipi_atm"] = False
+
         return values
 
 

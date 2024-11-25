@@ -1996,6 +1996,20 @@
       text_es: Indica tus ingresos anuales del año anterior. Has hecho la declaración
         de la renta (IRPF)?
 - model: frontend.translations
+  pk: haFetIrpf_third
+  fields:
+    text: Indica l’import de les rendes o rendiments imputables per IRPF.
+    i18n:
+      text_en: Enter the amount of income or earnings subject to IRPF.
+      text_es: Indica el importe de LAS rentas o rendimientos imputables por IRPF.
+- model: frontend.translations
+  pk: ha_fet_irpf_report
+  fields:
+    text: Ha fet la declaració de la renda
+    i18n:
+      text_en: Ha fet la declaració de la renda
+      text_es: Ha fet la declaració de la renda
+- model: frontend.translations
   pk: ha_pagat_12_mesos_daquesta_hipoteca
   fields:
     text: Has pagat com a mínim 12 quotes d’aquesta hipoteca?
@@ -4034,6 +4048,13 @@
     i18n:
       text_en: Does the person have a single parent card?
       text_es: ¿Tiene el carnet de familia monoparental?
+- model: frontend.translations
+  pk: te_certificat_irpf_report
+  fields:
+    text: Disposa d’un certificat tributari de l’IRPF
+    i18n:
+      text_en: Disposa d’un certificat tributari de l’IRPF
+      text_es: Disposa d’un certificat tributari de l’IRPF
 - model: frontend.translations
   pk: te_vehicle_second
   fields:

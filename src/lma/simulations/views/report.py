@@ -238,6 +238,8 @@ KEY_CONVERSION = {
     "anys_empadronat_a_barcelona": "anys_empadronat_a_barcelona_third",
     "esta_o_ha_estat_en_erto": "es_troba_en_erto_third",
     "inscrit_com_a_demandant_docupacio_mes_de_12_mesos": "inscrit_com_a_demandant_docupacio_mes_de_12_mesos_third",
+    "ha_fet_irpf": "ha_fet_irpf_report",
+    "te_certificat_irpf": "te_certificat_irpf_report",
     "ingressos_bruts_ultims_sis_mesos": "ingressos_bruts_ultims_sis_mesos_third",
     "percep_prestacio_menys_de_1080": "percep_prestacio_menys_de_1080_third",
     "percep_prestacions_incompatibles_amb_la_feina": "percep_prestacions_incompatibles_amb_la_feina_third",
