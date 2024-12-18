@@ -580,6 +580,26 @@
     categories:
     - 3
 - model: simulations.benefit
+  pk: NA_03_00
+  fields:
+    title: Servei de Teleassistència
+    amount: null
+    url: /ca/ajudes/servei-de-teleassistència
+    conditions: null
+    enabled: true
+    from_date: null
+    to_date: null
+    i18n:
+      url_en: /en/help/servei-de-teleassistència
+      url_es: /es/ayudas/servicio-de-teleasistencia
+      title_en: Servei de Teleassistència
+      title_es: Servei de Teleassistència
+    secondary: false
+    organisation: 1
+    categories:
+    - 3
+    - 7
+- model: simulations.benefit
   pk: NE_01_00
   fields:
     title: Bo social elèctric
@@ -730,18 +750,19 @@
 - model: simulations.benefit
   pk: RE_03_00
   fields:
-    title: Complement d’ajuda per a la infantesa de l’Ingrés Mínim Vital
+    title: Complement d’ajuda per a la infantesa (CAPI) – Ingrés Mínim Vital (IMV)
     amount: Entre 57,50 € i 115 € / mes
-    url: /ca/ajudes/ingrés-mínim-vital-imv-–-complement-d’ajuda-la-infantesa
+    url: /ca/ajudes/complement-d’ajuda-la-infantesa-capi-–-ingrés-mínim-vital-imv
     conditions: null
     enabled: true
     from_date: null
     to_date: null
     i18n:
-      url_en: /en/help/ingrés-mínim-vital-imv-–-complement-d’ajuda-la-infantesa
-      url_es: /es/ayudas/ingreso-mínimo-vital-imv-–-complemento-de-ayuda-para-la-infancia
+      url_en: /en/help/complement-d’ajuda-la-infantesa-capi-–-ingrés-mínim-vital-imv
+      url_es: es/ayudas/complemento-de-ayuda-para-la-infancia-capi-–-ingreso-mínimo-vital-imv
       title_en: Child Income Support Supplement to the Minimum Living Income
-      title_es: Complemento de ayuda para la infancia del Ingreso Mínimo Vital
+      title_es: Complemento de ayuda para la infancia (CAPI) – Ingreso Mínimo Vital
+        (IMV)
       amount_en: Between €57.50 and €115/month
       amount_es: Entre 57,50 € y 115 € / mes
     secondary: false
