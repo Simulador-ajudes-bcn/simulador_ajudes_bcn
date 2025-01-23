@@ -64,7 +64,7 @@ def parse_familia(custodia_data, persones, all_people_id_in_custodies_data):
         x.get("is_the_person_in_front_of_the_computer", False) and x["edat"] > 25
     ) or (
         not x.get("is_the_person_in_front_of_the_computer", False)
-        and x["relacio_parentiu"] in SUSTENTADORS
+        and x.get("relacio_parentiu") in SUSTENTADORS
     )
     id_sustentadors = [
         persona_id
@@ -291,7 +291,7 @@ def parse_custodias(form_input):
         }
     }
 
-    # this gives priority to the couple where main persona is, after that, couples with two people,
+    # this gives priority to the couple where the main persona is, after that, couples with two people,
     # and then couples with only one person. If the main persona appears in a couple with only them,
     # then other couple with two people will get priority.
     main_persona = next(

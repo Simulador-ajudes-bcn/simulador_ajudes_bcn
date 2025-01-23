@@ -1998,10 +1998,13 @@
 - model: frontend.translations
   pk: haFetIrpf_third
   fields:
-    text: Indica l’import de les rendes o rendiments imputables per IRPF.
+    text: Indica sus ingresos anuales del año anterior. Ha hecho la declaración de
+      la renta (IRPF)?
     i18n:
-      text_en: Enter the amount of income or earnings subject to IRPF.
-      text_es: Indica el importe de LAS rentas o rendimientos imputables por IRPF.
+      text_en: Please indicate annual income from the previous year. Has he/she filed
+        an income tax return (IRPF)?
+      text_es: Indica els ingressos anuals de l'any anterior. Ha fet la declaració
+        de la renda (IRPF)?
 - model: frontend.translations
   pk: ha_fet_irpf_report
   fields:
