@@ -853,6 +853,13 @@
       text_en: Cancel
       text_es: Cancelar
 - model: frontend.translations
+  pk: cap_anteriors
+  fields:
+    text: cap_anteriors
+    i18n:
+      text_en: cap_anteriors
+      text_es: cap_anteriors
+- model: frontend.translations
   pk: cap_relacio_parentiu
   fields:
     text: Sense relació familiar
@@ -1192,6 +1199,20 @@
       text_en: Home and wealth
       text_es: Domicilio y patrimonio
 - model: frontend.translations
+  pk: duracio_prestacio_esgotada_second
+  fields:
+    text: duracio_prestacio_esgotada_second
+    i18n:
+      text_en: duracio_prestacio_esgotada_second
+      text_es: duracio_prestacio_esgotada_second
+- model: frontend.translations
+  pk: duracio_prestacio_esgotada_third
+  fields:
+    text: duracio_prestacio_esgotada_third
+    i18n:
+      text_en: duracio_prestacio_esgotada_third
+      text_es: duracio_prestacio_esgotada_third
+- model: frontend.translations
   pk: edat
   fields:
     text: Edat
@@ -1299,6 +1320,13 @@
     i18n:
       text_en: Third sector entity
       text_es: Entidad del tercer sector
+- model: frontend.translations
+  pk: entre_4_i_12m
+  fields:
+    text: entre_4_i_12m
+    i18n:
+      text_en: entre_4_i_12m
+      text_es: entre_4_i_12m
 - model: frontend.translations
   pk: error_fent_la_peticio
   fields:
@@ -1549,6 +1577,20 @@
       text_en: Is the person legally divorced?
       text_es: ¿Está divorciado legalmente?
 - model: frontend.translations
+  pk: esgotat_prestacio_contributiva_second
+  fields:
+    text: Has esgotat fa menys de 6 mesos una prestació contributiva?
+    i18n:
+      text_en: Has esgotat fa menys de 6 mesos una prestació contributiva?
+      text_es: Has esgotat fa menys de 6 mesos una prestació contributiva?
+- model: frontend.translations
+  pk: esgotat_prestacio_contributiva_third
+  fields:
+    text: Has esgotat fa menys de 6 mesos una prestació contributiva?
+    i18n:
+      text_en: Has esgotat fa menys de 6 mesos una prestació contributiva?
+      text_es: Has esgotat fa menys de 6 mesos una prestació contributiva?
+- model: frontend.translations
   pk: esports
   fields:
     text: Ensenyaments esportius
@@ -1710,10 +1752,10 @@
 - model: frontend.translations
   pk: femeni
   fields:
-    text: Femení
+    text: Dona
     i18n:
-      text_en: Feminine
-      text_es: Femenino
+      text_en: Woman
+      text_es: Mujer
 - model: frontend.translations
   pk: fill_feminine
   fields:
@@ -2767,12 +2809,19 @@
       text_en: I live in a rented room
       text_es: Vivo de alquiler en una habitación
 - model: frontend.translations
+  pk: m12_o_mes
+  fields:
+    text: m12_o_mes
+    i18n:
+      text_en: m12_o_mes
+      text_es: m12_o_mes
+- model: frontend.translations
   pk: masculi
   fields:
-    text: Masculí
+    text: Home
     i18n:
-      text_en: Masculine
-      text_es: Masculino
+      text_en: Man
+      text_es: Hombre
 - model: frontend.translations
   pk: maxim_12_mesos
   fields:
