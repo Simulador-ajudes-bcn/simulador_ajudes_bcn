@@ -7,7 +7,7 @@ info:
     name: AGPL
     url: https://www.gnu.org/licenses/agpl-3.0
   title: Les meves ajudes
-  version: 1.1.27
+  version: 1.1.28
 host: 127.0.0.1:3001
 basePath: /
 schemes:
@@ -227,6 +227,9 @@ definitions:
       codi_postal_empadronament:
         title: Codi Postal Empadronament
         type: string
+      duracio_prestacio_esgotada:
+        title: Duracio Prestacio Esgotada
+        type: string
       edat:
         title: Edat
         type: integer
@@ -241,6 +244,9 @@ definitions:
         type: boolean
       es_una_persona_divorciada:
         title: Es Una Persona Divorciada
+        type: boolean
+      esgotat_prestacio_contributiva:
+        title: Esgotat Prestacio Contributiva
         type: boolean
       esta_o_ha_estat_en_erto:
         title: Esta O Ha Estat En Erto
@@ -263,6 +269,10 @@ definitions:
       grau_discapacitat:
         title: Grau Discapacitat
         type: integer
+      ha_fet_irpf:
+        default: false
+        title: Ha Fet Irpf
+        type: boolean
       ha_treballat_a_l_estranger_6_mesos:
         title: Ha Treballat A L Estranger 6 Mesos
         type: boolean
@@ -278,8 +288,8 @@ definitions:
       ingressos_bruts_ultims_dos_mesos:
         title: Ingressos Bruts Ultims Dos Mesos
         type: integer
-      ingressos_bruts_ultims_sis_mesos:
-        title: Ingressos Bruts Ultims Sis Mesos
+      ingressos_bruts_ultims_sos_mesos:
+        title: Ingressos Bruts Ultims Sos Mesos
         type: integer
       inscrit_com_a_demandant_docupacio:
         title: Inscrit Com A Demandant Docupacio
@@ -341,6 +351,10 @@ definitions:
         type: boolean
       te_algun_grau_de_discapacitat_reconegut:
         title: Te Algun Grau De Discapacitat Reconegut
+        type: boolean
+      te_certificat_irpf:
+        default: false
+        title: Te Certificat Irpf
         type: boolean
       tipus_document_identitat:
         title: Tipus Document Identitat

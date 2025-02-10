@@ -10,7 +10,7 @@
       "name": "AGPL",
       "url": "https://www.gnu.org/licenses/agpl-3.0"
     },
-    "version": "1.1.27"
+    "version": "1.1.28"
   },
   "servers": [
     {
@@ -433,13 +433,23 @@
             "type": "boolean",
             "title": "Ha Treballat A L Estranger 6 Mesos I Ha Retornat En Els Ultims 12 Mesos"
           },
+          "ha_fet_irpf": {
+            "type": "boolean",
+            "title": "Ha Fet Irpf",
+            "default": false
+          },
+          "te_certificat_irpf": {
+            "type": "boolean",
+            "title": "Te Certificat Irpf",
+            "default": false
+          },
           "ingressos_bruts": {
             "type": "integer",
             "title": "Ingressos Bruts"
           },
-          "ingressos_bruts_ultims_sis_mesos": {
+          "ingressos_bruts_ultims_sos_mesos": {
             "type": "integer",
-            "title": "Ingressos Bruts Ultims Sis Mesos"
+            "title": "Ingressos Bruts Ultims Sos Mesos"
           },
           "ingressos_bruts_ultims_dos_mesos": {
             "type": "integer",
@@ -448,6 +458,14 @@
           "gaudeix_de_prestacio_contributiva_o_subsidi_desocupacio": {
             "type": "boolean",
             "title": "Gaudeix De Prestacio Contributiva O Subsidi Desocupacio"
+          },
+          "esgotat_prestacio_contributiva": {
+            "type": "boolean",
+            "title": "Esgotat Prestacio Contributiva"
+          },
+          "duracio_prestacio_esgotada": {
+            "type": "string",
+            "title": "Duracio Prestacio Esgotada"
           },
           "percep_prestacio_menys_de_salari_minim": {
             "type": "boolean",

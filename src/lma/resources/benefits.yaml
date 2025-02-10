@@ -773,31 +773,38 @@
 - model: simulations.benefit
   pk: RE_04_00
   fields:
-    title: null
+    title: Subsidi de desocupació per esgotament de la prestació contributiva
     amount: null
     url: null
     conditions: null
     enabled: false
     from_date: null
     to_date: null
-    i18n: {}
+    i18n:
+      title_en: Unemployment benefit for those whose contributory benefit has come
+        to an end
+      title_es: Subsidio de desempleo por agotamiento de la prestación contributiva
     secondary: false
-    organisation: null
-    categories: []
+    organisation: 4
+    categories:
+    - 8
 - model: simulations.benefit
   pk: RE_05_00
   fields:
-    title: null
+    title: Complement de suport a l’ocupació
     amount: null
     url: null
     conditions: null
     enabled: false
     from_date: null
     to_date: null
-    i18n: {}
+    i18n:
+      title_en: Employment support supplement
+      title_es: Complemento de apoyo al empleo
     secondary: false
-    organisation: null
-    categories: []
+    organisation: 4
+    categories:
+    - 8
 - model: simulations.benefit
   pk: RG_02_00
   fields:

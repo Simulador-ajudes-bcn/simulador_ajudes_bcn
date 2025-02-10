@@ -855,10 +855,10 @@
 - model: frontend.translations
   pk: cap_anteriors
   fields:
-    text: cap_anteriors
+    text: Cap de les anteriors
     i18n:
-      text_en: cap_anteriors
-      text_es: cap_anteriors
+      text_en: None of the above
+      text_es: Ninguna de las anteriores
 - model: frontend.translations
   pk: cap_relacio_parentiu
   fields:
@@ -1201,10 +1201,10 @@
 - model: frontend.translations
   pk: duracio_prestacio_esgotada_second
   fields:
-    text: duracio_prestacio_esgotada_second
+    text: 'La durada de la prestació va ser de:'
     i18n:
-      text_en: duracio_prestacio_esgotada_second
-      text_es: duracio_prestacio_esgotada_second
+      text_en: 'La durada de la prestació va ser de:'
+      text_es: 'La duración de la prestación fue de:'
 - model: frontend.translations
   pk: duracio_prestacio_esgotada_third
   fields:
@@ -1323,10 +1323,10 @@
 - model: frontend.translations
   pk: entre_4_i_12m
   fields:
-    text: entre_4_i_12m
+    text: D’entre 4 i 12 mesos
     i18n:
-      text_en: entre_4_i_12m
-      text_es: entre_4_i_12m
+      text_en: Between 4 and 12 months
+      text_es: Entre 4 y 12 meses
 - model: frontend.translations
   pk: error_fent_la_peticio
   fields:
@@ -1581,15 +1581,15 @@
   fields:
     text: Has esgotat fa menys de 6 mesos una prestació contributiva?
     i18n:
-      text_en: Has esgotat fa menys de 6 mesos una prestació contributiva?
-      text_es: Has esgotat fa menys de 6 mesos una prestació contributiva?
+      text_en: Have you finished receiving a contributory benefit in the last 6 months?
+      text_es: ¿Has agotado hace menos de 6 meses una prestación contributiva?
 - model: frontend.translations
   pk: esgotat_prestacio_contributiva_third
   fields:
     text: Has esgotat fa menys de 6 mesos una prestació contributiva?
     i18n:
-      text_en: Has esgotat fa menys de 6 mesos una prestació contributiva?
-      text_es: Has esgotat fa menys de 6 mesos una prestació contributiva?
+      text_en: Have you finished receiving a contributory benefit in the last 6 months?
+      text_es: ¿Has agotado hace menos de 6 meses una prestación contributiva?
 - model: frontend.translations
   pk: esports
   fields:
@@ -2811,10 +2811,10 @@
 - model: frontend.translations
   pk: m12_o_mes
   fields:
-    text: m12_o_mes
+    text: 12 mesos o més
     i18n:
-      text_en: m12_o_mes
-      text_es: m12_o_mes
+      text_en: 12 months or more
+      text_es: 12 meses o más
 - model: frontend.translations
   pk: masculi
   fields:
