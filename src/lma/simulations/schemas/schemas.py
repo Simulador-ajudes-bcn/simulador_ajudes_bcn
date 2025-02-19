@@ -21,6 +21,13 @@ def ensure_valid_int(cls, v: t.Any, field: Field) -> t.Any:
     return v
 
 
+def ensure_ingressos(cls, v: t.Any, field: Field) -> t.Any:
+    if field.type_ is float and type(v) is str and v is not None and field.alias.startswith("ingressos"):
+        v = float(v.replace(",", ".").replace(" ", "").replace("-", ""))
+        return v
+    return v
+
+
 class BenefitResult(BaseModel):
     code: str
     title: str
@@ -63,9 +70,8 @@ class PersonaSchema(BaseModel):
     ] = Field(default=None)
     ha_fet_irpf: t.Optional[bool] = Field(default=False)
     te_certificat_irpf: t.Optional[bool] = Field(default=False)
-    ingressos_bruts: t.Optional[int] = Field(default=None)
-    ingressos_bruts_ultims_sos_mesos: t.Optional[int] = Field(default=None)
-    ingressos_bruts_ultims_dos_mesos: t.Optional[int] = Field(default=None)
+    ingressos_bruts: t.Optional[float] = Field(default=None)
+    ingressos_bruts_ultims_dos_mesos: t.Optional[float] = Field(default=None)
     gaudeix_de_prestacio_contributiva_o_subsidi_desocupacio: t.Optional[bool] = Field(
         default=None
     )
@@ -101,6 +107,7 @@ class PersonaSchema(BaseModel):
     tipus_vehicle: t.Optional[str] = Field(default=None)
 
     validate_ints = validator("*", pre=True, allow_reuse=True)(ensure_valid_int)
+    validate_ingressos = validator("*", pre=True, allow_reuse=True)(ensure_ingressos)
 
     def __init__(self, **data):
         super().__init__(**data)
