@@ -10,7 +10,7 @@
       "name": "AGPL",
       "url": "https://www.gnu.org/licenses/agpl-3.0"
     },
-    "version": "1.1.28"
+    "version": "1.1.29"
   },
   "servers": [
     {
@@ -444,15 +444,11 @@
             "default": false
           },
           "ingressos_bruts": {
-            "type": "integer",
+            "type": "number",
             "title": "Ingressos Bruts"
           },
-          "ingressos_bruts_ultims_sos_mesos": {
-            "type": "integer",
-            "title": "Ingressos Bruts Ultims Sos Mesos"
-          },
           "ingressos_bruts_ultims_dos_mesos": {
-            "type": "integer",
+            "type": "number",
             "title": "Ingressos Bruts Ultims Dos Mesos"
           },
           "gaudeix_de_prestacio_contributiva_o_subsidi_desocupacio": {

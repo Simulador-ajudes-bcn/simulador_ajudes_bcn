@@ -7,7 +7,7 @@ info:
     name: AGPL
     url: https://www.gnu.org/licenses/agpl-3.0
   title: Les meves ajudes
-  version: 1.1.28
+  version: 1.1.29
 host: 127.0.0.1:3001
 basePath: /
 schemes:
@@ -284,13 +284,10 @@ definitions:
         type: string
       ingressos_bruts:
         title: Ingressos Bruts
-        type: integer
+        type: number
       ingressos_bruts_ultims_dos_mesos:
         title: Ingressos Bruts Ultims Dos Mesos
-        type: integer
-      ingressos_bruts_ultims_sos_mesos:
-        title: Ingressos Bruts Ultims Sos Mesos
-        type: integer
+        type: number
       inscrit_com_a_demandant_docupacio:
         title: Inscrit Com A Demandant Docupacio
         type: boolean
