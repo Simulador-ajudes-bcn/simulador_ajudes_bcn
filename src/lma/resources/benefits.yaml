@@ -240,7 +240,7 @@
     amount: 480 € mensuals
     url: /ca/ajudes/renda-activa-d’inserció
     conditions: 'Nota: La RAI desapareix a partir de l’1 de novembre de 2024'
-    enabled: true
+    enabled: false
     from_date: null
     to_date: null
     i18n:
@@ -263,7 +263,7 @@
     amount: 480 € mensuals
     url: /ca/ajudes/renda-activa-d’inserció
     conditions: 'Nota: La RAI desapareix a partir de l’1 de novembre de 2024'
-    enabled: true
+    enabled: false
     from_date: null
     to_date: null
     i18n:
@@ -286,7 +286,7 @@
     amount: 480 € mensuals
     url: /ca/ajudes/renda-activa-d’inserció
     conditions: La RAI desapareix a partir de l’1 de novembre de 2024
-    enabled: true
+    enabled: false
     from_date: null
     to_date: null
     i18n:
@@ -308,7 +308,7 @@
     amount: 480 € mensuals
     url: /ca/ajudes/renda-activa-d’inserció
     conditions: 'Nota: La RAI desapareix a partir de l’1 de novembre de 2024'
-    enabled: true
+    enabled: false
     from_date: null
     to_date: null
     i18n:
@@ -520,7 +520,7 @@
     amount: null
     url: /ca/ajudes/subvencions-al-pagament-del-lloguer-o-preu-de-cessió-dhabitatge-o-habitació-destinades-0
     conditions: null
-    enabled: true
+    enabled: false
     from_date: 2024-03-11
     to_date: 2024-04-12
     i18n:
@@ -686,6 +686,7 @@
     organisation: 3
     categories:
     - 1
+    - 5
 - model: simulations.benefit
   pk: NG_02_00
   fields:
@@ -710,6 +711,7 @@
     organisation: 3
     categories:
     - 1
+    - 5
 - model: simulations.benefit
   pk: NG_03_00
   fields:
@@ -775,12 +777,14 @@
   fields:
     title: Subsidi de desocupació per esgotament de la prestació contributiva
     amount: null
-    url: null
+    url: /ca/ajudes/subsidi-de-desocupació-esgotament-de-la-prestació-contributiva
     conditions: null
-    enabled: false
+    enabled: true
     from_date: null
     to_date: null
     i18n:
+      url_en: /en/help/subsidi-de-desocupació-esgotament-de-la-prestació-contributiva
+      url_es: /es/ayudas/subsidio-de-desempleo-por-agotamiento-de-la-prestación-contributiva
       title_en: Unemployment benefit for those whose contributory benefit has come
         to an end
       title_es: Subsidio de desempleo por agotamiento de la prestación contributiva
@@ -793,12 +797,14 @@
   fields:
     title: Complement de suport a l’ocupació
     amount: null
-    url: null
+    url: /ca/ajudes/complement-de-suport-l’ocupació
     conditions: null
-    enabled: false
+    enabled: true
     from_date: null
     to_date: null
     i18n:
+      url_en: /en/help/complement-de-suport-l’ocupació
+      url_es: /es/ayudas/complemento-de-apoyo-al-empleo
       title_en: Employment support supplement
       title_es: Complemento de apoyo al empleo
     secondary: false
@@ -932,6 +938,7 @@
     categories:
     - 1
     - 10
+    - 5
 - model: simulations.benefit
   pk: TA_06_00
   fields:

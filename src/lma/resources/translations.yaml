@@ -574,31 +574,31 @@
 - model: frontend.translations
   pk: anys_empadronat_a_barcelona_second_feminine
   fields:
-    text: Quants anys fa que estàs empadronada a Barcelona?
+    text: Quants anys fa que està empadronat a la ciutat de Barcelona?
     i18n:
       text_en: How many years have you been registered in Barcelona?
-      text_es: ¿Cuántos años hace que estás empadronada en Barcelona?
+      text_es: ¿Cuántos años hace que está empadronado en la ciudad de Barcelona?
 - model: frontend.translations
   pk: anys_empadronat_a_barcelona_second_masculine
   fields:
-    text: Quants anys fa que estàs empadronat a Barcelona?
+    text: Quants anys fa que està empadronat a la ciutat de Barcelona?
     i18n:
       text_en: How many years have you been registered in Barcelona?
-      text_es: ¿Cuántos años hace que estás empadronado en Barcelona?
+      text_es: ¿Cuántos años hace que está empadronado en la ciudad de Barcelona?
 - model: frontend.translations
   pk: anys_empadronat_a_barcelona_third_feminine
   fields:
-    text: Quants anys fa que està empadronada a Barcelona?
+    text: Quants anys fa que està empadronat a la ciutat de Barcelona?
     i18n:
       text_en: How many years has the person been registered in Barcelona?
-      text_es: ¿Cuántos años hace que está empadronada en Barcelona?
+      text_es: ¿Cuántos años hace que está empadronado en la ciudad de Barcelona?
 - model: frontend.translations
   pk: anys_empadronat_a_barcelona_third_masculine
   fields:
-    text: Quants anys fa que està empadronat a Barcelona?
+    text: Quants anys fa que està empadronat a la ciutat de Barcelona?
     i18n:
       text_en: How many years has the person been registered in Barcelona?
-      text_es: ¿Cuántos años hace que está empadronado en Barcelona?
+      text_es: ¿Cuántos años hace que está empadronado en la ciudad de Barcelona?
 - model: frontend.translations
   pk: anys_empadronat_a_catalunya_second_feminine
   fields:
@@ -867,6 +867,20 @@
       text_en: No family relationship
       text_es: Sin relación familiar
 - model: frontend.translations
+  pk: cap_relacio_parentiu_feminine
+  fields:
+    text: Sense relació familiar
+    i18n:
+      text_en: No family relationship
+      text_es: Sin relación familiar
+- model: frontend.translations
+  pk: cap_relacio_parentiu_masculine
+  fields:
+    text: Sense relació familiar
+    i18n:
+      text_en: No family relationship
+      text_es: Sin relación familiar
+- model: frontend.translations
   pk: carregant
   fields:
     text: Carregant...
@@ -943,6 +957,13 @@
     i18n:
       text_en: Enter the postcode where the dwelling is located
       text_es: Indica el código postal dónde se encuentra la vivienda
+- model: frontend.translations
+  pk: codi_postal_no_barcelona
+  fields:
+    text: El codi postal indicat no correspon a la ciutat de Barcelona
+    i18n:
+      text_en: The postal code indicated does not correspond to the city of Barcelona
+      text_es: El código postal indicado no corresponde a la ciudad de Barcelona
 - model: frontend.translations
   pk: comentaris_o_millores
   fields:
@@ -2410,10 +2431,10 @@
 - model: frontend.translations
   pk: informacio_sobre_el_padro
   fields:
-    text: Dades de residència
+    text: Dades de residència i empadronament
     i18n:
       text_en: Information on the municipal register of residents
-      text_es: Datos de residencia
+      text_es: Datos de residencia y empadronamiento
 - model: frontend.translations
   pk: informacio_sobre_la_familia
   fields:
