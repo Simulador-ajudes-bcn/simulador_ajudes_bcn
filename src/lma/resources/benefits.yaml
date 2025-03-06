@@ -367,20 +367,20 @@
 - model: simulations.benefit
   pk: HG_01_00
   fields:
-    title: Prestacions econòmiques d’especial urgència per al pagament de quotes d'amortització
-      hipotecària
+    title: 'Prestacions econòmiques d''especial urgència per a l''habitatge al municipi
+      de Barcelona: pagament del deute de les quotes hipotecàries'
     amount: null
-    url: /ca/ajudes/prestacions-econòmiques-d’especial-urgència-al-pagament-de-quotes-damortització-hipotecària
+    url: ca/ajudes/prestacions-econòmiques-despecial-urgència-lhabitatge-al-municipi-de-barcelona-pagament-del-0
     conditions: null
     enabled: true
     from_date: null
     to_date: null
     i18n:
-      url_en: /en/help/prestacions-econòmiques-d’especial-urgència-al-pagament-de-quotes-damortització-hipotecària
-      url_es: /es/ayudas/prestaciones-económicas-de-especial-urgencia-para-el-pago-de-cuotas-de-amortización
+      url_en: /en/help/prestacions-econòmiques-despecial-urgència-lhabitatge-al-municipi-de-barcelona-pagament-del-0
+      url_es: /es/ayudas/prestaciones-económicas-de-especial-urgencia-para-la-vivienda-en-el-municipio-de-barcelona-1
       title_en: Aid for mortgage payment
-      title_es: Prestaciones económicas de especial urgencia para el pago de cuotas
-        de amortización hipotecaria
+      title_es: 'Prestaciones económicas de especial urgencia para la vivienda en
+        el municipio de Barcelona: pago de la deuda de las cuotas hipotecarias'
     secondary: false
     organisation: 3
     categories:
@@ -408,20 +408,20 @@
 - model: simulations.benefit
   pk: HG_03_00
   fields:
-    title: Prestacions econòmiques d’especial urgència per al pagament de deutes del
-      lloguer
+    title: 'Prestacions econòmiques d''especial urgència per a l''habitatge al municipi
+      de Barcelona: pagament del deute del lloguer'
     amount: null
-    url: /ca/ajudes/prestacions-econòmiques-d’especial-urgència-al-pagament-de-deutes-del-lloguer-barcelona
+    url: /ca/ajudes/prestacions-econòmiques-despecial-urgència-lhabitatge-al-municipi-de-barcelona-pagament-del
     conditions: null
     enabled: true
     from_date: null
     to_date: null
     i18n:
-      url_en: /en/help/prestacions-econòmiques-d’especial-urgència-al-pagament-de-deutes-del-lloguer
-      url_es: /es/ayudas/prestaciones-económicas-de-especial-urgencia-para-el-pago-de-deudas-del-alquiler-barcelona
+      url_en: /en/help/prestacions-econòmiques-despecial-urgència-lhabitatge-al-municipi-de-barcelona-pagament-del
+      url_es: /es/ayudas/prestaciones-económicas-de-especial-urgencia-para-la-vivienda-en-el-municipio-de-barcelona
       title_en: Aid for the payment of rent debts
-      title_es: Prestaciones económicas de especial urgencia para el pago de deudas
-        del alquiler
+      title_es: 'Prestaciones económicas de especial urgencia para la vivienda en
+        el municipio de Barcelona: pago de la deuda del alquiler'
     secondary: false
     organisation: 3
     categories:
@@ -451,21 +451,22 @@
 - model: simulations.benefit
   pk: HG_04_00
   fields:
-    title: Prestacions econòmiques d’especial urgència davant la pèrdua de l’habitatge
-      per desnonament o execució hipotecària
+    title: 'Prestacions econòmiques d''especial urgència per a l''habitatge al municipi
+      de Barcelona: situacions de pèrdua de l’habitatge (desnonament o execució hipotecària)'
     amount: null
-    url: /ca/ajudes/prestacions-econòmiques-d’especial-urgència-davant-la-pèrdua-de-l’habitatge-desnonament-o
+    url: /ca/ajudes/prestacions-econòmiques-despecial-urgència-lhabitatge-al-municipi-de-barcelona-situacions-de
     conditions: null
     enabled: true
     from_date: null
     to_date: null
     i18n:
-      url_en: /en/help/prestacions-econòmiques-d’especial-urgència-davant-la-pèrdua-de-l’habitatge-desnonament-o
-      url_es: /es/ayudas/prestaciones-económicas-de-especial-urgencia-ante-la-pérdida-de-la-vivienda-por-desahucio-o
+      url_en: /en/help/prestacions-econòmiques-despecial-urgència-lhabitatge-al-municipi-de-barcelona-situacions-de
+      url_es: /es/ayudas/prestaciones-económicas-de-especial-urgencia-para-la-vivienda-en-el-municipio-de-barcelona-0
       title_en: Aid for the payment of rent and mortgage debts in the event of loss
         of housing caused by eviction or foreclosure
-      title_es: Prestaciones económicas de especial urgencia ante la pérdida de la
-        vivienda por desahucio o ejecución hipotecaria
+      title_es: 'Prestaciones económicas de especial urgencia para la vivienda en
+        el municipio de Barcelona: situaciones de pérdida de la vivienda (desahucio
+        o ejecución hipotecaria)'
     secondary: false
     organisation: 3
     categories:
@@ -479,8 +480,8 @@
     url: /lesmevesajudes/ca/ajudes/subvencions-al-pagament-del-lloguer-persones-grans
     conditions: null
     enabled: true
-    from_date: 2024-02-27
-    to_date: 2024-03-27
+    from_date: 2025-02-21
+    to_date: 2025-03-21
     i18n:
       url_en: /en/help/subvencions-al-pagament-del-lloguer-o-preu-de-cessió-dhabitatge-o-habitació-destinades-persones
       url_es: /lesmevesajudes/es/ayudas/subvenciones-para-el-pago-del-alquiler-para-personas-mayores

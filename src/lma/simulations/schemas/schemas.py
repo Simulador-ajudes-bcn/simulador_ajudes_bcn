@@ -24,7 +24,8 @@ def ensure_valid_int(cls, v: t.Any, field: Field) -> t.Any:
 def ensure_ingressos(cls, v: t.Any, field: Field) -> t.Any:
     if field.type_ is float and type(v) is str and v is not None and field.alias.startswith("ingressos"):
         v = float(v.replace(",", ".").replace(" ", "").replace("-", ""))
-        return v
+    if type(v) is float:
+        return round(v, 2)
     return v
 
 
@@ -131,19 +132,22 @@ class PersonaSchema(BaseModel):
         ingressos_bruts_ultims_sis_mesos = values.get(
             "ingressos_bruts_ultims_sis_mesos"
         )
+        ingressos_bruts_ultims_sis_mesos = round(ingressos_bruts_ultims_sis_mesos, 2) if type(ingressos_bruts_ultims_sis_mesos) is float else ingressos_bruts_ultims_sis_mesos
+        ingressos_bruts_ultims_dos_mesos = round(ingressos_bruts_ultims_dos_mesos, 2) if type(ingressos_bruts_ultims_dos_mesos) is float else ingressos_bruts_ultims_dos_mesos
+
         if (
             ingressos_bruts_ultims_dos_mesos is not None
             and ingressos_bruts_ultims_sis_mesos is None
         ):
             values["ingressos_bruts_ultims_sis_mesos"] = (
-                ingressos_bruts_ultims_dos_mesos * 3
+                round(ingressos_bruts_ultims_dos_mesos * 3, 2)
             )
         elif (
             ingressos_bruts_ultims_dos_mesos is None
             and ingressos_bruts_ultims_sis_mesos is not None
         ):
             values["ingressos_bruts_ultims_dos_mesos"] = (
-                ingressos_bruts_ultims_sis_mesos / 3
+                round(ingressos_bruts_ultims_sis_mesos / 3, 2)
             )
         else:
             values["ingressos_bruts_ultims_sis_mesos"] = 0

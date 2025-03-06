@@ -574,10 +574,10 @@
 - model: frontend.translations
   pk: anys_empadronat_a_barcelona_second_feminine
   fields:
-    text: Quants anys fa que està empadronat a la ciutat de Barcelona?
+    text: Quants anys fa que està empadronada a la ciutat de Barcelona?
     i18n:
       text_en: How many years have you been registered in Barcelona?
-      text_es: ¿Cuántos años hace que está empadronado en la ciudad de Barcelona?
+      text_es: ¿Cuántos años hace que está empadronada en la ciudad de Barcelona?
 - model: frontend.translations
   pk: anys_empadronat_a_barcelona_second_masculine
   fields:
@@ -588,10 +588,10 @@
 - model: frontend.translations
   pk: anys_empadronat_a_barcelona_third_feminine
   fields:
-    text: Quants anys fa que està empadronat a la ciutat de Barcelona?
+    text: Quants anys fa que està empadronada a la ciutat de Barcelona?
     i18n:
       text_en: How many years has the person been registered in Barcelona?
-      text_es: ¿Cuántos años hace que está empadronado en la ciudad de Barcelona?
+      text_es: ¿Cuántos años hace que está empadronada en la ciudad de Barcelona?
 - model: frontend.translations
   pk: anys_empadronat_a_barcelona_third_masculine
   fields:

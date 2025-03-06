@@ -333,6 +333,7 @@ VALUE_CONVERSION_FUNC = {
 }
 LOCALIZE_VALUES = [
     "ingressos_bruts_ultims_sis_mesos",
+    "ingressos_bruts_ultims_dos_mesos",
     "ingressos_bruts",
     "import_del_lloguer",
     "import_deute_en_el_pagament_del_lloguer",
