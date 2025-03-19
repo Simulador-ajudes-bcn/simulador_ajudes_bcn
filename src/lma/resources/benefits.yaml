@@ -881,7 +881,7 @@
       d'atur
     amount: null
     url: /ca/ajudes/bonificació-de-la-targeta-t-usual-de-transport-persones-en-situació-datur-0
-    conditions: 'Preu targeta: 5,30 €'
+    conditions: 'Preu targeta: 5,50 €'
     enabled: true
     from_date: null
     to_date: null
@@ -891,8 +891,8 @@
       title_en: Subsidised T-usual card for unemployed persons
       title_es: Bonificación de la tarjeta T-usual de transporte para personas en
         situación de desempleo
-      conditions_en: 'Card price: 5.30 €'
-      conditions_es: 'Precio tarjeta: 5,30 €'
+      conditions_en: 'Card price: 5.50 €'
+      conditions_es: 'Precio tarjeta: 5,50 €'
     secondary: false
     organisation: 2
     categories:

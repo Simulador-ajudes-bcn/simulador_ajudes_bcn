@@ -153,7 +153,7 @@ class PersonaSchema(BaseModel):
             values["ingressos_bruts_ultims_sis_mesos"] = 0
             values["ingressos_bruts_ultims_dos_mesos"] = 0
 
-            # I have been thinking about where to place this. To add it into the PersonaSchema would
+        # I have been thinking about where to place this. To add it into the PersonaSchema would
         #  override its value if it's passed. To add it in the parser would have forced me to
         #  add a dependency to models. I did not want here that dependence either. I decided to
         #  let parsers just for moving data and converting a datatype to another, here is the data
@@ -164,13 +164,10 @@ class PersonaSchema(BaseModel):
         ]:
             values["municipi_atm"] = False
         elif codi_postal := values.get("codi_postal_empadronament"):
-            if codi_postal == "08000":
-                values["municipi_atm"] = True
-            else:
-                municipi = Municipi.objects.filter(postal_code=codi_postal).first()
-                values["municipi_atm"] = municipi and municipi.is_atm
-                # It is required to add this into the __fields_set__ list; if not it won't appear when
-                #  generate a dict excluding unset values. I do it into the __init__ of this class.
+            municipi = Municipi.objects.filter(postal_code=codi_postal).first()
+            values["municipi_atm"] = municipi and municipi.is_atm
+            # It is required to add this into the __fields_set__ list; if not it won't appear when
+            #  generate a dict excluding unset values. I do it into the __init__ of this class.
         else:
             values["municipi_atm"] = False
 
