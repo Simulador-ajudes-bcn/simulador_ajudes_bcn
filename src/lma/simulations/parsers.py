@@ -449,6 +449,20 @@ def parse_families(form_input):
         )
         for idx, custodia_data in enumerate(all_custodies_data)
     }
+    people_id_not_in_custodies = [
+        persona_id
+        for persona_id in form_input["persones"].keys()
+        if persona_id not in all_people_id_in_custodies_data
+    ]
+    # When there are people who are not in custodies data and, due to this, not added to families,
+    # OpenFisca counts them into a new non-controlled family. So you get errors due to a missmatch
+    # between properties assigned and not assigned. Adding them to altres_familiars of a secondary
+    # family solves those problems and does not have an impact on the processed data.
+    if people_id_not_in_custodies:
+        last_family = list(form_input["families"].keys())[-1]
+        form_input["families"][last_family]["altres_familiars"].extend(
+            people_id_not_in_custodies
+        )
 
     return form_input
 
