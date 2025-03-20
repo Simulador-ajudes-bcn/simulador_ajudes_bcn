@@ -39,9 +39,13 @@ EXAMPLE: python manage.py importtranslations en /home/alfred/Desktop/questions_s
                 continue
             try:
                 created, translation = (
-                    options.get("add")
-                    and Translations.objects.get_or_create(identifier=code)
-                ) or False, Translations.objects.get(identifier=code)
+                    (
+                        options.get("add")
+                        and Translations.objects.get_or_create(identifier=code)
+                    )
+                    or False,
+                    Translations.objects.get(identifier=code),
+                )
                 setattr(translation, f"text_{lang}", text)
                 translation.save()
                 if created:

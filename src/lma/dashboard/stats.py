@@ -69,7 +69,7 @@ def get_ranges_dict(elements, key, range_value):
         return f"{ini_value}-{end_value}"
 
     numeric_values = [element.get(key) for element in elements]
-    values = [get_dict_key(value or 0) for value in numeric_values]
+    values = [get_dict_key(int(value or 0)) for value in numeric_values]
     counter = Counter(values)
     return dict(counter)
 
@@ -91,7 +91,7 @@ def get_family_type(simulation):
     people = simulation.simulation.get("persones").values()
     is_monoparental = any(f.get("te_carnet_monoparental", False) for f in families)
     is_nombrosa = any(f.get("te_carnet_monoparental", False) for f in families)
-    is_only_adults = all([p["edat"] >= 18 for p in people])
+    is_only_adults = all([int(p["edat"]) >= 18 for p in people])
 
     if is_monoparental and is_nombrosa:
         return FamilyTypes.monoparental_nombrosa
@@ -140,7 +140,9 @@ def simulation_to_stats(simulation):
         or list(simulation.simulation.get("unitats_de_convivencia").values())[0]
     )
     income_list = [
-        p.get("ingressos_bruts") for p in people if p.get("ingressos_bruts") is not None
+        float(p.get("ingressos_bruts"))
+        for p in people
+        if p.get("ingressos_bruts") is not None
     ]
     disability = 1 if exists_any(people, "grau_discapacitat", lambda x: x > 0) else 0
     dependency = 1 if exists_any(people, "grau_dependencia", lambda x: x > 0) else 0

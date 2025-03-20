@@ -133,7 +133,7 @@ def get_nom_titular(value, params):
         "una-persona-que-no-conviu",
         "no-gas",
         "no-llum",
-        "no-aigua"
+        "no-aigua",
     ]:
         value = value.replace("-", "_")
         translations = params["translations"]

@@ -22,7 +22,12 @@ def ensure_valid_int(cls, v: t.Any, field: Field) -> t.Any:
 
 
 def ensure_ingressos(cls, v: t.Any, field: Field) -> t.Any:
-    if field.type_ is float and type(v) is str and v is not None and field.alias.startswith("ingressos"):
+    if (
+        field.type_ is float
+        and type(v) is str
+        and v is not None
+        and field.alias.startswith("ingressos")
+    ):
         v = float(v.replace(",", ".").replace(" ", "").replace("-", ""))
     if type(v) is float:
         return round(v, 2)
@@ -62,9 +67,9 @@ class PersonaSchema(BaseModel):
     inscrit_com_a_demandant_docupacio_mes_de_12_mesos: t.Optional[bool] = Field(
         default=None
     )
-    en_els_ultims_12_mesos_ha_fet_baixa_voluntaria_de_la_feina: t.Optional[
-        bool
-    ] = Field(default=None)
+    en_els_ultims_12_mesos_ha_fet_baixa_voluntaria_de_la_feina: t.Optional[bool] = (
+        Field(default=None)
+    )
     ha_treballat_a_l_estranger_6_mesos: t.Optional[bool] = Field(default=None)
     ha_treballat_a_l_estranger_6_mesos_i_ha_retornat_en_els_ultims_12_mesos: t.Optional[
         bool
@@ -76,12 +81,8 @@ class PersonaSchema(BaseModel):
     gaudeix_de_prestacio_contributiva_o_subsidi_desocupacio: t.Optional[bool] = Field(
         default=None
     )
-    esgotat_prestacio_contributiva: t.Optional[bool] = Field(
-        default=None
-    )
-    duracio_prestacio_esgotada: t.Optional[str] = Field(
-        default=None
-    )
+    esgotat_prestacio_contributiva: t.Optional[bool] = Field(default=None)
+    duracio_prestacio_esgotada: t.Optional[str] = Field(default=None)
     percep_prestacio_menys_de_salari_minim: t.Optional[bool] = Field(default=None)
     percep_prestacions_incompatibles_amb_la_feina: t.Optional[bool] = Field(
         default=None
@@ -132,22 +133,30 @@ class PersonaSchema(BaseModel):
         ingressos_bruts_ultims_sis_mesos = values.get(
             "ingressos_bruts_ultims_sis_mesos"
         )
-        ingressos_bruts_ultims_sis_mesos = round(ingressos_bruts_ultims_sis_mesos, 2) if type(ingressos_bruts_ultims_sis_mesos) is float else ingressos_bruts_ultims_sis_mesos
-        ingressos_bruts_ultims_dos_mesos = round(ingressos_bruts_ultims_dos_mesos, 2) if type(ingressos_bruts_ultims_dos_mesos) is float else ingressos_bruts_ultims_dos_mesos
+        ingressos_bruts_ultims_sis_mesos = (
+            round(ingressos_bruts_ultims_sis_mesos, 2)
+            if type(ingressos_bruts_ultims_sis_mesos) is float
+            else ingressos_bruts_ultims_sis_mesos
+        )
+        ingressos_bruts_ultims_dos_mesos = (
+            round(ingressos_bruts_ultims_dos_mesos, 2)
+            if type(ingressos_bruts_ultims_dos_mesos) is float
+            else ingressos_bruts_ultims_dos_mesos
+        )
 
         if (
             ingressos_bruts_ultims_dos_mesos is not None
             and ingressos_bruts_ultims_sis_mesos is None
         ):
-            values["ingressos_bruts_ultims_sis_mesos"] = (
-                round(ingressos_bruts_ultims_dos_mesos * 3, 2)
+            values["ingressos_bruts_ultims_sis_mesos"] = round(
+                ingressos_bruts_ultims_dos_mesos * 3, 2
             )
         elif (
             ingressos_bruts_ultims_dos_mesos is None
             and ingressos_bruts_ultims_sis_mesos is not None
         ):
-            values["ingressos_bruts_ultims_dos_mesos"] = (
-                round(ingressos_bruts_ultims_sis_mesos / 3, 2)
+            values["ingressos_bruts_ultims_dos_mesos"] = round(
+                ingressos_bruts_ultims_sis_mesos / 3, 2
             )
         else:
             values["ingressos_bruts_ultims_sis_mesos"] = 0
@@ -196,9 +205,9 @@ class FamiliaSchema(BaseModel):
 class ResidenciaSchema(BaseModel):
     codi_postal_habitatge: t.Optional[str] = Field(default=None)
     demarcacio_de_lhabitatge: t.Optional[str] = Field(default="desconeguda")
-    es_ocupant_dun_habitatge_gestionat_per_lagencia_de_lhabitatge: t.Optional[
-        bool
-    ] = Field(default=None)
+    es_ocupant_dun_habitatge_gestionat_per_lagencia_de_lhabitatge: t.Optional[bool] = (
+        Field(default=None)
+    )
     ha_rebut_oferta_per_accedir_a_habitatge_i_lha_rebutjada: t.Optional[bool] = Field(
         default=None
     )
