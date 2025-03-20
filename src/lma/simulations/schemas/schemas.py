@@ -28,7 +28,8 @@ def ensure_ingressos(cls, v: t.Any, field: Field) -> t.Any:
         and v is not None
         and field.alias.startswith("ingressos")
     ):
-        v = float(v.replace(",", ".").replace(" ", "").replace("-", ""))
+        v = v.strip().replace(",", ".").replace(" ", "").replace("-", "")
+        v = 0 if v == "." else float(v)
     if type(v) is float:
         return round(v, 2)
     return v
