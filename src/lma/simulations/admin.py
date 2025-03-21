@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Benefit, Category, Organisation
+from .models import Benefit, Category, Organisation, WealthValue
 from importlib import resources
 from pathlib import Path
 import yaml
@@ -181,3 +181,9 @@ class BenefitsAdmin(admin.ModelAdmin):
         return SafeString("<br>".join(values))
 
     number_of_tests.short_description = "Tests realitzats"
+
+
+@admin.register(WealthValue)
+class WealthValueAdmin(admin.ModelAdmin):
+    fields = ["front_identifier", "max_numeric_value"]
+    list_display = ["front_identifier", "max_numeric_value"]

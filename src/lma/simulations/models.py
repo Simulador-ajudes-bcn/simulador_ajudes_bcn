@@ -104,3 +104,12 @@ class Benefit(models.Model):
 
     def __str__(self):
         return f"{self.code}: {self.title or ''}"
+
+
+class WealthValue(models.Model):
+    class Meta:
+        verbose_name = "Valor de patrimoni"
+        ordering = ["max_numeric_value"]
+
+    front_identifier = models.CharField(max_length=1, unique=True, null=False, verbose_name="Identificador")
+    max_numeric_value = models.DecimalField(unique=True, max_digits=12, decimal_places=2, default=0, verbose_name="Màxim valor numéric")
