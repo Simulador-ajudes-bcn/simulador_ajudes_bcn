@@ -177,6 +177,7 @@ class SimulationsAdmin(admin.ModelAdmin):
 class BrokenRequestAdmin(admin.ModelAdmin):
     fields = [
         "created_at",
+        "options",
         "get_request",
         "error",
     ]
@@ -209,3 +210,39 @@ class BrokenRequestAdmin(admin.ModelAdmin):
             return mark_safe(obj.request)
 
     get_request.short_description = "Request"
+
+    def get_urls(self):
+        """
+        This attaches the tables to the url namespace of the entity in the admin site
+        """
+        from django.urls import path
+
+        urls = super().get_urls()
+        custom_urls = [
+            path(
+                "re_execute_broken/<broken_id>",
+                self.admin_site.admin_view(self.re_execute_broken),
+                name="re_execute_broken",
+            ),
+        ]
+        return custom_urls + urls
+
+    def options(self, obj):
+        if obj is None:
+            return ""
+        url = reverse("admin:re_execute_broken", args=[obj.pk])
+        return SafeString(f'<a href="{url}" class="button">🔁 Re-Executa</a>')
+
+    options.short_description = "Opcions"
+
+    def re_execute_broken(self, request, broken_id, *args, **kwargs):
+        from simulations.views import SimulationsView
+        from simulations.schemas.schemas import SimulationRequestSchema, InputFormSchema
+
+        broken = BrokenRequest.objects.get(pk=broken_id)
+        req = json.loads(broken.request)
+        result = SimulationsView.do_simulation(
+            SimulationRequestSchema(form=InputFormSchema(**req["form"]))
+        )
+        url = reverse("admin:storage_brokenrequest_change", args=[broken_id])
+        return HttpResponseRedirect(redirect_to=url)

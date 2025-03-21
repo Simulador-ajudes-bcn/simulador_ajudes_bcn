@@ -404,6 +404,16 @@ def parse_families(form_input):
             or x["te_algun_grau_de_discapacitat_reconegut"]
         )
 
+    def unwrap_family_members(current):
+        people = (
+            current["sustentadors"]
+            + current["menors"]
+            + current["sustentadors_i_custodia"]
+            + current["altres_familiars"]
+            + current["altres_persones"]
+        )
+        return [person for person in people if person not in NO_CUSTODIA]
+
     all_custodies_data = form_input.pop("families")
     familia_principal = familia_principal_fins_a_segon_grau(
         form_input["persones"].values()
@@ -449,19 +459,24 @@ def parse_families(form_input):
         )
         for idx, custodia_data in enumerate(all_custodies_data)
     }
-    people_id_not_in_custodies = [
-        persona_id
-        for persona_id in form_input["persones"].keys()
-        if persona_id not in all_people_id_in_custodies_data
-    ]
     # When there are people who are not in custodies data and, due to this, not added to families,
     # OpenFisca counts them into a new non-controlled family. So you get errors due to a missmatch
     # between properties assigned and not assigned. Adding them to altres_familiars of a secondary
     # family solves those problems and does not have an impact on the processed data.
-    if people_id_not_in_custodies:
+    people_id_assigned = [
+        member
+        for current_family in form_input["families"].values()
+        for member in unwrap_family_members(current_family)
+    ]
+    people_id_not_assigned = [
+        persona_id
+        for persona_id in form_input["persones"].keys()
+        if persona_id not in people_id_assigned
+    ]
+    if people_id_not_assigned and len(form_input["families"].keys()):
         last_family = list(form_input["families"].keys())[-1]
         form_input["families"][last_family]["altres_familiars"].extend(
-            people_id_not_in_custodies
+            people_id_not_assigned
         )
 
     return form_input
