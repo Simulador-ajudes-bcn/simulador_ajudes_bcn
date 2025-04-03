@@ -14,6 +14,7 @@ class ExportView(GenericExportView):
         "benefits": "simulations.Benefit",
         "categories": "simulations.Category",
         "organisations": "simulations.Organisation",
+        "wealth": "frontend.WealthValue",
     }
 
     def get_filename(self, request, *args, **kwargs):

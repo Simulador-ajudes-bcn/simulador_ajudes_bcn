@@ -273,8 +273,12 @@ class ResidenciaSchema(BaseModel):
         instance_valor_patrimoni = WealthValue.objects.get(
             front_identifier=valor_patrimoni
         )
-        values["max_valor_de_patrimoni"] = float(instance_valor_patrimoni.max_numeric_value)
-        values["min_valor_de_patrimoni"] = float(instance_valor_patrimoni.min_numeric_value)
+        values["max_valor_de_patrimoni"] = float(
+            instance_valor_patrimoni.max_numeric_value
+        )
+        values["min_valor_de_patrimoni"] = float(
+            instance_valor_patrimoni.min_numeric_value
+        )
         return values
 
 
