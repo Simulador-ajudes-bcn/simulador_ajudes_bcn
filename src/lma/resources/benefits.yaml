@@ -521,7 +521,7 @@
     amount: null
     url: /ca/ajudes/subvencions-al-pagament-del-lloguer-o-preu-de-cessió-dhabitatge-o-habitació-destinades-0
     conditions: null
-    enabled: false
+    enabled: true
     from_date: 2024-03-11
     to_date: 2024-04-12
     i18n:

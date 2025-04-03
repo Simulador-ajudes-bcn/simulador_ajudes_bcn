@@ -7,7 +7,7 @@ info:
     name: AGPL
     url: https://www.gnu.org/licenses/agpl-3.0
   title: Les meves ajudes
-  version: 1.1.30
+  version: 1.1.31
 host: 127.0.0.1:3001
 basePath: /
 schemes:
@@ -492,6 +492,12 @@ definitions:
       know_ingressos_bruts_persones_no_unitat_familiar:
         title: Know Ingressos Bruts Persones No Unitat Familiar
         type: boolean
+      max_valor_de_patrimoni:
+        title: Max Valor De Patrimoni
+        type: number
+      min_valor_de_patrimoni:
+        title: Min Valor De Patrimoni
+        type: number
       number_persones_no_unitat_familiar:
         title: Number Persones No Unitat Familiar
         type: integer

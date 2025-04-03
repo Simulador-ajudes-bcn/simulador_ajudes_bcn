@@ -3285,45 +3285,45 @@
 - model: frontend.translations
   pk: patrimoni_rang_1
   fields:
-    text: Menys de  20.353,62 €
+    text: Menys de  23.717,16 €
     i18n:
-      text_en: Less than  20.353,62 €
-      text_es: Menos de  20.353,62 €
+      text_en: Less than  23.717,16 €
+      text_es: Menos de  23.717,16 €
 - model: frontend.translations
   pk: patrimoni_rang_2
   fields:
-    text: Entre  20.353,62 € i 28.495,07 €
+    text: Entre  23.717,16 € i 33.204,02 €
     i18n:
-      text_en: Between  20.353,62 € and 28.495,07 €
-      text_es: Entre  20.353,62 € y 28.495,07 €
+      text_en: Between 23.717,16 € and 33.204,02 €
+      text_es: Entre  23.717,16 € y 33.204,02 €
 - model: frontend.translations
   pk: patrimoni_rang_3
   fields:
-    text: Entre 28.495,07 € i  36.636,52 €
+    text: Entre 33.204,02 € i  42.690,89 €
     i18n:
-      text_en: Between 28.495,07 € and 36.636,52 €
-      text_es: Entre 28.495,07 € y  36.636,52 €
+      text_en: Between 33.204,02 € and 42.690,89 €
+      text_es: Entre 33.204,02 € y  42.690,89 €
 - model: frontend.translations
   pk: patrimoni_rang_4
   fields:
-    text: Entre  36.636,52 € i 44.777,96 €
+    text: Entre  42.690,89 € i 52.177,75 €
     i18n:
-      text_en: Between  36.636,52 € and 44.777,96 €
-      text_es: Entre  36.636,52 € y 44.777,96 €
+      text_en: Between 42.690,89 € and 52.177,75 €
+      text_es: Entre  42.690,89 € y 52.177,75 €
 - model: frontend.translations
   pk: patrimoni_rang_5
   fields:
-    text: Entre 44.777,96 € i 52.919,41 €
+    text: Entre 52.177,75 € i 61.664,62 €
     i18n:
-      text_en: Between 44.777,96 € and 52.919,41 €
-      text_es: Entre 44.777,96 € y 52.919,41 €
+      text_en: Between 52.177,75 € and 61.664,62 €
+      text_es: Entre 52.177,75 € y 61.664,62 €
 - model: frontend.translations
   pk: patrimoni_rang_6
   fields:
-    text: Més de 52.919,41 €
+    text: Més de 61.664,62 €
     i18n:
-      text_en: More than 52.919,41 €
-      text_es: Más de 52.919,41 €
+      text_en: More than 61.664,62 €
+      text_es: Más de 61.664,62 €
 - model: frontend.translations
   pk: pensio_jubilacio
   fields:
