@@ -124,3 +124,39 @@ class Municipi(models.Model):
         elif self.provincia == "Barcelona":
             return "barcelona_provincia"
         return self.provincia.lower()
+
+
+class WealthValue(models.Model):
+    class Meta:
+        verbose_name = "Valor de patrimoni"
+        ordering = ["max_numeric_value"]
+
+    front_identifier = models.CharField(
+        max_length=1, unique=True, null=False, verbose_name="Identificador de rang"
+    )
+    max_numeric_value = models.DecimalField(
+        unique=True,
+        max_digits=12,
+        decimal_places=2,
+        default=0,
+        verbose_name="Màxim valor numéric",
+    )
+
+    @property
+    def label(self):
+        label_name = f"patrimoni_rang_{self.front_identifier}"
+        label = Translations.objects.filter(identifier=label_name).first()
+        if not label:
+            return "❌"
+        return label.text
+
+    @property
+    def min_numeric_value(self):
+        values = [
+            v.max_numeric_value
+            for v in WealthValue.objects.order_by("max_numeric_value").all()
+        ]
+        current_idx = values.index(self.max_numeric_value)
+        if current_idx == 0:
+            return 0
+        return values[current_idx - 1]

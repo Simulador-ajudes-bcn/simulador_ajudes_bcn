@@ -1,5 +1,5 @@
 from django.contrib import admin
-from frontend.models import Translations, Municipi
+from frontend.models import Translations, Municipi, WealthValue
 
 
 @admin.register(Translations)
@@ -47,3 +47,14 @@ class MunicipiAdmin(admin.ModelAdmin):
 
     def has_delete_permission(self, request, obj=None):
         return False
+
+
+@admin.register(WealthValue)
+class WealthValueAdmin(admin.ModelAdmin):
+    fields = ["front_identifier", "max_numeric_value"]
+    list_display = [
+        "front_identifier",
+        "label",
+        "min_numeric_value",
+        "max_numeric_value",
+    ]

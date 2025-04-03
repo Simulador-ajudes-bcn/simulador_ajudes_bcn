@@ -2,7 +2,7 @@ from pydantic import BaseModel, Field, validator, root_validator
 from enum import Enum
 import typing as t
 from datetime import datetime
-from frontend.models import Municipi
+from frontend.models import Municipi, WealthValue
 
 
 class Language(Enum):
@@ -237,6 +237,8 @@ class ResidenciaSchema(BaseModel):
     titular_habitatge_id: t.Optional[str] = Field(default=None)
     ates_pel_servei_de_mediacio_de_barcelona: t.Optional[bool] = Field(default=None)
     valor_de_patrimoni: t.Optional[str] = Field(default=None)
+    min_valor_de_patrimoni: t.Optional[float] = Field(default=None)
+    max_valor_de_patrimoni: t.Optional[float] = Field(default=None)
     relacio_habitatge: t.Optional[str] = Field(default=None)
     ingressos_bruts_persones_no_unitat_familiar: t.Optional[int] = Field(default=None)
     discapacitat_persones_no_unitat_familiar: t.Optional[bool] = Field(default=None)
@@ -255,6 +257,8 @@ class ResidenciaSchema(BaseModel):
     def __init__(self, **data):
         super().__init__(**data)
         self.__fields_set__.add("demarcacio_de_lhabitatge")
+        self.__fields_set__.add("max_valor_de_patrimoni")
+        self.__fields_set__.add("min_valor_de_patrimoni")
         # To understand this, take a look to the PersonaSchema root validator
 
     @root_validator
@@ -264,6 +268,13 @@ class ResidenciaSchema(BaseModel):
             values["demarcacio_de_lhabitatge"] = (
                 municipi and municipi.demarcation
             ) or "desconeguda"
+
+        valor_patrimoni = values.get("valor_de_patrimoni", "1")
+        instance_valor_patrimoni = WealthValue.objects.get(
+            front_identifier=valor_patrimoni
+        )
+        values["max_valor_de_patrimoni"] = float(instance_valor_patrimoni.max_numeric_value)
+        values["min_valor_de_patrimoni"] = float(instance_valor_patrimoni.min_numeric_value)
         return values
 
 
