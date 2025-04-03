@@ -20,6 +20,7 @@ python manage.py loaddata --format yaml resources/benefits.yaml
 python manage.py flushtranslations
 python manage.py loaddata --format yaml resources/translations.yaml
 python manage.py loaddata --format yaml resources/municipis.yaml
+python manage.py loaddata --format yaml resources/wealth.yaml
 # python manage.py recalculatestats  # not required as there is an endpoint for this
 
 fi

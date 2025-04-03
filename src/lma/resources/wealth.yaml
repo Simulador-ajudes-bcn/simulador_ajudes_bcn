@@ -1,0 +1,30 @@
+- model: frontend.wealthvalue
+  pk: 1
+  fields:
+    front_identifier: '1'
+    max_numeric_value: '23717.16'
+- model: frontend.wealthvalue
+  pk: 2
+  fields:
+    front_identifier: '2'
+    max_numeric_value: '33204.02'
+- model: frontend.wealthvalue
+  pk: 3
+  fields:
+    front_identifier: '3'
+    max_numeric_value: '42690.89'
+- model: frontend.wealthvalue
+  pk: 4
+  fields:
+    front_identifier: '4'
+    max_numeric_value: '52177.75'
+- model: frontend.wealthvalue
+  pk: 5
+  fields:
+    front_identifier: '5'
+    max_numeric_value: '61664.62'
+- model: frontend.wealthvalue
+  pk: 6
+  fields:
+    front_identifier: '6'
+    max_numeric_value: '10000000.00'
