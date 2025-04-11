@@ -3558,12 +3558,10 @@
   pk: quantes_persones_viuen_en_el_domicili
   fields:
     text: Quantes persones formen part de la teva unitat familiar i viuen al teu domicili?
-      (amb tu inclòs/a)
     i18n:
-      text_en: How many people are in your household and living at your address? (yourself
-        included)
+      text_en: How many people are in your household and living at your address?
       text_es: ¿Cuántas personas forman parte de tu unidad familiar y viven en tu
-        domicilio? (incluyéndote a ti)
+        domicilio?
 - model: frontend.translations
   pk: qui_te_la_guardia_i_custodia
   fields:
@@ -4536,6 +4534,22 @@
     i18n:
       text_en: A person who lives alone
       text_es: Una persona que no convive
+- model: frontend.translations
+  pk: unitat_convivencia_info
+  fields:
+    text: Inclou el nombre total de persones (amb tu inclòs/a) fins al segon grau
+      de parentiu (parella, pares, fills, avis, nets, germans, etc.) que estiguin
+      empadronades i visquin amb tu. Si convius amb altres persones no familiars,
+      podràs indicar-ho més endavant.
+    i18n:
+      text_en: Include the total number of people (yourself included) up to the second
+        degree of kinship (partner, parents, children, grandparents, grandchildren,
+        siblings, etc.) who are registered and living with you. If you live with non-family
+        members, you will be able to indicate this later.
+      text_es: Incluye el número total de personas (contigo incluido) hasta el segundo
+        grado de parentesco (pareja, padres, hijos, abuelos, nietos, hermanos, etc.)
+        que estén empadronadas y vivan contigo. Si convives con otras personas no
+        familiares, podrás indicarlo más adelante.
 - model: frontend.translations
   pk: universitari
   fields:

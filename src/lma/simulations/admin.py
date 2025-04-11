@@ -167,9 +167,11 @@ class BenefitsAdmin(admin.ModelAdmin):
                 if code not in files:
                     self._number_of_tests[code] = n_tests_for_formulas([], formulas)
                 else:
-                    with Path(self.openfisca_test_path).joinpath(
-                        f"benefits/{code}.yaml"
-                    ).open() as f:
+                    with (
+                        Path(self.openfisca_test_path)
+                        .joinpath(f"benefits/{code}.yaml")
+                        .open() as f
+                    ):
                         tests = yaml.load(f, Loader=yaml.Loader)
                         self._number_of_tests[code] = n_tests_for_formulas(
                             tests, formulas

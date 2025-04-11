@@ -403,7 +403,7 @@ class ReportSimulationView(PdfView):
         priority to a translation.
         """
         translation_keys = [
-            f"{key}" f"{key}_{context}_report",
+            f"{key}{key}_{context}_report",
             f"{key}_report",
             f"{key}_{context}",
             f"{key}_title",
