@@ -58,8 +58,8 @@
     url: /ca/ajudes/beques-ensenyaments-postobligatoris-no-universitaris
     conditions: null
     enabled: true
-    from_date: 2024-03-19
-    to_date: 2024-05-15
+    from_date: 2025-03-24
+    to_date: 2025-05-14
     i18n:
       url_en: /en/help/beques-ensenyaments-postobligatoris-no-universitaris
       url_es: /es/ayudas/becas-para-enseñanzas-postobligatorias-no-universitarias
@@ -99,9 +99,10 @@
     url: /ca/ajudes/beques-de-caràcter-general-estudis-universitaris
     conditions: null
     enabled: true
-    from_date: 2024-03-19
-    to_date: 2024-05-10
+    from_date: 2025-03-24
+    to_date: 2025-05-14
     i18n:
+      url_en: /en/help/beques-de-caràcter-general-estudis-universitaris
       url_es: es/ayudas/becas-de-carácter-general-por-estudios-universitarios
       title_en: Beques de caràcter general per estudis universitaris
       title_es: Becas de carácter general por estudios universitarios

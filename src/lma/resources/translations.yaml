@@ -605,7 +605,7 @@
     text: Quants anys fa que estàs empadronada a Catalunya?
     i18n:
       text_en: How many years have you been registered in Catalonia?
-      text_es: ¿Quants anys fa que estàs empadronada a Catalunya?
+      text_es: ¿Cuántos años llevas empadronada en Catalunya?
 - model: frontend.translations
   pk: anys_empadronat_a_catalunya_second_masculine
   fields:
@@ -633,7 +633,7 @@
     text: Quants anys fa que estàs empadronada a Catalunya?
     i18n:
       text_en: How many years have you been registered in Catalonia?
-      text_es: ¿Quants anys fa que estàs empadronada a Catalunya?
+      text_es: ¿Cuántos años llevas empadronada en Catalunya?
 - model: frontend.translations
   pk: anys_empadronat_a_catanlunya_second_masculine
   fields:
@@ -2367,6 +2367,13 @@
       text_es: Indica el importe de tus rentas o rendimientos imputables por IRPF.
 - model: frontend.translations
   pk: incapacitat_permanent_feminine
+  fields:
+    text: Incapacitat permanent total, absoluta o gran invalidesa
+    i18n:
+      text_en: 'Permanent disability: total, absolute or severe disability'
+      text_es: Incapacidad permanente total, absoluta o gran invalidez
+- model: frontend.translations
+  pk: incapacitat_permanent_invalidesa
   fields:
     text: Incapacitat permanent total, absoluta o gran invalidesa
     i18n:
@@ -4639,10 +4646,13 @@
 - model: frontend.translations
   pk: vehicle_electric
   fields:
-    text: Elèctric, tot i que no disposi de la classificació Zero emissions
+    text: Turismes i motocicletes elèctriques, encara que no disposi de la classificació
+      Zero emissions
     i18n:
-      text_en: Is electric but does not have a Zero Emissions environmental label
-      text_es: Eléctrico, aunque no disponga de la clasificación Cero emisiones
+      text_en: Electric cars and motorcycles, even if they do not have the Zero Emissions
+        classification
+      text_es: Turismos y motocicletas eléctricas, aunque no disponga de la clasificación
+        Cero emisiones
 - model: frontend.translations
   pk: vehicle_hibrid
   fields:
