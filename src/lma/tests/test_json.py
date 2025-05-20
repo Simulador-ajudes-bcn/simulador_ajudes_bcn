@@ -68,7 +68,13 @@ def test_json_cases(test_name, test_data, code):
         persona_id: bool(list(persona.get(code, {"": False}).values())[0])
         for persona_id, persona in persones.items()
     }
-    assigned["unitat_de_convivencia"] = bool(list(result["unitats_de_convivencia"]["unitat_de_convivencia"].get(code, {"": False}).values())[0])
+    assigned["unitat_de_convivencia"] = bool(
+        list(
+            result["unitats_de_convivencia"]["unitat_de_convivencia"]
+            .get(code, {"": False})
+            .values()
+        )[0]
+    )
     all_assigned = sum([1 for value in assigned.values() if value])
 
     assert all_assigned == len(test_data["given"]), (
