@@ -269,16 +269,34 @@ class ResidenciaSchema(BaseModel):
                 municipi and municipi.demarcation
             ) or "desconeguda"
 
-        valor_patrimoni = values.get("valor_de_patrimoni", "1")
-        instance_valor_patrimoni = WealthValue.objects.get(
-            front_identifier=valor_patrimoni
-        )
-        values["max_valor_de_patrimoni"] = float(
-            instance_valor_patrimoni.max_numeric_value
-        )
-        values["min_valor_de_patrimoni"] = float(
-            instance_valor_patrimoni.min_numeric_value
-        )
+        # Si venen els valors de patrimoni, els assignem. Si falta algun, els hem d'anar a cercar a la base de dades.
+        if any(
+            [
+                values.get(key) is None
+                for key in (
+                    "min_valor_de_patrimoni",
+                    "max_valor_de_patrimoni",
+                )
+            ]
+        ):
+            valor_patrimoni = values.get("valor_de_patrimoni")
+            instance_valor_patrimoni = WealthValue.objects.filter(
+                pk=valor_patrimoni
+            ).first()
+            values["max_valor_de_patrimoni"] = float(
+                (
+                    instance_valor_patrimoni
+                    and instance_valor_patrimoni.max_numeric_value
+                )
+                or 0
+            )
+            values["min_valor_de_patrimoni"] = float(
+                (
+                    instance_valor_patrimoni
+                    and instance_valor_patrimoni.min_numeric_value
+                )
+                or 0
+            )
         return values
 
 

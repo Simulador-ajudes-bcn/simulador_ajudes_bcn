@@ -37,7 +37,9 @@ class Command(BaseCommand):
             )
             return
 
-        url = urljoin(base_url, f"/lesmevesajudes/simulations/{options['simulation']}")
+        url = urljoin(
+            base_url, f"/lesmevesajudes/simulations/{options['simulation']}?full=1"
+        )
         response = requests.get(url)
 
         if response.status_code != 200:

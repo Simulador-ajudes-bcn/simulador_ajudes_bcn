@@ -11,6 +11,16 @@ seva execució.
 
 * Per executar els tests desde consola farem: pytest tests/test_json.py
 * Si volem executar un test concret podem possar un filtre (case insensitive): pytest tests/test_json.py -k 2eav
+* Els filtres van per nom de test, per exemple aquest executaria un concret: -k 2EAVWrgdzK-GG_270_00
+* Altre filtre més avançat és: -k 'ezd8 or bvgn', que farà match amb aquells texts que continguin ezd9 o bvgn en el seu
+  nom.
+* Altre exemple: -k '(ezd8 or bvgn) and rg_02'. El mateix que abans, però a més de contenir ezd9 o bvgn en el seu nom, 
+  aquest també ha de contenir rg_02.
+
+[!] Recorda assignar correctament les variables d'entorn abans d'executar els tests. Si no, hauran errors d'accessos a 
+la base de dades i demés dades requerides.
+[!] Si els vols executar des de PyCharm pots executar directament aquest script amb botó dret. Però hauràs d'assignar 
+les variables.
 
 Els tests es poden aconseguir de la base de dades amb la utilitat del projecte Django: bringtest
 """
@@ -80,5 +90,11 @@ def test_json_cases(test_name, test_data, code):
     assert all_assigned == len(test_data["given"]), (
         f"S'havia d'atorgar a {len(test_data['given'])} persones, s'otorga a {all_assigned}"
     )
+    print()
+    rebuda = False
     for person_id in test_data["given"]:
         assert assigned[person_id], f"{person_id} no reb l'ajuda {code}"
+        print(f"{person_id} reb l'ajuda {code}")
+        rebuda = True
+    if not rebuda:
+        print(f"{code} no l'ha rebut cap persona")

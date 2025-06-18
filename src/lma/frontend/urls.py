@@ -10,6 +10,11 @@ urlpatterns = [
         name="translations",
     ),
     path(
+        "wealth/<lang>/<int:persons>",
+        views.WealthValuesView.as_view(),
+        name="wealth_values",
+    ),
+    path(
         "export",
         staff_member_required(views.ExportTranslationsView.as_view()),
         name="export_translations",

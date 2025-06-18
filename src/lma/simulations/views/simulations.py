@@ -20,6 +20,14 @@ from simulations.models import Benefit
 from django.utils.translation import override
 
 
+FORM_FIELDS_EXCLUSION_DICT = dict(
+    residencia={
+        "min_valor_de_patrimoni",
+        "max_valor_de_patrimoni",
+    }
+)
+
+
 class BenefitsParserMixin:
     def get_given_benefits(self, openfisca_result):
         parsed_result = OpenfiscaResultSchema(**openfisca_result)
@@ -76,7 +84,9 @@ class SimulationsView(BenefitsParserMixin, View):
                         time=simulation and simulation.updated_at,
                         benefits=self.get_given_benefits(result),
                         parent_simulation_id=request_data.parent_simulation_id,
-                        form=request_data.form.dict(exclude_unset=True),
+                        form=request_data.form.dict(
+                            exclude_unset=True, exclude=FORM_FIELDS_EXCLUSION_DICT
+                        ),
                     ).dict()
                 )
         except json.decoder.JSONDecodeError as e:
@@ -114,6 +124,12 @@ class RecoverSimulationView(BenefitsParserMixin, View):
                 if simulation.result is not None
                 else []
             )
+            # Les exportacions "full" són per tests. Si s'importa el valor de patrimoni i es tornés a enviar, llavors
+            # aquest valor quedaria sobreescrit. En un test sí que és necessari, no és així amb una simulació qualsevol.
+            is_full_export = bool(request.GET.get("full", False))
+            exclude_param = (
+                dict() if is_full_export else dict(form=FORM_FIELDS_EXCLUSION_DICT)
+            )
             return JsonResponse(
                 data=SimulationResponseSchema(
                     simulation_id=simulation_id,
@@ -121,7 +137,7 @@ class RecoverSimulationView(BenefitsParserMixin, View):
                     benefits=benefits,
                     parent_simulation_id=simulation.parent_hashid,
                     form=simulation.simulation,
-                ).dict()
+                ).dict(exclude=exclude_param)
             )
         except Http404 as e:
             raise e

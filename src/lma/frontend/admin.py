@@ -1,5 +1,6 @@
 from django.contrib import admin
 from frontend.models import Translations, Municipi, WealthValue
+from django.db.models import Max
 
 
 @admin.register(Translations)
@@ -51,10 +52,36 @@ class MunicipiAdmin(admin.ModelAdmin):
 
 @admin.register(WealthValue)
 class WealthValueAdmin(admin.ModelAdmin):
-    fields = ["front_identifier", "max_numeric_value"]
-    list_display = [
-        "front_identifier",
+    fields = [
         "label",
+        "label_es",
+        "label_en",
+        "persons",
         "min_numeric_value",
         "max_numeric_value",
     ]
+    list_display = [
+        "label",
+        "persons",
+        "min_numeric_value",
+        "max_numeric_value",
+    ]
+    readonly_fields = [
+        "min_numeric_value",
+    ]
+
+    def changelist_view(self, request, extra_context=None):
+        # Añadir datos al contexto
+        extra_context = extra_context or {}
+
+        max_valor_persones = WealthValue.objects.aggregate(max_persons=Max("persons"))[
+            "max_persons"
+        ]
+        max_valor_persones = max(max_valor_persones, 1)
+        keys = [WealthValue.get_key_persons(n + 1) for n in range(max_valor_persones)]
+
+        extra_context["tables"] = [
+            (key, WealthValue.objects.filter(persons=key).all()) for key in keys
+        ]
+
+        return super().changelist_view(request, extra_context=extra_context)

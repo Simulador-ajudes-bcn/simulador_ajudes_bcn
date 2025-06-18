@@ -1,6 +1,7 @@
 from django.db import models
 from modeltrans.fields import TranslationField
 from django.utils.translation import override
+from django.core.validators import MinValueValidator
 
 CP_TERRES_DE_LEBRE = [
     "43500",
@@ -131,32 +132,69 @@ class WealthValue(models.Model):
         verbose_name = "Valor de patrimoni"
         ordering = ["max_numeric_value"]
 
-    front_identifier = models.CharField(
-        max_length=1, unique=True, null=False, verbose_name="Identificador de rang"
+    label = models.CharField(
+        max_length=50,
+        unique=False,
+        blank=True,
+        null=False,
+        verbose_name="Etiqueta que es mostrarà a la llista",
+        default="",
+    )
+    persons = models.IntegerField(
+        null=False,
+        verbose_name="Pel número de persones",
+        validators=[MinValueValidator(limit_value=1)],
+        default=0,
     )
     max_numeric_value = models.DecimalField(
-        unique=True,
+        unique=False,
         max_digits=12,
         decimal_places=2,
         default=0,
         verbose_name="Màxim valor numéric",
+        help_text="Afegeix el número de persones i aquest valor, que correspón al valor més gran del rang. El "
+        "sistema muntarà la taula a partir de tots els valors corresponent al mateix número de "
+        "persones. Per fer comparacions amb els topalls corresponents a les diferents ajudes s'agafarà "
+        "el valor mínim (trobat en aquesta taula de rangs). En el formulari es mostrarà l'etiquete "
+        "corresponent per cada ítem segons el número de persones introduït.",
     )
-
-    @property
-    def label(self):
-        label_name = f"patrimoni_rang_{self.front_identifier}"
-        label = Translations.objects.filter(identifier=label_name).first()
-        if not label:
-            return "❌"
-        return label.text
+    i18n = TranslationField(fields=("label",))
 
     @property
     def min_numeric_value(self):
         values = [
             v.max_numeric_value
-            for v in WealthValue.objects.order_by("max_numeric_value").all()
+            for v in WealthValue.objects.filter(persons=self.persons)
+            .order_by("max_numeric_value")
+            .all()
         ]
         current_idx = values.index(self.max_numeric_value)
         if current_idx == 0:
             return 0
         return values[current_idx - 1]
+
+    @classmethod
+    def get_key_persons(cls, persons):
+        """
+        Donat un nombre de persones (persons), aquesta funció troba quin és
+        el valor pel qual buscar el rang.
+        Aquest valor de persones pels rangs sempre serà el mateix si té
+        correspondència i si no, el valor més gran de tots els menors.
+        """
+        num_persons = list(
+            set(
+                wv["persons"]
+                for wv in WealthValue.objects.values("persons").order_by("persons")
+            )
+        )
+        if persons in num_persons:
+            return persons
+        key_persons = 0
+        for num in num_persons:
+            if num > persons:
+                break
+            key_persons = num
+        return key_persons
+
+    def __str__(self):
+        return f"{self.label} ({self.min_numeric_value} - {self.max_numeric_value})"

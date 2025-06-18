@@ -1,6 +1,6 @@
-from django.views.generic import ListView
+from django.views.generic import ListView, View
 from django.http.response import JsonResponse
-from frontend.models import Translations
+from frontend.models import Translations, WealthValue
 from django.utils.translation import override
 from lesmevesajudes.generic_views import ExportView
 
@@ -10,6 +10,7 @@ class TranslationsView(ListView):
     context_object_name = "translations"
 
     def render_to_response(self, context, **response_kwargs):
+        # TODO: Put this method in cache
         with override(self.kwargs["lang"]):
             translations = {
                 text.identifier: text.text_i18n
@@ -21,3 +22,18 @@ class TranslationsView(ListView):
 class ExportTranslationsView(ExportView):
     filename = "translations"
     model = "frontend.Translations"
+
+
+class WealthValuesView(View):
+    def get(self, request, lang, persons, *args, **kwargs):
+        key_persons = WealthValue.get_key_persons(persons)
+        values = (
+            WealthValue.objects.filter(persons=key_persons)
+            .order_by("max_numeric_value")
+            .all()
+        )
+        with override(lang):
+            wealth = dict(
+                values=[dict(id=value.pk, label=value.label_i18n) for value in values]
+            )
+            return JsonResponse(data=wealth)
