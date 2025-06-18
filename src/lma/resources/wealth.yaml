@@ -1,30 +1,171 @@
 - model: frontend.wealthvalue
   pk: 1
   fields:
-    front_identifier: '1'
-    max_numeric_value: '23717.16'
+    label: No tinc patrimoni
+    persons: 1
+    max_numeric_value: '0.00'
+    i18n:
+      label_en: I have no assets
+      label_es: No tengo patrimonio
 - model: frontend.wealthvalue
-  pk: 2
+  pk: 7
   fields:
-    front_identifier: '2'
-    max_numeric_value: '33204.02'
+    label: Menys de 23.717,17 €
+    persons: 1
+    max_numeric_value: '23717.17'
+    i18n:
+      label_en: Less than € 23.717,17
+      label_es: Menos de 23.717,17 €
 - model: frontend.wealthvalue
-  pk: 3
+  pk: 8
   fields:
-    front_identifier: '3'
-    max_numeric_value: '42690.89'
+    label: 23.717,17 € o més
+    persons: 1
+    max_numeric_value: '1000000.00'
+    i18n:
+      label_en: More than € 23,717.17
+      label_es: 23.717,17 € o más
 - model: frontend.wealthvalue
-  pk: 4
+  pk: 9
   fields:
-    front_identifier: '4'
-    max_numeric_value: '52177.75'
+    label: No tinc patrimoni
+    persons: 2
+    max_numeric_value: '0.00'
+    i18n:
+      label_en: I have no assets
+      label_es: No tengo patrimonio
 - model: frontend.wealthvalue
-  pk: 5
+  pk: 10
   fields:
-    front_identifier: '5'
-    max_numeric_value: '61664.62'
+    label: Menys de 33.204,03 €
+    persons: 2
+    max_numeric_value: '33204.03'
+    i18n:
+      label_en: Less than € 33,204.03
+      label_es: Menos de 33.204,03 €
 - model: frontend.wealthvalue
-  pk: 6
+  pk: 11
   fields:
-    front_identifier: '6'
-    max_numeric_value: '10000000.00'
+    label: Entre 33.204,03 € i 49.806 €
+    persons: 2
+    max_numeric_value: '49806.00'
+    i18n:
+      label_en: Between € 33.204,03 and € 49.806
+      label_es: Entre 33.204,03 € y 49.806 €
+- model: frontend.wealthvalue
+  pk: 12
+  fields:
+    label: Més de 49.806 €
+    persons: 2
+    max_numeric_value: '1000000.00'
+    i18n:
+      label_en: More than € 49,806
+      label_es: Más de 49.806 €
+- model: frontend.wealthvalue
+  pk: 13
+  fields:
+    label: No tinc patrimoni
+    persons: 3
+    max_numeric_value: '0.00'
+    i18n:
+      label_en: I have no assets
+      label_es: No tengo patrimonio
+- model: frontend.wealthvalue
+  pk: 14
+  fields:
+    label: Menys de 42.690,90 €
+    persons: 3
+    max_numeric_value: '42690.90'
+    i18n:
+      label_en: Less than € 42,690.90
+      label_es: Menos de 42.690,90 €
+- model: frontend.wealthvalue
+  pk: 15
+  fields:
+    label: Entre 42.690,90 € i 64.037 €
+    persons: 3
+    max_numeric_value: '64037.00'
+    i18n:
+      label_en: Between € 49,690.90 € and € 64,037
+      label_es: Entre 49.690,90 € y 64.037 €
+- model: frontend.wealthvalue
+  pk: 16
+  fields:
+    label: Més de 64.037 €
+    persons: 3
+    max_numeric_value: '1000000.00'
+    i18n:
+      label_en: More than € 64,037
+      label_es: Más de 64.037 €
+- model: frontend.wealthvalue
+  pk: 17
+  fields:
+    label: No tinc patrimoni
+    persons: 4
+    max_numeric_value: '0.00'
+    i18n:
+      label_en: I have no assets
+      label_es: No tengo patrimonio
+- model: frontend.wealthvalue
+  pk: 18
+  fields:
+    label: Menys de 52.177,76 €
+    persons: 4
+    max_numeric_value: '52177.76'
+    i18n:
+      label_en: Less than € 52,177.76 €
+      label_es: Menos de 52.177,76 €
+- model: frontend.wealthvalue
+  pk: 19
+  fields:
+    label: Entre 52.177,76 € i 78.267 €
+    persons: 4
+    max_numeric_value: '78267.00'
+    i18n:
+      label_en: Between € 52,177.76 and € 78267
+      label_es: Entre 52.177,76 € y 78.267 €
+- model: frontend.wealthvalue
+  pk: 20
+  fields:
+    label: Més de 78.267 €
+    persons: 4
+    max_numeric_value: '1000000.00'
+    i18n:
+      label_en: More than € 78.267
+      label_es: Más de 78.267 €
+- model: frontend.wealthvalue
+  pk: 21
+  fields:
+    label: No tinc patrimoni
+    persons: 5
+    max_numeric_value: '0.00'
+    i18n:
+      label_en: I have no assets
+      label_es: No tengo patrimonio
+- model: frontend.wealthvalue
+  pk: 22
+  fields:
+    label: Menys de 61.664,63 €
+    persons: 5
+    max_numeric_value: '61664.63'
+    i18n:
+      label_en: Less than € 61.664,63
+      label_es: Menos de 61.664,63 €
+- model: frontend.wealthvalue
+  pk: 23
+  fields:
+    label: Entre 61.664,63 € i 92.497 €
+    persons: 5
+    max_numeric_value: '92497.00'
+    i18n:
+      label_en: Between € 61.664,63 and € 92.497
+      label_es: Entre 61.664,63 € y 92.497 €
+- model: frontend.wealthvalue
+  pk: 24
+  fields:
+    label: Més de 92.497 €
+    persons: 5
+    max_numeric_value: '1000000.00'
+    i18n:
+      label_en: More than € 92,497
+      label_es: Más de 92.497 €
