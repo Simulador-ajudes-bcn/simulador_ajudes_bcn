@@ -1,6 +1,6 @@
 [tool.poetry]
 name = "lesmevesajudes"
-version = "1.1.33"
+version = "1.1.37"
 description = ""
 authors = ["alfred <alfredgg@yahoo.es>"]
 readme = "README.md"

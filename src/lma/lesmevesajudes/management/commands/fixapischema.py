@@ -41,7 +41,7 @@ class Command(BaseCommand):
             content, "/lesmevesajudes/report/{lang}/{id}", 1
         )
 
-        content["basePath"] = "/"
+        content["basePath"] = "/services/lesmevesajudes/"
         content = self.insert_after(content, "info", "host", "127.0.0.1:3001")
         content = self.insert_after(content, "basePath", "schemes", ["http"])
 
