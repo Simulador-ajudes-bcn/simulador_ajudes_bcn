@@ -35,6 +35,12 @@ class Command(BaseCommand):
             content, "/frontend/{ns}/{lang}", 1
         )
         content = self.remove_parameters_forbidden_keys(
+            content, "/frontend/wealth/{lang}/{np}", 0
+        )
+        content = self.remove_parameters_forbidden_keys(
+            content, "/frontend/wealth/{lang}/{np}", 1
+        )
+        content = self.remove_parameters_forbidden_keys(
             content, "/lesmevesajudes/report/{lang}/{id}", 0
         )
         content = self.remove_parameters_forbidden_keys(
