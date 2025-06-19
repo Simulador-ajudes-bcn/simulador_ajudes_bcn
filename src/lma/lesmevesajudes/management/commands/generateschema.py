@@ -9,6 +9,7 @@ from simulations.schemas import schemas
 from simulations.schemas import error_responses as error_schemas
 from dashboard.schemas import PublicStatsResponseSchema
 from pathlib import Path
+from frontend.schemas import WealthValuesSchema
 
 
 class Command(BaseCommand):
@@ -155,6 +156,38 @@ class Command(BaseCommand):
                                             "schema": {
                                                 "$ref": "#/components/schemas/Translations"
                                             }
+                                        }
+                                    },
+                                }
+                            },
+                        }
+                    },
+                    "/frontend/wealth/{lang}/{np}": {
+                        "get": {
+                            "parameters": [
+                                {
+                                    "in": "path",
+                                    "name": "lang",
+                                    "required": True,
+                                    "schema": {"type": "string", "minimum": 1},
+                                    "description": "Label language",
+                                },
+                                {
+                                    "in": "path",
+                                    "name": "np",
+                                    "required": True,
+                                    "schema": {"type": "string", "minimum": 1},
+                                    "description": "Number of persons",
+                                },
+                            ],
+                            "responses": {
+                                "200": {
+                                    "description": "Wealth values",
+                                    "content": {
+                                        "application/json": {
+                                            "schema": PydanticSchema(
+                                                schema_class=WealthValuesSchema
+                                            )
                                         }
                                     },
                                 }

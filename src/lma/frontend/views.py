@@ -3,6 +3,7 @@ from django.http.response import JsonResponse
 from frontend.models import Translations, WealthValue
 from django.utils.translation import override
 from lesmevesajudes.generic_views import ExportView
+from .schemas import WealthValueSchema, WealthValuesSchema
 
 
 class TranslationsView(ListView):
@@ -26,14 +27,14 @@ class ExportTranslationsView(ExportView):
 
 class WealthValuesView(View):
     def get(self, request, lang, persons, *args, **kwargs):
-        key_persons = WealthValue.get_key_persons(persons)
+        key_persons = WealthValueSchema.get_key_persons(persons)
         values = (
-            WealthValue.objects.filter(persons=key_persons)
+            WealthValueSchema.objects.filter(persons=key_persons)
             .order_by("max_numeric_value")
             .all()
         )
         with override(lang):
-            wealth = dict(
-                values=[dict(id=value.pk, label=value.label_i18n) for value in values]
+            wealth = WealthValuesSchema(
+                values=[WealthValueSchema(id=value.pk, label=value.label_i18n) for value in values]
             )
-            return JsonResponse(data=wealth)
+            return JsonResponse(data=wealth.dict())
