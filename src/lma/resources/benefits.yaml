@@ -192,18 +192,18 @@
 - model: simulations.benefit
   pk: GA_246_01
   fields:
-    title: Targeta rosa metropolitana
+    title: T-metropolitana targeta rosa
     amount: Gratuïta
-    url: /ca/ajudes/targeta-rosa-metropolitana
+    url: ca/ajudes/t-metropolitana-targeta-rosa
     conditions: null
     enabled: true
     from_date: null
     to_date: null
     i18n:
       url_en: /en/help/targeta-rosa-metropolitana
-      url_es: /es/ayudas/tarjeta-rosa-metropolitana
+      url_es: es/ayudas/t-metropolitana-targeta-rosa
       title_en: Metropolitan Pink Card
-      title_es: Targeta rosa metropolitana
+      title_es: T-metropolitana targeta rosa
       amount_en: Free
       amount_es: Gratuita
     secondary: false
@@ -214,18 +214,18 @@
 - model: simulations.benefit
   pk: GA_246_02
   fields:
-    title: Targeta rosa metropolitana
+    title: T-metropolitana targeta rosa
     amount: Reduïda
-    url: /ca/ajudes/targeta-rosa-metropolitana
+    url: ca/ajudes/t-metropolitana-targeta-rosa
     conditions: null
     enabled: true
     from_date: null
     to_date: null
     i18n:
       url_en: /en/help/targeta-rosa-metropolitana
-      url_es: /es/ayudas/tarjeta-rosa-metropolitana
+      url_es: es/ayudas/t-metropolitana-targeta-rosa
       title_en: Metropolitan Pink Card
-      title_es: Targeta rosa metropolitana
+      title_es: T-metropolitana targeta rosa
       amount_en: Reduced
       amount_es: Reducida
     secondary: true
@@ -523,8 +523,8 @@
     url: /ca/ajudes/subvencions-al-pagament-del-lloguer-o-preu-de-cessió-dhabitatge-o-habitació-destinades-0
     conditions: null
     enabled: true
-    from_date: 2024-03-11
-    to_date: 2024-04-12
+    from_date: 2025-06-30
+    to_date: 2025-07-11
     i18n:
       url_en: /en/help/subvencions-al-pagament-del-lloguer-o-preu-de-cessió-dhabitatge-o-habitació-destinades-0
       url_es: /es/ayudas/subvenciones-para-el-pago-del-alquiler-o-precio-de-cesión-de-vivienda-o-habitación-1
@@ -591,8 +591,8 @@
     url: /ca/ajudes/programa-respir-plus
     conditions: null
     enabled: true
-    from_date: null
-    to_date: null
+    from_date: 2025-06-23
+    to_date: 2025-11-30
     i18n:
       url_en: /en/help/programa-respir-plus
       url_es: /es/ayudas/programa-respir-plus

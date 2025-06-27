@@ -27,9 +27,9 @@ class ExportTranslationsView(ExportView):
 
 class WealthValuesView(View):
     def get(self, request, lang, persons, *args, **kwargs):
-        key_persons = WealthValueSchema.get_key_persons(persons)
+        key_persons = WealthValue.get_key_persons(persons)
         values = (
-            WealthValueSchema.objects.filter(persons=key_persons)
+            WealthValue.objects.filter(persons=key_persons)
             .order_by("max_numeric_value")
             .all()
         )
