@@ -194,14 +194,14 @@
   fields:
     title: T-metropolitana targeta rosa
     amount: Gratuïta
-    url: ca/ajudes/t-metropolitana-targeta-rosa
+    url: /ca/ajudes/t-metropolitana-targeta-rosa
     conditions: null
     enabled: true
     from_date: null
     to_date: null
     i18n:
       url_en: /en/help/targeta-rosa-metropolitana
-      url_es: es/ayudas/t-metropolitana-targeta-rosa
+      url_es: /es/ayudas/t-metropolitana-targeta-rosa
       title_en: Metropolitan Pink Card
       title_es: T-metropolitana targeta rosa
       amount_en: Free
@@ -223,7 +223,7 @@
     to_date: null
     i18n:
       url_en: /en/help/targeta-rosa-metropolitana
-      url_es: es/ayudas/t-metropolitana-targeta-rosa
+      url_es: /es/ayudas/t-metropolitana-targeta-rosa
       title_en: Metropolitan Pink Card
       title_es: T-metropolitana targeta rosa
       amount_en: Reduced
