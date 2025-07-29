@@ -984,7 +984,7 @@
         for people to be able to access most of the public administrations' aid. In
         this dropdown we ask you about the documents that allow to prove the residence.
         <link2>Read the FAQ "How to prove legal residence in Spain?"</link2>
-      text_es: La residéncia legal y efectiva en España es uno de los requisitos habituales
+      text_es: La residencia legal y efectiva en España es uno de los requisitos habituales
         para que las personas puedan acceder a la mayoría de ayudas de las administraciones
         públicas. En este desplegable te preguntamos sobre los documentos que permiten
         acreditar la residencia. Lee la <link2>FAQ "Cómo se acredita la residencia
@@ -3168,22 +3168,37 @@
 - model: frontend.translations
   pk: nota_resultat
   fields:
-    text: Algunes de les ajudes publicades al simulador es poden sol·licitar tot l'any,
-      però d'altres es convoquen en períodes limitats. Per conèixer en detall les
-      característiques, els requisits i per obtenir més informació sobre les ajudes
-      i la seva tramitació, et recomanem que consultis el <1>llistat d'ajudes</1>
-      i que visitis els webs a on es tramita cadascuna de les ajudes.
+    text: <5>Per tal de sol·licitar les ajudes que es mostren al resultat de la teva
+      simulació és necessari que consultis com realitzar el tràmit clicant a l’apartat
+      “Més informació” de cadascuna. Aquest enllaç et portarà a la fitxa de l’ajuda
+      que inclou informació sobre com tramitar-la.</5> <5>Tingues en compte que:</5>
+      <2> <3>Algunes ajudes tenen un termini de sol·licitud determinat i no és possible
+      demanar-les durant tot l'any.</3> <3>El resultat de la simulació <4>és merament
+      orientatiu i no té caràcter vinculant</4> per a l'Ajuntament de Barcelona ni
+      per a la resta d'Administracions Públiques.</3> </2>
     i18n:
-      text_en: Some of the subsidies published in the simulator can be applied for
-        throughout the year, but others are available for a limited period of time.
-        For details of the characteristics, requirements and for more information
-        on the subsidies and their procedures, we recommend that you consult the <1>list
-        of subsidies</1> and visit the websites where the subsidies are processed.
-      text_es: Alguna de las ayudas publicadas en el simulador se pueden solicitar
-        durante todo el año, pero otras se convocan en periodos limitados. Para conocer
-        el detalle de las características, requisitos y para obtener más información
-        sobre las ayudas y su tramitación, te recomendamos que consultes el <1>listado
-        de ayudas</1> y que visites las webs donde se tramitan las mismas.
+      text_en: <5>To apply for the grants shown in your simulation results, you need
+        to check how to complete the procedure by clicking on the "For more information"
+        section of each one. This link will take you to the grant’s information sheet,
+        which includes details on how to apply.</5> <5>Please note that:</5> <2> <3>Some
+        grants have a specific application deadline.</3> <3>The result of the simulation
+        is <4>for guidance only and is not legally binding</4> for the Barcelona City
+        Council or other Public Administrations.</3> </2>
+      text_es: <5>Para solicitar las ayudas que se muestran en el resultado de tu
+        simulación, es necesario que consultes cómo realizar el trámite haciendo clic
+        en el apartado "Más información" de cada una. Este enlace te llevará a la
+        ficha de la ayuda, que incluye información sobre cómo tramitarla.</5> <5>Ten
+        en cuenta que:</5> <2> <3>Algunas ayudas tienen un plazo de solicitud determinado.</3>
+        <3>El resultado de la simulación es <4>meramente orientativo y no tiene carácter
+        vinculante</4> para el Ayuntamiento de Barcelona ni para el resto de Administraciones
+        Públicas.</3> </2>
+- model: frontend.translations
+  pk: nota_resultat_titol
+  fields:
+    text: Com sol·licitar aquestes ajudes?
+    i18n:
+      text_en: How to apply for these grants?
+      text_es: ¿Cómo solicitar estas ayudas?
 - model: frontend.translations
   pk: nou_calcul
   fields:
@@ -3382,38 +3397,38 @@
   pk: percep_ajut_serveis_socials_municipals_second
   fields:
     text: Perceps algun ajut dels serveis socials del teu Ajuntament per un import
-      inferior a 1134 € mensuals?
+      inferior a 1184€ mensuals?
     i18n:
       text_en: Do you receive any subsidy and/or benefit from your city council's
-        social services which is less than 1134 € per month?
+        social services which is less than 1184€ per month?
       text_es: ¿Percibes alguna ayuda de los servicios sociales de tu Ayuntamiento
-        por un importe inferior a 1134 € mensuales?
+        por un importe inferior a 1184€ mensuales?
 - model: frontend.translations
   pk: percep_ajut_serveis_socials_municipals_third
   fields:
     text: Percep algun ajut dels serveis socials del seu Ajuntament per un import
-      inferior a 1134 € mensuals?
+      inferior a 1184€ mensuals?
     i18n:
       text_en: Does this person receive any subsidy and/or benefit from your city
-        council's social services which is less than 1134 € per month?
+        council's social services which is less than 1184€ per month?
       text_es: ¿Percibe alguna ayuda de los servicios sociales de su Ayuntamiento
-        por un importe inferior a 1134 € mensuales?
+        por un importe inferior a 1184€ mensuales?
 - model: frontend.translations
   pk: percep_prestacio_menys_de_salari_minim_second
   fields:
-    text: Aquesta prestació o subsidi és inferior a 1134€ mensuals?
+    text: Aquesta prestació o subsidi és inferior a 1184€ mensuals?
     i18n:
-      text_en: Is this social security subsidy and/or benefit less than 1134€ per
+      text_en: Is this social security subsidy and/or benefit less than 1184€ per
         month?
-      text_es: Esta prestación o subsidio es inferior a 1134 € mensuales?
+      text_es: Esta prestación o subsidio es inferior a 1184€ mensuales?
 - model: frontend.translations
   pk: percep_prestacio_menys_de_salari_minim_third
   fields:
-    text: Aquesta prestació o subsidi és inferior a 1134€ mensuals?
+    text: Aquesta prestació o subsidi és inferior a 1184€ mensuals?
     i18n:
-      text_en: Is this social security subsidy and/or benefit less than 1134€ per
+      text_en: Is this social security subsidy and/or benefit less than 1184€ per
         month?
-      text_es: Esta prestación o subsidio es inferior a 1134€ mensuales?
+      text_es: Esta prestación o subsidio es inferior a 1184€ mensuales?
 - model: frontend.translations
   pk: percep_prestacions_incompatibles_amb_la_feina_second
   fields:
@@ -4295,7 +4310,7 @@
         for people to be able to access most of the public administrations' aid. In
         this dropdown we ask you about the documents that allow to prove the residence.
         <link3>Read the FAQ "How to prove legal residence in Spain?"</link3>
-      text_es: La residéncia legal y efectiva en España es uno de los requisitos habituales
+      text_es: La residencia legal y efectiva en España es uno de los requisitos habituales
         para que las personas puedan acceder a la mayoría de ayudas de las administraciones
         públicas. En este desplegable te preguntamos sobre los documentos que permiten
         acreditar la residencia. Lee la <link2>FAQ "Cómo se acredita la residencia
