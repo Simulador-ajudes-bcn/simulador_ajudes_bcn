@@ -990,7 +990,7 @@ optional = false
 python-versions = ">=3.10,<4.0"
 groups = ["main"]
 files = [
-    {file = "openfisca_barcelona-2.0.0-py3-none-any.whl", hash = "sha256:f2bcdf5f5f81c0adac5bc3a429b40681726251468e7ee275b0bb771befdd94f4"},
+    {file = "openfisca_barcelona-2.0.0-py3-none-any.whl", hash = "sha256:7da280de248a9de5313e644f87f7505b4fe001023c593bc07a2b8a5786f29ebc"},
 ]
 
 [package.dependencies]
