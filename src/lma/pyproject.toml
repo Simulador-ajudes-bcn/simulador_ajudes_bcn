@@ -1,36 +1,35 @@
-[tool.poetry]
+[project]
 name = "lesmevesajudes"
 version = "1.1.38"
 description = ""
-authors = ["alfred <alfredgg@yahoo.es>"]
+authors = [{ name = "alfred", email = "alfredgg@yahoo.es" }]
+requires-python = "~=3.10"
 readme = "README.md"
-package-mode = false
+dependencies = [
+    "hashids>=1.3.1,<2",
+    "django-cors-headers>=4.0.0,<5",
+    "pydantic==1.10.8",
+    "django-pydantic-field>=0.2.4,<0.3",
+    "psycopg2-binary>=2.9.6,<3",
+    "django==4.1",
+    "pyyaml>=6.0.1,<7",
+    "django-modeltrans>=0.7.5,<0.8",
+    "whitenoise>=6.5.0,<7",
+    "openapi-schema-pydantic>=1.2.4,<2",
+    "uwsgi>=2.0.22,<3",
+    "uwsgi-chunked>=0.1.8,<0.2",
+    "weasyprint==60.1",
+    "fastcore>=1.6.4,<2",
+    "pillow==10.1.0",
+    "pydyf==0.8.0",
+    "openfisca-core>=43.2.7,<44",
+    "pytest>=8.3.5,<9",
+    "requests>=2.32.3,<3",
+]
 
-[tool.poetry.dependencies]
-python = "^3.10"
-hashids = "^1.3.1"
-django-cors-headers = "^4.0.0"
-pydantic = "1.10.8"
-django-pydantic-field = "^0.2.4"
-psycopg2-binary = "^2.9.6"
-django = "4.1"
-pyyaml = "^6.0.1"
-django-modeltrans = "^0.7.5"
-whitenoise = "^6.5.0"
-openapi-schema-pydantic = "^1.2.4"
-uwsgi = "^2.0.22"
-uwsgi-chunked = "^0.1.8"
-weasyprint = "60.1"
-fastcore = "^1.6.4"
-pillow = "10.1.0"
-pydyf = "0.8.0"
-openfisca-core = "^43.2.7"
-#openfisca-barcelona = {path = "wheels/openfisca_barcelona-2.0.0-py3-none-any.whl"}
-openfisca-barcelona = {path = "wheels/openfisca_barcelona-2.0.0-py3-none-any.whl"}
-pytest = "^8.3.5"
-requests = "^2.32.3"
-
+[tool.uv]
+package = false
 
 [build-system]
-requires = ["poetry-core"]
-build-backend = "poetry.core.masonry.api"
+requires = ["hatchling"]
+build-backend = "hatchling.build"
