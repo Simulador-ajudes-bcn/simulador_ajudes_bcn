@@ -209,7 +209,6 @@ def get_wealth_value(value, params):
     return wealth_value.label_i18n
 
 
-
 # -----------------------------------------------------------------------------
 
 # Fields that we do not want into the "persones" table
@@ -228,7 +227,12 @@ PERSONES_EXTRA_FIELDS = [
     "carnet_familia_monoparental",
     "custodia",
 ]
-RESIDENCIA_EXCLUDE_FIELDS = ["demarcacio_de_lhabitatge", "zona_de_lhabitatge", "max_valor_de_patrimoni", "min_valor_de_patrimoni"]
+RESIDENCIA_EXCLUDE_FIELDS = [
+    "demarcacio_de_lhabitatge",
+    "zona_de_lhabitatge",
+    "max_valor_de_patrimoni",
+    "min_valor_de_patrimoni",
+]
 
 # For searching for another different keys instead of the given one. ℹ️ For record field names
 KEY_CONVERSION = {
@@ -267,7 +271,7 @@ KEY_CONVERSION = {
     "percep_prestacio_menys_de_salari_minim": "percep_prestacio_menys_de_salari_minim_third",
     "anys_empadronat_a_catalunya": "anys_empadronat_a_catalunya_third",
     "is_pregnant": "embarac",
-    "esgotat_prestacio_contributiva": "esgotat_prestacio_contributiva_third"
+    "esgotat_prestacio_contributiva": "esgotat_prestacio_contributiva_third",
 }
 
 VALUES_PREFIX = {}

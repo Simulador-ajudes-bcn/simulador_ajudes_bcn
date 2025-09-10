@@ -35,6 +35,9 @@ class WealthValuesView(View):
         )
         with override(lang):
             wealth = WealthValuesSchema(
-                values=[WealthValueSchema(id=value.pk, label=value.label_i18n) for value in values]
+                values=[
+                    WealthValueSchema(id=value.pk, label=value.label_i18n)
+                    for value in values
+                ]
             )
             return JsonResponse(data=wealth.dict())

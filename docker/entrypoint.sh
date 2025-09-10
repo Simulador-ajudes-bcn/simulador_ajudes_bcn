@@ -25,6 +25,6 @@ python manage.py loaddata --format yaml resources/wealth.yaml
 
 fi
 
-DJANGO_SUPERUSER_PASSWORD=mysecretpassword python manage.py createsuperuser --username root --email root@admin.com --no-input
+DJANGO_SUPERUSER_PASSWORD=mysecretpassword python manage.py createsuperuser --username root --email root@admin.com --no-input || true
 # poetry run gunicorn lesmevesajudes.wsgi --bind 0.0.0.0:3001 --access-logfile -
-poetry run uwsgi --module=lesmevesajudes.wsgi:application --http=0.0.0.0:3001 --http-chunked-input
+uwsgi --module=lesmevesajudes.wsgi:application --http=0.0.0.0:3001 --http-chunked-input

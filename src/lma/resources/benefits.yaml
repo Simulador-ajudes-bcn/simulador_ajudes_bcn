@@ -112,6 +112,59 @@
     - 2
     - 6
 - model: simulations.benefit
+  pk: EA_05_00
+  fields:
+    title: Subvencions a infants i joves entre 6 i 17 anys per a les activitats extraescolars
+      artístiques, culturals, científiques i tecnològiques de la ciutat de Barcelona
+    amount: null
+    url: /ca/ajudes/subvencions-infants-i-joves-entre-6-i-17-anys-les-activitats-extraescolars-artístiques
+    conditions: 6-17 anys
+    enabled: true
+    from_date: 2025-09-16
+    to_date: 2025-10-09
+    i18n:
+      url_en: /en/help/subvenciones-niños-y-jóvenes-entre-6-y-17-años-para-las-actividades-extraescolares-artísticas
+      url_es: /es/ayudas/subvenciones-niños-y-jóvenes-entre-6-y-17-años-para-las-actividades-extraescolares-artísticas
+      title_en: Subsidies for children and young people between 6 and 17 years old
+        for extracurricular sports activities in the city of Barcelona
+      title_es: Subvenciones a niños y jóvenes entre 6 y 17 años para las actividades
+        extraescolares artísticas, culturales, científicas y tecnológicas de la ciudad
+        de Barcelona
+      conditions_en: 6-17 years old
+      conditions_es: 6-17 años
+    secondary: false
+    organisation: 1
+    categories:
+    - 2
+    - 5
+    - 6
+- model: simulations.benefit
+  pk: EA_06_00
+  fields:
+    title: Subvencions a infants i joves entre 6 i 17 anys per a les activitats extraescolars
+      esportives de la ciutat de Barcelona
+    amount: null
+    url: /ca/ajudes/subvencions-infants-i-joves-entre-6-i-17-anys-les-activitats-extraescolars-esportives-de-la
+    conditions: 6-17 anys
+    enabled: true
+    from_date: 2025-09-16
+    to_date: 2025-10-09
+    i18n:
+      url_en: /en/help/subvenciones-niños-y-jóvenes-entre-6-y-17-años-para-las-actividades-extraescolares-deportivas
+      url_es: /es/ayudas/subvenciones-niños-y-jóvenes-entre-6-y-17-años-para-las-actividades-extraescolares-deportivas
+      title_en: Grants for children and young people between 6 and 17 years old for
+        extracurricular sports activities in the city of Barcelona
+      title_es: Subvenciones a niños y jóvenes entre 6 y 17 años para las actividades
+        extraescolares deportivas de la ciudad de Barcelona
+      conditions_en: 6-17 years old
+      conditions_es: 6-17 años
+    secondary: false
+    organisation: 1
+    categories:
+    - 2
+    - 5
+    - 6
+- model: simulations.benefit
   pk: EG_01_00
   fields:
     title: Val escolar
