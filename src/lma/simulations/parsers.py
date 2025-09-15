@@ -45,7 +45,7 @@ def parse_familia(custodia_data, persones, all_people_id_in_custodies_data):
     id_custodiants = [
         persona_id
         for persona_id in id_persones_in_custodia
-        if persones[persona_id]["edat"] > 25
+        if persones[persona_id]["edat"] > 18
         and (
             persones[persona_id].get("is_the_person_in_front_of_the_computer", False)
             or persones[persona_id]["relacio_parentiu"] in SUSTENTADORS
