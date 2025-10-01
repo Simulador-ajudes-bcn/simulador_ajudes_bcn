@@ -165,6 +165,27 @@
     - 5
     - 6
 - model: simulations.benefit
+  pk: EE_01_00
+  fields:
+    title: Bo cultural jove
+    amount: 400 €
+    url: /ca/ajudes/bo-cultural-jove
+    conditions: null
+    enabled: true
+    from_date: 2025-01-01
+    to_date: 2025-10-31
+    i18n:
+      url_en: /en/help/bono-cultural-joven
+      url_es: /es/ayudas/bono-cultural-joven
+      title_en: Youth cultural voucher
+      title_es: Bono cultural joven
+      amount_en: € 400
+      amount_es: 400 €
+    secondary: false
+    organisation: 4
+    categories:
+    - 6
+- model: simulations.benefit
   pk: EG_01_00
   fields:
     title: Val escolar
@@ -555,8 +576,8 @@
     url: /ca/ajudes/subvencions-al-pagament-del-lloguer-o-preu-de-cessió-d’habitatge-o-habitació-destinades
     conditions: null
     enabled: true
-    from_date: null
-    to_date: null
+    from_date: 2025-03-10
+    to_date: 2025-04-11
     i18n:
       url_en: /en/help/subvencions-al-pagament-del-lloguer-o-preu-de-cessió-d’habitatge-o-habitació-destinades
       url_es: /es/ayudas/subvenciones-para-el-pago-del-alquiler-o-precio-de-cesión-de-vivienda-o-habitación-0
@@ -927,6 +948,27 @@
     organisation: 3
     categories:
     - 5
+- model: simulations.benefit
+  pk: RG_04_00
+  fields:
+    title: Prestació per atendre les necessitats bàsiques
+    amount: /ca/ajudes/prestació-atendre-les-necessitats-bàsiques
+    url: null
+    conditions: Fins a 778,49€/mes
+    enabled: true
+    from_date: null
+    to_date: null
+    i18n:
+      title_en: Prestació per atendre les necessitats bàsiques
+      title_es: Prestación para atender a las necesidades básicas
+      amount_en: /en/help/prestació-atendre-les-necessitats-bàsiques
+      amount_es: /es/ayudas/prestación-para-atender-las-necesidades-básicas
+      conditions_en: Up to €778.49/month
+      conditions_es: Hasta 778,49€/mes
+    secondary: false
+    organisation: 3
+    categories:
+    - 8
 - model: simulations.benefit
   pk: TA_01_00
   fields:

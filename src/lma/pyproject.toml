@@ -28,7 +28,6 @@ openfisca-core = "^43.2.7"
 #openfisca-barcelona = {path = "wheels/openfisca_barcelona-2.0.0-py3-none-any.whl"}
 pytest = "^8.3.5"
 requests = "^2.32.3"
-openfisca-barcelona = {path = "wheels/openfisca_barcelona-2.0.0-py3-none-any.whl"}
 
 
 [build-system]

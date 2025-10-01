@@ -18,6 +18,7 @@ COPY ./src/lma/wheels /srv/wheels
 
 RUN poetry config virtualenvs.create false
 RUN poetry install
+RUN poetry add /srv/wheels/*.whl
 
 COPY ./src/lma /srv
 COPY ./data/ /srv/data
