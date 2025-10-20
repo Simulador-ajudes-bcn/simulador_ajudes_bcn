@@ -2431,6 +2431,40 @@
       text_en: Revenue
       text_es: Ingresos
 - model: frontend.translations
+  pk: ingressos_bruts_certificat
+  fields:
+    text: Ingressos
+    i18n:
+      text_en: Revenue
+      text_es: Ingresos
+- model: frontend.translations
+  pk: ingressos_bruts_certificat_text_llarg
+  fields:
+    text: Si no estàs obligat/ada a declarar i no has presentat declaració, pots sol·licitar
+      un certificat tributari de l’IRPF on trobaràs l’import de les teves rendes o
+      rendiments imputables per IRPF.
+    i18n:
+      text_en: If you are not required to file a tax return and have not submitted
+        one, you can request an IRPF tax certificate where you will find the amount
+        of your income or earnings subject to IRPF.
+      text_es: Si no estás obligado/a a declarar y no has presentado declaración,
+        puedes solicitar un certificado tributario del IRPF donde encontrarás el importe
+        de tus rentas o rendimientos imputables por IRPF.
+- model: frontend.translations
+  pk: ingressos_bruts_no_certificat
+  fields:
+    text: Ingressos
+    i18n:
+      text_en: Revenue
+      text_es: Ingresos
+- model: frontend.translations
+  pk: ingressos_bruts_no_certificat_text_llarg
+  fields:
+    text: Indica els teus ingressos anuals de l’any passat
+    i18n:
+      text_en: Please provide your income from last year
+      text_es: Indica tus ingresos anuales del año pasado
+- model: frontend.translations
   pk: ingressos_bruts_persones_no_unitat_familiar
   fields:
     text: Quins van ser els ingressos anuals d'aquestes persones l’any passat?
@@ -3758,6 +3792,49 @@
       text_en: Employment status
       text_es: Situación laboral
 - model: frontend.translations
+  pk: situacio_laboral_altres_pensions
+  fields:
+    text: Situació laboral
+    i18n:
+      text_en: Employment status
+      text_es: Situación laboral
+- model: frontend.translations
+  pk: situacio_laboral_altres_pensions_text_llarg
+  fields:
+    text: 'Definicions: <ul> <li> Pensió de viudetat: Prestació contributiva per a
+      qui ha perdut el cònjuge o la parella de fet. </li> <li> Pensió d’orfandat:
+      Prestació contributiva per als fills menors o joves (fins als 21 anys o 25 en
+      alguns casos) d’una persona que ha mort. </li> <li> Incapacitat permanent: Prestació
+      contributiva per a persones treballadores que han perdut els seus ingressos
+      degut a una malaltia o accident reduint o anul·lant la seva capacitat laboral.
+      </li> <li> Pensió no contributiva d’invalidesa: Prestació per a persones amb
+      una discapacitat del 65% o més, que no han cotitzat prou i tenen pocs ingressos.
+      </li> <li> SOVI (Assegurança Obligatòria de Vellesa i Invalidesa): Pensió contributiva
+      per a persones que van aportar a aquest sistema d''assegurança abans de l''any
+      1967. </li> </ul>'
+    i18n:
+      text_en: 'Definitions: <ul> <li> Widow’s pension: Contributory benefit for those
+        who have lost their spouse or common-law partner. </li> <li> Orphan’s pension:
+        Contributory benefit for minor or young children (up to 21 years or 25 in
+        some cases) of a deceased person.</li> <li> Permanent disability: Contributory
+        benefit for workers who have lost their income due to an illness or accident
+        that has reduced or eliminated their working capacity. </li> <li>Non-contributory
+        disability pension: Benefit for people with a disability of 65% or more, who
+        have not contributed enough and have low income. </li> <li> SOVI (Mandatory
+        Old Age and Disability Insurance): Contributory pension for people who contributed
+        to this insurance system before 1967. </li> </ul>'
+      text_es: 'Definiciones: <ul><li> Pensión de viudedad: Prestación contributiva
+        para quien ha perdido al cónyuge o pareja de hecho. </li> <li> Pensión de
+        orfandad: Prestación contributiva para hijos menores o jóvenes (hasta 21 años
+        o 25 en algunos casos) de una persona fallecida.</li> <li> Incapacidad permanente:
+        Prestación contributiva para trabajadores que han perdido sus ingresos debido
+        a una enfermedad o accidente reduciendo o anulando su capacidad laboral. </li>
+        <li>Pensión no contributiva de invalidez: Prestación para personas con una
+        discapacidad del 65% o más, que no han cotizado lo suficiente y tienen pocos
+        ingresos. </li> <li> SOVI: SOVI (Seguro Obligatorio de Vejez e Invalidez):
+        Pensión contributiva para personas que aportaron a este sistema de seguro
+        antes del año 1967. </li> </ul>'
+- model: frontend.translations
   pk: situacio_laboral_init
   fields:
     text: Principal font d'ingressos
@@ -3792,45 +3869,17 @@
       ordinària, anticipada, parcial, flexible i l''especial als 64 anys.</0> <1>
       Pensió de jubilació no contributiva: per a persones en edat de jubilació que
       no tenen dret a una pensió de jubilació contributiva i no disposen de rendes.
-      </1> <2> Pensió de viudetat: Prestació contributiva per a qui ha perdut el cònjuge
-      o la parella de fet. </2> <3> Pensió d’orfandat: Prestació contributiva per
-      als fills menors o joves (fins als 21 anys o 25 en alguns casos) d’una persona
-      que ha mort. </3> <4> Incapacitat permanent: Prestació contributiva per a persones
-      treballadores que han perdut els seus ingressos degut a una malaltia o accident
-      reduint o anul·lant la seva capacitat laboral. </4> <5> Pensió no contributiva
-      d’invalidesa: Prestació per a persones amb una discapacitat del 65% o més, que
-      no han cotitzat prou i tenen pocs ingressos. </5> <6> SOVI (Assegurança Obligatòria
-      de Vellesa i Invalidesa): Pensió contributiva per a persones que van aportar
-      a aquest sistema d''assegurança abans de l''any 1967. </6> </1>'
+      </1>  </1>'
     i18n:
       text_en: 'Definitions: <1>  <0> Contributory retirement pension: Includes ordinary,
         early, partial, flexible, and special retirement at 64 years.</0> <1> Non-contributory
         retirement pension: For people of retirement age who are not entitled to a
-        contributory retirement pension and have no income. </1> <2> Widow’s pension:
-        Contributory benefit for those who have lost their spouse or common-law partner.
-        </2> <3> Orphan’s pension: Contributory benefit for minor or young children
-        (up to 21 years or 25 in some cases) of a deceased person.</3> <4> Permanent
-        disability: Contributory benefit for workers who have lost their income due
-        to an illness or accident that has reduced or eliminated their working capacity.
-        </4> <5>Non-contributory disability pension: Benefit for people with a disability
-        of 65% or more, who have not contributed enough and have low income. </5>
-        <6> SOVI (Mandatory Old Age and Disability Insurance): Contributory pension
-        for people who contributed to this insurance system before 1967. </6> </1>'
+        contributory retirement pension and have no income. </1>  </1>'
       text_es: 'Definiciones: <1>  <0> Pensión de jubilación contributiva: Incluye
         las jubilaciones ordinaria, anticipada, parcial, flexible y la especial a
         los 64 años.</0> <1> Pensión de jubilación no contributiva: para personas
         en edad de jubilación que no tienen derecho a una pensión de jubilación contributiva
-        y no disponen de ingresos. </1> <2> Pensión de viudedad: Prestación contributiva
-        para quien ha perdido al cónyuge o pareja de hecho. </2> <3> Pensión de orfandad:
-        Prestación contributiva para hijos menores o jóvenes (hasta 21 años o 25 en
-        algunos casos) de una persona fallecida.</3> <4> Incapacidad permanente: Prestación
-        contributiva para trabajadores que han perdido sus ingresos debido a una enfermedad
-        o accidente reduciendo o anulando su capacidad laboral. </4> <5>Pensión no
-        contributiva de invalidez: Prestación para personas con una discapacidad del
-        65% o más, que no han cotizado lo suficiente y tienen pocos ingresos. </5>
-        <6> SOVI: SOVI (Seguro Obligatorio de Vejez e Invalidez): Pensión contributiva
-        para personas que aportaron a este sistema de seguro antes del año 1967. </6>
-        </1>'
+        y no disponen de ingresos. </1>  </1>'
 - model: frontend.translations
   pk: situacio_laboral_third
   fields:
