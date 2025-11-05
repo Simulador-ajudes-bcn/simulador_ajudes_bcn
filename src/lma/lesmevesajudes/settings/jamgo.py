@@ -19,14 +19,17 @@ MIDDLEWARE = [
 ALLOWED_HOSTS = [
     "127.0.0.1",
     "lesmevesajudes.jamgo.org",
+    "lesmevesajudesnew.jamgo.org",
     "localhost",
     "lmaadmin.jamgo.org",
 ]
 
 CORS_ALLOWED_ORIGINS = [
     "http://127.0.0.1:3000",
+    "http://127.0.0.1:8000",
     "http://localhost:2000",
     "https://lesmevesajudes.jamgo.org",
+    "https://lesmevesajudesnew.jamgo.org",
     "https://lmaadmin.jamgo.org",
 ]
 
