@@ -23,10 +23,10 @@ dependencies = [
     "pytest>=8.3.5,<9",
     "requests>=2.32.3,<3",
     "wagtail>=5.2.8",
-    "django>=4.1",
     "pillow>=12.0.0",
     "weasyprint>=61.2",
     "wagtail-markdown>=0.13.0",
+    "django>=5.2.8",
 ]
 
 [tool.uv]

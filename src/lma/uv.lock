@@ -583,7 +583,7 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [
-    { name = "django", specifier = ">=4.1" },
+    { name = "django", specifier = ">=5.2.8" },
     { name = "django-cors-headers", specifier = ">=4.0.0,<5" },
     { name = "django-modeltrans", specifier = ">=0.7.5,<0.8" },
     { name = "django-pydantic-field", specifier = ">=0.2.4,<0.3" },
