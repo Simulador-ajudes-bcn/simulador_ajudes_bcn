@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% load static wagtailcore_tags cms wagtailmarkdown %}
+
+{% block content %}
+            <div class="region region-header">
+                <section id="block-block-2" class="block block-block clearfix">
+                    <div class="BlockContainer">
+                        <div class="logoContainer container">
+                            <div class="AppLogo" style="opacity: 0.5;">&nbsp;</div>
+                            <div class="BlockText">
+                                <p><span class="titleLogo">{{ page.title }}</span></p>
+                                <div class="simuladiv" tabindex="0">
+                                    <a href="{% pageurl before_simulation_page %}">
+                                        <span class="simulaspan"><b>{% trans "fer-simulacio" %}</b></span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    {% for block in page.body %}
+                        {% if block.block_type == 'boxes' %}
+                            <div class="caixes-ajudes">
+                                <div class="container grid-ajudes">
+                                    {% for box in block.value %}
+                                        <div class="caixa-ajuda">
+                                            <header>
+                                                {% if box.icon_is_image %}
+                                                <div>
+                                                    <img src="{{ box.icon }}">
+                                                </div>
+                                                {% else %}
+                                                <div class="{{ box.icon }}">&nbsp;</div>
+                                                {% endif %}
+                                                {% if box.page %}
+                                                <h3><a href="{{ box.page.url }}">{{ box.title }}</a></h3>
+                                                {% elif box.title_url %}
+                                                <h3><a href="{{ box.title_url }}">{{ box.title }}</a></h3>
+                                                {% elif box.modal_identifier %}
+                                                <h3><a data-bs-target="#{{ box.modal_identifier }}" data-bs-toggle="modal" href="#">{{ box.title }}</a></h3>
+                                                {% else %}
+                                                <h3>{{ box.title }}</h3>
+                                                {% endif %}
+                                                <p></p>
+                                            </header>
+                                            {{ box.body|markdown }}
+                                        </div>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                        {% elif block.block_type == 'modals' %}
+                            {% for elem in block.value %}
+                                {% include_block elem %}
+                            {% endfor %}
+                        {% else %}
+                            {{ block }}
+                        {% endif %}
+                    {% endfor %}
+                </section>
+{% endblock content %}

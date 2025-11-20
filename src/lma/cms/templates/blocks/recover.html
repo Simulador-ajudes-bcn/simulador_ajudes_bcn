@@ -1,0 +1,40 @@
+<div class="recuperar-simulacio">
+    <div class="container">
+        <div class="col-md-6">
+            <h2>{{ self.title }}</h2>
+            <p>
+                {{ self.body }}
+            </p>
+        </div>
+        <div class="col-md-1">&nbsp;</div>
+        <div class="col-md-5">
+            <p>{{ self.label }}</p>
+            <form>
+                <div class="MuiGrid-root MuiGrid-container MuiGrid-spacing-xs-2 MuiGrid-direction-xs-column MuiGrid-align-items-xs-center">
+                    <div class="MuiGrid-root MuiGrid-item MuiGrid-grid-xs-12">
+                        <div class="MuiGrid-root MuiGrid-item">
+                            <div class="MuiGrid-root MuiGrid-container MuiGrid-direction-xs-column">
+                                <div class="MuiFormControl-root MuiTextField-root MuiFormControl-fullWidth" meta="[object Object]">
+                                    <div class="MuiInputBase-root MuiInput-root MuiInput-underline Mui-error Mui-error MuiInputBase-fullWidth MuiInput-fullWidth MuiInputBase-formControl MuiInput-formControl">
+                                        <input aria-invalid="true" class="MuiInputBase-input MuiInput-input" id="simulation_id" name="simulation_id" type="text" value=""></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="MuiGrid-root MuiGrid-item">
+                    <div class="MuiGrid-root MuiGrid-container MuiGrid-spacing-xs-2 MuiGrid-align-content-xs-center MuiGrid-justify-xs-space-around">
+                        <div class="MuiGrid-root MuiGrid-container MuiGrid-item MuiGrid-direction-xs-column MuiGrid-grid-xs-2">
+                            <button
+                                    class="MuiButtonBase-root MuiButton-root MuiButton-contained MuiButton-containedPrimary"
+                                    name="ButtonValidar" onclick="event.preventDefault(); window.location.href = `simulacio-dajudes-socials/#/simulacio/${document.getElementById('simulation_id').value}`;"
+                                    tabindex="0">
+                                <span class="MuiButton-label">
+                                {{ self.button_text }}
+                                </span></button></div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

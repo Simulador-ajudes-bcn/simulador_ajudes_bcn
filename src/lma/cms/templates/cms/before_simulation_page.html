@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% load wagtailcore_tags wagtailmarkdown cms %}
+
+{% block content %}
+        <div class="fons-blau">
+            <div class="container-segon primera-part">
+                <div class="row">
+                    <!-- Secció blava -->
+                    <div class="col-md-8 ">
+                        <h4>{{ page.title }}</h4>
+                    </div>
+                    <div class="col-md-4 ">
+                        <div class="simuladiv" tabindex="0">
+                            {% if form_page %}
+                            <a href="{% pageurl form_page %}">
+                                <span class="simulaspan">
+                                    <b>{% trans "fer-simulacio" %}</b>
+                                </span>
+                            </a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="container-segon afegir-espai">
+            <div class="row">
+                <div class="col-md-12 fons-gris">
+                    <h3>{{ page.banner_title }}</h3>
+                    <p>{{ page.banner_summary }}</p>
+                    <p><a data-bs-target="#mainModal" data-bs-toggle="modal" href="">{{ page.more_button_text }} &gt;</a></p>
+                </div>
+                {% for content in page.content %}
+                <div class="col-md-4" style="text-align: center;">
+                    <div class="{{ content.value.icon }}"></div>
+                    <h3>{{ content.value.title }}</h3>
+                    <p><a data-bs-target="#modal-{{ forloop.counter }}" data-bs-toggle="modal" href="">{{ page.more_button_text }} &gt;</a></p>
+                </div>
+                {% endfor %}
+            </div>
+         </div>
+
+        <div aria-labelledby="myModalLabel" class="modal fade" id="mainModal" role="dialog" tabindex="-1">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content nou-modal">
+                    <div class="modal-header">
+                        <h4 class="modal-title" id="exampleModalLabel">{{ page.banner_title }}</h4>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        {{ page.banner_modal_content|markdown }}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {% for content in page.content %}
+        <div aria-labelledby="myModalLabel" class="modal fade" id="modal-{{ forloop.counter }}" role="dialog" tabindex="-1">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content nou-modal">
+                    <div class="modal-header">
+                        <h4 class="modal-title" id="modal-{{ forloop.counter }}-label">{{ content.value.title }}</h4>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        {{ content.value.body|markdown }}
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+
+{% endblock %}

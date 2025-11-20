@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% load wagtailmarkdown cms %}
+
+{% block container_class %}list-ayudas{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h2 class="page-header">{{ page.title }}</h2>
+    <div>
+        <div class="view-content">
+            <label for="filtro-categoria">{{ page.select_text }}:</label>
+            <select id="filtro-categoria">
+                <option value="todas">- {% trans "qualsevol" %} -</option>
+                {% for category in categories %}
+                <option value="{{ category.slug }}">{% trans_tag category %}</option>
+                {% endfor %}
+            </select>
+
+            <div class="view-llistat-d-ajudes">
+                <ul id="lista-ayudas">
+                    {% for benefit in benefits %}
+                    {% if benefit.locale.language_code == request.LANGUAGE_CODE|slice:":2" %}
+                    <li data-categoria="{% for tag in benefit.tags.all %} {{ tag.slug }} {% endfor %}">
+                        <header>
+                            <h2><a href="{{ benefit.url }}">{{ benefit.title }}</a></h2>
+                        </header>
+                        <div class="field">
+                            <p><span style="font-size: 0.8rem;color:#d2327d">{% trans "actualitzada" %} - {{ benefit.update_date|date:"F"|title }} {{ benefit.update_date|date:"Y" }}</span><br></p>
+                            {{ benefit.intro|markdown }}
+                        </div>
+                    </li>
+                    {% endif %}
+                    {% endfor %}
+                </ul>
+                </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

@@ -1,6 +1,11 @@
 from django.views.generic import View
-from django.http.response import JsonResponse
 from .generic_views import ExportView as GenericExportView
+from django.http.response import JsonResponse
+
+
+class ClientJsonView(View):
+    def get(self, request, *args, **kwargs):
+        return JsonResponse(data={"clientId": "to-be-overriden"})
 
 
 class HomeView(View):

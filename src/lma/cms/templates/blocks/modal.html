@@ -1,0 +1,19 @@
+{% load wagtailmarkdown %}
+<div aria-labelledby="myModalLabel" class="modal fade" id="{{ self.identifier }}" role="dialog" tabindex="-1">
+    <div class="modal-dialog modal-ajudes" role="document">
+        <div class="modal-content nou-modal">
+            <div class="modal-header">
+                <h4 class="modal-title" id="exampleModalLabel">{{ self.title }}</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+              </div>
+            <div class="modal-body">
+                {{ self.body|markdown }}
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-default" onclick="document.body.classList.add('print-data'); window.print(); document.body.classList.remove('print-data');">
+                    Imprimir
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

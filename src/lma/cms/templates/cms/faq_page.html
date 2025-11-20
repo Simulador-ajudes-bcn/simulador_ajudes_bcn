@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% load wagtailmarkdown %}
+
+{% block container_class %}faqs{% endblock %}
+
+{% block content %}
+    <div class="container">
+        <h2 class="page-header">{{ page.title }}</h2>
+    </div>
+
+    {% for section in page.body %}
+        <div class="container">
+            <section id="seccio{{ forloop.counter }}">
+                <h2 class="title-seccio">{{ section.value.title }}</h2>
+                <div class="homebutton">&nbsp;</div>
+                <div class="accordion" id="accordion{{ forloop.counter }}">
+
+                {% with section_n=forloop.counter %}
+                {% for question in section.value.questions %}
+                    <div class="accordion-item">
+                        <h2 class="accordion-header" id="heading-{{ section_n }}-{{ forloop.counter }}">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-{{ section_n }}-{{ forloop.counter }}" aria-expanded="false" aria-controls="collapse-{{ section_n }}-{{ forloop.counter }}">
+                                {{ question.question }}
+                            </button>
+                        </h2>
+                        <div id="collapse-{{ section_n }}-{{ forloop.counter }}" class="accordion-collapse collapse" aria-labelledby="heading-{{ section_n }}-{{ forloop.counter }}" data-bs-parent="#accordion{{ section_ }}">
+                            <div class="accordion-body">
+                                {{ question.answer|markdown }}
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+                {% endwith %}
+                </div>
+            </section>
+        </div>
+
+    {% endfor %}
+
+
+{% endblock content %}

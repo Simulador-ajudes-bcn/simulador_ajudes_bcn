@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% load wagtailcore_tags wagtailmarkdown cms %}
+{% block container_class %}single-ayudas{% endblock %}
+
+{% block content %}
+
+<div class="container position-relative">
+    <h2 class="page-header">{{ page.title }}</h2>
+    <div class="simuladiv layudaslink btn position-absolute col-md-3" tabindex="0" style="display: flex; justify-content: center; align-items: center;">
+        <a href="{% pageurl before_simulation_page %}"><span class="simulaspan" style="top:5px;">
+        <b>{% trans "fer-simulacio" %}</b></span>
+    </a>
+    </div>
+    <article id="node-79" class="node node-ajuda clearfix col-md-9" typeof="sioc:Item foaf:Document">
+        <div class="field field-name-body field-type-text-with-summary field-label-above">
+            {% if page.alternative_title %}
+            <div style="margin-top: 1rem;">{{ page.alternative_title }}</div>
+            {% endif %}
+            <div class="field-label">{% trans "descripcio" %}:</div>
+            <div class="field-items">
+                <div class="field-item even" property="content:encoded">
+                    {{ page.description|markdown }}
+                </div>
+            </div>
+        </div>
+        <div class="field field-name-field-requisits field-type-text-long field-label-above">
+            <div class="field-label">{% trans "requisits" %}:&nbsp;</div>
+           {{ page.sheet|markdown }}
+        </div>
+        <div class="field field-name-field-mes-informacio field-type-text-long field-label-above">
+            <div class="field-label">{% trans "informacio" %}:&nbsp;</div>
+            <div class="field-items"><div class="field-item even"><p><a href="https://lesmevesajudes.barcelona.cat/es/simulacion-de-ayudas-sociales/#/" rel="noopener noreferrer" target="_blank">{% trans "fer-simulacio" %}</a></p>
+            <div id="more-info">
+            {{ page.more_info|markdown }}
+            </div>
+        </div>
+    </article>
+
+</div>
+
+
+{% endblock %}
