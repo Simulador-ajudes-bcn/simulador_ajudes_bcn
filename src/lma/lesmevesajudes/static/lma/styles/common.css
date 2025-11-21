@@ -1,0 +1,214 @@
+body {
+    margin: 0;
+    padding: 20px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f9fa;
+    height: 100%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#menu {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 15px;
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    max-width: 800px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+#menu li {
+    flex: 1;
+    display: flex;
+}
+
+#menu a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    padding: 25px 15px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    color: #333;
+    background: #f8f9fa;
+    border: 2px solid transparent;
+    justify-content: space-around;
+    flex: 1;
+}
+
+#menu a:hover {
+    background: white;
+    border-color: #007acc;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+}
+
+#menu img {
+    width: 100%;
+    max-width: 100px;
+
+    margin-bottom: 12px;
+    transition: transform 0.3s ease;
+}
+
+#menu a:hover img {
+    transform: scale(1.1);
+}
+
+#menu span {
+    font-weight: bold;
+    font-size: 24px;
+    text-align: center;
+    line-height: 1.3;
+    margin-top: 50px;
+}
+
+/* Colores específicos para cada item */
+#wagtail-logo:hover {
+    border-color: #43b1b0;
+}
+
+#wagtail-logo img {
+    height: 95px;
+    width: auto;
+}
+
+#lma-logo img {
+    background-color: #00acd4;
+    padding: 1rem;
+    border-radius: 5px;
+}
+
+#lma-logo:hover {
+    border-color: #ff6b6b;
+}
+
+#form-logo:hover {
+    border-color: #4ecdc4;
+}
+
+
+/* Login Page Styles */
+
+#content-main {
+    background: white;
+    border-radius: 12px;
+    padding: 40px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    max-width: 400px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+#login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-row {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-row label {
+    font-weight: 600;
+    color: #333;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.form-row input[type="text"],
+.form-row input[type="password"] {
+    padding: 15px;
+    border: 2px solid #e9ecef;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    background: #f8f9fa;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.form-row input[type="text"]:focus,
+.form-row input[type="password"]:focus {
+    outline: none;
+    border-color: #007acc;
+    background: white;
+    box-shadow: 0 0 0 3px rgba(0, 122, 204, 0.1);
+    transform: translateY(-1px);
+}
+
+.submit-row {
+    margin-top: 10px;
+}
+
+.submit-row input[type="submit"] {
+    background: #007acc;
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 100%;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.submit-row input[type="submit"]:hover {
+    background: #005a9e;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 122, 204, 0.3);
+}
+
+.password-reset-link {
+    text-align: center;
+    margin-top: 10px;
+}
+
+.password-reset-link a {
+    color: #007acc;
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.3s ease;
+}
+
+.password-reset-link a:hover {
+    color: #005a9e;
+    text-decoration: underline;
+}
+
+.errornote {
+    background: #ffebee;
+    color: #c62828;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    border-left: 4px solid #c62828;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+    #content-main {
+        padding: 30px 20px;
+        margin: 20px;
+    }
+
+    .form-row input[type="text"],
+    .form-row input[type="password"] {
+        padding: 12px;
+    }
+}

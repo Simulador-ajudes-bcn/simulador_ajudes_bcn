@@ -16,7 +16,7 @@ Including another URLconf
 """
 
 
-from .views import ExportView
+from .views import MenuView
 from dashboard.views import PublicStatsView
 from django.conf.urls.static import static
 from django.conf import settings
@@ -26,25 +26,35 @@ from wagtail.admin import urls as wagtailadmin_urls
 from wagtail import urls as wagtail_urls
 from wagtail.documents import urls as wagtaildocs_urls
 from django.conf.urls.i18n import i18n_patterns
-from .views import ClientJsonView
-
+from django.contrib.auth.views import LoginView
+from .decorators import require_allowed_login_domain
 
 urlpatterns = [
     path("dashboard/", include("dashboard.urls")),
     path("lesmevesajudes/", include("simulations.urls")),
     path("stats", PublicStatsView.as_view(), name="stats"),
-] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
-
-
-urlpatterns += [
-    path("admin/", admin.site.urls),
-    path("edit/", include(wagtailadmin_urls)),
     path("documents/", include(wagtaildocs_urls)),
 ]
 
-urlpatterns += [
-    path("clientid.json", ClientJsonView.as_view(), name="clientjson"),
+urlpatterns = urlpatterns + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+
+login_view = require_allowed_login_domain(LoginView.as_view(template_name="lma/login.html"))
+
+urlpatterns = urlpatterns + [
+    path("admin/login/", login_view, name="admin_login"),
+    path("edit/login/", login_view, name="wagtail_login"),
+    path("login/", login_view, name="login"),
+    path("menu/", MenuView.as_view(), name="staff-menu"),
+
+    path("admin/", admin.site.urls),
+    path("edit/", include(wagtailadmin_urls)),
 ]
+
+if settings.DEBUG:
+    pass
+    # Serve static and media files from development server
+    # urlpatterns += [path("frontend/", include("frontend.urls"))]
+    # urlpatterns += [path("export/<item>", ExportView.as_view(), name="export")]
 
 urlpatterns = urlpatterns + i18n_patterns(
     # For anything not caught by a more specific rule above, hand over to
@@ -56,14 +66,3 @@ urlpatterns = urlpatterns + i18n_patterns(
     #    path("pages/", include(wagtail_urls)),
     prefix_default_language=False,
 )
-
-
-if settings.DEBUG:
-    from django.conf.urls.static import static
-    from django.contrib.staticfiles.urls import staticfiles_urlpatterns
-
-    # Serve static and media files from development server
-    urlpatterns += staticfiles_urlpatterns()
-    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
-    urlpatterns += [path("frontend/", include("frontend.urls"))]
-    urlpatterns += [path("export/<item>", ExportView.as_view(), name="export")]

@@ -1,3 +1,14 @@
+body {
+    height: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+div.main-container {
+    flex: 1;
+}
+
 .container {
     max-width: 1170px;
     margin: auto;

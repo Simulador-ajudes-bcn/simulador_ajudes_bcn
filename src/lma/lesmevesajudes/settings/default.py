@@ -14,6 +14,7 @@ from pathlib import Path
 import os
 from corsheaders.defaults import default_headers
 from django.utils.log import DEFAULT_LOGGING
+from django.urls import reverse_lazy
 
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -114,7 +115,7 @@ WSGI_APPLICATION = "lesmevesajudes.wsgi.application"
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.postgresql",
-        "OPTIONS": {"options": "-c search_path=cms"},
+        "OPTIONS": {"options": "-c search_path=simulations"},
         "NAME": os.environ.get("DB_NAME", "lesmevesajudes"),
         "USER": os.environ.get("DB_USER", "postgres"),
         "PASSWORD": os.environ.get("DB_PASSWORD", "mysecretpassword"),
@@ -148,7 +149,7 @@ AUTH_PASSWORD_VALIDATORS = [
 # Internationalization
 # https://docs.djangoproject.com/en/4.2/topics/i18n/
 
-LANGUAGE_CODE = "ca"
+LANGUAGE_CODE = "ca-es"
 TIME_ZONE = "Europe/Madrid"
 MODELTRANS_AVAILABLE_LANGUAGES = ("ca", "es", "en")
 LANGUAGES = (
@@ -226,6 +227,11 @@ DATA_UPLOAD_MAX_NUMBER_FIELDS = 10_000
 # Wagtail settings
 
 WAGTAIL_SITE_NAME = "Les meves ajudes"
+WAGTAIL_FRONTEND_LOGIN_TEMPLATE = "admin/login.html"
+
+LOGIN_REDIRECT_URL = reverse_lazy("staff-menu")
+LOGIN_URL = reverse_lazy("login")
+ALLOWED_LOGIN_DOMAINS = [domain for domain in os.getenv("ALLOWED_LOGIN_DOMAINS", "").split(";") if domain]
 
 # Search
 # https://docs.wagtail.org/en/stable/topics/search/backends.html
@@ -237,7 +243,7 @@ WAGTAILSEARCH_BACKENDS = {
 
 # Base URL to use when referring to full URLs within the Wagtail admin backend -
 # e.g. in notification emails. Don't include '/admin' or a trailing slash
-WAGTAILADMIN_BASE_URL = "http://example.com"
+WAGTAILADMIN_BASE_URL = "https://lesmevesajudes.barcelona.cat"
 
 # Allowed file extensions for documents in the document library.
 # This can be omitted to allow all files, but note that this may present a security risk

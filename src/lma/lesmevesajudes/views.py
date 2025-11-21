@@ -1,16 +1,7 @@
-from django.views.generic import View
 from .generic_views import ExportView as GenericExportView
-from django.http.response import JsonResponse
-
-
-class ClientJsonView(View):
-    def get(self, request, *args, **kwargs):
-        return JsonResponse(data={"clientId": "to-be-overriden"})
-
-
-class HomeView(View):
-    def get(self, request, *args, **kwargs):
-        return JsonResponse(data=dict(message="Are you talking to me?"))
+from django.views.generic import TemplateView
+from django.utils.decorators import method_decorator
+from django.contrib.admin.views.decorators import staff_member_required
 
 
 class ExportView(GenericExportView):
@@ -28,3 +19,8 @@ class ExportView(GenericExportView):
     def get_model(self, request, *args, **kwargs):
         item = kwargs["item"]
         return self.items[item]
+
+
+@method_decorator(staff_member_required, name='dispatch')
+class MenuView(TemplateView):
+    template_name = "lma/menu.html"

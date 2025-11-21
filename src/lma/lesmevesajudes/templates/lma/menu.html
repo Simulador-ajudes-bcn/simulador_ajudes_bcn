@@ -1,0 +1,25 @@
+{% extends "lma/common.html" %}
+{% load static %}
+
+{% block body %}
+<ul id="menu">
+    <li>
+        <a id="wagtail-logo" href="{% url 'wagtailadmin_home' %}">
+            <img src="{% static 'lma/images/wagtail.png' %}" />
+            <span>Editor de la web</span>
+        </a>
+    </li>
+    <li>
+        <a id="lma-logo" href="{% url 'admin:index' %}">
+            <img src="{% static 'lma/images/lma-opacity.png' %}" />
+            <span>Editor de paràmetres</span>
+        </a>
+    </li>
+    <li>
+        <a id="form-logo" href="#!">
+            <img src="{% static 'lma/images/form.png' %}" />
+            <span>Editor del formulari</span>
+        </a>
+    </li>
+</ul>
+{% endblock %}
