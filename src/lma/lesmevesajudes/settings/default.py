@@ -231,7 +231,10 @@ WAGTAIL_FRONTEND_LOGIN_TEMPLATE = "admin/login.html"
 
 LOGIN_REDIRECT_URL = reverse_lazy("staff-menu")
 LOGIN_URL = reverse_lazy("login")
-ALLOWED_LOGIN_DOMAINS = [domain for domain in os.getenv("ALLOWED_LOGIN_DOMAINS", "").split(";") if domain]
+ALLOWED_LOGIN_DOMAINS = [
+    domain for domain in os.getenv("ALLOWED_LOGIN_DOMAINS", "").split(";") if domain
+]
+ALLOW_EXPORT = True
 
 # Search
 # https://docs.wagtail.org/en/stable/topics/search/backends.html

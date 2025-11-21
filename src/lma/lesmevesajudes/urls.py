@@ -15,7 +15,6 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 
-
 from .views import MenuView
 from dashboard.views import PublicStatsView
 from django.conf.urls.static import static
@@ -28,33 +27,33 @@ from wagtail.documents import urls as wagtaildocs_urls
 from django.conf.urls.i18n import i18n_patterns
 from django.contrib.auth.views import LoginView
 from .decorators import require_allowed_login_domain
+from .views import ExportView
 
 urlpatterns = [
     path("dashboard/", include("dashboard.urls")),
     path("lesmevesajudes/", include("simulations.urls")),
     path("stats", PublicStatsView.as_view(), name="stats"),
     path("documents/", include(wagtaildocs_urls)),
+    path("frontend/", include("frontend.urls")),
+    path("export/<item>", ExportView.as_view(), name="export"),
 ]
 
-urlpatterns = urlpatterns + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+urlpatterns = urlpatterns + static(
+    settings.MEDIA_URL, document_root=settings.MEDIA_ROOT
+)
 
-login_view = require_allowed_login_domain(LoginView.as_view(template_name="lma/login.html"))
+login_view = require_allowed_login_domain(
+    LoginView.as_view(template_name="lma/login.html")
+)
 
 urlpatterns = urlpatterns + [
     path("admin/login/", login_view, name="admin_login"),
     path("edit/login/", login_view, name="wagtail_login"),
     path("login/", login_view, name="login"),
     path("menu/", MenuView.as_view(), name="staff-menu"),
-
     path("admin/", admin.site.urls),
     path("edit/", include(wagtailadmin_urls)),
 ]
-
-if settings.DEBUG:
-    pass
-    # Serve static and media files from development server
-    # urlpatterns += [path("frontend/", include("frontend.urls"))]
-    # urlpatterns += [path("export/<item>", ExportView.as_view(), name="export")]
 
 urlpatterns = urlpatterns + i18n_patterns(
     # For anything not caught by a more specific rule above, hand over to

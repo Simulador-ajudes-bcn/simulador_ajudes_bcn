@@ -2,8 +2,10 @@ from .generic_views import ExportView as GenericExportView
 from django.views.generic import TemplateView
 from django.utils.decorators import method_decorator
 from django.contrib.admin.views.decorators import staff_member_required
+from .decorators import allow_export
 
 
+@method_decorator(allow_export, name="dispatch")
 class ExportView(GenericExportView):
     items = {
         "translations": "frontend.Translations",
@@ -21,6 +23,6 @@ class ExportView(GenericExportView):
         return self.items[item]
 
 
-@method_decorator(staff_member_required, name='dispatch')
+@method_decorator(staff_member_required, name="dispatch")
 class MenuView(TemplateView):
     template_name = "lma/menu.html"
