@@ -1,0 +1,59 @@
+import {
+  ADD_NEW_FIELD,
+  UPDATE_FIELDS,
+  UPDATE_TMP_FIELDS,
+} from "../../state/messages";
+
+export function addNewFieldInIndex(pages, pageIdx, fieldIdx) {
+  const newField = {
+    type: "chooser",
+    avoidPersistence: true,
+  };
+  let page = pages[pageIdx];
+
+  page.fields.splice(fieldIdx, 0, newField);
+  page.fields = [...page.fields];
+
+  return {
+    type: ADD_NEW_FIELD,
+    payload: { pages: [...pages] },
+  };
+}
+
+export function removeFieldByIndex(pages, pageIdx, fieldIdx) {
+  let page = pages[pageIdx];
+  let field = pages[pageIdx].fields[fieldIdx];
+
+  page.fields = page.fields.filter((f, idx) => idx != fieldIdx);
+
+  const message = field.avoidPersistence ? UPDATE_TMP_FIELDS : UPDATE_FIELDS;
+  return {
+    type: message,
+    payload: { pages: [...pages] },
+  };
+}
+
+export function exchangeFieldInIndex(pages, pageIdx, fieldIdx, newField) {
+  let currentPage = { ...pages[pageIdx] };
+  currentPage.fields = currentPage.fields.map((f, idx) =>
+    idx === fieldIdx ? newField : f,
+  );
+  const newPages = pages.map((page, currentIdx) =>
+    pageIdx === currentIdx ? currentPage : page,
+  );
+  return {
+    type: UPDATE_FIELDS,
+    payload: { pages: [...newPages] },
+  };
+}
+
+export function updateFieldsOrder(pages, pageIdx, fromIndex, toIndex) {
+  const currentPageFields = pages[pageIdx].fields;
+  pages[pageIdx].fields = [...currentPageFields];
+  const [movedField] = pages[pageIdx].fields.splice(fromIndex, 1);
+  pages[pageIdx].fields.splice(toIndex, 0, movedField);
+  return {
+    type: UPDATE_FIELDS,
+    payload: { pages: [...pages] },
+  };
+}

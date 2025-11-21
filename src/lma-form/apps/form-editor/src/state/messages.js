@@ -1,0 +1,15 @@
+// Persistence
+export const SET_INITIAL_STATE = "SET_INITIAL_STATE";
+
+// Pages
+export const ADD_PAGE = "ADD_PAGE";
+export const REMOVE_PAGE = "REMOVE_PAGE";
+export const UPDATE_CURRENT_PAGE = "UPDATE_CURRENT_PAGE";
+
+// Fields
+export const ADD_NEW_FIELD = "ADD_NEW_FIELD";
+export const UPDATE_TMP_FIELDS = "UPDATE_TMP_FIELDS";
+export const UPDATE_FIELDS = "UPDATE_FIELDS";
+
+// Navigation
+export const ACTIVATE_PAGE = "ACTIVATE_PAGE";

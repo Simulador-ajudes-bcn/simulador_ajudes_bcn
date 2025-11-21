@@ -1,0 +1,195 @@
+//@flow
+import React from "react";
+import { connect } from "react-redux";
+import {
+  enableButtons,
+  hideButtons,
+  showButtons,
+} from "../components/Steps/StepsActions";
+import { createForPerson } from "../shared/UUID";
+import HowManyPersonsLiveTogetherPage from "./HowManyPersonsLiveTogetherPage";
+import type { PersonFormInitialValues } from "./PersonForm";
+import PersonForm from "./PersonForm";
+import { addPerson, removePerson, updatePerson } from "./PersonsActions";
+import { serialize } from "./PersonsReducer";
+import PersonsViewer from "./PersonsViewer";
+import type { Person, PersonID } from "../types";
+import { HowManyPersonsLiveTogetherType } from "../types";
+
+type State = {
+  step: string,
+  initialFormValues: ?PersonFormInitialValues,
+  numberOfPersonsLivingTogether: number,
+  isProfessional: boolean
+};
+
+type Props = {
+  persons: Array<Person>,
+  PersonRole: string,
+  dispatch: Function,
+  numberOfPersonsLivingTogether: number,
+  step: string,
+  isProfessional: boolean
+};
+
+class PersonsPage extends React.Component<Props, State> {
+  removeOnePersonLivingTogether = () =>
+    this.setState(
+      {
+        ...this.state,
+        numberOfPersonsLivingTogether:
+          this.state.numberOfPersonsLivingTogether - 1,
+      },
+      this.enableButtonsIfNeeded,
+    );
+
+  handleAddPersonClick = () => {
+    let firstPerson = this.props.persons[0];
+    this.props.dispatch(hideButtons());
+    this.setState({
+      ...this.state,
+      step: "addPerson",
+      initialFormValues: {"municipi_empadronament": firstPerson.municipi_empadronament, "codi_postal_empadronament": firstPerson.codi_postal_empadronament}
+    });
+  };
+
+  handleUpdatePersonClick = (personID: PersonID) => {
+    this.props.dispatch(hideButtons());
+    this.setState({
+      ...this.state,
+      initialFormValues: this.props.persons.filter(
+        (e: Person): boolean => e.id === personID,
+      )[0],
+      step: "updatePerson",
+    });
+  };
+
+  handleRemovePersonClick = (personID: PersonID) => {
+    this.props.dispatch(removePerson(personID));
+    this.removeOnePersonLivingTogether();
+  };
+
+  doneEditingPerson = () => {
+    this.props.dispatch(showButtons());
+    this.setState({
+      ...this.state,
+      initialFormValues: undefined,
+      step: "personsList",
+    });
+  };
+
+  handleSubmitPersonForm = (formValues: Person) => {
+    this.props.dispatch(
+      formValues.id === undefined
+        ? addPerson({
+            ...formValues,
+            id: createForPerson(
+              formValues,
+              this.props.persons.map((p) => p.id),
+            ),
+          })
+        : updatePerson(formValues),
+    );
+    window.scrollTo(0, 0);
+    this.enableButtonsIfNeeded(this.props.persons.length + 1);
+    this.doneEditingPerson();
+  };
+
+  enableButtonsIfNeeded = (persons: ?number) => {
+    // FIXME terrible hack to fix that I don't know how to execute functions after actions
+    const personsToCheck: number =
+      typeof persons === "number" ? persons : this.props.persons.length;
+    if (personsToCheck >= this.state.numberOfPersonsLivingTogether) {
+      this.props.dispatch(enableButtons());
+    }
+  };
+
+  handleSubmitHowManyPersonsLiveTogether = (
+    formValues: HowManyPersonsLiveTogetherType,
+  ) => {
+    let isProfessional = formValues.admin_professional || false;
+
+    this.props.dispatch({ type: "SET_INITIAL_VALUES", value: {professional: isProfessional} });
+    this.setState({
+      ...this.state,
+      numberOfPersonsLivingTogether: formValues.how_many_persons_live_together,
+      isProfessional: isProfessional,
+      step: this.areThereAnyPersons() ? "personsList" : "addPerson",
+      initialFormValues: { is_the_person_in_front_of_the_computer: true },
+    });
+  };
+
+  areThereAnyPersons = () =>
+    typeof this.props.persons !== "undefined" && this.props.persons.length > 0;
+
+  constructor(props) {
+    super(props);
+
+    this.handleAddPersonClick = this.handleAddPersonClick.bind(this);
+    this.doneEditingPerson = this.doneEditingPerson.bind(this);
+    this.handleRemovePersonClick = this.handleRemovePersonClick.bind(this);
+    this.handleUpdatePersonClick = this.handleUpdatePersonClick.bind(this);
+    this.handleSubmitPersonForm = this.handleSubmitPersonForm.bind(this);
+    this.handleSubmitHowManyPersonsLiveTogether =
+      this.handleSubmitHowManyPersonsLiveTogether.bind(this);
+
+    this.state = {
+      step: this.areThereAnyPersons()
+        ? "personsList"
+        : "NumberOfPersonsLivingTogether",
+      initialFormValues: undefined,
+      numberOfPersonsLivingTogether: 0,
+    };
+  }
+
+  render() {
+    // depending on if it is new simulation or an edition numberOfPersonsLivingTogether is informed on props or state
+    const expectedNumberOfPersonsLivingTogether =
+      this.props.numberOfPersonsLivingTogether ||
+      this.state.numberOfPersonsLivingTogether;
+    const step = this.state.step;
+    let component = undefined;
+
+    if (this.props.step === "personsList" || step === "personsList") {
+      component = (
+        <PersonsViewer
+          persons={this.props.persons}
+          onRemoveClick={this.handleRemovePersonClick}
+          onUpdateClick={this.handleUpdatePersonClick}
+          onAddPersonClick={this.handleAddPersonClick}
+          onRemoveUnknownClick={this.removeOnePersonLivingTogether}
+          expectedNumberOfPersons={expectedNumberOfPersonsLivingTogether}
+        />
+      );
+    } else if (step === "NumberOfPersonsLivingTogether") {
+      component = (
+        <HowManyPersonsLiveTogetherPage
+          onSubmit={this.handleSubmitHowManyPersonsLiveTogether}
+        />
+      );
+    } else if (step === "addPerson" || step === "updatePerson") {
+      component = (
+        <PersonForm
+          form="PersonForm"
+          formKey="PersonForm"
+          initialValues={this.state.initialFormValues}
+          onSubmit={this.handleSubmitPersonForm}
+          onCancel={this.doneEditingPerson}
+          updating={step === "updatePerson"}
+        />
+      );
+    }
+    return component;
+  }
+}
+
+function mapStateToProps(state) {
+  var props = {
+    persons: serialize(state.persons),
+    step: state.step.state,
+    numberOfPersonsLivingTogether: state.step.number_of_persons_living_together,
+  };
+  return props;
+}
+
+export default connect(mapStateToProps)(PersonsPage);

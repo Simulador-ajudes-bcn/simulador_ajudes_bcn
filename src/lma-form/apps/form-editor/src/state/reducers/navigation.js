@@ -1,0 +1,23 @@
+import { ACTIVATE_PAGE, ADD_PAGE } from "../messages";
+
+export function navigationReducer(navigation, action) {
+  switch (action.type) {
+    case ACTIVATE_PAGE:
+      return {
+        ...navigation,
+        page: action.payload.page,
+        config: action.payload.config,
+      };
+
+    case ADD_PAGE:
+      const newPageIndex = action.payload.pages.length - 1;
+      return {
+        ...navigation,
+        page: newPageIndex,
+        config: { type: "page", index: newPageIndex },
+      };
+
+    default:
+      return navigation;
+  }
+}

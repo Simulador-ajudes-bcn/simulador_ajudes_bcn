@@ -1,0 +1,231 @@
+import {
+  compose,
+  filter,
+  map,
+  propEq,
+  reject,
+  isNil,
+  identity,
+  pluck,
+} from "ramda";
+import { newDate } from "./dateUtils";
+import i18n from "../i18n";
+
+const benefits = [
+  {
+    type: "personal",
+    ID: "AE_230_mensual",
+    name: "AE_230_mensual_title",
+    periode: "mes",
+    amountText: "maxim_6_mesos",
+    url: "link_AE_230",
+    from: newDate(2021, 6, 1),
+    to: newDate(2021, 12, 31),
+  },
+  {
+    type: "personal",
+    ID: "AE_230_01_mensual",
+    name: "AE_230_01_mensual_title",
+    periode: "any",
+    url: "link_AE_230",
+    from: newDate(2019, 4, 25),
+    to: newDate(2019, 5, 24),
+  },
+  {
+    type: "personal",
+    ID: "EG_233_mensual",
+    name: "EG_233_mensual_title",
+    amountText: "EG_233_mensual_amount",
+    url: "link_EG_233",
+    from: newDate(2023, 5, 15),
+    to: newDate(2023, 6, 16),
+  },
+  {
+    type: "personal",
+    ID: "TA_01_00_00",
+    name: "TA_01_00_00_title",
+    amountText: "TA_01_00_00_amount",
+    url: "link_TA_01_00_00",
+  },
+  {
+    type: "personal",
+    ID: "TA_02_00_00",
+    name: "TA_02_00_00_title",
+    amountText: "TA_02_00_00_amount",
+    url: "link_TA_02_00_00",
+  },
+  {
+    type: "personal",
+    ID: "GE_051_04_mensual",
+    name: "GE_051_04_mensual_title",
+    periode: "mes",
+    amountText: "GE_051",
+    url: "link_GE_051",
+  },
+  {
+    type: "personal",
+    ID: "GE_051_01_mensual",
+    name: "GE_051_01_mensual_title",
+    periode: "mes",
+    amountText: "GE_051",
+    url: "link_GE_051",
+  },
+  {
+    type: "personal",
+    ID: "GE_051_02_mensual",
+    name: "GE_051_02_mensual_title",
+    periode: "mes",
+    amountText: "GE_051",
+    url: "link_GE_051",
+  },
+  {
+    type: "personal",
+    ID: "GE_051_03_mensual",
+    name: "GE_051_03_mensual_title",
+    periode: "mes",
+    amountText: "GE_051",
+    url: "link_GE_051",
+  },
+  {
+    type: "personal",
+    ID: "GG_270_mensual",
+    name: "GG_270_mensual_title",
+    amountText: "GG_270_import",
+    url: "link_GG_270",
+  },
+  {
+    type: "personal",
+    ID: "GA_246_01",
+    name: "GA_246_01_title",
+    url: "link_GA_246",
+    amountText: "GA_246_01_import",
+  },
+  {
+    type: "personal",
+    ID: "GA_246_02",
+    name: "GA_246_02_title",
+    url: "link_GA_246",
+    amountText: "GA_246_02_import",
+  },
+  {
+    type: "personal",
+    ID: "GA_234_01",
+    name: "GA_234_01_title",
+    url: "link_GA_234",
+    amountText: "GA_234_01_import",
+  },
+  {
+    type: "personal",
+    ID: "GA_234_02",
+    name: "GA_234_02_title",
+    url: "link_GA_234",
+    amountText: "GA_234_02_import",
+  },
+  {
+    type: "personal",
+    ID: "RE_01_00_00",
+    name: "RE_01_00_00_title",
+    url: "link_RE_01_00_00",
+  },
+  {
+    type: "housing",
+    ID: "HG_077_02",
+    name: "HG_077_02_title",
+    amountText: "HG_077_02_import",
+    conditions: "maxim_12_mesos",
+    url: "link_HG_077_02",
+  },
+  {
+    type: "housing",
+    ID: "HG_077_03",
+    name: "HG_077_03_title",
+    amountText: "HG_077_03_import",
+    conditions: "pagament_unic",
+    url: "link_HG_077_03",
+  },
+  {
+    type: "housing",
+    ID: "HG_077_04",
+    name: "HG_077_04_title",
+    amountText: "HG_077_04_import",
+    conditions: "pagament_unic",
+    url: "link_HG_077_04",
+  },
+  {
+    type: "housing",
+    ID: "HG_077_04_01",
+    name: "HG_077_04_01_title",
+    amountText: "HG_077_04_01_import",
+    conditions: "maxim_12_mesos",
+    url: "link_HG_077_04",
+  },
+  {
+    type: "housing",
+    ID: "HG_06_00",
+    name: "HG_06_00_title",
+    amountText: "HG_06_00_import",
+    conditions: "maxim_12_mesos",
+    url: "link_HG_06_00",
+  },
+  {
+    type: "housing",
+    ID: "HG_07_00",
+    name: "HG_07_00_title",
+    amountText: "HG_07_00_import",
+    conditions: "maxim_12_mesos",
+    url: "link_HG_07_00",
+  },
+  {
+    type: "housing",
+    ID: "HG_05_00",
+    name: "HG_05_00_title",
+    url: "link_HG_05_00",
+    amountText: "HG_05_00_import",
+    to: newDate(2021, 4, 30),
+  },
+  {
+    type: "housing",
+    ID: "HG_02_00_00",
+    name: "HG_02_00_00_title",
+    url: "link_HG_02_00_00",
+    amountText: "HG_02_00_00_import",
+    conditions: "maxim_12_mesos",
+  },
+  {
+    type: "housing",
+    ID: "HC_01_00_00",
+    name: "HC_01_00_00_title",
+    url: "link_HC_01_00_00",
+    amountText: "HC_01_00_00_import",
+    from: newDate(2021, 4, 26),
+    to: newDate(2021, 12, 3),
+  },
+  {
+    type: "personal",
+    ID: "RE_03_00_00",
+    name: "RE_03_00_title",
+    amountText: "RE_03_00_import",
+    url: "RE_03_00_link",
+  },
+];
+
+const translate = ({ name, amountText, conditions, periode, ...rest }) => ({
+  name: i18n.t(name),
+  amountText: i18n.t(amountText),
+  periode: i18n.t(periode),
+  conditions: i18n.t(conditions),
+  ...rest,
+});
+
+export const getBenefits = (type) =>
+  compose(
+    map(reject(isNil)),
+    map(translate),
+    type ? filter(propEq("type", type)) : identity,
+  )(benefits);
+
+export const getBenefitIds = (type) => pluck("ID", getBenefits(type));
+
+export const getBenefitsExt = (benefitsList, uid) => {
+  return benefitsList.filter((el) => el.target === uid);
+};

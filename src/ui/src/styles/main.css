@@ -1,0 +1,25 @@
+@import url('https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,600');
+@import url(https://fonts.googleapis.com/icon?family=Material+Icons);
+
+@font-face {
+    font-family: 'Ajuntament';
+    src: url('icoajuntament.ttf') format('truetype');
+}
+
+body {
+    background: #fbfbfb !important;
+}
+
+label {
+    display: block;
+}
+
+html {
+    font-size: 10px;
+    font-weight: 400;
+    font-family: 'Source Sans Pro', sans-serif;
+}
+
+.highlightedText {
+  font-size: 2rem
+}

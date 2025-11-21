@@ -1,0 +1,50 @@
+## Eclipse
+.dbeaver
+.classpath
+.project
+.pydevproject
+.metadata
+**/bin/
+tmp/
+*.tmp
+*.bak
+*.swp
+*~.nib
+local.properties
+.settings/
+.loadpath
+.externalToolBuilders/
+
+## NetBeans
+**/nbproject/private/
+build/
+nbbuild/
+dist/
+nbdist/
+nbactions.xml
+nb-configuration.xml
+
+## JetBrains
+.idea
+
+## Spyder
+.spyderproject
+
+## Visual Studio
+.vscode
+
+## OS Specific
+.DS_Store
+/bin/
+
+## Project specific
+*.jdbc
+*.log
+/node_modules
+/coverage
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+reports/
+front/

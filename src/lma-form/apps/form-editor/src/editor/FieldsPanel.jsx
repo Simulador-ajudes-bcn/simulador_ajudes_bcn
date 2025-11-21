@@ -1,0 +1,179 @@
+import { Fragment, useState } from "react";
+import { useFormFields } from "./hooks/fields";
+import { FieldTypeChooser } from "./fields";
+import { choosers } from "./fields/type_chooser";
+import { Icon } from "../shared/icons";
+
+function AddFieldButton({ onClick, position, onDrop }) {
+  const [isDraggingOver, setIsDraggingOver] = useState(false);
+  const classes = isDraggingOver ? "field-container dark" : "field-container";
+
+  const handleDragOver = (e) => {
+    e.preventDefault();
+    setIsDraggingOver(true);
+  };
+
+  const handleDragLeave = (e) => {
+    if (!e.currentTarget.contains(e.relatedTarget)) {
+      setIsDraggingOver(false);
+    }
+  };
+
+  const handleDrop = (e) => {
+    e.preventDefault();
+    const dataSent = JSON.parse(e.dataTransfer.getData("text/plain"));
+    setIsDraggingOver(false);
+    console.log(
+      "Moving from",
+      dataSent.fromType,
+      dataSent.index,
+      "to",
+      position,
+    );
+    onDrop(dataSent.fromType, dataSent.index, position);
+  };
+
+  return (
+    <div
+      className={classes}
+      onDragOver={handleDragOver}
+      onDragLeave={handleDragLeave}
+      onDrop={handleDrop}
+    >
+      <button
+        onClick={onClick}
+        aria-label={`Add field at position ${position}`}
+        className="add-field"
+      >
+        +
+      </button>
+    </div>
+  );
+}
+
+function FieldInputText() {
+  return <div>Input Text</div>;
+}
+
+function FieldText() {
+  return <div>Text</div>;
+}
+
+function getFieldComponent({ field, index }) {
+  switch (field.type) {
+    case "chooser":
+      return <FieldTypeChooser index={index} />;
+    case "input-text":
+      return <FieldInputText />;
+    case "text":
+      return <FieldText />;
+    default:
+      return null;
+  }
+}
+
+function FieldContainer({ field, index, onRemove }) {
+  const [isDragging, setIsDragging] = useState(false);
+  const chooser = choosers[field.type];
+  let header = null;
+  if (chooser) {
+    const [iconName, verboseName] = chooser;
+    header = (
+      <>
+        <Icon name={iconName} />
+        {verboseName}
+      </>
+    );
+  }
+
+  const handleDragStart = (e) => {
+    const dataSent = { fromType: "field-container", index: index };
+    e.dataTransfer.setData("text/plain", JSON.stringify(dataSent));
+    e.dataTransfer.effectAllowed = "move";
+    setIsDragging(true);
+  };
+
+  const handleDragEnd = () => {
+    setIsDragging(false);
+  };
+
+  const handleDragOver = (e) => {
+    e.preventDefault();
+    e.dataTransfer.dropEffect = "move";
+  };
+
+  return (
+    <div
+      className={`field-container ${isDragging ? "dragging" : ""}`}
+      onDragOver={handleDragOver}
+    >
+      <div className="field-control">
+        <div
+          className="field-menu"
+          draggable="true"
+          onDragStart={handleDragStart}
+          onDragEnd={handleDragEnd}
+        >
+          <div>{header}</div>
+          <div className="buttons">
+            <button onClick={onRemove} aria-label={"Remove field"}>
+              <Icon name={"trash"} />
+            </button>
+          </div>
+        </div>
+        <div className={`field ${field.type}`}>
+          {getFieldComponent({ field, index })}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function FieldsPanel() {
+  const {
+    currentPageFields,
+    addNewField,
+    currentPage,
+    removeField,
+    moveField,
+  } = useFormFields();
+
+  if (!currentPage) return null;
+
+  const handleDrop = (fromType, fromIndex, toIndex) => {
+    console.log("Final move:", fromType, fromIndex, "->", toIndex);
+    if (
+      fromIndex !== toIndex &&
+      fromIndex >= 0 &&
+      toIndex >= 0 &&
+      toIndex !== fromIndex + 1
+    ) {
+      moveField(fromIndex, toIndex);
+    }
+  };
+
+  return (
+    <div className="field-panel">
+      <AddFieldButton
+        key="button-0"
+        onClick={() => addNewField(0)}
+        position={0}
+        onDrop={handleDrop}
+      />
+      {currentPageFields.map((currentField, index) => (
+        <Fragment key={currentField.id || `field-${index}`}>
+          <FieldContainer
+            field={currentField}
+            index={index}
+            onRemove={() => removeField(index)}
+          />
+          <AddFieldButton
+            onClick={() => addNewField(index + 1)}
+            position={index + 1}
+            onDrop={handleDrop}
+          />
+        </Fragment>
+      ))}
+    </div>
+  );
+}
