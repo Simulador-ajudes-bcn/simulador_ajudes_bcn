@@ -5,8 +5,10 @@ from django.db import models
 from wagtail import blocks
 from wagtailmarkdown.blocks import MarkdownBlock
 from .help_texts import markdown_text
-from django.utils import translation
 from .before_simulation import BeforeSimulationPage
+from dashboard.views import PublicStatsView
+from django.utils import translation
+from django.utils.timezone import now
 
 
 class CounterBlock(blocks.StructBlock):
@@ -16,6 +18,14 @@ class CounterBlock(blocks.StructBlock):
     number_simulations_text = blocks.CharBlock(label="Text pel número de simulacions")
     number_benefits_text = blocks.CharBlock(label="Text pel número d'ajudes")
     seconds = blocks.IntegerBlock(label="Segons que triga en completar")
+
+    def get_context(self, struct_value, *args, **kwargs):
+        context = super().get_context(struct_value, *args, **kwargs)
+        current_stats = PublicStatsView().get_current_stats(current_language=translation.get_language())
+        this_year_stats = current_stats.stats_by_year.get(now().year, 0)
+        context["number_simulations"] = this_year_stats
+        context["number_benefits"] = current_stats.benefits
+        return context
 
 
 class RecoverSimulationBlock(blocks.StructBlock):

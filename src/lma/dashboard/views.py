@@ -101,20 +101,25 @@ class PublicStatsView(StatsYearlyView):
 
     schema = sch.PublicStatsSchema
 
-    def get(self, request, *args, **kwargs):
+    def get_current_stats(self, request=None, current_language=None):
         stats = self.get_stats()
         total = sum(mesures.count for mesures in stats)
         benefits = list(Benefit.objects.filter(enabled=True).all())
         n_benefits = Benefit.objects.filter(enabled=True, secondary=False).count()
-        with override(request.GET.get("lang", "ca")):
+        lang = current_language or (request and request.GET.get("lang")) or "ca"
+        with override(lang):
             benefits = [
                 sch.PublicBenefitSchema(code=benefit.code, title=benefit.title_i18n)
                 for benefit in benefits
             ]
-        return JsonResponse(
-            sch.PublicStatsResponseSchema(
+        return sch.PublicStatsResponseSchema(
                 stats=stats, total=total, benefits=n_benefits, benefits_list=benefits
-            ).dict()
+            )
+
+    def get(self, request, *args, **kwargs):
+        stats = self.get_current_stats(request)
+        return JsonResponse(
+            stats.dict()
         )
 
 

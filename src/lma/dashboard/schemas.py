@@ -102,6 +102,13 @@ class PublicStatsResponseSchema(BaseModel):
     benefits: int
     benefits_list: t.List[PublicBenefitSchema] = Field(default_factory=list)
 
+    @property
+    def stats_by_year(self):
+        return {
+            stats.year: stats.count
+            for stats in self.stats
+        }
+
 
 period_stats_list = t.Union[
     t.List[DailyStatsSchema], t.List[MonthlyStatsSchema], t.List[YearlyStatsSchema]
