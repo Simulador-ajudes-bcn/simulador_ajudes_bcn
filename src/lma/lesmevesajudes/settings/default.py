@@ -152,12 +152,6 @@ AUTH_PASSWORD_VALIDATORS = [
 LANGUAGE_CODE = "ca-es"
 TIME_ZONE = "Europe/Madrid"
 MODELTRANS_AVAILABLE_LANGUAGES = ("ca", "es", "en")
-LANGUAGES = (
-    ("ca", "Català"),
-    ("es", "Castellà"),
-    ("en", "Anglés"),
-)
-
 USE_I18N = True
 
 USE_TZ = True
@@ -168,9 +162,9 @@ USE_THOUSAND_SEPARATOR = True
 WAGTAIL_I18N_ENABLED = True
 
 WAGTAIL_CONTENT_LANGUAGES = LANGUAGES = [
-    ("en", "English"),
-    ("es", "Español"),
-    ("ca", "Catalan"),
+    ("en", "Anglés"),
+    ("es", "Castellà"),
+    ("ca", "Català"),
 ]
 
 # Static files (CSS, JavaScript, Images)

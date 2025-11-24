@@ -1,11 +1,12 @@
 import axios from 'axios/index';
 import {buildRequest} from "./RequestBuilder";
-import isDevelopment from '../isDevelopment';
+// import isDevelopment from '../isDevelopment';
 import {API_URL} from "../../config";
 
 // Sorry for this!
 let client_id = null;
 
+/*
 if (isDevelopment) {
   client_id = "";
 } else {
@@ -14,6 +15,7 @@ if (isDevelopment) {
     .then(json => client_id = json.clientId)
     .catch(console.error);
 }
+*/
 
 class ApiClient {
   url: ?string = undefined;

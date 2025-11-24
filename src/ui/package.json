@@ -55,7 +55,7 @@
   },
   "scripts": {
     "flow": "flow",
-    "start": "BROWSER=none REACT_APP_API_URL='http://localhost:2000' react-scripts start",
+    "start": "BROWSER=none REACT_APP_API_URL='http://localhost:8000' react-scripts start",
     "serve": "serve -l 3000 -s  build ",
     "build": "react-app-rewired build",
     "test": "react-scripts test --env=jsdom",
