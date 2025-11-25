@@ -16,7 +16,10 @@
 <script src="{% static 'form/static/js/2.chunk.js' %}"></script>
 <script src="{% static 'form/static/js/main.chunk.js' %}"></script>
 <style>
-    {# We need to do this in order to fix this route #}
+    {#
+    We need to do this in order to fix the font route. It is a mess to try to manage that on the JS code,
+    in order to deal with dev and pro environments.
+    #}
     @font-face {
         font-family: 'Ajuntament';
         src: url('{% static 'fonts/icoajuntament.ttf' %}') format('truetype');

@@ -8,14 +8,13 @@ function initializeI18n(store) {
   const lngDetector = new LngDetector();
 
   const languageDetectorOptions = {
-    order: ["", "path"],
-    checkWhitelist: true,
-    whitelist: ["ca", "es", "en"],
+    order: ["path"],
+    fallbackLng: "ca",
     detection: {
       path: {
         lookupFromPathIndex: 0,
-      }
-    }
+      },
+    },
   };
 
   i18n
@@ -25,29 +24,35 @@ function initializeI18n(store) {
     .init({
       fallbackLng: "ca",
       detection: languageDetectorOptions,
-      // have a common namespace used around the full app
-      ns: ["translations"], // 'dashboard'],
+      ns: ["translations"],
       defaultNS: "translations",
-
       debug: false,
-
+      cleanCode: true,
       interpolation: {
-        escapeValue: false, // not needed for react!!
+        escapeValue: false,
       },
       backend: {
-        // for all available options read the backend's repository readme file
         loadPath: API_URL + "/frontend/{{ns}}/{{lng}}",
+        customHeaders: {
+          // "x-ibm-client-id": client_id,
+        },
       },
       react: {
         wait: true,
       },
     });
 
+  store.dispatch({
+    type: "TRANSLATION_LOADED",
+  });
+
+  /*
   setTimeout(function () {
     store.dispatch({
       type: "TRANSLATION_LOADED",
     });
   }, 1000);
+  */
 }
 
 export { initializeI18n };
