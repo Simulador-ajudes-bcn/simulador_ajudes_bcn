@@ -1,4 +1,6 @@
 from django.contrib import admin
+from django.http import HttpResponseRedirect
+
 from .models import Benefit, Category
 from importlib import resources
 from pathlib import Path
@@ -6,8 +8,10 @@ import yaml
 from django.templatetags.l10n import localize
 from datetime import datetime
 from cms.models.benefit import BenefitPage
-from fastcore.xml import A, to_xml
+from fastcore.xml import A, Span, Select, Option, Button, to_xml
 from django.utils.safestring import SafeString
+from django.urls import path
+from django.urls import reverse
 
 
 @admin.register(Category)
@@ -37,7 +41,7 @@ class BenefitsAdmin(admin.ModelAdmin):
         "conditions_es",
         "conditions_en",
         "from_date",
-        "to_date"
+        "to_date",
     ]
     readonly_fields = ["url_ca", "url_en", "url_es", "organization", "code"]
     list_display = [
@@ -49,7 +53,6 @@ class BenefitsAdmin(admin.ModelAdmin):
         "has_amount",
         "has_url",
         "has_conditions",
-        "number_of_tests",
     ]
     # actions = ["my_action"]  #
     _openfisca_tests_path = None
@@ -66,9 +69,9 @@ class BenefitsAdmin(admin.ModelAdmin):
             )
 
             if not current_obj.secondary:
-                assigned_page_ids = Benefit.objects.exclude(page__isnull=True).values_list(
-                    "page_id", flat=True
-                )
+                assigned_page_ids = Benefit.objects.exclude(
+                    page__isnull=True
+                ).values_list("page_id", flat=True)
 
                 if current_obj and current_obj.page:
                     assigned_page_ids = assigned_page_ids.exclude(
@@ -81,10 +84,9 @@ class BenefitsAdmin(admin.ModelAdmin):
                     .order_by("title")
                 )
             else:
-                kwargs["queryset"] = (
-                    BenefitPage.objects.filter(locale__language_code="ca")
-                    .order_by("title")
-                )
+                kwargs["queryset"] = BenefitPage.objects.filter(
+                    locale__language_code="ca"
+                ).order_by("title")
 
         return super().formfield_for_foreignkey(db_field, request, **kwargs)
 
@@ -114,21 +116,61 @@ class BenefitsAdmin(admin.ModelAdmin):
 
     url_ca.short_description = "URL (CA)"
 
-    def url_es(self, obj):
-        if obj is None or obj.page is None:
+    def get_url_for_language(self, benefit, lang):
+        if benefit is None or benefit.page is None:
             return "-"
-        page = obj.page.get_translations().filter(locale__language_code='es').first()
+
+        page = (
+            benefit.page.get_translations().filter(locale__language_code=lang).first()
+        )
+        if page is None:
+            selector = Select(
+                *[
+                    Option(
+                        page.title,
+                        value=reverse(
+                            "admin:link-benefit-page",
+                            args=(
+                                benefit.pk,
+                                page.pk,
+                            ),
+                        ),
+                    )
+                    for page in BenefitPage.objects.filter(
+                        locale__language_code=lang
+                    ).all()
+                ],
+                id=f"linker-page-selector-{lang}",
+            )
+            button = Button(
+                "Enllaça",
+                style="margin-left: 1rem;",
+                type="button",
+                onclick=f"window.location = (confirm('S\\'enllaçarà aquesta pàgina. Segur?') && document.getElementById('linker-page-selector-{lang}').value) || window.location",
+            )
+            return to_xml(Span(selector, button))
+
         return "-" if page is None else SafeString(to_xml(A(page.url, href=page.url)))
+
+    def url_es(self, obj):
+        return self.get_url_for_language(obj, "es")
 
     url_es.short_description = "URL (ES)"
 
     def url_en(self, obj):
-        if obj is None or obj.page is None:
-            return "-"
-        page = obj.page.get_translations().filter(locale__language_code='en').first()
-        return "-" if page is None else SafeString(to_xml(A(page.url, href=page.url)))
+        return self.get_url_for_language(obj, "en")
 
     url_en.short_description = "URL (EN)"
+
+    def link_benefit_page(self, request, benefit_pk, page_to_link, *args, **kwargs):
+        code = benefit_pk.upper().replace("_5F", "")
+        benefit = Benefit.objects.filter(code=code).first()
+        page = BenefitPage.objects.filter(pk=page_to_link).first()
+        page.translation_key = benefit.page.translation_key
+        page.save()
+        return HttpResponseRedirect(
+            redirect_to=reverse("admin:simulations_benefit_change", args=(code,))
+        )
 
     def organization(self, obj):
         if obj is None or obj.page is None:
@@ -148,7 +190,7 @@ class BenefitsAdmin(admin.ModelAdmin):
     def has_title(self, obj):
         if obj is None:
             return None
-        langs = (bool(obj.title), bool(obj.title_es))
+        langs = (bool(obj.title_es), bool(obj.title_en))
         repr = ["✅" if l else "❌" for l in langs]
         return " ".join(repr)
 
@@ -157,23 +199,27 @@ class BenefitsAdmin(admin.ModelAdmin):
     def has_amount(self, obj):
         if obj is None:
             return None
-        langs = (bool(obj.amount), bool(obj.amount_es))
+        langs = (bool(obj.amount_es), bool(obj.amount_en))
         repr = ["✅" if l else "❌" for l in langs]
         return " ".join(repr)
 
     has_amount.short_description = "Té quantitat"
 
     def has_url(self, obj):
-        if obj is None:
-            return None
-        return "✅" if obj.page_id else "❌"
+        if obj is None or obj.page is None:
+            return "❌"
+        page_es = obj.page.get_translations().filter(locale__language_code="es").count()
+        page_en = obj.page.get_translations().filter(locale__language_code="en").count()
+        langs = (bool(page_es), bool(page_en))
+        repr = ["✅" if l else "❌" for l in langs]
+        return " ".join(repr)
 
     has_url.short_description = "Té pàgina"
 
     def has_conditions(self, obj):
         if obj is None:
             return None
-        langs = (bool(obj.conditions), bool(obj.conditions_es))
+        langs = (bool(obj.conditions_es), bool(obj.conditions_en))
         repr = ["✅" if l else "❌" for l in langs]
         return " ".join(repr)
 
@@ -192,6 +238,17 @@ class BenefitsAdmin(admin.ModelAdmin):
             files = Path(self.openfisca_test_path).joinpath("benefits/").glob("*.yaml")
             self._existent_openfisca_tests = [f.stem for f in files]
         return self._existent_openfisca_tests
+
+    def get_urls(self):
+        urls = super().get_urls()
+        custom_urls = [
+            path(
+                "link_page/<benefit_pk>/<page_to_link>",
+                self.admin_site.admin_view(self.link_benefit_page),
+                name="link-benefit-page",
+            ),
+        ]
+        return urls + custom_urls
 
     def number_of_tests(self, obj):
         from simulations import tax_benefit_system_data

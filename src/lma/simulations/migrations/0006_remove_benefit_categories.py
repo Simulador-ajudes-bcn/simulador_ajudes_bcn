@@ -4,14 +4,13 @@ from django.db import migrations
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('simulations', '0005_remove_benefit_organisation_remove_benefit_url_and_more'),
+        ("simulations", "0005_remove_benefit_organisation_remove_benefit_url_and_more"),
     ]
 
     operations = [
         migrations.RemoveField(
-            model_name='benefit',
-            name='categories',
+            model_name="benefit",
+            name="categories",
         ),
     ]
