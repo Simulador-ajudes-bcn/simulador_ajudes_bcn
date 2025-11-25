@@ -25,10 +25,11 @@ class ApiClient {
   }
 
   makeSimulation(simulationData: any) {
+    const token = (window.CSRFTOKEN !== undefined) ? {'X-CSRFToken': window.CSRFTOKEN} : {}
     const requestBody = buildRequest(simulationData);
     // const urlParams = new URLSearchParams(window.location.search); const params = (urlParams.has('test')) ? "?test=1" : "";
     const params = (window.location.toString().includes("test=1")) ? "?test=1" : "";
-    return axios.post(`${API_URL}/lesmevesajudes/calculate${params}`, requestBody, {headers: {"x-ibm-client-id": client_id}});
+    return axios.post(`${API_URL}/lesmevesajudes/calculate${params}`, requestBody, {headers: {"x-ibm-client-id": client_id, ...token }});
   }
 
   getSimulation(simulationId: string) {

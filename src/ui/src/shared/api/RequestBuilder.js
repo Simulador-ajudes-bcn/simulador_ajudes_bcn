@@ -61,13 +61,15 @@ export const buildRequest = (simulationData: SimulationData) => {
     Object.entries(personesDictionary).map(([key, value]) => [key, cleanObject(value)])
   );
   const residence_object = cleanObject(simulationData.residence);
+  let currentConfigLanguage = getI18n().language.substring(0, 2);
+  let lang = (["ca", "en", "es"].includes(currentConfigLanguage)) ? currentConfigLanguage : "ca";
   return {
     form: {
       persones: persones,
       families: getFamilies(simulationData.family),
       residencia: {...residence_object, is_pregnant: residence_object.is_pregnant || simulationData.family.embarac || false}
     },
-    language: getI18n().language.substring(0, 2),
+    language: lang,
     parent_simulation_id: (simulationData.results) ? simulationData.results.initialSimulationId : 0,
     is_professional: simulationData.step.isProfessional || false,
   };

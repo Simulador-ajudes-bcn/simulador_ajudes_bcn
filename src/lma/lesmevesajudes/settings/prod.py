@@ -4,6 +4,7 @@ from .default import *
 DEBUG = False
 INSTALLED_APPS = INSTALLED_APPS + ["corsheaders"]
 ALLOW_EXPORT = False
+ADMIN_ALLOWED = False
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",

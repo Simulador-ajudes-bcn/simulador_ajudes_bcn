@@ -46,14 +46,15 @@ login_view = require_allowed_login_domain(
     LoginView.as_view(template_name="lma/login.html")
 )
 
-urlpatterns = urlpatterns + [
-    path("admin/login/", login_view, name="admin_login"),
-    path("edit/login/", login_view, name="wagtail_login"),
-    path("login/", login_view, name="login"),
-    path("menu/", MenuView.as_view(), name="staff-menu"),
-    path("admin/", admin.site.urls),
-    path("edit/", include(wagtailadmin_urls)),
-]
+if settings.ADMIN_ALLOWED:
+    urlpatterns = urlpatterns + [
+        path("admin/login/", login_view, name="admin_login"),
+        path("edit/login/", login_view, name="wagtail_login"),
+        path("login/", login_view, name="login"),
+        path("menu/", MenuView.as_view(), name="staff-menu"),
+        path("admin/", admin.site.urls),
+        path("edit/", include(wagtailadmin_urls)),
+    ]
 
 urlpatterns = urlpatterns + i18n_patterns(
     # For anything not caught by a more specific rule above, hand over to

@@ -132,11 +132,12 @@ const ResidenceForm = (props: Props) => {
   } : {};
 
   const [wealthValues, setWealthValues] = useState([]);
-  let language = getI18n().language.substring(0, 2);
+  let currentConfigLanguage = getI18n().language.substring(0, 2);
+  let lang = (["ca", "en", "es"].includes(currentConfigLanguage)) ? currentConfigLanguage : "ca";
   const numPeople = persones.count();
 
   useEffect(() => {
-    const url = `${API_URL}/frontend/wealth/${language}/${numPeople}`
+    const url = `${API_URL}/frontend/wealth/${lang}/${numPeople}`
     fetch(url,  {"headers": {"x-ibm-client-id": client_id}})
           .then((response) => response.json())
           .then((data) => {

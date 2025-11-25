@@ -7,7 +7,7 @@
 
 {% block content %}
 <div id="root">&nbsp;</div>
-<script>var CSRFTOKEN = '{{ csrf_token }}';</script>
+<script>window.CSRFTOKEN = '{{ csrf_token }}';</script>
 <noscript>You need to enable JavaScript to run this app.</noscript>
 {% endblock %}
 

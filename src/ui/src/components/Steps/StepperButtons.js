@@ -28,7 +28,8 @@ type Props = {
 
 let StepperButtons = (props: Props) => {
   const printPage = function () {
-    let lang = getI18n().language.substring(0, 2);
+    let currentConfigLanguage = getI18n().language.substring(0, 2);
+    let lang = (["ca", "en", "es"].includes(currentConfigLanguage)) ? currentConfigLanguage : "ca";
     let simulationId = props.appState.results.simulationID || props.appState.results.response.simulation_id;
     let reportURL = `${API_URL}/lesmevesajudes/report/${lang}/${simulationId}`;
 

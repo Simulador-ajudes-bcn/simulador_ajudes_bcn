@@ -19,6 +19,7 @@ from django.urls import reverse_lazy
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
+ADMIN_ALLOWED = True
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/4.2/howto/deployment/checklist/
@@ -30,7 +31,6 @@ SECRET_KEY = "django-insecure-q2qdonq5w=cre)a2balxxk3zf4k_&(-%6@@okzj6&rvp0qsyvp
 DEBUG = True
 
 ALLOWED_HOSTS = []
-
 
 # Application definition
 

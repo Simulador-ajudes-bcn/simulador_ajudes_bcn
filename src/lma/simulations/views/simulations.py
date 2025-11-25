@@ -18,6 +18,7 @@ from storage import storage
 from simulations.parsers import parse
 from simulations.models import Benefit
 from django.utils.translation import override
+from django.conf import settings
 
 
 FORM_FIELDS_EXCLUSION_DICT = dict(
@@ -26,6 +27,11 @@ FORM_FIELDS_EXCLUSION_DICT = dict(
         "max_valor_de_patrimoni",
     }
 )
+
+def conditional_csrf_exempt(view_class):
+    if settings.DEBUG:
+        return method_decorator(csrf_exempt, name="dispatch")(view_class)
+    return view_class
 
 
 class BenefitsParserMixin:
@@ -45,7 +51,7 @@ class BenefitsParserMixin:
         ]
 
 
-@method_decorator(csrf_exempt, name="dispatch")
+@conditional_csrf_exempt
 class SimulationsView(BenefitsParserMixin, View):
     @classmethod
     def parse_form(cls, form):
