@@ -1,17 +1,7 @@
 from django.db import models
 from .schemas.schemas import BenefitResult
 from modeltrans.fields import TranslationField
-
-
-class Organisation(models.Model):
-    class Meta:
-        verbose_name = "Organisme"
-        verbose_name_plural = "Organismes"
-
-    name = models.CharField(max_length=50, null=False, blank=False, unique=True)
-
-    def __str__(self):
-        return self.name
+from cms.models.benefit import BenefitPage
 
 
 class Category(models.Model):
@@ -38,7 +28,6 @@ class Benefit(models.Model):
     amount = models.CharField(
         max_length=100, null=True, blank=True, verbose_name="Quantitat a mostrar"
     )
-    url = models.CharField(max_length=200, null=True, blank=True, verbose_name="Enllaç")
     conditions = models.CharField(
         max_length=100,
         null=True,
@@ -48,23 +37,20 @@ class Benefit(models.Model):
     enabled = models.BooleanField(default=True, verbose_name="Activa")
     from_date = models.DateField(null=True, blank=True, verbose_name="Des del")
     to_date = models.DateField(null=True, blank=True, verbose_name="Fins al")
-    i18n = TranslationField(fields=("title", "amount", "url", "conditions"))
+    i18n = TranslationField(fields=("title", "amount", "conditions"))
     secondary = models.BooleanField(
         default=False,
         verbose_name="Implementació auxiliar",
         help_text="Si està marcat significa que no és una ajuda, sinó una implamentació secundaria.",
     )
-    organisation = models.ForeignKey(
-        Organisation,
+    page = models.ForeignKey(
+        BenefitPage,
+        blank=True,
         null=True,
-        blank=True,
+        verbose_name="Pàgina",
         on_delete=models.SET_NULL,
-        verbose_name="Organisme",
-    )
-    categories = models.ManyToManyField(
-        Category,
-        blank=True,
-        verbose_name="Categoríes",
+        related_name="benefit",
+        limit_choices_to={},
     )
 
     def to_result(self, target):
@@ -80,7 +66,7 @@ class Benefit(models.Model):
             code=self.code,
             title=self.title_i18n or self.code,
             amount=self.amount_i18n or "",
-            url=self.url_i18n or "",
+            url=(self.page and self.page.url) or "",
             target=target,
             **extra,
         )

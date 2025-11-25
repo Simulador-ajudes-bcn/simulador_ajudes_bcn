@@ -113,14 +113,12 @@ class PublicStatsView(StatsYearlyView):
                 for benefit in benefits
             ]
         return sch.PublicStatsResponseSchema(
-                stats=stats, total=total, benefits=n_benefits, benefits_list=benefits
-            )
+            stats=stats, total=total, benefits=n_benefits, benefits_list=benefits
+        )
 
     def get(self, request, *args, **kwargs):
         stats = self.get_current_stats(request)
-        return JsonResponse(
-            stats.dict()
-        )
+        return JsonResponse(stats.dict())
 
 
 class RecalculateStatsView(View):

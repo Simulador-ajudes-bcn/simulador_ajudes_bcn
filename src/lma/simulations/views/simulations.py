@@ -28,6 +28,7 @@ FORM_FIELDS_EXCLUSION_DICT = dict(
     }
 )
 
+
 def conditional_csrf_exempt(view_class):
     if settings.DEBUG:
         return method_decorator(csrf_exempt, name="dispatch")(view_class)

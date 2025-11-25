@@ -1,30 +1,44 @@
-FROM arquitectura-public-registry.ajuntament.bcn/imi/python:3.11.1-slim-bullseye-1
+FROM arquitectura-public-registry.ajuntament.bcn/imi/node:12.13.1-buster-slim-1 AS uibuilder
 
-ENV PYTHONUNBUFFERED 1
+ARG API_URL
+ENV REACT_APP_API_URL=$API_URL
+
+COPY src/ui .
+
+RUN npm install
+RUN npm run build
+
+# FROM arquitectura-public-registry.ajuntament.bcn/imi/python:3.11.1-slim-bullseye-1
+FROM python:3.13-slim
 
 RUN apt-get update --fix-missing || true
-RUN apt-get install -y postgresql-client-common postgresql-client build-essential python3-dev  python3-cffi python3-brotli libpango-1.0-0 libpangoft2-1.0-0
+RUN apt-get install -y postgresql-client-common postgresql-client build-essential python3-dev  python3-cffi python3-brotli libpango-1.0-0 libpangoft2-1.0-0 locales
 
-RUN mkdir -p /srv/app
+ENV PYTHONUNBUFFERED=1
+RUN useradd lma
+ENV LANG=C.UTF-8
+ENV LC_ALL=C.UTF-8
 
-RUN pip install --upgrade pip
-RUN pip install poetry
+RUN mkdir -p /app
+COPY src/lma/pyproject.toml /app
+COPY src/lma/uv.lock /app
+COPY src/lma/wheels /app/wheels
+WORKDIR /app
 
-WORKDIR /srv
+RUN pip install uv
 
-COPY ./src/lma/pyproject.toml /srv/pyproject.toml
-COPY ./src/lma/poetry.lock /srv/poetry.lock
-COPY ./src/lma/wheels /srv/wheels
+ENV UV_PROJECT_ENVIRONMENT=/usr/local
+RUN uv sync && uv add wheels/*.whl
 
-RUN poetry config virtualenvs.create false
-RUN poetry install
-RUN poetry add /srv/wheels/*.whl
+RUN chown -R lma:lma /app
+COPY --chown=lma:lma ./src/lma /app
 
-COPY ./src/lma /srv
-COPY ./data/ /srv/data
+RUN mkdir -p /app/lesmevesajudes/static/form
+COPY --from=uibuilder build/ /app/lesmevesajudes/static/form
+RUN chown -R lma:lma /app/lesmevesajudes/static/form
 
-RUN python manage.py collectstatic --noinput
+RUN python manage.py collectstatic --noinput --no-post-process
 
-COPY ./docker/entrypoint.sh .
+COPY docker/entrypoint.sh .
 
-CMD sh entrypoint.sh
+CMD ["sh", "entrypoint.sh"]

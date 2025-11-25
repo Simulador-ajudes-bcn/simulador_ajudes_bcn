@@ -21,7 +21,9 @@ class CounterBlock(blocks.StructBlock):
 
     def get_context(self, struct_value, *args, **kwargs):
         context = super().get_context(struct_value, *args, **kwargs)
-        current_stats = PublicStatsView().get_current_stats(current_language=translation.get_language())
+        current_stats = PublicStatsView().get_current_stats(
+            current_language=translation.get_language()
+        )
         this_year_stats = current_stats.stats_by_year.get(now().year, 0)
         context["number_simulations"] = this_year_stats
         context["number_benefits"] = current_stats.benefits

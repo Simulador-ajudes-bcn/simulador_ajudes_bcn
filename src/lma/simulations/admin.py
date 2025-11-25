@@ -1,20 +1,17 @@
 from django.contrib import admin
-from .models import Benefit, Category, Organisation
+from .models import Benefit, Category
 from importlib import resources
 from pathlib import Path
 import yaml
-from django.utils.safestring import SafeString
 from django.templatetags.l10n import localize
 from datetime import datetime
+from cms.models.benefit import BenefitPage
+from fastcore.xml import A, to_xml
+from django.utils.safestring import SafeString
 
 
 @admin.register(Category)
 class CategoryAdmin(admin.ModelAdmin):
-    fields = ["name"]
-
-
-@admin.register(Organisation)
-class OrganisationAdmin(admin.ModelAdmin):
     fields = ["name"]
 
 
@@ -28,21 +25,21 @@ class BenefitsAdmin(admin.ModelAdmin):
         "title",
         "title_es",
         "title_en",
+        "page",
+        "url_ca",
+        "url_en",
+        "url_es",
+        "organization",
         "amount",
         "amount_es",
         "amount_en",
-        "url",
-        "url_es",
-        "url_en",
         "conditions",
         "conditions_es",
         "conditions_en",
         "from_date",
-        "to_date",
-        "organisation",
-        "categories",
+        "to_date"
     ]
-    readonly_fields = ["code"]
+    readonly_fields = ["url_ca", "url_en", "url_es", "organization", "code"]
     list_display = [
         "code",
         "get_data",
@@ -58,6 +55,38 @@ class BenefitsAdmin(admin.ModelAdmin):
     _openfisca_tests_path = None
     _existent_openfisca_tests = None
     _number_of_tests = {}
+
+    def formfield_for_foreignkey(self, db_field, request, **kwargs):
+        if db_field.name == "page":
+            code = request.resolver_match.kwargs.get("object_id")
+            current_obj = (
+                Benefit.objects.filter(code=code.upper().replace("_5F", "_")).first()
+                if code
+                else None
+            )
+
+            if not current_obj.secondary:
+                assigned_page_ids = Benefit.objects.exclude(page__isnull=True).values_list(
+                    "page_id", flat=True
+                )
+
+                if current_obj and current_obj.page:
+                    assigned_page_ids = assigned_page_ids.exclude(
+                        page_id=current_obj.page.id
+                    )
+
+                kwargs["queryset"] = (
+                    BenefitPage.objects.filter(locale__language_code="ca")
+                    .exclude(id__in=assigned_page_ids)
+                    .order_by("title")
+                )
+            else:
+                kwargs["queryset"] = (
+                    BenefitPage.objects.filter(locale__language_code="ca")
+                    .order_by("title")
+                )
+
+        return super().formfield_for_foreignkey(db_field, request, **kwargs)
 
     def has_add_permission(self, request):
         return False
@@ -76,6 +105,38 @@ class BenefitsAdmin(admin.ModelAdmin):
         )
 
     get_data.short_description = "Informació de l'ajuda"
+
+    def url_ca(self, obj):
+        if obj is None or obj.page is None:
+            return "-"
+        page = obj.page
+        return "-" if page is None else SafeString(to_xml(A(page.url, href=page.url)))
+
+    url_ca.short_description = "URL (CA)"
+
+    def url_es(self, obj):
+        if obj is None or obj.page is None:
+            return "-"
+        page = obj.page.get_translations().filter(locale__language_code='es').first()
+        return "-" if page is None else SafeString(to_xml(A(page.url, href=page.url)))
+
+    url_es.short_description = "URL (ES)"
+
+    def url_en(self, obj):
+        if obj is None or obj.page is None:
+            return "-"
+        page = obj.page.get_translations().filter(locale__language_code='en').first()
+        return "-" if page is None else SafeString(to_xml(A(page.url, href=page.url)))
+
+    url_en.short_description = "URL (EN)"
+
+    def organization(self, obj):
+        if obj is None or obj.page is None:
+            return "-"
+        org = obj.page.organization_manager
+        return None if org is None else org.name
+
+    organization.short_description = "Organisme gestor"
 
     def is_primary(self, obj):
         if obj is None:
@@ -105,11 +166,9 @@ class BenefitsAdmin(admin.ModelAdmin):
     def has_url(self, obj):
         if obj is None:
             return None
-        langs = (bool(obj.url), bool(obj.url_es))
-        repr = ["✅" if l else "❌" for l in langs]
-        return " ".join(repr)
+        return "✅" if obj.page_id else "❌"
 
-    has_url.short_description = "Té enllaç"
+    has_url.short_description = "Té pàgina"
 
     def has_conditions(self, obj):
         if obj is None:

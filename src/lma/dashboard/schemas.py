@@ -104,10 +104,7 @@ class PublicStatsResponseSchema(BaseModel):
 
     @property
     def stats_by_year(self):
-        return {
-            stats.year: stats.count
-            for stats in self.stats
-        }
+        return {stats.year: stats.count for stats in self.stats}
 
 
 period_stats_list = t.Union[
