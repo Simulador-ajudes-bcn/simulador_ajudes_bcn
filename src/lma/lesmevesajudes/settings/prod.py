@@ -6,6 +6,9 @@ INSTALLED_APPS = INSTALLED_APPS + ["corsheaders"]
 ALLOW_EXPORT = False
 ADMIN_ALLOWED = False
 
+if SECRET_KEY == DEFAULT_SECRET_KEY:
+    raise Exception("SECRET_KEY cannot be the DEFAULT_SECRET_KEY")
+
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
     "whitenoise.middleware.WhiteNoiseMiddleware",

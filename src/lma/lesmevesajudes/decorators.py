@@ -32,9 +32,9 @@ def allow_export(view_func):
     @wraps(view_func)
     def _wrapped_view(request, *args, **kwargs):
         allow_access_export = getattr(settings, "ALLOW_EXPORT", False)
-        is_debug = getattr(settings, "DEBUG", False)
+        is_pro = not getattr(settings, "DEBUG", False)
 
-        if not is_debug and not allow_access_export:
+        if is_pro or not allow_access_export:
             raise Http404()
 
         return view_func(request, *args, **kwargs)

@@ -10,8 +10,6 @@ class ExportView(GenericExportView):
     items = {
         "translations": "frontend.Translations",
         "benefits": "simulations.Benefit",
-        "categories": "simulations.Category",
-        "organisations": "simulations.Organisation",
         "wealth": "frontend.WealthValue",
     }
 
