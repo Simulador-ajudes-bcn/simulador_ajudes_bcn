@@ -1,7 +1,7 @@
 from django.contrib import admin
 from django.http import HttpResponseRedirect
 
-from .models import Benefit, Category
+from .models import Benefit
 from importlib import resources
 from pathlib import Path
 import yaml
@@ -12,11 +12,6 @@ from fastcore.xml import A, Span, Select, Option, Button, to_xml
 from django.utils.safestring import SafeString
 from django.urls import path
 from django.urls import reverse
-
-
-@admin.register(Category)
-class CategoryAdmin(admin.ModelAdmin):
-    fields = ["name"]
 
 
 @admin.register(Benefit)
@@ -136,9 +131,9 @@ class BenefitsAdmin(admin.ModelAdmin):
                             ),
                         ),
                     )
-                    for page in BenefitPage.objects.filter(
-                        locale__language_code=lang
-                    ).all()
+                    for page in BenefitPage.objects.filter(locale__language_code=lang)
+                    .order_by("title")
+                    .all()
                 ],
                 id=f"linker-page-selector-{lang}",
             )

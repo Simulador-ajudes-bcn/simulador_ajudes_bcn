@@ -4,17 +4,6 @@ from modeltrans.fields import TranslationField
 from cms.models.benefit import BenefitPage
 
 
-class Category(models.Model):
-    class Meta:
-        verbose_name = "Categoria"
-        verbose_name_plural = "Categories"
-
-    name = models.CharField(max_length=50, null=False, blank=False, unique=True)
-
-    def __str__(self):
-        return self.name
-
-
 class Benefit(models.Model):
     class Meta:
         verbose_name = "Ajuda"
