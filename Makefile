@@ -19,4 +19,12 @@ help:
 		} \
 	}' $(MAKEFILE_LIST) | sort
 
+dump-data:
+	pg_dump \
+		--schema lesmevesajudes \
+		--host $(QA_DB_HOST) \
+		--user $(QA_DB_USER) \
+		--password \
+		lesmevesajudes > data/current_data.sql
+
 # end

@@ -114,6 +114,7 @@ WSGI_APPLICATION = "lesmevesajudes.wsgi.application"
 # https://docs.djangoproject.com/en/4.2/ref/settings/#databases
 
 DATABASES = {
+    ## Environment specific apps would be placed in simulations schema; their data should not be replaced by new.
     "default": {
         "ENGINE": "django.db.backends.postgresql",
         "OPTIONS": {"options": "-c search_path=simulations"},
@@ -124,9 +125,22 @@ DATABASES = {
         "TEST": {
             "NAME": "lesmevesajudes_test",
         },
+    },
+    ## Shared data between environments.
+    "shared": {
+        "ENGINE": "django.db.backends.postgresql",
+        "OPTIONS": {"options": "-c search_path=lesmevesajudes"},
+        "NAME": os.environ.get("DB_NAME", "lesmevesajudes"),
+        "USER": os.environ.get("DB_USER", "postgres"),
+        "PASSWORD": os.environ.get("DB_PASSWORD", "mysecretpassword"),
+        "HOST": os.environ.get("DB_HOST", "127.0.0.1"),
+        "TEST": {
+            "NAME": "lesmevesajudes_test",
+        },
     }
 }
 
+DATABASE_ROUTERS = ['lesmevesajudes.router.LmaSchemaRouter']
 
 # Password validation
 # https://docs.djangoproject.com/en/4.2/ref/settings/#auth-password-validators
