@@ -44,7 +44,7 @@ class ResultsPage extends React.Component<Props> {
   }
 
   render() {
-    const {isError, isRequestDone, resultsData, persons, simulationID, initialSimulationId, isRecovering, simulationData} = this.props;
+    const {isError, isRequestDone, resultsData, persons, simulationID, isRecovering, simulationData} = this.props;
     if (!this.enoughDataForSimulation() && !isRecovering) {
       return (<SimulationMissingData/>);
     }
@@ -74,7 +74,7 @@ class ResultsPage extends React.Component<Props> {
           resultsData={resultsData}
           persons={persons}
           simulationID={simulationID}
-          initialSimulationId={initialSimulationId}
+          initialSimulationId={resultsData.parent_simulation_id || resultsData.initialSimulationId}
           printSimulation = {this.props.printSimulation}
           simulationData = {simulationData}
         />
@@ -89,7 +89,7 @@ function mapStateToProps(state) {
     simulationData: state,
     resultsData: state.results.response,
     simulationID: state.results.simulationID !== null ? state.results.simulationID : null,
-    initialSimulationId : state.results.initialSimulationId !== undefined ? state.results.initialSimulationId : null,
+    initialSimulationId : state.results.initialSimulationId || state.results.parent_simulation_id || null,
     persons: state.persons,
     isRecovering: state.admin.isRecovering,
     retrieveSimulationError: state.results.retrieveSimulationError,

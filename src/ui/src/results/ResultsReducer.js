@@ -30,15 +30,16 @@ export default function (
         simulationID: action.simulation_id,
       };
     case FETCH_SIMULATION:
+      const initial = (state.initialSimulationID === null) ? {initialSimulationID: action.payload.data.simulation_id} : {};
       return {
         ...state,
+        ...initial,
         response: action.payload.data,
         isError: false,
         isRequestDone: true,
         simulationID: action.payload.data.simulation_id,
       };
     case FETCH_SIMULATION_ERROR:
-      console.log("error:", action.payload);
       console.log(
         "error:",
         JSON.stringify(

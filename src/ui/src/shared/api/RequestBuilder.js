@@ -63,6 +63,7 @@ export const buildRequest = (simulationData: SimulationData) => {
   const residence_object = cleanObject(simulationData.residence);
   let currentConfigLanguage = getI18n().language.substring(0, 2);
   let lang = (["ca", "en", "es"].includes(currentConfigLanguage)) ? currentConfigLanguage : "ca";
+  let parent_simulation_id = (simulationData.results && (simulationData.results.initialSimulationId || simulationData.results.simulationID));
   return {
     form: {
       persones: persones,
@@ -70,7 +71,7 @@ export const buildRequest = (simulationData: SimulationData) => {
       residencia: {...residence_object, is_pregnant: residence_object.is_pregnant || simulationData.family.embarac || false}
     },
     language: lang,
-    parent_simulation_id: (simulationData.results) ? simulationData.results.initialSimulationId : 0,
+    parent_simulation_id: (simulationData.results && simulationData.results.initialSimulationId) || parent_simulation_id,
     is_professional: simulationData.step.isProfessional || false,
   };
 };
