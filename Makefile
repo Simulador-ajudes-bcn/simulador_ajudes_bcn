@@ -27,4 +27,11 @@ dump-data:
 		--password \
 		lesmevesajudes > data/current_data.sql
 
+load-localdata:
+	psql \
+		--host 127.0.0.1 \
+		--user postgres \
+		--password \
+		lesmevesajudes < data/current_data.sql
+
 # end

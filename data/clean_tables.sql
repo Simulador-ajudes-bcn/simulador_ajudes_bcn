@@ -1,0 +1,16 @@
+DROP TABLE IF EXISTS simulations.frontend_translations;
+DROP TABLE IF EXISTS simulations.frontend_municipi;
+DROP TABLE IF EXISTS simulations.frontend_wealthvalue;
+DROP TABLE IF EXISTS simulations.simulations_benefit_categories;
+DROP TABLE IF EXISTS simulations.simulations_benefit;
+DROP TABLE IF EXISTS simulations.simulations_category;
+DROP TABLE IF EXISTS simulations.simulations_organisation;
+DROP TABLE IF EXISTS simulations.django_admin_log;
+DROP TABLE IF EXISTS simulations.django_session;
+DROP TABLE IF EXISTS simulations.auth_group_permissions;
+DROP TABLE IF EXISTS simulations.auth_user_user_permissions;
+DROP TABLE IF EXISTS simulations.auth_user_groups;
+DROP TABLE IF EXISTS simulations.auth_group;
+DROP TABLE IF EXISTS simulations.auth_permission;
+DROP TABLE IF EXISTS simulations.auth_user;
+DROP TABLE IF EXISTS simulations.django_content_type;

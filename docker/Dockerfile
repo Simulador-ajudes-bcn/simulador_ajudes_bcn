@@ -22,19 +22,26 @@ ENV LC_ALL=C.UTF-8
 RUN mkdir -p /app
 COPY src/lma/pyproject.toml /app
 COPY src/lma/uv.lock /app
-COPY src/lma/wheels /app/wheels
 WORKDIR /app
 
 RUN pip install uv
 
 ENV UV_PROJECT_ENVIRONMENT=/usr/local
-RUN uv sync && uv add wheels/*.whl
+RUN uv sync
+
+COPY src/lma/wheels /app/wheels
+RUN uv add wheels/*.whl
 
 RUN chown -R lma:lma /app
 COPY --chown=lma:lma ./src/lma /app
 
 RUN mkdir -p /app/lesmevesajudes/static/form
 COPY --from=uibuilder build/ /app/lesmevesajudes/static/form
+
+# The next two lines are a quick and dirty patch; the fix will come in the next form version
+RUN mkdir -p /app/lesmevesajudes/static/media
+COPY --from=uibuilder build/static/media /app/lesmevesajudes/static/media
+
 RUN chown -R lma:lma /app/lesmevesajudes/static/form
 
 RUN python manage.py collectstatic --noinput --no-post-process

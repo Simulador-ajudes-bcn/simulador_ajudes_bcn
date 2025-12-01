@@ -23,7 +23,7 @@ rundb:  ## Arrenca una base de dades per desenvolupament
 ifndef DB_PATH
 	$(error DB_PATH is not set.)
 endif
-	docker run -ti --rm --env-file .db.env --network lma-network --name lmacms-db -v ${DB_PATH}/lmacms:/var/lib/postgresql/data/ -v /tmp:/tmp -p 5432:5432 postgres:14
+	docker run -ti --rm --env-file .db.env --network lma-network --name lma-db -v ${DB_PATH}/lma:/var/lib/postgresql/data/ -v /tmp:/tmp -p 5432:5432 postgres:14
 
 create-network:
 	docker network create lma-network
