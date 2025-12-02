@@ -8,8 +8,7 @@ COPY src/ui .
 RUN npm install
 RUN npm run build
 
-# FROM arquitectura-public-registry.ajuntament.bcn/imi/python:3.11.1-slim-bullseye-1
-FROM python:3.13-slim
+FROM registry.ajuntament.bcn/imi/python:3.13.9-slim-trixie-1
 
 RUN apt-get update --fix-missing || true
 RUN apt-get install -y postgresql-client-common postgresql-client build-essential python3-dev  python3-cffi python3-brotli libpango-1.0-0 libpangoft2-1.0-0 locales
