@@ -4,9 +4,13 @@ Aquest projecte correspón al formulari de les meves ajudes. Conté dues aplicac
 
 ## Ús del projecte
 
-### Preparació
+### Requisits
 
-El projecte ve amb un fitxer `nix.shell`. Si utilitzes el sistema de paquets nix pots fer ús d'aquest per accedir a l'entorn de desenvolupament fent `nix-shell`.
+#### Sistemes Nix
+
+El projecte ve amb un fitxer `nix.shell`. Si utilitzes el sistema de paquets nix pots fer ús d'aquest per accedir a l'entorn de desenvolupament fent `nix-shell`. Aquesta shell afegirà automàticament les dependències.
+
+### Preparació
 
 Instal·lar dependències:
 
@@ -27,3 +31,11 @@ Executar el client en mode desenvolupament:
 ```
 pnpm dev-client
 ```
+
+
+Pots executar un servidor de proves que farà la persistència de les dades amb:
+
+```
+pnpm dev-server
+```
+
