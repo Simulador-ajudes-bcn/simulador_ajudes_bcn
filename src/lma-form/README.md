@@ -39,3 +39,8 @@ Pots executar un servidor de proves que farà la persistència de les dades amb:
 pnpm dev-server
 ```
 
+### Documentació
+
+Pots trobar documentació específica a la carpeta `docs`.
+
+- [Gestió de pnpm](docs/pnpm.md).
