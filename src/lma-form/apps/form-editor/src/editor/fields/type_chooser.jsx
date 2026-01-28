@@ -2,7 +2,7 @@ import { useFormFields } from "../hooks/fields";
 import { Icon } from "../../shared/icons";
 
 /**
- * El chooser és un diccionari que conté els següents valors per una key:
+ * El chooser és un diccionari que conté els següents valors, en una llista, per una key:
  * - Nom de la icona que li correspón.
  * - Nom llegible del camp
  * */

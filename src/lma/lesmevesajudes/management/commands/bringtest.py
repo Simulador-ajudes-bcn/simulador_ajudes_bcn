@@ -9,6 +9,12 @@ import json
 
 class Command(BaseCommand):
     requires_migrations_checks = False
+    help = "python manage.py bringtest x6GQPmEdym TA_05_00"
+
+    """
+    TEST_JSON_PATH={base path}/openfisca_barcelona/tests/json
+    LMA_API={base url}/api
+    """
 
     def add_arguments(self, parser):
         parser.add_argument("simulation")
