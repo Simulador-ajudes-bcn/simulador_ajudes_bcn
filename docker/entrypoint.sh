@@ -18,4 +18,4 @@ PGPASSWORD=${DB_PASSWORD} psql -h ${DB_HOST} -U ${DB_USER} -d ${DB_NAME} -a -f d
 
 fi
 
-uwsgi --module=lesmevesajudes.wsgi:application --http=0.0.0.0:8000 --http-chunked-input  #--access-logfile -
+uwsgi --module=lesmevesajudes.wsgi:application --http=0.0.0.0:${APP_PORT} --http-chunked-input --access-logfile -
