@@ -45,7 +45,7 @@ COPY ./data /app/data
 
 RUN chown -R lma:lma /app/lesmevesajudes/static/form
 
-RUN python manage.py collectstatic --noinput --no-post-process
+RUN python manage.py collectstatic --noinput
 
 COPY ./docker/is_ready.sh /srv
 RUN chmod +x /srv/is_ready.sh
