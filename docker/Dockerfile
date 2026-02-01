@@ -41,6 +41,8 @@ COPY --from=uibuilder build/ /app/lesmevesajudes/static/form
 RUN mkdir -p /app/lesmevesajudes/static/media
 COPY --from=uibuilder build/static/media /app/lesmevesajudes/static/media
 
+COPY ./data /app/data
+
 RUN chown -R lma:lma /app/lesmevesajudes/static/form
 
 RUN python manage.py collectstatic --noinput --no-post-process
