@@ -20,18 +20,16 @@ help:
 	}' $(MAKEFILE_LIST) | sort
 
 dump-data:
-	pg_dump \
+	PGPASSWORD=$(QA_DB_PASSWORD) pg_dump \
 		--schema lesmevesajudes \
 		--host $(QA_DB_HOST) \
 		--user $(QA_DB_USER) \
-		--password \
 		lesmevesajudes > data/current_data.sql
 
 load-localdata:
-	psql \
+	PGPASSWORD=$(QA_DB_PASSWORD) psql \
 		--host 127.0.0.1 \
 		--user postgres \
-		--password \
 		lesmevesajudes < data/current_data.sql
 
 # end
