@@ -6,16 +6,15 @@ import {API_URL} from "../../config";
 // Sorry for this!
 let client_id = null;
 
-/*
+
 if (isDevelopment) {
   client_id = "";
 } else {
-  fetch("/clientid.json")
+  fetch("/clientid")
     .then(res => res.json())
     .then(json => client_id = json.clientId)
     .catch(console.error);
 }
-*/
 
 class ApiClient {
   url: ?string = undefined;

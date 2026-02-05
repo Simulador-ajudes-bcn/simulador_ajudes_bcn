@@ -1,5 +1,5 @@
 async function getClientId() {
-  return fetch("/clientid.json")
+  return fetch("/clientid")
     .then((res) => res.json())
     .then((json) => json.clientId)
     .catch(console.error);
@@ -7,7 +7,7 @@ async function getClientId() {
 
 async function getStats() {
   let clientId = IS_DEV ? null : await getClientId();
-  return fetch(`${FRONT_URL}/stats`, {
+  return fetch(`/stats`, {
     method: "GET",
     headers: {
       "x-ibm-client-id": clientId,
