@@ -1,4 +1,37 @@
-#!/bin/sh
+#!/bin/bash
+
+
+# Returns the value of the given property of the given property file
+# $1 is the full path and filename of the property file
+# $2 is the name of the property
+
+function getPropertyValueFromPropertyFile {
+	propertyName="${2}"
+	propertyPathAndFileName="${1}"
+	if [ -e $propertyPathAndFileName ]; then
+		# The given file exists
+		propertyValue=$(grep "$propertyName=" $propertyPathAndFileName | cut -d'=' -f2)
+		if [ ! -z "$propertyValue" -a "$propertyValue" != " " ]; then
+			# The given property exists within the given file
+			echo $propertyValue
+		else
+			# The given property does not exist within the given file
+			exit 1
+		fi
+	else
+		# The given file soes not exist
+		exit 1
+	fi
+}
+
+function copyClientId {
+	echo "Copying the 'clientId' property from '/k8s/nonsecretconfigmaps/apimanagercredentials/apimanagerconsumercredentials.properties' to a new JSON file '/app/clientid.json'"
+	clientId=$(getPropertyValueFromPropertyFile /k8s/nonsecretconfigmaps/apimanagercredentials/apimanagerconsumercredentials.properties clientId)
+	echo $clientId
+	echo "{\"clientId\": \"$clientId\"}" > /app/clientid.json
+}
+
+test -f /k8s/nonsecretconfigmaps/apimanagercredentials/apimanagerconsumercredentials.properties && copyClientId
 
 # python manage.py migrate --database=default  # Is this valid for a new installation?
 

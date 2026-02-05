@@ -649,7 +649,6 @@ dependencies = [
     { name = "fastcore" },
     { name = "hashids" },
     { name = "openapi-schema-pydantic" },
-    { name = "openfisca-barcelona" },
     { name = "openfisca-core" },
     { name = "pillow" },
     { name = "psycopg2-binary" },
@@ -668,6 +667,7 @@ dependencies = [
 
 [package.dev-dependencies]
 dev = [
+    { name = "openfisca-barcelona" },
     { name = "tabulate" },
 ]
 
@@ -680,7 +680,6 @@ requires-dist = [
     { name = "fastcore", specifier = ">=1.6.4,<2" },
     { name = "hashids", specifier = ">=1.3.1,<2" },
     { name = "openapi-schema-pydantic", specifier = ">=1.2.4,<2" },
-    { name = "openfisca-barcelona", path = "wheels/openfisca_barcelona-2.0.0-py3-none-any.whl" },
     { name = "openfisca-core", specifier = "==43.5.0" },
     { name = "pillow", specifier = ">=12.0.0" },
     { name = "psycopg2-binary", specifier = ">=2.9.6,<3" },
@@ -698,7 +697,10 @@ requires-dist = [
 ]
 
 [package.metadata.requires-dev]
-dev = [{ name = "tabulate", specifier = ">=0.9.0" }]
+dev = [
+    { name = "openfisca-barcelona", path = "wheels/openfisca_barcelona-2.0.0-py3-none-any.whl" },
+    { name = "tabulate", specifier = ">=0.9.0" },
+]
 
 [[package]]
 name = "markdown"
@@ -872,7 +874,7 @@ dependencies = [
     { name = "openfisca-core", extra = ["web-api"] },
 ]
 wheels = [
-    { filename = "openfisca_barcelona-2.0.0-py3-none-any.whl", hash = "sha256:46c2e37f5bd1d39fe708ddfd59515a587e33d3c34d4fba2b71a788d14729d733" },
+    { filename = "openfisca_barcelona-2.0.0-py3-none-any.whl", hash = "sha256:b6b786eeb34bfb417f81eb6b2a2ec7fecf3a401c81ed4c08b2f71d7fff639bf7" },
 ]
 
 [package.metadata]

@@ -29,15 +29,15 @@ class ApiClient {
     const requestBody = buildRequest(simulationData);
     // const urlParams = new URLSearchParams(window.location.search); const params = (urlParams.has('test')) ? "?test=1" : "";
     const params = (window.location.toString().includes("test=1")) ? "?test=1" : "";
-    return axios.post(`${API_URL}/lesmevesajudes/calculate${params}`, requestBody, {headers: {"x-ibm-client-id": client_id, ...token }});
+    return axios.post(`${API_URL}/lesmevesajudes/simulation${params}`, requestBody, {headers: {"x-ibm-client-id": client_id, ...token }});
   }
 
   getSimulation(simulationId: string) {
-    return axios.get(API_URL + "/lesmevesajudes/simulations/" + simulationId, {headers: {"x-ibm-client-id": client_id}});
+    return axios.get(API_URL + "/lesmevesajudes/simulation/" + simulationId, {headers: {"x-ibm-client-id": client_id}});
   }
 
   getWealthValues(language: string, numPeople: int) {
-    const url = `${API_URL}/frontend/wealth/${language}/${numPeople}`
+    const url = `/frontend/wealth/${language}/${numPeople}`
     return axios.get(url, {headers: {"x-ibm-client-id": client_id}});
   }
 }

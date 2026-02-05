@@ -27,7 +27,7 @@ from wagtail.documents import urls as wagtaildocs_urls
 from django.conf.urls.i18n import i18n_patterns
 from django.contrib.auth.views import LoginView
 from .decorators import require_allowed_login_domain
-from .views import ExportView
+from .views import ExportView, ClientIdView
 
 urlpatterns = [
     path("dashboard/", include("dashboard.urls")),
@@ -61,6 +61,7 @@ urlpatterns = urlpatterns + i18n_patterns(
     # Wagtail's page serving mechanism. This should be the last pattern in
     # the list:
     path("", include(wagtail_urls)),
+    path("clientid", ClientIdView.as_view(), name="clientid"),
     # Alternatively, if you want Wagtail pages to be served from a subpath
     # of your site, rather than the site root:
     #    path("pages/", include(wagtail_urls)),

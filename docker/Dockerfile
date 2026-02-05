@@ -21,14 +21,14 @@ ENV LC_ALL=C.UTF-8
 RUN mkdir -p /app
 COPY src/lma/pyproject.toml /app
 COPY src/lma/uv.lock /app
+COPY src/lma/wheels /app/wheels
 WORKDIR /app
 
 RUN pip install uv
 
 ENV UV_PROJECT_ENVIRONMENT=/usr/local
-RUN uv sync
+RUN uv sync --no-dev
 
-COPY src/lma/wheels /app/wheels
 RUN uv add wheels/*.whl
 
 RUN chown -R lma:lma /app
@@ -52,4 +52,4 @@ RUN chmod +x /srv/is_ready.sh
 
 COPY docker/entrypoint.sh .
 
-CMD ["sh", "entrypoint.sh"]
+CMD ["bash", "entrypoint.sh"]
