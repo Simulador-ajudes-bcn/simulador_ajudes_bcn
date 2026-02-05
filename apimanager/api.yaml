@@ -7,58 +7,12 @@ info:
     name: AGPL
     url: https://www.gnu.org/licenses/agpl-3.0
   title: Les meves ajudes
-  version: 1.1.38
+  version: 1.1.39
 host: 127.0.0.1:3001
 basePath: /services/lesmevesajudes/
 schemes:
 - http
 paths:
-  /frontend/wealth/{lang}/{np}:
-    get:
-      produces:
-      - application/json
-      parameters:
-      - description: Label language
-        in: path
-        minimum: 1
-        name: lang
-        required: true
-        type: string
-      - description: Number of persons
-        in: path
-        minimum: 1
-        name: np
-        required: true
-        type: string
-      responses:
-        '200':
-          description: Wealth values
-          schema:
-            $ref: '#/definitions/WealthValuesSchema'
-      deprecated: false
-  /frontend/{ns}/{lang}:
-    get:
-      produces:
-      - application/json
-      parameters:
-      - description: Report language
-        in: path
-        minimum: 1
-        name: lang
-        required: true
-        type: string
-      - description: The simulation ID
-        in: path
-        minimum: 1
-        name: ns
-        required: true
-        type: string
-      responses:
-        '200':
-          description: Simulation
-          schema:
-            $ref: '#/definitions/Translations'
-      deprecated: false
   /lesmevesajudes/calculate:
     post:
       consumes:
@@ -80,63 +34,6 @@ paths:
           description: Parse or validation error
           schema:
             $ref: '#/definitions/ErrorResponseSchema'
-      deprecated: false
-  /lesmevesajudes/report/{lang}/{id}:
-    get:
-      produces:
-      - application/pdf
-      - headers
-      parameters:
-      - description: Report language
-        in: path
-        minimum: 1
-        name: lang
-        required: true
-        type: string
-      - description: The simulation ID
-        in: path
-        minimum: 1
-        name: id
-        required: true
-        type: string
-      responses:
-        '200':
-          description: ''
-          schema:
-            format: binary
-            type: string
-      deprecated: false
-  /lesmevesajudes/simulations/{id}:
-    get:
-      produces:
-      - application/json
-      parameters:
-      - description: The simulation ID
-        in: path
-        minimum: 1
-        name: id
-        required: true
-        type: string
-      responses:
-        '200':
-          description: Simulation
-          schema:
-            $ref: '#/definitions/SimulationResponseSchema'
-        '404':
-          description: Not found
-      deprecated: false
-  /stats:
-    get:
-      produces:
-      - application/json
-      parameters: []
-      responses:
-        '200':
-          description: Stats
-          schema:
-            $ref: '#/definitions/PublicStatsResponseSchema'
-        '404':
-          description: Not found
       deprecated: false
 definitions:
   BenefitResult:
@@ -393,67 +290,6 @@ definitions:
         type: integer
     title: PersonaSchema
     type: object
-  PublicBenefitSchema:
-    description: Schema for benefits data available to the public.
-    properties:
-      code:
-        title: Code
-        type: string
-      title:
-        default: ''
-        title: Title
-        type: string
-    required:
-    - code
-    title: PublicBenefitSchema
-    type: object
-  PublicStatsResponseSchema:
-    description: Stats data schema available to the public. This is the response body.
-    properties:
-      benefits:
-        title: Benefits
-        type: integer
-      benefits_list:
-        items:
-          $ref: '#/definitions/PublicBenefitSchema'
-        title: Benefits List
-        type: array
-      stats:
-        items:
-          $ref: '#/definitions/PublicStatsSchema'
-        title: Stats
-        type: array
-      total:
-        title: Total
-        type: integer
-    required:
-    - stats
-    - total
-    - benefits
-    title: PublicStatsResponseSchema
-    type: object
-  PublicStatsSchema:
-    description: Specific stats schema for data available to the public.
-    properties:
-      count:
-        default: 0
-        title: Count
-        type: integer
-      has_benefits_count:
-        default: 0
-        title: Has Benefits Count
-        type: integer
-      without_benefits_count:
-        default: 0
-        title: Without Benefits Count
-        type: integer
-      year:
-        title: Year
-        type: integer
-    required:
-    - year
-    title: PublicStatsSchema
-    type: object
   ResidenciaSchema:
     properties:
       ates_pel_servei_de_mediacio_de_barcelona:
@@ -611,40 +447,5 @@ definitions:
     - simulation_id
     - benefits
     title: SimulationResponseSchema
-    type: object
-  Translation:
-    properties:
-      code:
-        type: string
-      text:
-        type: string
-    type: object
-  Translations:
-    additionalProperties:
-      $ref: '#/definitions/Translation'
-    type: object
-  WealthValueSchema:
-    properties:
-      id:
-        title: Id
-        type: integer
-      label:
-        title: Label
-        type: string
-    required:
-    - id
-    - label
-    title: WealthValueSchema
-    type: object
-  WealthValuesSchema:
-    properties:
-      values:
-        items:
-          $ref: '#/definitions/WealthValueSchema'
-        title: Values
-        type: array
-    required:
-    - values
-    title: WealthValuesSchema
     type: object
 x-components: {}

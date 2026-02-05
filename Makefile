@@ -32,4 +32,11 @@ load-localdata:
 		--user postgres \
 		lesmevesajudes < data/current_data.sql
 
+update-api:
+	cd src/lma && uv version --bump patch
+	cd src/lma && uv version --short | xargs -I {} uv run manage.py generateschema --api-version={} --output `pwd`/../../apimanager/api.json.v3
+	# At this step you need to have installed api-spec-converter: npm install -p api-spec-converter
+	cd apimanager && npx api-spec-converter -f openapi_3 -t swagger_2 -s yaml api.json.v3 > api.yaml
+	cd src/lma && uv run manage.py fixapischema `pwd`/../../apimanager/api.yaml
+
 # end
