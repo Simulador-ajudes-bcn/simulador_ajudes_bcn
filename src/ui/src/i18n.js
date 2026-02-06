@@ -32,7 +32,7 @@ function initializeI18n(store) {
         escapeValue: false,
       },
       backend: {
-        loadPath: API_URL + "/frontend/{{ns}}/{{lng}}",
+        loadPath: "/frontend/{{ns}}/{{lng}}",
         customHeaders: {
           // "x-ibm-client-id": client_id,
         },
