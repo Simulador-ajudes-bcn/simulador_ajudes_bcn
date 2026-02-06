@@ -19,7 +19,7 @@ class Command(BaseCommand):
         content = yaml.load(open(options["file"]), Loader=yaml.Loader)
 
         content["basePath"] = "/services/lesmevesajudes/"
-        content = self.insert_after(content, "info", "host", "127.0.0.1:3001")
+        content = self.insert_after(content, "info", "host", "127.0.0.1:8000")
         content = self.insert_after(content, "basePath", "schemes", ["http"])
 
         with open(options["file"], "w") as f:
