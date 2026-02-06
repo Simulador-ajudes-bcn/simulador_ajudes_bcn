@@ -10,7 +10,7 @@
       "name": "AGPL",
       "url": "https://www.gnu.org/licenses/agpl-3.0"
     },
-    "version": "1.1.39"
+    "version": "1.1.41"
   },
   "servers": [
     {
@@ -18,7 +18,7 @@
     }
   ],
   "paths": {
-    "/lesmevesajudes/calculate": {
+    "/lesmevesajudes/simulation": {
       "post": {
         "requestBody": {
           "content": {

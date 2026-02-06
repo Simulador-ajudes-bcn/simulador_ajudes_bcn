@@ -639,7 +639,7 @@ wheels = [
 
 [[package]]
 name = "lesmevesajudes"
-version = "1.1.39"
+version = "1.1.41"
 source = { virtual = "." }
 dependencies = [
     { name = "django" },
@@ -874,7 +874,7 @@ dependencies = [
     { name = "openfisca-core", extra = ["web-api"] },
 ]
 wheels = [
-    { filename = "openfisca_barcelona-2.0.0-py3-none-any.whl", hash = "sha256:b6b786eeb34bfb417f81eb6b2a2ec7fecf3a401c81ed4c08b2f71d7fff639bf7" },
+    { filename = "openfisca_barcelona-2.0.0-py3-none-any.whl", hash = "sha256:c3ceed573fd3cb26a8085b1ee86dcff7e5692ca9961f181548f35b4351b80b06" },
 ]
 
 [package.metadata]
