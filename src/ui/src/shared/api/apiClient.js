@@ -1,6 +1,6 @@
 import axios from 'axios/index';
 import {buildRequest} from "./RequestBuilder";
-// import isDevelopment from '../isDevelopment';
+import isDevelopment from '../isDevelopment';
 import {API_URL} from "../../config";
 
 // Sorry for this!
