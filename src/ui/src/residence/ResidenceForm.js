@@ -137,7 +137,7 @@ const ResidenceForm = (props: Props) => {
   const numPeople = persones.count();
 
   useEffect(() => {
-    const url = `${API_URL}/frontend/wealth/${lang}/${numPeople}`
+    const url = `/frontend/wealth/${lang}/${numPeople}`
     fetch(url,  {"headers": {"x-ibm-client-id": client_id}})
           .then((response) => response.json())
           .then((data) => {

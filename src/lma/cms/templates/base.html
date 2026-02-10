@@ -30,7 +30,7 @@
         <link rel="stylesheet" type="text/css" href="{% static 'css/lmacms.css' %}">
 
         {# Force all links in the live preview panel to be opened in a new tab #}
-        {% if request.in_preview_panel %}
+        {% if request.in_preview_panel|default:False %}
         <base target="_blank">
         {% endif %}
 
