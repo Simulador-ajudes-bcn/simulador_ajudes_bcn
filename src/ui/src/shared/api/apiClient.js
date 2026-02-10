@@ -37,7 +37,7 @@ class ApiClient {
 
   getWealthValues(language: string, numPeople: int) {
     const url = `/frontend/wealth/${language}/${numPeople}`
-    return axios.get(url, {headers: {"x-ibm-client-id": client_id}});
+    return axios.get(url); //, {headers: {"x-ibm-client-id": client_id}});
   }
 }
 
