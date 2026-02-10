@@ -52,7 +52,7 @@ class BenefitsParserMixin:
         ]
 
 
-@conditional_csrf_exempt
+@method_decorator(csrf_exempt, name="dispatch")
 class SimulationsView(BenefitsParserMixin, View):
     @classmethod
     def parse_form(cls, form):
