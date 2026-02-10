@@ -1,4 +1,5 @@
 from django.core.management.base import BaseCommand
+from django.urls import reverse
 import yaml
 
 
@@ -26,7 +27,7 @@ class Command(BaseCommand):
         content = yaml.load(open(options["file"]), Loader=yaml.Loader)
 
         content = self.remove_parameters_forbidden_keys(
-            content, "/lesmevesajudes/simulations/{id}", 0
+            content, reverse("calculate") + "/{id}", 0
         )
 
         content["basePath"] = "/services/lma/"
