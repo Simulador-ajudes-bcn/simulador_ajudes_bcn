@@ -61,6 +61,32 @@ class Command(BaseCommand):
                             },
                         }
                     },
+                    reverse("calculate") + "/{id}": {
+                        "get": {
+                            "parameters": [
+                                {
+                                    "in": "path",
+                                    "name": "id",
+                                    "required": True,
+                                    "schema": {"type": "string", "minimum": 1},
+                                    "description": "The simulation ID",
+                                }
+                            ],
+                            "responses": {
+                                "200": {
+                                    "description": "Simulation",
+                                    "content": {
+                                        "application/json": {
+                                            "schema": PydanticSchema(
+                                                schema_class=schemas.SimulationResponseSchema
+                                            )
+                                        }
+                                    },
+                                },
+                                "404": {"description": "Not found"},
+                            },
+                        }
+                    },
                 },
             }
         )
