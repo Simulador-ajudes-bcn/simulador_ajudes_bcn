@@ -1,6 +1,7 @@
 import { Fragment, useState } from "react";
 import { useFormFields } from "./hooks/fields";
 import { useNavigation } from "./hooks/navigation";
+import { usePages } from "./hooks/pages";
 import { FieldTypeChooser } from "./fields";
 import { choosers } from "./fields/type_chooser";
 import { Icon } from "../shared/icons";
@@ -111,7 +112,8 @@ function FieldContainer({ field, index, onRemove, onSelect, isSelected }) {
     e.dataTransfer.dropEffect = "move";
   };
 
-  const handleClick = () => {
+  const handleClick = (e) => {
+    e.stopPropagation();
     if (field.type !== "chooser" && onSelect) {
       onSelect();
     }
@@ -155,12 +157,19 @@ export function FieldsPanel() {
     moveField,
     selectField,
   } = useFormFields();
-  const { currentConfig } = useNavigation();
+  const { currentConfig, currentPageIdx } = useNavigation();
+  const { changeActivePage } = usePages();
 
   if (!currentPage) return null;
 
   const selectedFieldIndex =
     currentConfig?.type === "field" ? currentConfig.index : -1;
+
+  const handleBackgroundClick = () => {
+    if (currentPageIdx !== null) {
+      changeActivePage(currentPageIdx);
+    }
+  };
 
   const handleDrop = (fromType, fromIndex, toIndex) => {
     console.log("Final move:", fromType, fromIndex, "->", toIndex);
@@ -175,7 +184,7 @@ export function FieldsPanel() {
   };
 
   return (
-    <div className="field-panel">
+    <div className="field-panel" onClick={handleBackgroundClick}>
       <AddFieldButton
         key="button-0"
         onClick={() => addNewField(0)}
