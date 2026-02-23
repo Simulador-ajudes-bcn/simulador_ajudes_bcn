@@ -3,7 +3,7 @@ import React, {Fragment} from "react";
 import {Trans} from 'react-i18next';
 import classNames from "classnames";
 import {styles} from '../../styles/theme';
-import {API_URL} from '../../config';
+import {GET_API_URL} from '../../config';
 import {getI18n} from 'react-i18next';
 import {client_id} from '../../shared/api/apiClient'
 import {SmallIconFont} from '../IconFont/SmallIconFont';
@@ -31,7 +31,7 @@ let StepperButtons = (props: Props) => {
     let currentConfigLanguage = getI18n().language.substring(0, 2);
     let lang = (["ca", "en", "es"].includes(currentConfigLanguage)) ? currentConfigLanguage : "ca";
     let simulationId = props.appState.results.simulationID || props.appState.results.response.simulation_id;
-    let reportURL = `${API_URL}/lesmevesajudes/report/${lang}/${simulationId}`;
+    let reportURL = `${GET_API_URL}/lesmevesajudes/report/${lang}/${simulationId}`;
 
     props.dispatch({
       type: START_FETCH_PDF,

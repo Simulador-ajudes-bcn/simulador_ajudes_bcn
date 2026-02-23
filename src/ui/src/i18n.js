@@ -2,7 +2,9 @@ import i18n from "i18next";
 import LngDetector from "i18next-browser-languagedetector";
 import Backend from "i18next-http-backend";
 import { initReactI18next } from "react-i18next";
-import { API_URL } from "./config";
+import { GET_API_URL } from "./config";
+
+console.log(GET_API_URL)
 
 function initializeI18n(store) {
   const lngDetector = new LngDetector();
@@ -32,7 +34,7 @@ function initializeI18n(store) {
         escapeValue: false,
       },
       backend: {
-        loadPath: "/frontend/{{ns}}/{{lng}}",
+        loadPath: GET_API_URL + "/frontend/{{ns}}/{{lng}}",
         customHeaders: {
           // "x-ibm-client-id": client_id,
         },

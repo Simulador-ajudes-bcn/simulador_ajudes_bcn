@@ -33,7 +33,7 @@ import { onlyNumbers } from "../components/Common/NormalizeCommon";
 import { useEffect, useState } from 'react';
 import {getI18n} from 'react-i18next';
 import {client_id} from '../shared/api/apiClient'
-import {API_URL} from "../config";
+import {GET_API_URL} from "../config";
 
 type Props = {
   addRent: Function,
@@ -137,7 +137,7 @@ const ResidenceForm = (props: Props) => {
   const numPeople = persones.count();
 
   useEffect(() => {
-    const url = `/frontend/wealth/${lang}/${numPeople}`
+    const url = `${GET_API_URL}/frontend/wealth/${lang}/${numPeople}`
     fetch(url,  {"headers": {"x-ibm-client-id": client_id}})
           .then((response) => response.json())
           .then((data) => {
