@@ -1,4 +1,5 @@
 import {
+  ACTIVATE_FIELD,
   ADD_NEW_FIELD,
   UPDATE_FIELDS,
   UPDATE_TMP_FIELDS,
@@ -44,6 +45,13 @@ export function exchangeFieldInIndex(pages, pageIdx, fieldIdx, newField) {
   return {
     type: UPDATE_FIELDS,
     payload: { pages: [...newPages] },
+  };
+}
+
+export function activateField(fieldIndex) {
+  return {
+    type: ACTIVATE_FIELD,
+    payload: { config: { type: "field", index: fieldIndex } },
   };
 }
 

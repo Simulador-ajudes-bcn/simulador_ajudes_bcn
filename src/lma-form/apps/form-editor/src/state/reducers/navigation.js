@@ -1,4 +1,4 @@
-import { ACTIVATE_PAGE, ADD_PAGE } from "../messages";
+import { ACTIVATE_PAGE, ACTIVATE_FIELD, ADD_PAGE } from "../messages";
 
 export function navigationReducer(navigation, action) {
   switch (action.type) {
@@ -6,6 +6,12 @@ export function navigationReducer(navigation, action) {
       return {
         ...navigation,
         page: action.payload.page,
+        config: action.payload.config,
+      };
+
+    case ACTIVATE_FIELD:
+      return {
+        ...navigation,
         config: action.payload.config,
       };
 

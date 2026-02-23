@@ -1,5 +1,6 @@
 import { useGlobalState } from "../../state/context";
 import {
+  activateField,
   addNewFieldInIndex,
   removeFieldByIndex,
   exchangeFieldInIndex,
@@ -21,6 +22,7 @@ export const useFormFields = () => {
     dispatch(exchangeFieldInIndex(pages, currentPageIdx, index, field));
   const moveField = (fromIndex, toIndex) =>
     dispatch(updateFieldsOrder(pages, currentPageIdx, fromIndex, toIndex));
+  const selectField = (index) => dispatch(activateField(index));
 
   return {
     currentPageFields,
@@ -30,5 +32,6 @@ export const useFormFields = () => {
     removeField,
     exchangeField,
     moveField,
+    selectField,
   };
 };

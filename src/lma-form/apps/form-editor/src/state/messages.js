@@ -13,3 +13,4 @@ export const UPDATE_FIELDS = "UPDATE_FIELDS";
 
 // Navigation
 export const ACTIVATE_PAGE = "ACTIVATE_PAGE";
+export const ACTIVATE_FIELD = "ACTIVATE_FIELD";

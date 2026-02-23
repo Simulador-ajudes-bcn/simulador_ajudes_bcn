@@ -1,5 +1,6 @@
 import { Fragment, useState } from "react";
 import { useFormFields } from "./hooks/fields";
+import { useNavigation } from "./hooks/navigation";
 import { FieldTypeChooser } from "./fields";
 import { choosers } from "./fields/type_chooser";
 import { Icon } from "../shared/icons";
@@ -59,10 +60,18 @@ function FieldText() {
   return <div>Text</div>;
 }
 
+function FieldTitle({ field }) {
+  const Tag = field.level || "h2";
+  const text = field.text || "Títol";
+  return <Tag>{text}</Tag>;
+}
+
 function getFieldComponent({ field, index }) {
   switch (field.type) {
     case "chooser":
       return <FieldTypeChooser index={index} />;
+    case "title":
+      return <FieldTitle field={field} />;
     case "input-text":
       return <FieldInputText />;
     case "text":
@@ -72,7 +81,7 @@ function getFieldComponent({ field, index }) {
   }
 }
 
-function FieldContainer({ field, index, onRemove }) {
+function FieldContainer({ field, index, onRemove, onSelect, isSelected }) {
   const [isDragging, setIsDragging] = useState(false);
   const chooser = choosers[field.type];
   let header = null;
@@ -102,12 +111,20 @@ function FieldContainer({ field, index, onRemove }) {
     e.dataTransfer.dropEffect = "move";
   };
 
+  const handleClick = () => {
+    if (field.type !== "chooser" && onSelect) {
+      onSelect();
+    }
+  };
+
+  const selectedClass = isSelected ? "selected" : "";
+
   return (
     <div
       className={`field-container ${isDragging ? "dragging" : ""}`}
       onDragOver={handleDragOver}
     >
-      <div className="field-control">
+      <div className={`field-control ${selectedClass}`} onClick={handleClick}>
         <div
           className="field-menu"
           draggable="true"
@@ -136,9 +153,14 @@ export function FieldsPanel() {
     currentPage,
     removeField,
     moveField,
+    selectField,
   } = useFormFields();
+  const { currentConfig } = useNavigation();
 
   if (!currentPage) return null;
+
+  const selectedFieldIndex =
+    currentConfig?.type === "field" ? currentConfig.index : -1;
 
   const handleDrop = (fromType, fromIndex, toIndex) => {
     console.log("Final move:", fromType, fromIndex, "->", toIndex);
@@ -166,6 +188,8 @@ export function FieldsPanel() {
             field={currentField}
             index={index}
             onRemove={() => removeField(index)}
+            onSelect={() => selectField(index)}
+            isSelected={selectedFieldIndex === index}
           />
           <AddFieldButton
             onClick={() => addNewField(index + 1)}
