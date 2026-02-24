@@ -1,7 +1,18 @@
-import { ACTIVATE_PAGE, ACTIVATE_FIELD, ADD_PAGE } from "../messages";
+import {
+  ACTIVATE_APP,
+  ACTIVATE_PAGE,
+  ACTIVATE_FIELD,
+  ADD_PAGE,
+} from "../messages";
 
 export function navigationReducer(navigation, action) {
   switch (action.type) {
+    case ACTIVATE_APP:
+      return {
+        ...navigation,
+        config: { type: "app" },
+      };
+
     case ACTIVATE_PAGE:
       return {
         ...navigation,

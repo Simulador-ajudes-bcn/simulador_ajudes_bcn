@@ -1,3 +1,4 @@
+import { AppConfig } from "./config/AppConfig";
 import { PageConfig } from "./config/PageConfig";
 import { FieldConfig } from "./config/FieldConfig";
 import { ConfigContainer } from "./config/ConfigContainer";
@@ -13,7 +14,9 @@ export function ConfigPanel() {
   if (!currentConfig) return <></>;
 
   let configObject = null;
-  if (currentConfig.type === "page") {
+  if (currentConfig.type === "app") {
+    configObject = <AppConfig />;
+  } else if (currentConfig.type === "page") {
     const page = getPageByIndex(currentConfig.index);
     configObject = <PageConfig page={page} />;
   } else if (currentConfig.type === "field") {
