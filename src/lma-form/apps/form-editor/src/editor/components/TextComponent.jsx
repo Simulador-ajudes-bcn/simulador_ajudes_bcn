@@ -1,13 +1,31 @@
+import { Tabs } from "./Tabs";
+
 export function TextComponent({ label, text, placeholder, handleTextChange }) {
-  return (
-    <label>
-      {label}
-      <input
-        type="text"
-        value={text}
-        onChange={handleTextChange}
-        placeholder={placeholder}
-      />
-    </label>
-  );
+  const tabs = [
+    {
+      label: label,
+      content: (
+        <label>
+          {label}
+          <input
+            type="text"
+            value={text}
+            onChange={handleTextChange}
+            placeholder={placeholder}
+          />
+        </label>
+      ),
+    },
+    {
+      label: "Text2",
+      content: (
+        <label>
+          Text2
+          <input type="text" placeholder="Text2" />
+        </label>
+      ),
+    },
+  ];
+
+  return <Tabs tabs={tabs} />;
 }
