@@ -57,8 +57,9 @@ function FieldInputText() {
   return <div>Input Text</div>;
 }
 
-function FieldText() {
-  return <div>Text</div>;
+function FieldText({ field }) {
+  const text = field.config?.text || "Text";
+  return <div>{text}</div>;
 }
 
 function FieldTitle({ field }) {
@@ -76,7 +77,7 @@ function getFieldComponent({ field, index }) {
     case "input-text":
       return <FieldInputText />;
     case "text":
-      return <FieldText />;
+      return <FieldText field={field} />;
     default:
       return null;
   }

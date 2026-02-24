@@ -1,4 +1,5 @@
 import { TitleConfig } from "./TitleConfig";
+import { TextConfig } from "./TextConfig";
 
 function NotImplemented({ field }) {
   return <p>Camp «{field.type}»: not implemented</p>;
@@ -6,7 +7,7 @@ function NotImplemented({ field }) {
 
 const fieldConfigs = {
   title: TitleConfig,
-  text: NotImplemented,
+  text: TextConfig,
   "input-text": NotImplemented,
 };
 
