@@ -1,4 +1,5 @@
 import { useFormFields } from "../../hooks/fields";
+import { Icon } from "../../../shared/icons";
 
 const headingLevels = ["h1", "h2", "h3", "h4", "h5", "h6"];
 
@@ -21,7 +22,9 @@ export function TitleConfig({ field, fieldIndex }) {
 
   return (
     <div className="config-field-title">
-      <h3>Configuració del títol</h3>
+      <h3>
+        <Icon name="title" /> Configuració del títol
+      </h3>
       <label>
         Text
         <input

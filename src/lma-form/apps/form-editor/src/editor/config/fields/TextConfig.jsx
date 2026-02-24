@@ -1,4 +1,5 @@
 import { useFormFields } from "../../hooks/fields";
+import { Icon } from "../../../shared/icons";
 
 export function TextConfig({ field, fieldIndex }) {
   const { exchangeField } = useFormFields();
@@ -12,7 +13,9 @@ export function TextConfig({ field, fieldIndex }) {
 
   return (
     <div className="config-field-text">
-      <h3>Configuració del text</h3>
+      <h3>
+        <Icon name="text" /> Configuració del text
+      </h3>
       <label>
         Text
         <input
