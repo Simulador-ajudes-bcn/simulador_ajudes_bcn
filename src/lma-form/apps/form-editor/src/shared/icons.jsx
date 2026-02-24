@@ -2,10 +2,12 @@ import InputText from "./icons/inputtext.svg?raw";
 import Text from "./icons/text.svg?raw";
 import Title from "./icons/title.svg?raw";
 import Trash from "./icons/trash.svg?raw";
+import Gear from "./icons/gear.svg?raw";
 
 // Some icons are from https://lucide.dev/ project
 
 const filenames = {
+  gear: Gear,
   input: InputText,
   text: Text,
   title: Title,

@@ -1,5 +1,5 @@
-import { TitleConfig } from "./TitleConfig";
-import { TextConfig } from "./TextConfig";
+import { TitleConfig } from "./fields/TitleConfig";
+import { TextConfig } from "./fields/TextConfig";
 
 function NotImplemented({ field }) {
   return <p>Camp «{field.type}»: not implemented</p>;

@@ -1,4 +1,4 @@
-import { useFormFields } from "../hooks/fields";
+import { useFormFields } from "../../hooks/fields";
 
 export function TextConfig({ field, fieldIndex }) {
   const { exchangeField } = useFormFields();
