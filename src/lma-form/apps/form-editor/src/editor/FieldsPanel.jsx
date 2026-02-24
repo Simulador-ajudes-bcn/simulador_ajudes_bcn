@@ -53,8 +53,15 @@ function AddFieldButton({ onClick, position, onDrop }) {
   );
 }
 
-function FieldInputText() {
-  return <div>Input Text</div>;
+function FieldInputText({ field }) {
+  const label = field.config?.label || "Etiqueta";
+  const text = field.config?.text || "";
+  return (
+    <div>
+      <label>{label}</label>
+      <input type="text" value={text} readOnly placeholder="Camp de text" />
+    </div>
+  );
 }
 
 function FieldText({ field }) {
@@ -75,7 +82,7 @@ function getFieldComponent({ field, index }) {
     case "title":
       return <FieldTitle field={field} />;
     case "input-text":
-      return <FieldInputText />;
+      return <FieldInputText field={field} />;
     case "text":
       return <FieldText field={field} />;
     default:
