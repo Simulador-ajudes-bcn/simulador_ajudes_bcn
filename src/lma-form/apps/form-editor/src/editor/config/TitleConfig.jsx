@@ -6,11 +6,17 @@ export function TitleConfig({ field, fieldIndex }) {
   const { exchangeField } = useFormFields();
 
   const handleTextChange = (e) => {
-    exchangeField(fieldIndex, { ...field, text: e.target.value });
+    exchangeField(fieldIndex, {
+      ...field,
+      config: { ...field.config, text: e.target.value },
+    });
   };
 
   const handleLevelChange = (e) => {
-    exchangeField(fieldIndex, { ...field, level: e.target.value });
+    exchangeField(fieldIndex, {
+      ...field,
+      config: { ...field.config, level: e.target.value },
+    });
   };
 
   return (
@@ -20,14 +26,17 @@ export function TitleConfig({ field, fieldIndex }) {
         Text
         <input
           type="text"
-          value={field.text || ""}
+          value={field.config?.text || ""}
           onChange={handleTextChange}
           placeholder="Títol"
         />
       </label>
       <label>
         Tipus
-        <select value={field.level || "h2"} onChange={handleLevelChange}>
+        <select
+          value={field.config?.level || "h2"}
+          onChange={handleLevelChange}
+        >
           {headingLevels.map((level) => (
             <option key={level} value={level}>
               {level.toUpperCase()}

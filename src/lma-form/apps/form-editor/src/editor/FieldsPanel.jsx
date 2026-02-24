@@ -62,8 +62,8 @@ function FieldText() {
 }
 
 function FieldTitle({ field }) {
-  const Tag = field.level || "h2";
-  const text = field.text || "Títol";
+  const Tag = field.config?.level || "h2";
+  const text = field.config?.text || "Títol";
   return <Tag>{text}</Tag>;
 }
 
