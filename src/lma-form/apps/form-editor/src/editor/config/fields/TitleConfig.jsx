@@ -1,5 +1,6 @@
 import { useFormFields } from "../../hooks/fields";
 import { Icon } from "../../../shared/icons";
+import { TextComponent } from "../../components/TextComponent";
 
 const headingLevels = ["h1", "h2", "h3", "h4", "h5", "h6"];
 
@@ -25,15 +26,12 @@ export function TitleConfig({ field, fieldIndex }) {
       <h3>
         <Icon name="title" /> Configuració del títol
       </h3>
-      <label>
-        Text
-        <input
-          type="text"
-          value={field.config?.text || ""}
-          onChange={handleTextChange}
-          placeholder="Títol"
-        />
-      </label>
+      <TextComponent
+        label="Text"
+        text={field.config?.text || ""}
+        placeholder="Títol"
+        handleTextChange={handleTextChange}
+      />
       <label>
         Tipus
         <select

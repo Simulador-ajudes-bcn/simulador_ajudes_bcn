@@ -1,5 +1,6 @@
 import { useFormFields } from "../../hooks/fields";
 import { Icon } from "../../../shared/icons";
+import { TextComponent } from "../../components/TextComponent";
 
 export function InputTextConfig({ field, fieldIndex }) {
   const { exchangeField } = useFormFields();
@@ -16,15 +17,12 @@ export function InputTextConfig({ field, fieldIndex }) {
       <h3>
         <Icon name="input" /> Configuració del camp de text
       </h3>
-      <label>
-        Etiqueta
-        <input
-          type="text"
-          value={field.config?.label || ""}
-          onChange={handleLabelChange}
-          placeholder="Etiqueta"
-        />
-      </label>
+      <TextComponent
+        label="Etiqueta"
+        text={field.config?.label || ""}
+        placeholder="Etiqueta"
+        handleTextChange={handleLabelChange}
+      />
     </div>
   );
 }
