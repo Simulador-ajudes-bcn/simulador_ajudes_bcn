@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-export function Tabs({ tabs }) {
+export function TabsComponent({ tabs }) {
   const [activeTab, setActiveTab] = useState(0);
 
   return (

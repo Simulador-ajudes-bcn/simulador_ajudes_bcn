@@ -11,6 +11,9 @@ export const ADD_NEW_FIELD = "ADD_NEW_FIELD";
 export const UPDATE_TMP_FIELDS = "UPDATE_TMP_FIELDS";
 export const UPDATE_FIELDS = "UPDATE_FIELDS";
 
+// App
+export const UPDATE_APP = "UPDATE_APP";
+
 // Navigation
 export const ACTIVATE_APP = "ACTIVATE_APP";
 export const ACTIVATE_PAGE = "ACTIVATE_PAGE";

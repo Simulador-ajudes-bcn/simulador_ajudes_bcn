@@ -1,4 +1,4 @@
-import { ADD_PAGE, REMOVE_PAGE, UPDATE_FIELDS } from "../messages";
+import { ADD_PAGE, REMOVE_PAGE, UPDATE_APP, UPDATE_FIELDS } from "../messages";
 import { Server } from "../../shared";
 
 /**
@@ -9,7 +9,9 @@ import { Server } from "../../shared";
 export const StoreFormMiddleware = (prevState, action) => {
   return (next) => (updatedState) => {
     const result = next(updatedState);
-    if ([ADD_PAGE, REMOVE_PAGE, UPDATE_FIELDS].includes(action.type)) {
+    if (
+      [ADD_PAGE, REMOVE_PAGE, UPDATE_APP, UPDATE_FIELDS].includes(action.type)
+    ) {
       let formToStore = { ...result.form };
       formToStore.pages = formToStore.pages.map((page) => {
         return {

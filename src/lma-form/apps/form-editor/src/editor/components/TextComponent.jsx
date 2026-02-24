@@ -1,4 +1,4 @@
-import { Tabs } from "./Tabs";
+import { TabsComponent } from "./TabsComponent";
 
 export function TextComponent({ label, text, placeholder, handleTextChange }) {
   const tabs = [
@@ -27,5 +27,5 @@ export function TextComponent({ label, text, placeholder, handleTextChange }) {
     },
   ];
 
-  return <Tabs tabs={tabs} />;
+  return <TabsComponent tabs={tabs} />;
 }
