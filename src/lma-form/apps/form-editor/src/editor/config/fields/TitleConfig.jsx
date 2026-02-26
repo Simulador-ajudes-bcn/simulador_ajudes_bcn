@@ -10,7 +10,8 @@ export function TitleConfig({ field, fieldIndex }) {
   const handleTextChange = (e) => {
     exchangeField(fieldIndex, {
       ...field,
-      config: { ...field.config, text: e.target.value },
+      text: e.target.value,
+      config: { ...field.config },
     });
   };
 
@@ -28,7 +29,7 @@ export function TitleConfig({ field, fieldIndex }) {
       </h3>
       <TextComponent
         label="Text"
-        text={field.config?.text || ""}
+        text={field.text || ""}
         placeholder="Títol"
         handleTextChange={handleTextChange}
       />

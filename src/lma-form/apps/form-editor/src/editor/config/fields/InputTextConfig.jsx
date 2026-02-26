@@ -8,7 +8,8 @@ export function InputTextConfig({ field, fieldIndex }) {
   const handleLabelChange = (e) => {
     exchangeField(fieldIndex, {
       ...field,
-      config: { ...field.config, label: e.target.value },
+      label: e.target.value,
+      config: {},
     });
   };
 
@@ -19,7 +20,7 @@ export function InputTextConfig({ field, fieldIndex }) {
       </h3>
       <TextComponent
         label="Etiqueta"
-        text={field.config?.label || ""}
+        text={field.label || ""}
         placeholder="Etiqueta"
         handleTextChange={handleLabelChange}
       />
