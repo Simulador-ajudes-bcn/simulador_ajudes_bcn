@@ -1,4 +1,4 @@
-import { ADD_PAGE, ACTIVATE_PAGE, REMOVE_PAGE } from "../../state/messages";
+import { ADD_PAGE, ACTIVATE_PAGE, REMOVE_PAGE, UPDATE_CURRENT_PAGE } from "../../state/messages";
 
 export const createNewPage = (pages) => {
   const newPage = {
@@ -24,5 +24,15 @@ export const activatePage = (index) => {
   return {
     type: ACTIVATE_PAGE,
     payload: { page: index, config: { type: "page", index } },
+  };
+};
+
+export const updatePageName = (pages, index, newName) => {
+  const updatedPages = pages.map((page, i) =>
+    i === index ? { ...page, name: newName } : page
+  );
+  return {
+    type: UPDATE_CURRENT_PAGE,
+    payload: { pages: updatedPages },
   };
 };

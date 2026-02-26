@@ -4,6 +4,7 @@ import Title from "./icons/title.svg?raw";
 import Trash from "./icons/trash.svg?raw";
 import Gear from "./icons/gear.svg?raw";
 import Search from "./icons/search.svg?raw";
+import Pencil from "./icons/pencil.svg?raw";
 
 // Some icons are from https://lucide.dev/ project
 
@@ -13,7 +14,8 @@ const filenames = {
   text: Text,
   title: Title,
   trash: Trash,
-  search: Search
+  search: Search,
+  pencil: Pencil
 };
 
 export const RawSvg = ({ raw }) => (

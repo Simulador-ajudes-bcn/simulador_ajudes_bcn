@@ -354,6 +354,22 @@ div.field-panel {
     display: flex;
     flex-direction: row;
     justify-content: space-between;
+
+    > div {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 0.5rem;
+      flex: 1;
+
+      h2 {
+        flex: 1;
+      }
+
+      input[type="text"] {
+        flex: 1;
+      }
+    }
   }
 
   .tabs {

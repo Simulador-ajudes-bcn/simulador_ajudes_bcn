@@ -5,6 +5,7 @@ import {
   UPDATE_APP,
   UPDATE_FIELDS,
   UPDATE_TMP_FIELDS,
+  UPDATE_CURRENT_PAGE,
 } from "../messages";
 
 export function formReducer(form, action) {
@@ -14,6 +15,7 @@ export function formReducer(form, action) {
     case ADD_NEW_FIELD:
     case UPDATE_FIELDS:
     case UPDATE_TMP_FIELDS:
+    case UPDATE_CURRENT_PAGE:
       return { ...form, pages: action.payload.pages };
 
     case UPDATE_APP:
