@@ -2,7 +2,12 @@ import { Fragment, useState } from "react";
 import { useFormFields } from "./hooks/fields";
 import { useNavigation } from "./hooks/navigation";
 import { usePages } from "./hooks/pages";
-import { FieldTypeChooser } from "./fields";
+import {
+  FieldTypeChooser,
+  FieldInputText,
+  FieldText,
+  FieldTitle,
+} from "./fields";
 import { choosers } from "./fields/type_chooser";
 import { Icon } from "../shared/icons";
 
@@ -51,27 +56,6 @@ function AddFieldButton({ onClick, position, onDrop }) {
       </button>
     </div>
   );
-}
-
-function FieldInputText({ field }) {
-  const label = field.label || "Etiqueta";
-  return (
-    <div>
-      <label>{label}</label>
-      <input type="text" placeholder="Camp de text" />
-    </div>
-  );
-}
-
-function FieldText({ field }) {
-  const text = field.text || "Text";
-  return <div>{text}</div>;
-}
-
-function FieldTitle({ field }) {
-  const Tag = field.level || "h2";
-  const text = field.text || "Títol";
-  return <Tag>{text}</Tag>;
 }
 
 function getFieldComponent({ field, index }) {
