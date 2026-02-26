@@ -1,14 +1,25 @@
 import { useFormFields } from "../../hooks/fields";
 import { Icon } from "../../../shared/icons";
 import { TextComponent } from "../../components/TextComponent";
+import { RAW, I18N } from "../../constants/textModes";
 
 export function InputTextConfig({ field, fieldIndex }) {
   const { exchangeField } = useFormFields();
 
+  const label = field.label || { text: "", mode: RAW };
+
   const handleLabelChange = (e) => {
     exchangeField(fieldIndex, {
       ...field,
-      label: e.target.value,
+      label: { ...label, text: e.target.value },
+      config: [],
+    });
+  };
+
+  const handleModeChange = (newMode) => {
+    exchangeField(fieldIndex, {
+      ...field,
+      label: { ...label, mode: newMode },
       config: [],
     });
   };
@@ -20,9 +31,11 @@ export function InputTextConfig({ field, fieldIndex }) {
       </h3>
       <TextComponent
         label="Etiqueta"
-        text={field.label || ""}
+        text={label.text || ""}
         placeholder="Etiqueta"
         handleTextChange={handleLabelChange}
+        mode={label.mode}
+        onModeChange={handleModeChange}
       />
     </div>
   );

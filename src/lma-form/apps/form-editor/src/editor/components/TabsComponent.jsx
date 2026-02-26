@@ -1,7 +1,18 @@
 import { useState } from "react";
 
-export function TabsComponent({ tabs }) {
-  const [activeTab, setActiveTab] = useState(0);
+export function TabsComponent({ tabs, activeTab: controlledActiveTab, onTabChange }) {
+  const [internalActiveTab, setInternalActiveTab] = useState(0);
+
+  const isControlled = controlledActiveTab !== undefined;
+  const activeTab = isControlled ? controlledActiveTab : internalActiveTab;
+
+  const handleTabClick = (index) => {
+    if (isControlled && onTabChange) {
+      onTabChange(index);
+    } else {
+      setInternalActiveTab(index);
+    }
+  };
 
   return (
     <div className="tabs">
@@ -10,7 +21,7 @@ export function TabsComponent({ tabs }) {
           <li
             key={index}
             className={activeTab === index ? "active" : ""}
-            onClick={() => setActiveTab(index)}
+            onClick={() => handleTabClick(index)}
           >
             {tab.label}
           </li>

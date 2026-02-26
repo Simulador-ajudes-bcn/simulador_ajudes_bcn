@@ -1,6 +1,13 @@
 import { TabsComponent } from "./TabsComponent";
 
-export function TextComponent({ label, text, placeholder, handleTextChange }) {
+export function TextComponent({
+  label,
+  text,
+  placeholder,
+  handleTextChange,
+  mode,
+  onModeChange,
+}) {
   const tabs = [
     {
       label: label,
@@ -27,5 +34,7 @@ export function TextComponent({ label, text, placeholder, handleTextChange }) {
     },
   ];
 
-  return <TabsComponent tabs={tabs} />;
+  return (
+    <TabsComponent tabs={tabs} activeTab={mode} onTabChange={onModeChange} />
+  );
 }

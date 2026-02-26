@@ -25,7 +25,7 @@ function getChooserButton(name, exchangeFunc, index) {
 
 export function FieldTypeChooser({ index }) {
   const { exchangeField } = useFormFields();
-  const exchangeTo = (type) => () => exchangeField(index, { type, config: {} });
+  const exchangeTo = (type) => () => exchangeField(index, { type, config: [] });
   return (
     <ul>
       {Object.keys(choosers).map((key, index) =>

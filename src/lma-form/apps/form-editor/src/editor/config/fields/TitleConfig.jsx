@@ -1,16 +1,27 @@
 import { useFormFields } from "../../hooks/fields";
 import { Icon } from "../../../shared/icons";
 import { TextComponent } from "../../components/TextComponent";
+import { RAW, I18N } from "../../constants/textModes";
 
 const headingLevels = ["h1", "h2", "h3", "h4", "h5", "h6"];
 
 export function TitleConfig({ field, fieldIndex }) {
   const { exchangeField } = useFormFields();
 
+  const text = field.text || { text: "", mode: RAW };
+
   const handleTextChange = (e) => {
     exchangeField(fieldIndex, {
       ...field,
-      text: e.target.value,
+      text: { ...text, text: e.target.value },
+      config: { ...field.config },
+    });
+  };
+
+  const handleModeChange = (newMode) => {
+    exchangeField(fieldIndex, {
+      ...field,
+      text: { ...text, mode: newMode },
       config: { ...field.config },
     });
   };
@@ -30,9 +41,11 @@ export function TitleConfig({ field, fieldIndex }) {
       </h3>
       <TextComponent
         label="Text"
-        text={field.text || ""}
+        text={text.text || ""}
         placeholder="Títol"
         handleTextChange={handleTextChange}
+        mode={text.mode}
+        onModeChange={handleModeChange}
       />
       <label>
         Tipus
