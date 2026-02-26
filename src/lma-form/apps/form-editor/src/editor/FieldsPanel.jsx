@@ -7,8 +7,8 @@ import {
   FieldInputText,
   FieldText,
   FieldTitle,
+  FieldGroup,
 } from "./fields";
-import { Icon } from "../shared/icons";
 import { FieldContainer } from "./components/FieldContainer";
 
 function AddFieldButton({ onClick, position, onDrop }) {
@@ -58,7 +58,7 @@ function AddFieldButton({ onClick, position, onDrop }) {
   );
 }
 
-function getFieldComponent({ field, index }) {
+function getFieldComponent({ field, index, groupHandlers, selectedGroupFieldIndex }) {
   switch (field.type) {
     case "chooser":
       return <FieldTypeChooser index={index} />;
@@ -68,6 +68,19 @@ function getFieldComponent({ field, index }) {
       return <FieldInputText field={field} />;
     case "text":
       return <FieldText field={field} />;
+    case "group":
+      return (
+        <FieldGroup
+          field={field}
+          fieldIndex={index}
+          onAddField={groupHandlers.addNewFieldToGroup}
+          onRemoveField={groupHandlers.removeFieldFromGroupAtIndex}
+          onExchangeField={groupHandlers.exchangeFieldInGroupAtIndex}
+          onMoveField={groupHandlers.moveFieldInGroup}
+          onSelectField={groupHandlers.selectGroupField}
+          selectedFieldIndex={selectedGroupFieldIndex}
+        />
+      );
     default:
       return null;
   }
@@ -82,6 +95,12 @@ export function FieldsPanel() {
     removeField,
     moveField,
     selectField,
+    addNewFieldToGroup,
+    removeFieldFromGroupAtIndex,
+    exchangeFieldInGroupAtIndex,
+    moveFieldInGroup,
+    selectGroupField,
+    exchangeField,
   } = useFormFields();
   const { currentConfig, currentPageIdx } = useNavigation();
   const { changeActivePage } = usePages();
@@ -90,6 +109,16 @@ export function FieldsPanel() {
 
   const selectedFieldIndex =
     currentConfig?.type === "field" ? currentConfig.index : -1;
+  const selectedGroupFieldIndex =
+    currentConfig?.type === "group-field" ? currentConfig.fieldIndex : -1;
+
+  const groupHandlers = {
+    addNewFieldToGroup,
+    removeFieldFromGroupAtIndex,
+    exchangeFieldInGroupAtIndex,
+    moveFieldInGroup,
+    selectGroupField,
+  };
 
   const handleBackgroundClick = () => {
     if (currentPageIdx !== null) {
@@ -126,7 +155,12 @@ export function FieldsPanel() {
             onSelect={() => selectField(index)}
             isSelected={selectedFieldIndex === index}
           >
-            {getFieldComponent({ field: currentField, index })}
+            {getFieldComponent({
+              field: currentField,
+              index,
+              groupHandlers,
+              selectedGroupFieldIndex: selectedFieldIndex === index ? selectedGroupFieldIndex : -1
+            })}
           </FieldContainer>
           <AddFieldButton
             onClick={() => addNewField(index + 1)}

@@ -65,3 +65,85 @@ export function updateFieldsOrder(pages, pageIdx, fromIndex, toIndex) {
     payload: { pages: [...pages] },
   };
 }
+
+// Group field actions
+export function addNewFieldInGroup(pages, pageIdx, groupIdx, fieldIdx) {
+  const newField = {
+    type: "chooser",
+    avoidPersistence: true,
+  };
+  let page = pages[pageIdx];
+  let group = page.fields[groupIdx];
+
+  if (!group.fields) {
+    group.fields = [];
+  }
+
+  group.fields.splice(fieldIdx, 0, newField);
+  group.fields = [...group.fields];
+  page.fields = [...page.fields];
+
+  return {
+    type: ADD_NEW_FIELD,
+    payload: { pages: [...pages] },
+  };
+}
+
+export function removeFieldFromGroup(pages, pageIdx, groupIdx, fieldIdx) {
+  let page = pages[pageIdx];
+  let group = page.fields[groupIdx];
+  let field = group.fields[fieldIdx];
+
+  group.fields = group.fields.filter((f, idx) => idx !== fieldIdx);
+  page.fields = [...page.fields];
+
+  const message = field.avoidPersistence ? UPDATE_TMP_FIELDS : UPDATE_FIELDS;
+  return {
+    type: message,
+    payload: { pages: [...pages] },
+  };
+}
+
+export function exchangeFieldInGroup(pages, pageIdx, groupIdx, fieldIdx, newField) {
+  let page = { ...pages[pageIdx] };
+  let group = { ...page.fields[groupIdx] };
+
+  group.fields = group.fields.map((f, idx) =>
+    idx === fieldIdx ? newField : f,
+  );
+
+  page.fields = page.fields.map((f, idx) =>
+    idx === groupIdx ? group : f,
+  );
+
+  const newPages = pages.map((p, currentIdx) =>
+    pageIdx === currentIdx ? page : p,
+  );
+
+  return {
+    type: UPDATE_FIELDS,
+    payload: { pages: [...newPages] },
+  };
+}
+
+export function updateGroupFieldsOrder(pages, pageIdx, groupIdx, fromIndex, toIndex) {
+  let page = pages[pageIdx];
+  let group = page.fields[groupIdx];
+
+  group.fields = [...group.fields];
+  const [movedField] = group.fields.splice(fromIndex, 1);
+  group.fields.splice(toIndex, 0, movedField);
+  page.fields = [...page.fields];
+
+  return {
+    type: UPDATE_FIELDS,
+    payload: { pages: [...pages] },
+  };
+}
+
+export function activateGroupField(groupIndex, fieldIndex) {
+  return {
+    type: ACTIVATE_FIELD,
+    payload: { config: { type: "group-field", groupIndex, fieldIndex } },
+  };
+}
