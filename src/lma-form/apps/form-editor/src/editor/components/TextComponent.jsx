@@ -1,4 +1,5 @@
 import { TabsComponent } from "./TabsComponent";
+import { Icon } from "../../shared/icons";
 
 export function TextComponent({
   label,
@@ -28,7 +29,12 @@ export function TextComponent({
       content: (
         <label>
           Clau d'idioma
-          <input type="text" placeholder="Text2" />
+          <div>
+            <input type="text" placeholder="Text2" />
+            <button aria-label="Search">
+              <Icon name="search" />
+            </button>
+          </div>
         </label>
       ),
     },

@@ -414,6 +414,15 @@ div.field-panel {
       font-weight: 500;
       font-size: 0.9rem;
       color: var(--color-text-secondary);
+
+      div {
+        display: flex;
+        flex-direction: row;
+
+        > *:first-child {
+          flex: 1;
+        }
+      }
     }
 
     input,
