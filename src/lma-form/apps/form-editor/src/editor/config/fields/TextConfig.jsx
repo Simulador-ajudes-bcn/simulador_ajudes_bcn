@@ -9,7 +9,7 @@ export function TextConfig({ field, fieldIndex }) {
     exchangeField(fieldIndex, {
       ...field,
       text: e.target.value,
-      config: {},
+      config: [],
     });
   };
 

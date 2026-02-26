@@ -54,24 +54,23 @@ function AddFieldButton({ onClick, position, onDrop }) {
 }
 
 function FieldInputText({ field }) {
-  const label = field.config?.label || "Etiqueta";
-  const text = field.config?.text || "";
+  const label = field.label || "Etiqueta";
   return (
     <div>
       <label>{label}</label>
-      <input type="text" value={text} readOnly placeholder="Camp de text" />
+      <input type="text" placeholder="Camp de text" />
     </div>
   );
 }
 
 function FieldText({ field }) {
-  const text = field.config?.text || "Text";
+  const text = field.text || "Text";
   return <div>{text}</div>;
 }
 
 function FieldTitle({ field }) {
-  const Tag = field.config?.level || "h2";
-  const text = field.config?.text || "Títol";
+  const Tag = field.level || "h2";
+  const text = field.text || "Títol";
   return <Tag>{text}</Tag>;
 }
 

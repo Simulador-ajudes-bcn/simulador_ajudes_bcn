@@ -18,7 +18,8 @@ export function TitleConfig({ field, fieldIndex }) {
   const handleLevelChange = (e) => {
     exchangeField(fieldIndex, {
       ...field,
-      config: { ...field.config, level: e.target.value },
+      level: e.target.value,
+      config: { ...field.config },
     });
   };
 
@@ -36,7 +37,7 @@ export function TitleConfig({ field, fieldIndex }) {
       <label>
         Tipus
         <select
-          value={field.config?.level || "h2"}
+          value={field.level || "h2"}
           onChange={handleLevelChange}
         >
           {headingLevels.map((level) => (

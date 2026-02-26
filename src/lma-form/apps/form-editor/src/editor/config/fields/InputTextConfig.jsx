@@ -9,7 +9,7 @@ export function InputTextConfig({ field, fieldIndex }) {
     exchangeField(fieldIndex, {
       ...field,
       label: e.target.value,
-      config: {},
+      config: [],
     });
   };
 
