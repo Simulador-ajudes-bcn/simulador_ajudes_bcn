@@ -10,6 +10,7 @@ export const choosers = {
   title: ["title", "Títol"],
   text: ["text", "Text"],
   "input-text": ["input", "Camp de text"],
+  group: ["group", "Grup"],
 };
 
 function getChooserButton(name, exchangeFunc, index) {

@@ -5,6 +5,7 @@ import Trash from "./icons/trash.svg?raw";
 import Gear from "./icons/gear.svg?raw";
 import Search from "./icons/search.svg?raw";
 import Pencil from "./icons/pencil.svg?raw";
+import Group from "./icons/group.svg?raw";
 
 // Some icons are from https://lucide.dev/ project
 
@@ -15,7 +16,8 @@ const filenames = {
   title: Title,
   trash: Trash,
   search: Search,
-  pencil: Pencil
+  pencil: Pencil,
+  group: Group
 };
 
 export const RawSvg = ({ raw }) => (
