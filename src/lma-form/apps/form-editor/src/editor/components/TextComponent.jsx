@@ -24,10 +24,10 @@ export function TextComponent({
       ),
     },
     {
-      label: "Text2",
+      label: "i18n",
       content: (
         <label>
-          Text2
+          Clau d'idioma
           <input type="text" placeholder="Text2" />
         </label>
       ),
