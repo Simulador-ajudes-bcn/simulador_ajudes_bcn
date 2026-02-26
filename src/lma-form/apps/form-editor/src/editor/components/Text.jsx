@@ -1,7 +1,7 @@
-import { TabsComponent } from "./TabsComponent";
+import { Tabs } from "./Tabs";
 import { Icon } from "../../shared/icons";
 
-export function TextComponent({
+export function Text({
   label,
   text,
   placeholder,
@@ -41,6 +41,6 @@ export function TextComponent({
   ];
 
   return (
-    <TabsComponent tabs={tabs} activeTab={mode} onTabChange={onModeChange} />
+    <Tabs tabs={tabs} activeTab={mode} onTabChange={onModeChange} />
   );
 }

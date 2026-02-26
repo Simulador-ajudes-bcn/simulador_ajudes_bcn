@@ -1,6 +1,6 @@
 import { useFormFields } from "../../hooks/fields";
 import { Icon } from "../../../shared/icons";
-import { TextComponent } from "../../components/TextComponent";
+import { Text } from "../../components/Text";
 import { RAW, I18N } from "../../constants/textModes";
 
 export function InputTextConfig({ field, fieldIndex }) {
@@ -29,7 +29,7 @@ export function InputTextConfig({ field, fieldIndex }) {
       <h3>
         <Icon name="input" /> Configuració del camp de text
       </h3>
-      <TextComponent
+      <Text
         label="Etiqueta"
         text={label.text || ""}
         placeholder="Etiqueta"

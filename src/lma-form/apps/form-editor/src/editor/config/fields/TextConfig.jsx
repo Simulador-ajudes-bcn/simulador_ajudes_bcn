@@ -1,6 +1,6 @@
 import { useFormFields } from "../../hooks/fields";
 import { Icon } from "../../../shared/icons";
-import { TextComponent } from "../../components/TextComponent";
+import { Text } from "../../components/Text";
 import { RAW, I18N } from "../../constants/textModes";
 
 export function TextConfig({ field, fieldIndex }) {
@@ -29,7 +29,7 @@ export function TextConfig({ field, fieldIndex }) {
       <h3>
         <Icon name="text" /> Configuració del text
       </h3>
-      <TextComponent
+      <Text
         label="Text"
         text={text.text || ""}
         placeholder="Text"

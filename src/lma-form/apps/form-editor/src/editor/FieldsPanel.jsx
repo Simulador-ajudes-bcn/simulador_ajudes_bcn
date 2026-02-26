@@ -9,7 +9,7 @@ import {
   FieldTitle,
 } from "./fields";
 import { Icon } from "../shared/icons";
-import { FieldContainer } from "./components/FieldContainerComponent";
+import { FieldContainer } from "./components/FieldContainer";
 
 function AddFieldButton({ onClick, position, onDrop }) {
   const [isDraggingOver, setIsDraggingOver] = useState(false);

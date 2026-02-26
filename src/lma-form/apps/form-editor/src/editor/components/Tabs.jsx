@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-export function TabsComponent({ tabs, activeTab: controlledActiveTab, onTabChange }) {
+export function Tabs({ tabs, activeTab: controlledActiveTab, onTabChange }) {
   const [internalActiveTab, setInternalActiveTab] = useState(0);
 
   const isControlled = controlledActiveTab !== undefined;
