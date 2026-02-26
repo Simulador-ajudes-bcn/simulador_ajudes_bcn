@@ -8,8 +8,8 @@ import {
   FieldText,
   FieldTitle,
 } from "./fields";
-import { choosers } from "./fields/type_chooser";
 import { Icon } from "../shared/icons";
+import { FieldContainer } from "./components/FieldContainerComponent";
 
 function AddFieldButton({ onClick, position, onDrop }) {
   const [isDraggingOver, setIsDraggingOver] = useState(false);
@@ -73,71 +73,6 @@ function getFieldComponent({ field, index }) {
   }
 }
 
-function FieldContainer({ field, index, onRemove, onSelect, isSelected }) {
-  const [isDragging, setIsDragging] = useState(false);
-  const chooser = choosers[field.type];
-  let header = null;
-  if (chooser) {
-    const [iconName, verboseName] = chooser;
-    header = (
-      <>
-        <Icon name={iconName} />
-        {verboseName}
-      </>
-    );
-  }
-
-  const handleDragStart = (e) => {
-    const dataSent = { fromType: "field-container", index: index };
-    e.dataTransfer.setData("text/plain", JSON.stringify(dataSent));
-    e.dataTransfer.effectAllowed = "move";
-    setIsDragging(true);
-  };
-
-  const handleDragEnd = () => {
-    setIsDragging(false);
-  };
-
-  const handleDragOver = (e) => {
-    e.preventDefault();
-    e.dataTransfer.dropEffect = "move";
-  };
-
-  const handleClick = (e) => {
-    e.stopPropagation();
-    if (field.type !== "chooser" && onSelect) {
-      onSelect();
-    }
-  };
-
-  const selectedClass = isSelected ? "selected" : "";
-
-  return (
-    <div
-      className={`field-container ${isDragging ? "dragging" : ""}`}
-      onDragOver={handleDragOver}
-    >
-      <div className={`field-control ${selectedClass}`} onClick={handleClick}>
-        <div
-          className="field-menu"
-          draggable="true"
-          onDragStart={handleDragStart}
-          onDragEnd={handleDragEnd}
-        >
-          <div>{header}</div>
-          <div className="buttons">
-            <button onClick={onRemove} aria-label={"Remove field"}>
-              <Icon name={"trash"} />
-            </button>
-          </div>
-        </div>
-        <div className={`field ${field.type}`}>
-          {getFieldComponent({ field, index })}
-        </div>
-      </div>
-    </div>
-  );
-}
 
 export function FieldsPanel() {
   const {
@@ -190,7 +125,9 @@ export function FieldsPanel() {
             onRemove={() => removeField(index)}
             onSelect={() => selectField(index)}
             isSelected={selectedFieldIndex === index}
-          />
+          >
+            {getFieldComponent({ field: currentField, index })}
+          </FieldContainer>
           <AddFieldButton
             onClick={() => addNewField(index + 1)}
             position={index + 1}
