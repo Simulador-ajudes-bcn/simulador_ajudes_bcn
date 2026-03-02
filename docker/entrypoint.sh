@@ -1,5 +1,6 @@
 #!/bin/bash
 
+set -e
 
 # Returns the value of the given property of the given property file
 # $1 is the full path and filename of the property file
