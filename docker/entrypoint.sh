@@ -44,11 +44,11 @@ echo $DJANGO_SETTINGS_MODULE
 echo $DB_USER
 echo $DB_HOST
 
-PGPASSWORD=${DB_PASSWORD} psql -h ${DB_HOST} -U ${DB_USER} -d ${DB_NAME} -a -f data/createschemas.sql
-PGPASSWORD=${DB_PASSWORD} psql -h ${DB_HOST} -U ${DB_USER} -d ${DB_NAME} -a -f data/current_data.sql
+PGPASSWORD=${DB_PASSWORD} psql -h ${DB_HOST} -U ${DB_USER} -d ${DB_NAME} -v ON_ERROR_STOP=1 -a -f data/update_schemas.sql
+PGPASSWORD=${DB_PASSWORD} psql -h ${DB_HOST} -U ${DB_USER} -d ${DB_NAME} -v ON_ERROR_STOP=1 -a -f data/current_data.sql
 python manage.py migrate --database=default
 python manage.py migrate --database=shared
-PGPASSWORD=${DB_PASSWORD} psql -h ${DB_HOST} -U ${DB_USER} -d ${DB_NAME} -a -f data/clean_tables.sql
+PGPASSWORD=${DB_PASSWORD} psql -h ${DB_HOST} -U ${DB_USER} -d ${DB_NAME} -v ON_ERROR_STOP=1 -a -f data/clean_tables.sql
 
 fi
 
