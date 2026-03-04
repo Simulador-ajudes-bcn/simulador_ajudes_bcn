@@ -14,7 +14,7 @@ export function TitleConfig({ field, fieldIndex }) {
     exchangeField(fieldIndex, {
       ...field,
       text: { ...text, text: e.target.value },
-      config: { ...field.config },
+      config: field.config || []
     });
   };
 
@@ -22,7 +22,7 @@ export function TitleConfig({ field, fieldIndex }) {
     exchangeField(fieldIndex, {
       ...field,
       text: { ...text, mode: newMode },
-      config: { ...field.config },
+      config: field.config || []
     });
   };
 
@@ -30,7 +30,7 @@ export function TitleConfig({ field, fieldIndex }) {
     exchangeField(fieldIndex, {
       ...field,
       level: e.target.value,
-      config: { ...field.config },
+      config: field.config || []
     });
   };
 

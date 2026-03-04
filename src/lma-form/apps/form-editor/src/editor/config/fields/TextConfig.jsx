@@ -12,7 +12,7 @@ export function TextConfig({ field, fieldIndex }) {
     exchangeField(fieldIndex, {
       ...field,
       text: { ...text, text: e.target.value },
-      config: [],
+      config: field.config || []
     });
   };
 
@@ -20,7 +20,7 @@ export function TextConfig({ field, fieldIndex }) {
     exchangeField(fieldIndex, {
       ...field,
       text: { ...text, mode: newMode },
-      config: [],
+      config: field.config || []
     });
   };
 

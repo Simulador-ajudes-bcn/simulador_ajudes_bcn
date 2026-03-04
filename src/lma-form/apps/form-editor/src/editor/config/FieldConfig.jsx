@@ -22,7 +22,7 @@ const fieldConfigs = {
 export function FieldConfig({ field, fieldIndex }) {
   const Component = fieldConfigs[field.type] || NotImplemented;
   return (
-    <FieldConfigContainer>
+    <FieldConfigContainer field={field} fieldIndex={fieldIndex}>
       <Component field={field} fieldIndex={fieldIndex} />
     </FieldConfigContainer>
   );

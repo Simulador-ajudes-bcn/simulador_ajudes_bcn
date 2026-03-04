@@ -14,7 +14,7 @@ export function InputNumberConfig({ field, fieldIndex }) {
     exchangeField(fieldIndex, {
       ...field,
       label: { ...label, text: e.target.value },
-      config: { ...field.config },
+      config: field.config || []
     });
   };
 
@@ -22,7 +22,7 @@ export function InputNumberConfig({ field, fieldIndex }) {
     exchangeField(fieldIndex, {
       ...field,
       label: { ...label, mode: newMode },
-      config: { ...field.config },
+      config: field.config || []
     });
   };
 
@@ -30,7 +30,7 @@ export function InputNumberConfig({ field, fieldIndex }) {
     exchangeField(fieldIndex, {
       ...field,
       name: e.target.value,
-      config: { ...field.config },
+      config: field.config || []
     });
   };
 
