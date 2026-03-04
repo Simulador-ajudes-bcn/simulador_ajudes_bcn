@@ -8,6 +8,7 @@ import Search from "./icons/search.svg?raw";
 import Pencil from "./icons/pencil.svg?raw";
 import Group from "./icons/group.svg?raw";
 import Separator from "./icons/separator.svg?raw";
+import Help from "./icons/help.svg?raw";
 
 // Some icons are from https://lucide.dev/ project
 
@@ -21,7 +22,8 @@ const filenames = {
   search: Search,
   pencil: Pencil,
   group: Group,
-  separator: Separator
+  separator: Separator,
+  help: Help
 };
 
 export const RawSvg = ({ raw }) => (

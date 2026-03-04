@@ -3,6 +3,7 @@ import { TextConfig } from "./fields/TextConfig";
 import { InputTextConfig } from "./fields/InputTextConfig";
 import { InputNumberConfig } from "./fields/InputNumberConfig";
 import { GroupConfig } from "./fields/GroupConfig";
+import { FieldConfigContainer } from "./FieldConfigContainer";
 
 function NotImplemented({ field }) {
   return <p>Camp «{field.type}»: not implemented</p>;
@@ -18,5 +19,9 @@ const fieldConfigs = {
 
 export function FieldConfig({ field, fieldIndex }) {
   const Component = fieldConfigs[field.type] || NotImplemented;
-  return <Component field={field} fieldIndex={fieldIndex} />;
+  return (
+    <FieldConfigContainer>
+      <Component field={field} fieldIndex={fieldIndex} />
+    </FieldConfigContainer>
+  );
 }
