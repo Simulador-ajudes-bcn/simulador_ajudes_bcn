@@ -89,7 +89,7 @@ export function ConfigElementContainer() {
         <ConfigElementChooser onSelectElement={handleSelectElement} />
       ) : (
         <button className="add-config-element" onClick={() => setShowChooser(true)}>
-          Afegir element
+          Afegir configuració
         </button>
       )}
     </div>

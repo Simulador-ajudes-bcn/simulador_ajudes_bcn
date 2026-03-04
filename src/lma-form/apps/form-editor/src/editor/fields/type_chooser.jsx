@@ -11,6 +11,7 @@ export const choosers = {
   text: ["text", "Text"],
   "input-text": ["input", "Camp de text"],
   "input-number": ["inputnumber", "Camp de número"],
+  select: ["select", "Selector"],
   separator: ["separator", "Separador"],
   group: ["group", "Grup"],
 };

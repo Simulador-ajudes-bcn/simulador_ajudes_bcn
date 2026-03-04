@@ -2,6 +2,7 @@ import { TitleConfig } from "./fields/TitleConfig";
 import { TextConfig } from "./fields/TextConfig";
 import { InputTextConfig } from "./fields/InputTextConfig";
 import { InputNumberConfig } from "./fields/InputNumberConfig";
+import { SelectConfig } from "./fields/SelectConfig";
 import { GroupConfig } from "./fields/GroupConfig";
 import { FieldConfigContainer } from "./FieldConfigContainer";
 
@@ -14,6 +15,7 @@ const fieldConfigs = {
   text: TextConfig,
   "input-text": InputTextConfig,
   "input-number": InputNumberConfig,
+  select: SelectConfig,
   group: GroupConfig,
 };
 

@@ -1,0 +1,58 @@
+import { useFormFields } from "../../hooks/fields";
+import { Icon } from "../../../shared/icons";
+import { Text } from "../../components/Text";
+import { SimpleText } from "../../components/SimpleText";
+import { RAW } from "../../constants/textModes";
+
+export function SelectConfig({ field, fieldIndex }) {
+  const { exchangeField } = useFormFields();
+
+  const label = field.label || { text: "", mode: RAW };
+  const name = field.name || "";
+
+  const handleLabelChange = (e) => {
+    exchangeField(fieldIndex, {
+      ...field,
+      label: { ...label, text: e.target.value },
+      config: { ...field.config },
+    });
+  };
+
+  const handleModeChange = (newMode) => {
+    exchangeField(fieldIndex, {
+      ...field,
+      label: { ...label, mode: newMode },
+      config: { ...field.config },
+    });
+  };
+
+  const handleNameChange = (e) => {
+    exchangeField(fieldIndex, {
+      ...field,
+      name: e.target.value,
+      config: { ...field.config },
+    });
+  };
+
+  return (
+    <div className="config-field-select">
+      <h3>
+        <Icon name="select" /> Configuració del selector
+      </h3>
+      <SimpleText
+        label="Nom"
+        value={name}
+        placeholder="Nom del camp"
+        onChange={handleNameChange}
+      />
+      <Text
+        label="Etiqueta"
+        text={label.text || ""}
+        placeholder="Etiqueta"
+        handleTextChange={handleLabelChange}
+        mode={label.mode}
+        onModeChange={handleModeChange}
+      />
+    </div>
+  );
+}

@@ -6,6 +6,7 @@ import {
   FieldTypeChooser,
   FieldInputText,
   FieldInputNumber,
+  FieldSelect,
   FieldText,
   FieldTitle,
   FieldGroup,
@@ -70,6 +71,8 @@ function getFieldComponent({ field, index, groupHandlers, selectedGroupFieldInde
       return <FieldInputText field={field} />;
     case "input-number":
       return <FieldInputNumber field={field} />;
+    case "select":
+      return <FieldSelect field={field} />;
     case "text":
       return <FieldText field={field} />;
     case "separator":
