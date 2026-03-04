@@ -46,24 +46,27 @@ function ConfigElement({ element, index, onRemove, onUpdate }) {
   };
 
   return (
-    <div className="config-element">
-      <div className="config-element-header">
+    <details className="config-element">
+      <summary>
         <div className="config-element-title">
           <Icon name={icon} />
           {verboseName}
         </div>
         <button
           className="config-element-remove"
-          onClick={() => onRemove(index)}
+          onClick={(e) => {
+            e.preventDefault();
+            onRemove(index);
+          }}
           aria-label="Eliminar element"
         >
           <Icon name="trash" />
         </button>
-      </div>
+      </summary>
       <div className="config-element-content">
         <Component {...element.props} onChange={handlePropsChange} />
       </div>
-    </div>
+    </details>
   );
 }
 
