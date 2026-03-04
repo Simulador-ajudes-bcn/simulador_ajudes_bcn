@@ -1,6 +1,7 @@
 import { TitleConfig } from "./fields/TitleConfig";
 import { TextConfig } from "./fields/TextConfig";
 import { InputTextConfig } from "./fields/InputTextConfig";
+import { InputNumberConfig } from "./fields/InputNumberConfig";
 import { GroupConfig } from "./fields/GroupConfig";
 
 function NotImplemented({ field }) {
@@ -11,6 +12,7 @@ const fieldConfigs = {
   title: TitleConfig,
   text: TextConfig,
   "input-text": InputTextConfig,
+  "input-number": InputNumberConfig,
   group: GroupConfig,
 };
 

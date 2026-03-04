@@ -5,9 +5,11 @@ import { usePages } from "./hooks/pages";
 import {
   FieldTypeChooser,
   FieldInputText,
+  FieldInputNumber,
   FieldText,
   FieldTitle,
   FieldGroup,
+  FieldSeparator,
 } from "./fields";
 import { FieldContainer } from "./components/FieldContainer";
 
@@ -66,8 +68,12 @@ function getFieldComponent({ field, index, groupHandlers, selectedGroupFieldInde
       return <FieldTitle field={field} />;
     case "input-text":
       return <FieldInputText field={field} />;
+    case "input-number":
+      return <FieldInputNumber field={field} />;
     case "text":
       return <FieldText field={field} />;
+    case "separator":
+      return <FieldSeparator field={field} />;
     case "group":
       return (
         <FieldGroup

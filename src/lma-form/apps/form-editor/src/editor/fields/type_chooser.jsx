@@ -10,6 +10,8 @@ export const choosers = {
   title: ["title", "Títol"],
   text: ["text", "Text"],
   "input-text": ["input", "Camp de text"],
+  "input-number": ["inputnumber", "Camp de número"],
+  separator: ["separator", "Separador"],
   group: ["group", "Grup"],
 };
 
