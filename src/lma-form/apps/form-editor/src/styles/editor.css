@@ -664,6 +664,127 @@ div.field-panel {
       background: var(--color-focus);
     }
   }
+
+  .select-options-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--color-border-primary);
+
+    h4 {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--color-text-secondary);
+      font-weight: 600;
+    }
+  }
+
+  .select-options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .select-option {
+    border: 1px solid var(--color-border-primary);
+    border-radius: 6px;
+    background: var(--color-bg-secondary);
+    overflow: hidden;
+
+    summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.5rem 0.75rem;
+      cursor: pointer;
+      background: var(--color-bg-tertiary);
+      list-style: none;
+      user-select: none;
+
+      &::-webkit-details-marker {
+        display: none;
+      }
+
+      &:hover {
+        background: var(--color-bg-primary);
+      }
+    }
+
+    .select-option-label {
+      flex: 1;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--color-text-primary);
+    }
+
+    .select-option-remove {
+      padding: 0.25rem;
+      border-radius: 4px;
+      transition: all 0.2s ease;
+
+      svg {
+        width: 14px;
+        height: 14px;
+        stroke: var(--color-text-secondary);
+      }
+
+      &:hover {
+        background: rgba(255, 0, 0, 0.1);
+
+        svg {
+          stroke: #dc2626;
+        }
+      }
+    }
+  }
+
+  .select-option-content {
+    padding: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .select-option-chooser {
+    display: flex;
+    gap: 0.5rem;
+    padding: 0.5rem;
+    background: var(--color-bg-tertiary);
+    border-radius: 6px;
+
+    button {
+      padding: 0.4rem 0.8rem;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      border: 1px solid var(--color-border-primary);
+      background: var(--color-bg-secondary);
+      color: var(--color-text-primary);
+
+      &:hover {
+        background: var(--color-bg-primary);
+        border-color: var(--color-border-accent);
+      }
+    }
+  }
+
+  .add-select-option {
+    padding: 0.5rem 1rem;
+    border: 1.5px dashed var(--color-border-accent);
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--color-text-secondary);
+    transition: all 0.2s ease;
+
+    &:hover {
+      color: var(--color-bg-accent-dark);
+      border-color: var(--color-bg-accent-dark);
+      background: var(--color-focus);
+    }
+  }
 }
 
 * {

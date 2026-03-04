@@ -1,10 +1,16 @@
 export function FieldSelect({ field }) {
   const label = field.label?.text;
+  const items = field.items || [];
+
   return (
     <div>
       <label>{label || "Etiqueta"}</label>
       <select>
-        <option value="">Selecciona una opció</option>
+        {items.map((item, index) => (
+          <option key={index} value={item.value}>
+            {item.label?.text || item.value}
+          </option>
+        ))}
       </select>
     </div>
   );
