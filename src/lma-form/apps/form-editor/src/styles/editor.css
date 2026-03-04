@@ -1,38 +1,65 @@
+/* ============================================
+   CSS Variables - Design Tokens
+   ============================================ */
 :root {
+  /* Background Colors */
   --color-bg-primary: #f8fafc;
   --color-bg-secondary: #ffffff;
   --color-bg-tertiary: #f1f5f9;
   --color-bg-accent: #b0c4de;
+  --color-bg-accent-dark: #1e90ff;
   --color-bg-gradient-start: #f0f8ff;
   --color-bg-gradient-end: #b0c4de;
-  --color-bg-accent-dark: #1e90ff;
 
+  /* Text Colors */
   --color-text-primary: #334155;
   --color-text-secondary: #64748b;
   --color-text-hover: #475569;
 
+  /* Border Colors */
   --color-border-primary: #e2e8f0;
   --color-border-accent: #b0c4de;
-  --color-border-light: lightgray;
 
+  /* Special Colors */
   --color-overlay: rgba(255, 255, 255, 0.95);
   --color-focus: rgba(59, 130, 246, 0.1);
+  --color-danger: #dc2626;
+  --color-danger-bg: rgba(255, 0, 0, 0.1);
 
+  /* Shadows */
   --shadow-primary: 0 0 20px rgba(0, 0, 0, 0.08);
   --shadow-secondary: 0 2px 8px rgba(0, 0, 0, 0.04);
   --shadow-hover: 0 4px 12px rgba(0, 0, 0, 0.08);
   --shadow-accent: 0 2px 8px #f0f8ff;
-  --shadow-config: 0 4px 16px rgba(0, 0, 0, 0.1);
+
+  /* Spacing */
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 0.75rem;
+  --spacing-lg: 1rem;
+  --spacing-xl: 1.5rem;
+
+  /* Border Radius */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+
+  /* Transitions */
+  --transition-fast: 0.2s ease;
 }
 
+/* ============================================
+   Base Styles
+   ============================================ */
 html,
 body {
   height: 100%;
 }
 
 body {
-  padding: 0;
   margin: 0;
+  padding: 0;
   min-height: 100%;
   display: flex;
   font-size: 1rem;
@@ -48,16 +75,26 @@ li {
 
 button {
   background: transparent;
-  border-style: none;
+  border: none;
   cursor: pointer;
+  font-family: inherit;
 }
 
-div#root {
+* {
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+#root {
   flex: 1;
   display: flex;
-  padding: 1rem;
+  padding: var(--spacing-lg);
 }
 
+/* ============================================
+   Layout - Main Container
+   ============================================ */
 .form-editor-container {
   display: flex;
   flex-direction: row;
@@ -65,10 +102,13 @@ div#root {
   overflow: hidden;
   background: var(--color-bg-secondary);
   box-shadow: var(--shadow-primary);
-  border-radius: 12px;
+  border-radius: var(--radius-xl);
   flex: 1;
 }
 
+/* ============================================
+   Layout - View Panel (Left Side)
+   ============================================ */
 .view-panel {
   flex: 0.7;
   display: flex;
@@ -77,38 +117,26 @@ div#root {
   border-right: 1px solid var(--color-border-primary);
 }
 
-ul.pages-list {
+/* Pages List Navigation */
+.pages-list {
   display: flex;
   flex-direction: row;
   list-style: none;
-  padding: 0;
+  padding: 0 var(--spacing-lg);
   margin: 0;
-  gap: 0.5rem;
+  gap: var(--spacing-sm);
   border-bottom: 1px solid var(--color-border-primary);
-  box-sizing: border-box;
   background: var(--color-bg-primary);
-  padding: 0 1rem;
 
   li {
     cursor: pointer;
-    margin: 0.75rem 0.5rem;
-    padding: 0.75rem 1.25rem;
-    border-radius: 8px;
+    margin: var(--spacing-md) var(--spacing-sm);
+    padding: var(--spacing-md) 1.25rem;
+    border-radius: var(--radius-lg);
     font-weight: 500;
-    transition: all 0.2s ease-in-out;
+    transition: all var(--transition-fast);
     position: relative;
     color: var(--color-text-secondary);
-
-    &.app-config-button {
-      padding: 0.4rem 0.5rem;
-      margin: 0.75rem 0;
-      margin-right: 0;
-      display: flex;
-      align-items: center;
-      border-right: 1px solid var(--color-border-primary);
-      padding-right: 1rem;
-      border-radius: 0;
-    }
 
     &:first-of-type {
       margin-left: 0;
@@ -132,257 +160,234 @@ ul.pages-list {
         bottom: -0.75rem;
         left: 50%;
         transform: translateX(-50%);
-        width: 0;
-        height: 0;
         border-left: 6px solid transparent;
         border-right: 6px solid transparent;
         border-top: 6px solid var(--color-bg-accent);
       }
     }
+
+    &.app-config-button {
+      padding: 0.4rem var(--spacing-sm);
+      margin: var(--spacing-md) 0;
+      margin-right: 0;
+      display: flex;
+      align-items: center;
+      border-right: 1px solid var(--color-border-primary);
+      padding-right: var(--spacing-lg);
+      border-radius: 0;
+    }
   }
 }
 
-div.field-panel {
+/* ============================================
+   Layout - Field Panel (Center)
+   ============================================ */
+.field-panel {
   flex: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
   overflow: auto;
   box-sizing: border-box;
-  padding: 1.5rem 2rem;
+  padding: var(--spacing-xl) 2rem;
   background: var(--color-bg-primary);
+}
 
-  div.field-container {
-    width: 100%;
-    max-width: 600px;
+/* Field Container */
+.field-container {
+  width: 100%;
+  max-width: 600px;
+  display: flex;
+  justify-content: center;
+
+  &:has(.add-field) {
+    padding: 0.4rem 0;
+  }
+
+  &.dark {
+    border: 2px dashed var(--color-bg-accent);
+    border-radius: var(--radius-lg);
+  }
+
+  &.dragging {
+    opacity: 0.5;
+    border: 2px dashed var(--color-bg-accent-dark);
+    border-radius: var(--radius-lg);
+    cursor: grab;
+  }
+}
+
+/* Add Field Button */
+.add-field {
+  font-weight: bold;
+  color: var(--color-bg-accent);
+  border: 1.5px dashed var(--color-bg-accent);
+  font-size: 0.9rem;
+  border-radius: var(--radius-md);
+  padding: 0.15rem var(--spacing-md);
+
+  &:hover {
+    color: var(--color-bg-accent-dark);
+    border-color: var(--color-bg-accent-dark);
+    background: var(--color-focus);
+  }
+}
+
+/* Field Control */
+.field-control {
+  border: 1px solid var(--color-border-primary);
+  border-radius: var(--radius-lg);
+  width: 100%;
+  background: var(--color-bg-secondary);
+  box-shadow: var(--shadow-secondary);
+  transition: all var(--transition-fast);
+  overflow: hidden;
+  cursor: pointer;
+
+  &:hover {
+    border-color: var(--color-border-accent);
+    box-shadow: var(--shadow-hover);
+  }
+
+  &:focus-within {
+    border-color: var(--color-border-accent);
+    box-shadow: 0 0 0 3px var(--color-focus);
+  }
+
+  &.selected {
+    border-color: var(--color-bg-accent-dark);
+    box-shadow: 0 0 0 2px rgba(30, 144, 255, 0.2);
+  }
+}
+
+/* Field Menu (Header) */
+.field-menu {
+  background-color: var(--color-bg-tertiary);
+  cursor: grab;
+  display: flex;
+  align-items: center;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-bottom: 1px solid var(--color-border-primary);
+
+  div:not(.raw-svg) {
+    flex: 1;
     display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: var(--color-text-secondary);
+    font-weight: 500;
+    font-size: 0.75rem;
+    letter-spacing: 0.03em;
+  }
+
+  svg {
+    width: 14px;
+    height: 14px;
+    stroke: var(--color-text-secondary);
+  }
+
+  .buttons {
+    justify-content: flex-end;
+  }
+
+  button {
+    padding: 0.15rem;
+    border-radius: var(--radius-sm);
+
+    &:hover {
+      background: rgba(0, 0, 0, 0.06);
+    }
+  }
+}
+
+/* ============================================
+   Field Types
+   ============================================ */
+.field {
+  padding: var(--spacing-sm);
+}
+
+/* Field Type Chooser */
+.field.chooser {
+  ul {
+    display: flex;
+    list-style: none;
+    flex-wrap: wrap;
+    padding: 0;
+    margin: 0;
     justify-content: center;
+    gap: 0.4rem;
 
-    &:has(button.add-field) {
-      padding: 0.4rem 0;
-    }
-
-    &.dark {
-      border: 2px dashed var(--color-bg-accent);
-      border-radius: 8px;
-    }
-
-    &.dragging {
-      opacity: 0.5;
-      border: 2px dashed var(--color-bg-accent-dark);
-      border-radius: 8px;
-      cursor: grab;
-    }
-
-    button.add-field {
-      font-weight: bold;
-      color: var(--color-bg-accent);
-      border: 1.5px dashed var(--color-bg-accent);
-      font-size: 0.9rem;
-      border-radius: 6px;
-      padding: 0.15rem 0.75rem;
-
-      &:hover {
-        color: var(--color-bg-accent-dark);
-        border-color: var(--color-bg-accent-dark);
-        background: var(--color-focus);
-      }
-    }
-
-    div.field-control {
+    li {
+      display: flex;
+      flex-direction: row;
+      gap: 0.4rem;
       border: 1px solid var(--color-border-primary);
-      border-radius: 8px;
-      width: 100%;
-      background: var(--color-bg-secondary);
-      box-shadow: var(--shadow-secondary);
-      transition: all 0.2s ease;
-      overflow: hidden;
+      border-radius: var(--radius-md);
+      padding: 0.35rem 0.6rem;
+      justify-content: center;
+      align-items: center;
+      font-size: 0.8rem;
       cursor: pointer;
 
       &:hover {
         border-color: var(--color-border-accent);
-        box-shadow: var(--shadow-hover);
+        background: var(--color-bg-tertiary);
       }
 
-      &:focus-within {
-        border-color: var(--color-border-accent);
-        box-shadow: 0 0 0 3px var(--color-focus);
-      }
-
-      &.selected {
-        border-color: var(--color-bg-accent-dark);
-        box-shadow: 0 0 0 2px rgba(30, 144, 255, 0.2);
-      }
-
-      div.field-menu {
-        background-color: var(--color-bg-tertiary);
-        cursor: grab;
-        display: flex;
-        align-items: center;
-        padding: 0.25rem 0.5rem;
-        border-bottom: 1px solid var(--color-border-primary);
-
-        div:not(.raw-svg) {
-          flex: 1;
-          display: flex;
-          align-items: center;
-          gap: 0.35rem;
-          color: var(--color-text-secondary);
-          font-weight: 500;
-          font-size: 0.75rem;
-          letter-spacing: 0.03em;
-        }
-
-        svg {
-          width: 14px;
-          height: 14px;
-          stroke: var(--color-text-secondary);
-        }
-
-        div.buttons {
-          justify-content: flex-end;
-        }
-
-        button {
-          border: none;
-          padding: 0.15rem;
-          border-radius: 4px;
-
-          &:hover {
-            background: rgba(0, 0, 0, 0.06);
-          }
-        }
-      }
-
-      div.field {
-        padding: .5rem .5rem;
-
-        &.chooser {
-          padding: 0.5rem;
-
-          ul {
-            display: flex;
-            list-style: none;
-            flex-wrap: wrap;
-            padding: 0;
-            margin: 0;
-            justify-content: center;
-            gap: 0.4rem;
-
-            li {
-              display: flex;
-              flex-direction: row;
-              gap: 0.4rem;
-              border: 1px solid var(--color-border-primary);
-              border-radius: 6px;
-              padding: 0.35rem 0.6rem;
-              justify-content: center;
-              align-items: center;
-              font-size: 0.8rem;
-              cursor: pointer;
-
-              &:hover {
-                border-color: var(--color-border-accent);
-                background: var(--color-bg-tertiary);
-              }
-
-              svg {
-                display: block;
-                width: 16px;
-                height: 16px;
-              }
-            }
-          }
-        }
-
-        &.title {
-          h1,
-          h2,
-          h3,
-          h4,
-          h5,
-          h6 {
-            margin: 0;
-            color: var(--color-text-primary);
-          }
-        }
-
-        &.text {
-          color: var(--color-text-secondary);
-          font-size: 0.95rem;
-          line-height: 1.5;
-        }
-
-        &.input-text {
-          label {
-            display: block;
-            font-weight: 500;
-            font-size: 0.85rem;
-            color: var(--color-text-secondary);
-            margin-bottom: 0.3rem;
-          }
-
-          input {
-            width: 100%;
-            padding: 0.45rem 0.6rem;
-            border: 1px solid var(--color-border-primary);
-            border-radius: 6px;
-            font-size: 0.9rem;
-            font-family: inherit;
-            color: var(--color-text-primary);
-            background: var(--color-bg-tertiary);
-            box-sizing: border-box;
-          }
-        }
-
-        &.input-number {
-          label {
-            display: block;
-            font-weight: 500;
-            font-size: 0.85rem;
-            color: var(--color-text-secondary);
-            margin-bottom: 0.3rem;
-          }
-
-          input {
-            width: 100%;
-            padding: 0.45rem 0.6rem;
-            border: 1px solid var(--color-border-primary);
-            border-radius: 6px;
-            font-size: 0.9rem;
-            font-family: inherit;
-            color: var(--color-text-primary);
-            background: var(--color-bg-tertiary);
-            box-sizing: border-box;
-          }
-        }
-
-        &.select {
-          label {
-            display: block;
-            font-weight: 500;
-            font-size: 0.85rem;
-            color: var(--color-text-secondary);
-            margin-bottom: 0.3rem;
-          }
-
-          select {
-            width: 100%;
-            padding: 0.45rem 0.6rem;
-            border: 1px solid var(--color-border-primary);
-            border-radius: 6px;
-            font-size: 0.9rem;
-            font-family: inherit;
-            color: var(--color-text-primary);
-            background: var(--color-bg-tertiary);
-            box-sizing: border-box;
-          }
-        }
+      svg {
+        display: block;
+        width: 16px;
+        height: 16px;
       }
     }
   }
 }
 
+/* Title Field */
+.field.title {
+  h1, h2, h3, h4, h5, h6 {
+    margin: 0;
+    color: var(--color-text-primary);
+  }
+}
+
+/* Text Field */
+.field.text {
+  color: var(--color-text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+/* Shared Input/Select Styles */
+.field.input-text,
+.field.input-number,
+.field.select {
+  label {
+    display: block;
+    font-weight: 500;
+    font-size: 0.85rem;
+    color: var(--color-text-secondary);
+    margin-bottom: 0.3rem;
+  }
+
+  input,
+  select {
+    width: 100%;
+    padding: 0.45rem 0.6rem;
+    border: 1px solid var(--color-border-primary);
+    border-radius: var(--radius-md);
+    font-size: 0.9rem;
+    font-family: inherit;
+    color: var(--color-text-primary);
+    background: var(--color-bg-tertiary);
+    box-sizing: border-box;
+  }
+}
+
+/* ============================================
+   Layout - Config Panel (Right Side)
+   ============================================ */
 .config-panel {
   flex: 0.3;
   background: linear-gradient(
@@ -391,404 +396,351 @@ div.field-panel {
     var(--color-bg-gradient-end) 100%
   );
   overflow: auto;
-  padding: 1.5rem;
+  padding: var(--spacing-xl);
+}
 
-  .config-page-header {
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
+/* Config Page Header */
+.config-page-header {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
 
-    > div {
-      display: flex;
-      flex-direction: row;
-      align-items: center;
-      gap: 0.5rem;
-      flex: 1;
-
-      h2 {
-        flex: 1;
-      }
-
-      input[type="text"] {
-        flex: 1;
-      }
-    }
-  }
-
-  .tabs {
-    ul.tabs-header {
-      display: flex;
-      list-style: none;
-      padding: 0;
-      margin: 0 0 0.75rem 0;
-      gap: 0.25rem;
-      border-bottom: 1px solid var(--color-border-primary);
-
-      li {
-        padding: 0.4rem 0.75rem;
-        cursor: pointer;
-        font-size: 0.8rem;
-        font-weight: 500;
-        color: var(--color-text-secondary);
-        border-bottom: 2px solid transparent;
-        transition: all 0.2s ease;
-
-        &:hover {
-          color: var(--color-text-hover);
-        }
-
-        &.active {
-          color: var(--color-bg-accent-dark);
-          border-bottom-color: var(--color-bg-accent-dark);
-        }
-      }
-    }
-  }
-
-  .config-app,
-  .config-field-title,
-  .config-field-text,
-  .config-field-input-text,
-  .config-field-input-number,
-  .config-field-select {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-
-    h3 {
-      margin: 0 0 0.5rem 0;
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-
-      svg {
-        width: 18px;
-        height: 18px;
-        stroke: var(--color-text-primary);
-      }
-    }
-
-    label {
-      display: flex;
-      flex-direction: column;
-      gap: 0.25rem;
-      font-weight: 500;
-      font-size: 0.9rem;
-      color: var(--color-text-secondary);
-
-      div {
-        display: flex;
-        flex-direction: row;
-
-        > *:first-child {
-          flex: 1;
-        }
-      }
-    }
-
-    input,
-    select {
-      padding: 0.5rem;
-      border: 1px solid var(--color-border-primary);
-      border-radius: 6px;
-      font-size: 0.9rem;
-      font-family: inherit;
-
-      &:focus {
-        outline: none;
-        border-color: var(--color-bg-accent-dark);
-        box-shadow: 0 0 0 3px var(--color-focus);
-      }
-    }
-  }
-
-  /*
-  .config-content {
-    background: var(--color-overlay);
-    border-radius: 12px;
-    padding: 1.5rem;
-    box-shadow: var(--shadow-config);
-    backdrop-filter: blur(10px);
-  }
-   */
-
-  .field-config-container {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-  }
-
-  .field-config-main {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .config-elements-container {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-    padding-top: 1rem;
-    border-top: 1px solid var(--color-border-primary);
-  }
-
-  .config-elements-list {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-  }
-
-  .config-element {
-    display: flex;
-    flex-direction: column;
-    background: var(--color-overlay);
-    border: 1px solid var(--color-border-primary);
-    border-radius: 8px;
-    box-shadow: var(--shadow-secondary);
-    transition: all 0.2s ease;
-    overflow: hidden;
-
-    &:hover {
-      border-color: var(--color-border-accent);
-      box-shadow: var(--shadow-hover);
-    }
-  }
-
-  .config-element-header {
+  > div {
     display: flex;
     flex-direction: row;
     align-items: center;
-    justify-content: space-between;
-    padding: 0.5rem 0.75rem;
-    background-color: var(--color-bg-tertiary);
-    border-bottom: 1px solid var(--color-border-primary);
-  }
+    gap: var(--spacing-sm);
+    flex: 1;
 
-  .config-element-title {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    color: var(--color-text-secondary);
-    font-weight: 500;
-    font-size: 0.85rem;
-    text-transform: uppercase;
-    letter-spacing: 0.03em;
-
-    svg {
-      width: 16px;
-      height: 16px;
-      stroke: var(--color-text-secondary);
-    }
-  }
-
-  .config-element-content {
-    padding: 0.75rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-  }
-
-  .config-element-remove {
-    padding: 0.25rem;
-    border-radius: 4px;
-    transition: all 0.2s ease;
-
-    svg {
-      width: 16px;
-      height: 16px;
-      stroke: var(--color-text-secondary);
-    }
-
-    &:hover {
-      background: rgba(255, 0, 0, 0.1);
-
-      svg {
-        stroke: #dc2626;
-      }
-    }
-  }
-
-  .config-element-chooser {
-    display: flex;
-    list-style: none;
-    flex-wrap: wrap;
-    padding: 0.5rem;
-    margin: 0;
-    justify-content: flex-start;
-    gap: 0.5rem;
-    background: var(--color-bg-tertiary);
-    border-radius: 8px;
-    border: 1px solid var(--color-border-primary);
-
-    li {
-      display: flex;
-      flex-direction: row;
-      gap: 0.4rem;
-      border: 1px solid var(--color-border-primary);
-      border-radius: 6px;
-      padding: 0.4rem 0.7rem;
-      justify-content: center;
-      align-items: center;
-      font-size: 0.85rem;
-      cursor: pointer;
-      background: var(--color-bg-secondary);
-      transition: all 0.2s ease;
-
-      &:hover {
-        border-color: var(--color-border-accent);
-        background: var(--color-bg-primary);
-        transform: translateY(-1px);
-        box-shadow: var(--shadow-secondary);
-      }
-
-      svg {
-        display: block;
-        width: 16px;
-        height: 16px;
-        stroke: var(--color-text-primary);
-      }
-    }
-  }
-
-  .add-config-element {
-    padding: 0.5rem 1rem;
-    border: 1.5px dashed var(--color-border-accent);
-    border-radius: 6px;
-    font-size: 0.85rem;
-    font-weight: 500;
-    color: var(--color-text-secondary);
-    transition: all 0.2s ease;
-
-    &:hover {
-      color: var(--color-bg-accent-dark);
-      border-color: var(--color-bg-accent-dark);
-      background: var(--color-focus);
-    }
-  }
-
-  .select-options-container {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-    margin-top: 1rem;
-    padding-top: 1rem;
-    border-top: 1px solid var(--color-border-primary);
-
-    h4 {
-      margin: 0;
-      font-size: 0.9rem;
-      color: var(--color-text-secondary);
-      font-weight: 600;
-    }
-  }
-
-  .select-options-list {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-  }
-
-  .select-option {
-    border: 1px solid var(--color-border-primary);
-    border-radius: 6px;
-    background: var(--color-bg-secondary);
-    overflow: hidden;
-
-    summary {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0.5rem 0.75rem;
-      cursor: pointer;
-      background: var(--color-bg-tertiary);
-      list-style: none;
-      user-select: none;
-
-      &::-webkit-details-marker {
-        display: none;
-      }
-
-      &:hover {
-        background: var(--color-bg-primary);
-      }
-    }
-
-    .select-option-label {
+    h2,
+    input[type="text"] {
       flex: 1;
-      font-size: 0.85rem;
-      font-weight: 500;
-      color: var(--color-text-primary);
-    }
-
-    .select-option-remove {
-      padding: 0.25rem;
-      border-radius: 4px;
-      transition: all 0.2s ease;
-
-      svg {
-        width: 14px;
-        height: 14px;
-        stroke: var(--color-text-secondary);
-      }
-
-      &:hover {
-        background: rgba(255, 0, 0, 0.1);
-
-        svg {
-          stroke: #dc2626;
-        }
-      }
-    }
-  }
-
-  .select-option-content {
-    padding: 0.75rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-  }
-
-  .select-option-chooser {
-    display: flex;
-    gap: 0.5rem;
-    padding: 0.5rem;
-    background: var(--color-bg-tertiary);
-    border-radius: 6px;
-
-    button {
-      padding: 0.4rem 0.8rem;
-      border-radius: 4px;
-      font-size: 0.85rem;
-      font-weight: 500;
-      border: 1px solid var(--color-border-primary);
-      background: var(--color-bg-secondary);
-      color: var(--color-text-primary);
-
-      &:hover {
-        background: var(--color-bg-primary);
-        border-color: var(--color-border-accent);
-      }
-    }
-  }
-
-  .add-select-option {
-    padding: 0.5rem 1rem;
-    border: 1.5px dashed var(--color-border-accent);
-    border-radius: 6px;
-    font-size: 0.85rem;
-    font-weight: 500;
-    color: var(--color-text-secondary);
-    transition: all 0.2s ease;
-
-    &:hover {
-      color: var(--color-bg-accent-dark);
-      border-color: var(--color-bg-accent-dark);
-      background: var(--color-focus);
     }
   }
 }
 
-* {
-  transition:
-    border-color 0.2s ease,
-    box-shadow 0.2s ease;
+/* Tabs */
+.tabs {
+  .tabs-header {
+    display: flex;
+    list-style: none;
+    padding: 0;
+    margin: 0 0 var(--spacing-md) 0;
+    gap: var(--spacing-xs);
+    border-bottom: 1px solid var(--color-border-primary);
+
+    li {
+      padding: 0.4rem var(--spacing-md);
+      cursor: pointer;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--color-text-secondary);
+      border-bottom: 2px solid transparent;
+      transition: all var(--transition-fast);
+
+      &:hover {
+        color: var(--color-text-hover);
+      }
+
+      &.active {
+        color: var(--color-bg-accent-dark);
+        border-bottom-color: var(--color-bg-accent-dark);
+      }
+    }
+  }
+}
+
+/* ============================================
+   Config Field Sections
+   ============================================ */
+.config-app,
+.config-field-title,
+.config-field-text,
+.config-field-input-text,
+.config-field-input-number,
+.config-field-select {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+
+  h3 {
+    margin: 0 0 var(--spacing-sm) 0;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+
+    svg {
+      width: 18px;
+      height: 18px;
+      stroke: var(--color-text-primary);
+    }
+  }
+
+  label {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+    font-weight: 500;
+    font-size: 0.9rem;
+    color: var(--color-text-secondary);
+
+    div {
+      display: flex;
+      flex-direction: row;
+
+      > *:first-child {
+        flex: 1;
+      }
+    }
+  }
+
+  input,
+  select {
+    padding: var(--spacing-sm);
+    border: 1px solid var(--color-border-primary);
+    border-radius: var(--radius-md);
+    font-size: 0.9rem;
+    font-family: inherit;
+
+    &:focus {
+      outline: none;
+      border-color: var(--color-bg-accent-dark);
+      box-shadow: 0 0 0 3px var(--color-focus);
+    }
+  }
+}
+
+/* ============================================
+   Field Config Container
+   ============================================ */
+.field-config-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xl);
+}
+
+.field-config-main {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ============================================
+   Config Elements (Help Icons, etc.)
+   ============================================ */
+.config-elements-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  padding-top: var(--spacing-lg);
+  border-top: 1px solid var(--color-border-primary);
+}
+
+.config-elements-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.config-element {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-overlay);
+  border: 1px solid var(--color-border-primary);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-secondary);
+  transition: all var(--transition-fast);
+  overflow: hidden;
+
+  &:hover {
+    border-color: var(--color-border-accent);
+    box-shadow: var(--shadow-hover);
+  }
+}
+
+.config-element-header {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--spacing-sm) var(--spacing-md);
+  background-color: var(--color-bg-tertiary);
+  border-bottom: 1px solid var(--color-border-primary);
+}
+
+.config-element-title {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  color: var(--color-text-secondary);
+  font-weight: 500;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+
+  svg {
+    width: 16px;
+    height: 16px;
+    stroke: var(--color-text-secondary);
+  }
+}
+
+.config-element-content {
+  padding: var(--spacing-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+/* Config Element Chooser */
+.config-element-chooser {
+  display: flex;
+  list-style: none;
+  flex-wrap: wrap;
+  padding: var(--spacing-sm);
+  margin: 0;
+  justify-content: flex-start;
+  gap: var(--spacing-sm);
+  background: var(--color-bg-tertiary);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border-primary);
+
+  li {
+    display: flex;
+    flex-direction: row;
+    gap: 0.4rem;
+    border: 1px solid var(--color-border-primary);
+    border-radius: var(--radius-md);
+    padding: 0.4rem 0.7rem;
+    justify-content: center;
+    align-items: center;
+    font-size: 0.85rem;
+    cursor: pointer;
+    background: var(--color-bg-secondary);
+    transition: all var(--transition-fast);
+
+    &:hover {
+      border-color: var(--color-border-accent);
+      background: var(--color-bg-primary);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-secondary);
+    }
+
+    svg {
+      display: block;
+      width: 16px;
+      height: 16px;
+      stroke: var(--color-text-primary);
+    }
+  }
+}
+
+/* ============================================
+   Reusable Button Styles
+   ============================================ */
+.config-element-remove,
+.select-option-remove {
+  padding: var(--spacing-xs);
+  border-radius: var(--radius-sm);
+  transition: all var(--transition-fast);
+
+  svg {
+    width: 16px;
+    height: 16px;
+    stroke: var(--color-text-secondary);
+  }
+
+  &:hover {
+    background: var(--color-danger-bg);
+
+    svg {
+      stroke: var(--color-danger);
+    }
+  }
+}
+
+.select-option-remove svg {
+  width: 14px;
+  height: 14px;
+}
+
+.add-config-element,
+.add-select-option {
+  padding: var(--spacing-sm) var(--spacing-lg);
+  border: 1.5px dashed var(--color-border-accent);
+  border-radius: var(--radius-md);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  transition: all var(--transition-fast);
+
+  &:hover {
+    color: var(--color-bg-accent-dark);
+    border-color: var(--color-bg-accent-dark);
+    background: var(--color-focus);
+  }
+}
+
+/* ============================================
+   Select Options Management
+   ============================================ */
+.select-options-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-lg);
+  padding-top: var(--spacing-lg);
+  border-top: 1px solid var(--color-border-primary);
+
+  h4 {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--color-text-secondary);
+    font-weight: 600;
+  }
+}
+
+.select-options-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.select-option {
+  border: 1px solid var(--color-border-primary);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-secondary);
+  overflow: hidden;
+
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--spacing-sm) var(--spacing-md);
+    cursor: pointer;
+    background: var(--color-bg-tertiary);
+    list-style: none;
+    user-select: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &:hover {
+      background: var(--color-bg-primary);
+    }
+  }
+
+  .select-option-label {
+    flex: 1;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--color-text-primary);
+  }
+}
+
+.select-option-content {
+  padding: var(--spacing-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
 }
