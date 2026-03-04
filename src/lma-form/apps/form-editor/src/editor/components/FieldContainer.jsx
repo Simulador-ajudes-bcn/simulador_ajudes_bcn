@@ -1,10 +1,13 @@
 import { useState } from "react";
 import { choosers } from "../fields/type_chooser";
 import { Icon } from "../../shared/icons";
+import { configElementChoosers } from "../config/FieldConfigContainer";
 
 export function FieldContainer({ field, index, onRemove, onSelect, isSelected, children }) {
   const [isDragging, setIsDragging] = useState(false);
   const chooser = choosers[field.type];
+  const config = field.config || [];
+
   let header = null;
   if (chooser) {
     const [iconName, verboseName] = chooser;
@@ -56,6 +59,12 @@ export function FieldContainer({ field, index, onRemove, onSelect, isSelected, c
         >
           <div>{header}</div>
           <div className="buttons">
+            {config.map((element, idx) => {
+              const [iconName] = configElementChoosers[element.type] || [];
+              return iconName ? (
+                <Icon key={idx} name={iconName} />
+              ) : null;
+            })}
             <button onClick={onRemove} aria-label={"Remove field"}>
               <Icon name={"trash"} />
             </button>
