@@ -8,10 +8,11 @@ export function FieldContainer({ field, index, onRemove, onSelect, isSelected, c
   let header = null;
   if (chooser) {
     const [iconName, verboseName] = chooser;
+    const displayName = field.name || verboseName;
     header = (
       <>
         <Icon name={iconName} />
-        {verboseName}
+        {displayName}
       </>
     );
   }

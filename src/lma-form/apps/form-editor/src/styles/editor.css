@@ -230,7 +230,6 @@ div.field-panel {
           color: var(--color-text-secondary);
           font-weight: 500;
           font-size: 0.75rem;
-          text-transform: uppercase;
           letter-spacing: 0.03em;
         }
 
