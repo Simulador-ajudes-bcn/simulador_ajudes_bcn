@@ -1,0 +1,23 @@
+.DEFAULT_GOAL := help
+SHELL := bash
+.PHONY: help
+
+help:  ## Help
+	@echo "Available targets:"
+	@awk -F: '/^[a-zA-Z_-]+:/ { \
+		if ($$2 ~ /##/) { \
+			split($$2, parts, "## "); \
+			printf "\033[36m%-20s\033[0m %s\n", $$1, parts[2]; \
+		} else { \
+			printf "\033[35m%-20s\033[0m \033[90m%s\033[0m\n", $$1, "(?)"; \
+		} \
+	}' $(MAKEFILE_LIST) | sort
+
+run-editor:
+	pnpm dev-editor
+
+run-client:
+	pnpm dev-client
+
+run-server:
+	pnpm dev-server
