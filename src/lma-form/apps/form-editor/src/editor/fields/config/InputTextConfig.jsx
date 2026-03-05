@@ -2,7 +2,7 @@ import { useFormFields } from "../../hooks/fields";
 import { Icon } from "../../../shared/icons";
 import { Text } from "../../components/Text";
 import { SimpleText } from "../../components/SimpleText";
-import { RAW, I18N } from "../../constants/textModes";
+import { RAW, I18N } from "../../constants";
 
 export function InputTextConfig({ field, fieldIndex }) {
   const { exchangeField } = useFormFields();

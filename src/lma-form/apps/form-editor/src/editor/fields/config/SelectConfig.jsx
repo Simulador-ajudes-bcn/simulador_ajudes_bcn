@@ -4,7 +4,7 @@ import { Icon } from "../../../shared/icons";
 import { Text } from "../../components/Text";
 import { SimpleText } from "../../components/SimpleText";
 import { SelectOptionConfig } from "./SelectOptionConfig";
-import { RAW } from "../../constants/textModes";
+import { RAW } from "../../constants";
 
 function SelectOption({ option, index, onRemove, onUpdate }) {
   const label = option.label?.text || option.value || "Opció";

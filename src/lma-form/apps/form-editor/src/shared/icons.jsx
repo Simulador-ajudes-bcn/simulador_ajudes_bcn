@@ -28,8 +28,14 @@ const filenames = {
   select: Select
 };
 
+/**
+ * Escriu el codi SVG directament al HTML.
+ */
 export const RawSvg = ({ raw }) => (
   <div className="raw-svg" dangerouslySetInnerHTML={{ __html: raw }} />
 );
 
+/**
+ * A partir d'un nom d'icona, injecta el seu SVG al codi renderitzat.
+ */
 export const Icon = ({ name }) => <RawSvg raw={filenames[name]} />;

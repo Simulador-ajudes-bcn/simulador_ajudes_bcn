@@ -6,6 +6,11 @@ import { useNavigation } from "./hooks/navigation";
 import { useForm } from "./hooks/form";
 import { useFormFields } from "./hooks/fields";
 
+/**
+ * Panell de configuració. Mostrarà el component de configuració actual,
+ * obtingut a partir de les dades del useNavigation. Aquest component es
+ * carregarà segons el tipus d'aquestes dades.
+ */
 export function ConfigPanel() {
   const { currentConfig } = useNavigation();
   const { getPageByIndex } = useForm();

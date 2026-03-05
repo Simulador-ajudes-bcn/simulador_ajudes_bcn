@@ -4,6 +4,9 @@ import { useGlobalState } from "../state/context";
 import { ACTIVATE_APP } from "../state/messages";
 import { Icon } from "../shared/icons";
 
+/**
+ * Una pestanya corresponent a una pàgina del formulari.
+ */
 function PageTab({ page, activate, isActive }) {
   const className = isActive ? "active" : "";
   return (
@@ -13,6 +16,9 @@ function PageTab({ page, activate, isActive }) {
   );
 }
 
+/**
+ * Botó d'afegir pàgina al formulari.
+ */
 function AddPageButton({ onClick }) {
   return (
     <li className="add-page-button" onClick={onClick}>
@@ -21,6 +27,9 @@ function AddPageButton({ onClick }) {
   );
 }
 
+/**
+ * Botó de configuració del formulari
+ */
 function AppConfigButton({ onClick }) {
   return (
     <li className="app-config-button" onClick={onClick}>
@@ -29,6 +38,9 @@ function AppConfigButton({ onClick }) {
   );
 }
 
+/**
+ * Panell de la llista de pàgines
+ */
 export function PagesList() {
   const { pages, addPage, changeActivePage, activePage } = usePages();
   const { currentPageIdx } = useNavigation();

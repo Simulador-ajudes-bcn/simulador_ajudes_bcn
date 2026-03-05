@@ -1,53 +1,14 @@
-import { Fragment, useState } from "react";
+import { Fragment } from "react";
 import { Icon } from "../../shared/icons";
-import { FieldContainer } from "../components/FieldContainer";
-import { choosers } from "./type_chooser";
-import { FieldInputText } from "./FieldInputText";
-import { FieldText } from "./FieldText";
-import { FieldTitle } from "./FieldTitle";
-
-function AddFieldButton({ onClick, position, onDrop, parentIndex }) {
-  const [isDraggingOver, setIsDraggingOver] = useState(false);
-  const classes = isDraggingOver ? "field-container dark" : "field-container";
-
-  const handleDragOver = (e) => {
-    e.preventDefault();
-    setIsDraggingOver(true);
-  };
-
-  const handleDragLeave = (e) => {
-    if (!e.currentTarget.contains(e.relatedTarget)) {
-      setIsDraggingOver(false);
-    }
-  };
-
-  const handleDrop = (e) => {
-    e.preventDefault();
-    const dataSent = JSON.parse(e.dataTransfer.getData("text/plain"));
-    setIsDraggingOver(false);
-    onDrop(dataSent.fromType, dataSent.index, position);
-  };
-
-  return (
-    <div
-      className={classes}
-      onDragOver={handleDragOver}
-      onDragLeave={handleDragLeave}
-      onDrop={handleDrop}
-    >
-      <button
-        onClick={onClick}
-        aria-label={`Add field at position ${position}`}
-        className="add-field"
-      >
-        +
-      </button>
-    </div>
-  );
-}
+import { FieldContainer } from "./FieldContainer";
+import { DropArea } from "../components/DropArea";
+import { getFieldsForGroup, getFieldComponent, FIELD_TYPES } from "./fieldRegistry";
 
 // Group-specific type chooser that uses group exchange function
+// Automatically uses only fields that are allowed in groups (from registry)
 function GroupFieldTypeChooser({ groupIndex, fieldIndex, onExchangeField }) {
+  const groupFields = getFieldsForGroup();
+
   const exchangeTo = (type) => () => {
     const baseField = { type, config: [] };
     onExchangeField(groupIndex, fieldIndex, baseField);
@@ -55,35 +16,29 @@ function GroupFieldTypeChooser({ groupIndex, fieldIndex, onExchangeField }) {
 
   return (
     <ul>
-      {Object.keys(choosers)
-        .filter(key => key !== "group") // Filter out group type to prevent nesting
-        .map((key, index) => {
-          const chooser = choosers[key];
-          const [icon, verboseName] = chooser;
-          return (
-            <li key={index} onClick={exchangeTo(key)}>
-              <Icon name={icon} />
-              {verboseName}
-            </li>
-          );
-        })}
+      {groupFields.map(({ type, icon, label }, index) => (
+        <li key={index} onClick={exchangeTo(type)}>
+          <Icon name={icon} />
+          {label}
+        </li>
+      ))}
     </ul>
   );
 }
 
-function getFieldComponent({ field, index, groupIndex, onExchangeField }) {
-  switch (field.type) {
-    case "chooser":
-      return <GroupFieldTypeChooser groupIndex={groupIndex} fieldIndex={index} onExchangeField={onExchangeField} />;
-    case "title":
-      return <FieldTitle field={field} />;
-    case "input-text":
-      return <FieldInputText field={field} />;
-    case "text":
-      return <FieldText field={field} />;
-    default:
-      return null;
+function renderGroupFieldComponent({ field, index, groupIndex, onExchangeField }) {
+  // Special case: chooser field
+  if (field.type === FIELD_TYPES.CHOOSER) {
+    return <GroupFieldTypeChooser groupIndex={groupIndex} fieldIndex={index} onExchangeField={onExchangeField} />;
   }
+
+  // Get component from registry for all other field types
+  const Component = getFieldComponent(field.type);
+  if (!Component) {
+    return <div>Unknown field type: {field.type}</div>;
+  }
+
+  return <Component field={field} />;
 }
 
 export function FieldGroup({ field, fieldIndex, onAddField, onRemoveField, onExchangeField, onMoveField, onSelectField, selectedFieldIndex }) {
@@ -102,7 +57,7 @@ export function FieldGroup({ field, fieldIndex, onAddField, onRemoveField, onExc
 
   return (
     <div className="field-group">
-      <AddFieldButton
+      <DropArea
         key="button-0"
         onClick={() => onAddField(fieldIndex, 0)}
         position={0}
@@ -118,14 +73,14 @@ export function FieldGroup({ field, fieldIndex, onAddField, onRemoveField, onExc
             onSelect={() => onSelectField(fieldIndex, index)}
             isSelected={selectedFieldIndex === index}
           >
-            {getFieldComponent({
+            {renderGroupFieldComponent({
               field: currentField,
               index,
               groupIndex: fieldIndex,
               onExchangeField
             })}
           </FieldContainer>
-          <AddFieldButton
+          <DropArea
             onClick={() => onAddField(fieldIndex, index + 1)}
             position={index + 1}
             onDrop={handleDrop}

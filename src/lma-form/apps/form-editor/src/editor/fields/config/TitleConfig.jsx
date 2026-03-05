@@ -1,7 +1,7 @@
 import { useFormFields } from "../../hooks/fields";
 import { Icon } from "../../../shared/icons";
 import { Text } from "../../components/Text";
-import { RAW, I18N } from "../../constants/textModes";
+import { RAW, I18N } from "../../constants";
 
 const headingLevels = ["h1", "h2", "h3", "h4", "h5", "h6"];
 

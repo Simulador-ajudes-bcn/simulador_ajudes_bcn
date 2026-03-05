@@ -4,9 +4,11 @@ import {
   UPDATE_FIELDS,
   UPDATE_TMP_FIELDS,
 } from "../../state/messages";
+import { v4 as uuidv4 } from 'uuid';
 
 export function addNewFieldInIndex(pages, pageIdx, fieldIdx) {
   const newField = {
+    id: uuidv4(),
     type: "chooser",
     avoidPersistence: true,
   };
@@ -69,6 +71,7 @@ export function updateFieldsOrder(pages, pageIdx, fromIndex, toIndex) {
 // Group field actions
 export function addNewFieldInGroup(pages, pageIdx, groupIdx, fieldIdx) {
   const newField = {
+    id: uuidv4(),
     type: "chooser",
     avoidPersistence: true,
   };

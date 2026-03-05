@@ -1,46 +1,62 @@
 import { useFormFields } from "../hooks/fields";
 import { Icon } from "../../shared/icons";
+import { getFieldsForChooser, FIELD_TYPES } from "./fieldRegistry";
 
 /**
- * El chooser és un diccionari que conté els següents valors, en una llista, per una key:
- * - Nom de la icona que li correspón.
- * - Nom llegible del camp
- * */
-export const choosers = {
-  title: ["title", "Títol"],
-  text: ["text", "Text"],
-  "input-text": ["input", "Camp de text"],
-  "input-number": ["inputnumber", "Camp de número"],
-  select: ["select", "Selector"],
-  separator: ["separator", "Separador"],
-  group: ["group", "Grup"],
+ * Export choosers in the old format for backward compatibility
+ * This is a lazy getter to avoid circular dependency issues
+ */
+let _choosersCache = null;
+export const getChoosers = () => {
+  if (!_choosersCache) {
+    const fields = getFieldsForChooser();
+    _choosersCache = Object.fromEntries(
+      fields.map(({ type, icon, label }) => [type, [icon, label]])
+    );
+  }
+  return _choosersCache;
 };
 
-function getChooserButton(name, exchangeFunc, index) {
-  const chooser = choosers[name];
-  let [icon, verboseName] = chooser;
+// Deprecated: use getChoosers() instead
+export const choosers = new Proxy({}, {
+  get(target, prop) {
+    return getChoosers()[prop];
+  },
+  ownKeys() {
+    return Object.keys(getChoosers());
+  },
+  getOwnPropertyDescriptor(target, prop) {
+    return Object.getOwnPropertyDescriptor(getChoosers(), prop);
+  }
+});
+
+function getChooserButton(fieldDef, exchangeFunc, index) {
+  const { type, icon, label } = fieldDef;
   return (
-    <li key={index} onClick={exchangeFunc(name)}>
+    <li key={index} onClick={exchangeFunc(type)}>
       <Icon name={icon} />
-      {verboseName}
+      {label}
     </li>
   );
 }
 
 export function FieldTypeChooser({ index }) {
   const { exchangeField } = useFormFields();
+  const chooserFields = getFieldsForChooser();
+
   const exchangeTo = (type) => () => {
     const baseField = { type, config: [] };
     // Initialize fields array for group type
-    if (type === "group") {
+    if (type === FIELD_TYPES.GROUP) {
       baseField.fields = [];
     }
     exchangeField(index, baseField);
   };
+
   return (
     <ul>
-      {Object.keys(choosers).map((key, index) =>
-        getChooserButton(key, exchangeTo, index),
+      {chooserFields.map((fieldDef, idx) =>
+        getChooserButton(fieldDef, exchangeTo, idx),
       )}
     </ul>
   );

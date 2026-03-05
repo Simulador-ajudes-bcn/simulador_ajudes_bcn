@@ -13,11 +13,14 @@ help:  ## Help
 		} \
 	}' $(MAKEFILE_LIST) | sort
 
-run-editor:
+run-editor:  ## Carrega l'editor
 	pnpm dev-editor
 
-run-client:
+run-client:  ## Carrega el client
 	pnpm dev-client
 
-run-server:
+run-server:  ## Carrega el servidor de desenvolupament
 	pnpm dev-server
+
+format:  ## Dona format al codi
+	pnpm exec prettier . --write

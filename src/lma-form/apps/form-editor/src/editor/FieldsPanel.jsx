@@ -1,98 +1,41 @@
-import { Fragment, useState } from "react";
+import { Fragment } from "react";
 import { useFormFields } from "./hooks/fields";
 import { useNavigation } from "./hooks/navigation";
 import { usePages } from "./hooks/pages";
-import {
-  FieldTypeChooser,
-  FieldInputText,
-  FieldInputNumber,
-  FieldSelect,
-  FieldText,
-  FieldTitle,
-  FieldGroup,
-  FieldSeparator,
-} from "./fields";
-import { FieldContainer } from "./components/FieldContainer";
+import { FieldTypeChooser, FieldGroup } from "./fields";
+import { FieldContainer } from "./fields/FieldContainer";
+import { DropArea } from "./components/DropArea";
+import { getFieldComponent, FIELD_TYPES } from "./fields/fieldRegistry";
 
-function AddFieldButton({ onClick, position, onDrop }) {
-  const [isDraggingOver, setIsDraggingOver] = useState(false);
-  const classes = isDraggingOver ? "field-container dark" : "field-container";
-
-  const handleDragOver = (e) => {
-    e.preventDefault();
-    setIsDraggingOver(true);
-  };
-
-  const handleDragLeave = (e) => {
-    if (!e.currentTarget.contains(e.relatedTarget)) {
-      setIsDraggingOver(false);
-    }
-  };
-
-  const handleDrop = (e) => {
-    e.preventDefault();
-    const dataSent = JSON.parse(e.dataTransfer.getData("text/plain"));
-    setIsDraggingOver(false);
-    console.log(
-      "Moving from",
-      dataSent.fromType,
-      dataSent.index,
-      "to",
-      position,
-    );
-    onDrop(dataSent.fromType, dataSent.index, position);
-  };
-
-  return (
-    <div
-      className={classes}
-      onDragOver={handleDragOver}
-      onDragLeave={handleDragLeave}
-      onDrop={handleDrop}
-    >
-      <button
-        onClick={onClick}
-        aria-label={`Add field at position ${position}`}
-        className="add-field"
-      >
-        +
-      </button>
-    </div>
-  );
-}
-
-function getFieldComponent({ field, index, groupHandlers, selectedGroupFieldIndex }) {
-  switch (field.type) {
-    case "chooser":
-      return <FieldTypeChooser index={index} />;
-    case "title":
-      return <FieldTitle field={field} />;
-    case "input-text":
-      return <FieldInputText field={field} />;
-    case "input-number":
-      return <FieldInputNumber field={field} />;
-    case "select":
-      return <FieldSelect field={field} />;
-    case "text":
-      return <FieldText field={field} />;
-    case "separator":
-      return <FieldSeparator field={field} />;
-    case "group":
-      return (
-        <FieldGroup
-          field={field}
-          fieldIndex={index}
-          onAddField={groupHandlers.addNewFieldToGroup}
-          onRemoveField={groupHandlers.removeFieldFromGroupAtIndex}
-          onExchangeField={groupHandlers.exchangeFieldInGroupAtIndex}
-          onMoveField={groupHandlers.moveFieldInGroup}
-          onSelectField={groupHandlers.selectGroupField}
-          selectedFieldIndex={selectedGroupFieldIndex}
-        />
-      );
-    default:
-      return null;
+function renderFieldComponent({ field, index, groupHandlers, selectedGroupFieldIndex }) {
+  // Special case: chooser field
+  if (field.type === FIELD_TYPES.CHOOSER) {
+    return <FieldTypeChooser index={index} />;
   }
+
+  // Special case: group field needs extra props
+  if (field.type === FIELD_TYPES.GROUP) {
+    return (
+      <FieldGroup
+        field={field}
+        fieldIndex={index}
+        onAddField={groupHandlers.addNewFieldToGroup}
+        onRemoveField={groupHandlers.removeFieldFromGroupAtIndex}
+        onExchangeField={groupHandlers.exchangeFieldInGroupAtIndex}
+        onMoveField={groupHandlers.moveFieldInGroup}
+        onSelectField={groupHandlers.selectGroupField}
+        selectedFieldIndex={selectedGroupFieldIndex}
+      />
+    );
+  }
+
+  // Get component from registry for all other field types
+  const Component = getFieldComponent(field.type);
+  if (!Component) {
+    return <div>Unknown field type: {field.type}</div>;
+  }
+
+  return <Component field={field} />;
 }
 
 
@@ -136,7 +79,6 @@ export function FieldsPanel() {
   };
 
   const handleDrop = (fromType, fromIndex, toIndex) => {
-    console.log("Final move:", fromType, fromIndex, "->", toIndex);
     if (
       fromIndex !== toIndex &&
       fromIndex >= 0 &&
@@ -149,7 +91,7 @@ export function FieldsPanel() {
 
   return (
     <div className="field-panel" onClick={handleBackgroundClick}>
-      <AddFieldButton
+      <DropArea
         key="button-0"
         onClick={() => addNewField(0)}
         position={0}
@@ -164,14 +106,14 @@ export function FieldsPanel() {
             onSelect={() => selectField(index)}
             isSelected={selectedFieldIndex === index}
           >
-            {getFieldComponent({
+            {renderFieldComponent({
               field: currentField,
               index,
               groupHandlers,
               selectedGroupFieldIndex: selectedFieldIndex === index ? selectedGroupFieldIndex : -1
             })}
           </FieldContainer>
-          <AddFieldButton
+          <DropArea
             onClick={() => addNewField(index + 1)}
             position={index + 1}
             onDrop={handleDrop}
