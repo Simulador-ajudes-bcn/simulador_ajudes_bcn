@@ -1,27 +1,6 @@
 import { useFormFields } from "../hooks/fields";
 import { getFieldsForChooser, FIELD_TYPES, Icon } from "form-base";
 
-let _choosersCache = null;
-export const getChoosers = () => {
-  if (!_choosersCache) {
-    const fields = getFieldsForChooser();
-    _choosersCache = Object.fromEntries(
-      fields.map(({ type, icon, label }) => [type, [icon, label]])
-    );
-  }
-  return _choosersCache;
-};
-
-function getChooserButton(fieldDef, exchangeFunc, index) {
-  const { type, icon, label } = fieldDef;
-  return (
-    <li key={index} onClick={exchangeFunc(type)}>
-      <Icon name={icon} />
-      {label}
-    </li>
-  );
-}
-
 export function FieldTypeChooser({ index }) {
   const { exchangeField } = useFormFields();
   const chooserFields = getFieldsForChooser();
@@ -37,9 +16,12 @@ export function FieldTypeChooser({ index }) {
 
   return (
     <ul>
-      {chooserFields.map((fieldDef, idx) =>
-        getChooserButton(fieldDef, exchangeTo, idx),
-      )}
+      {chooserFields.map(({ type, icon, label }, idx) => (
+        <li key={idx} onClick={exchangeTo(type)}>
+          <Icon name={icon} />
+          {label}
+        </li>
+      ))}
     </ul>
   );
 }

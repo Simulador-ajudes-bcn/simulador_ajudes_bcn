@@ -13,7 +13,11 @@ import Select from "../icons/select.svg?raw";
 
 // Some icons are from https://lucide.dev/ project
 
-const filenames = {
+/**
+ * Mutable icon registry
+ * Initialized with built-in icons, but can be extended via registerIcon()
+ */
+const iconRegistry = {
   gear: Gear,
   input: InputText,
   inputnumber: InputNumber,
@@ -29,6 +33,30 @@ const filenames = {
 };
 
 /**
+ * Register a custom icon
+ * @param {string} name - Unique icon name
+ * @param {string} svgContent - SVG content as string
+ */
+export const registerIcon = (name, svgContent) => {
+  if (!name || typeof name !== "string") {
+    throw new Error("Icon name must be a non-empty string");
+  }
+  if (!svgContent || typeof svgContent !== "string") {
+    throw new Error("Icon SVG content must be a non-empty string");
+  }
+  iconRegistry[name] = svgContent;
+};
+
+/**
+ * Check if an icon is registered
+ * @param {string} name - Icon name
+ * @returns {boolean} True if icon exists
+ */
+export const isIconRegistered = (name) => {
+  return !!iconRegistry[name];
+};
+
+/**
  * Escriu el codi SVG directament al HTML.
  */
 export const RawSvg = ({ raw }) => (
@@ -38,4 +66,11 @@ export const RawSvg = ({ raw }) => (
 /**
  * A partir d'un nom d'icona, injecta el seu SVG al codi renderitzat.
  */
-export const Icon = ({ name }) => <RawSvg raw={filenames[name]} />;
+export const Icon = ({ name }) => {
+  const svg = iconRegistry[name];
+  if (!svg) {
+    console.warn(`Icon "${name}" not found in registry`);
+    return <span className="icon-missing">?</span>;
+  }
+  return <RawSvg raw={svg} />;
+};

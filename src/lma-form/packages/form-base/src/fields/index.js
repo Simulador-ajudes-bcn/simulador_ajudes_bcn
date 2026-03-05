@@ -7,7 +7,13 @@ export {
   getFieldConfig,
   getFieldsForChooser,
   getFieldsForGroup,
+  registerField,
+  unregisterField,
+  isFieldRegistered,
 } from "./fieldRegistry";
+
+// Field Extension API
+export { registerCustomField } from "./registerCustomField";
 
 // Renderers
 export { FieldTitle } from "./renderers/FieldTitle";

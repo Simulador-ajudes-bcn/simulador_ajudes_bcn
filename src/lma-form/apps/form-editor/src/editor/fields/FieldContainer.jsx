@@ -1,6 +1,5 @@
 import { useState } from "react";
-import { getChoosers } from "../fields/type_chooser";
-import { Icon, configElementChoosers } from "form-base";
+import { Icon, configElementChoosers, getFieldDefinition } from "form-base";
 
 export function FieldContainer({
   field,
@@ -11,12 +10,13 @@ export function FieldContainer({
   children,
 }) {
   const [isDragging, setIsDragging] = useState(false);
-  const chooser = getChoosers()[field.type];
+  const fieldDef = getFieldDefinition(field.type);
   const config = field.config || [];
 
   let header = null;
-  if (chooser) {
-    const [iconName, verboseName] = chooser;
+  if (fieldDef) {
+    const iconName = fieldDef.icon;
+    const verboseName = fieldDef.label;
     const displayName = field.name || verboseName;
     header = (
       <>
