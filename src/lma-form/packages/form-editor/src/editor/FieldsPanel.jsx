@@ -2,10 +2,10 @@ import { Fragment } from "react";
 import { useFormFields } from "./hooks/fields";
 import { useNavigation } from "./hooks/navigation";
 import { usePages } from "./hooks/pages";
-import { FieldTypeChooser, FieldGroup } from "./fields";
+import { FieldTypeChooser } from "./fields";
 import { FieldContainer } from "./fields/FieldContainer";
 import { DropArea } from "./components/DropArea";
-import { getFieldComponent, FIELD_TYPES } from "form-base";
+import { getFieldComponent, FIELD_TYPES, FieldGroup } from "form-base";
 
 function renderFieldComponent({
   field,

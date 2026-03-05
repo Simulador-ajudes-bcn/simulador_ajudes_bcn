@@ -1,0 +1,21 @@
+{
+  "name": "form-editor",
+  "version": "0.0.1",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./styles": "./src/styles/editor.css"
+  },
+  "dependencies": {
+    "form-base": "workspace:*",
+    "@tippyjs/react": "^4.2.6",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "uuid": "^13.0.0"
+  },
+  "peerDependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  }
+}

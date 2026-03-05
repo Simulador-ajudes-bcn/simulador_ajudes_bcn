@@ -1,12 +1,8 @@
 {
-  "name": "form-editor",
+  "name": "@apps/lma-form-editor",
   "private": true,
   "version": "0.0.0",
   "type": "module",
-  "main": "./src/index.js",
-  "exports": {
-    ".": "./src/index.js"
-  },
   "scripts": {
     "dev": "vite",
     "build": "vite build",
@@ -14,11 +10,10 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@tippyjs/react": "^4.2.6",
+    "form-editor": "workspace:*",
     "form-base": "workspace:*",
     "react": "^19.2.0",
-    "react-dom": "^19.2.0",
-    "uuid": "^13.0.0"
+    "react-dom": "^19.2.0"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.1",

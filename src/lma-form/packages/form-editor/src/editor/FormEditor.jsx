@@ -2,7 +2,7 @@ import "../styles/editor.css";
 import { PagesList } from "./PagesList";
 import { useEffect } from "react";
 import { useGlobalState, GlobalStateProvider } from "../state/context";
-import { Server } from "../shared";
+import { Server } from "../shared/server";
 import { ConfigPanel } from "./ConfigPanel";
 import { FieldsPanel } from "./FieldsPanel";
 import { createNewState } from "./actions/state";
