@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "dev-client": "pnpm --filter form-client dev",
+    "dev-client": "pnpm --filter lma-form-client dev",
     "dev-editor": "pnpm --filter lma-form-editor dev",
     "dev-server": "node apps/form-server/server.js",
     "format": "pnpm exec prettier . --write",
