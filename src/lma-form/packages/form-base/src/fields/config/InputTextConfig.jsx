@@ -11,7 +11,7 @@ export function InputTextConfig({ field, fieldIndex, onFieldChange }) {
     onFieldChange(fieldIndex, {
       ...field,
       label: { ...label, text: e.target.value },
-      config: field.config || []
+      config: field.config || [],
     });
   };
 
@@ -19,7 +19,7 @@ export function InputTextConfig({ field, fieldIndex, onFieldChange }) {
     onFieldChange(fieldIndex, {
       ...field,
       label: { ...label, mode: newMode },
-      config: field.config || []
+      config: field.config || [],
     });
   };
 
@@ -27,7 +27,7 @@ export function InputTextConfig({ field, fieldIndex, onFieldChange }) {
     onFieldChange(fieldIndex, {
       ...field,
       name: e.target.value,
-      config: field.config || []
+      config: field.config || [],
     });
   };
 

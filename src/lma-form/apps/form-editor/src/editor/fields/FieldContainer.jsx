@@ -2,7 +2,14 @@ import { useState } from "react";
 import { choosers } from "../fields/type_chooser";
 import { Icon, configElementChoosers } from "form-base";
 
-export function FieldContainer({ field, index, onRemove, onSelect, isSelected, children }) {
+export function FieldContainer({
+  field,
+  index,
+  onRemove,
+  onSelect,
+  isSelected,
+  children,
+}) {
   const [isDragging, setIsDragging] = useState(false);
   const chooser = choosers[field.type];
   const config = field.config || [];
@@ -60,18 +67,14 @@ export function FieldContainer({ field, index, onRemove, onSelect, isSelected, c
           <div className="buttons">
             {config.map((element, idx) => {
               const [iconName] = configElementChoosers[element.type] || [];
-              return iconName ? (
-                <Icon key={idx} name={iconName} />
-              ) : null;
+              return iconName ? <Icon key={idx} name={iconName} /> : null;
             })}
             <button onClick={onRemove} aria-label={"Remove field"}>
               <Icon name={"trash"} />
             </button>
           </div>
         </div>
-        <div className={`field ${field.type}`}>
-          {children}
-        </div>
+        <div className={`field ${field.type}`}>{children}</div>
       </div>
     </div>
   );

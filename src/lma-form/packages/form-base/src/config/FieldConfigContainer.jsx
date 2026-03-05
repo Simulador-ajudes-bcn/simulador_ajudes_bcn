@@ -124,7 +124,10 @@ export function ConfigElementContainer({ field, fieldIndex, onFieldChange }) {
       {showChooser ? (
         <ConfigElementChooser onSelectElement={handleSelectElement} />
       ) : (
-        <button className="add-config-element" onClick={() => setShowChooser(true)}>
+        <button
+          className="add-config-element"
+          onClick={() => setShowChooser(true)}
+        >
           Afegir configuració
         </button>
       )}
@@ -139,13 +142,20 @@ export function ConfigElementContainer({ field, fieldIndex, onFieldChange }) {
  * @param {number} fieldIndex - Index of the field
  * @param {Function} onFieldChange - Callback when field changes
  */
-export function FieldConfigContainer({ children, field, fieldIndex, onFieldChange }) {
+export function FieldConfigContainer({
+  children,
+  field,
+  fieldIndex,
+  onFieldChange,
+}) {
   return (
     <div className="field-config-container">
-      <div className="field-config-main">
-        {children}
-      </div>
-      <ConfigElementContainer field={field} fieldIndex={fieldIndex} onFieldChange={onFieldChange} />
+      <div className="field-config-main">{children}</div>
+      <ConfigElementContainer
+        field={field}
+        fieldIndex={fieldIndex}
+        onFieldChange={onFieldChange}
+      />
     </div>
   );
 }

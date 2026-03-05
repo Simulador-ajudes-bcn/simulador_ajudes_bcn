@@ -40,7 +40,5 @@ export function Text({
     },
   ];
 
-  return (
-    <Tabs tabs={tabs} activeTab={mode} onTabChange={onModeChange} />
-  );
+  return <Tabs tabs={tabs} activeTab={mode} onTabChange={onModeChange} />;
 }

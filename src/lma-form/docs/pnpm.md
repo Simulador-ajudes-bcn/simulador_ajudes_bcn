@@ -12,6 +12,6 @@ Al fitxer `pnpm-workspace.yaml` trobem la definició del workspace al projecte. 
 
 Per instal·lar a un projecte concret farem ús de la comanda `pnpm --filter <nom-del-paquet> add <nom-de-la-llibrería>`. Per exemple, per instal·lar `tippyjs/react` sols al `form-editor` he fet:
 
-``` 
+```
 pnpm --filter form-editor add @tippyjs/react
 ```

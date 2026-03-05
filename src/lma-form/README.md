@@ -32,7 +32,6 @@ Executar el client en mode desenvolupament:
 pnpm dev-client
 ```
 
-
 Pots executar un servidor de proves que farà la persistència de les dades amb:
 
 ```

@@ -10,7 +10,11 @@ function SelectOption({ option, index, onRemove, onUpdate }) {
   const [isExpanded, setIsExpanded] = useState(false);
 
   return (
-    <details className="select-option" open={isExpanded} onToggle={(e) => setIsExpanded(e.target.open)}>
+    <details
+      className="select-option"
+      open={isExpanded}
+      onToggle={(e) => setIsExpanded(e.target.open)}
+    >
       <summary>
         <span className="select-option-label">{label}</span>
         <button
@@ -25,7 +29,10 @@ function SelectOption({ option, index, onRemove, onUpdate }) {
         </button>
       </summary>
       <div className="select-option-content">
-        <SelectOptionConfig option={option} onChange={(updatedOption) => onUpdate(index, updatedOption)} />
+        <SelectOptionConfig
+          option={option}
+          onChange={(updatedOption) => onUpdate(index, updatedOption)}
+        />
       </div>
     </details>
   );
@@ -80,7 +87,7 @@ export function SelectConfig({ field, fieldIndex, onFieldChange }) {
     onFieldChange(fieldIndex, {
       ...field,
       label: { ...label, text: e.target.value },
-      config: field.config || []
+      config: field.config || [],
     });
   };
 
@@ -88,7 +95,7 @@ export function SelectConfig({ field, fieldIndex, onFieldChange }) {
     onFieldChange(fieldIndex, {
       ...field,
       label: { ...label, mode: newMode },
-      config: field.config || []
+      config: field.config || [],
     });
   };
 
@@ -96,7 +103,7 @@ export function SelectConfig({ field, fieldIndex, onFieldChange }) {
     onFieldChange(fieldIndex, {
       ...field,
       name: e.target.value,
-      config: field.config || []
+      config: field.config || [],
     });
   };
 
@@ -104,7 +111,7 @@ export function SelectConfig({ field, fieldIndex, onFieldChange }) {
     onFieldChange(fieldIndex, {
       ...field,
       items: newItems,
-      config: field.config || []
+      config: field.config || [],
     });
   };
 

@@ -1,10 +1,18 @@
 import { Fragment } from "react";
 import { Icon } from "../components/Icon";
-import { getFieldsForGroup, getFieldComponent, FIELD_TYPES } from "./fieldRegistry";
+import {
+  getFieldsForGroup,
+  getFieldComponent,
+  FIELD_TYPES,
+} from "./fieldRegistry";
 
 // Group-specific type chooser that uses group exchange function
 // Automatically uses only fields that are allowed in groups (from registry)
-export function GroupFieldTypeChooser({ groupIndex, fieldIndex, onExchangeField }) {
+export function GroupFieldTypeChooser({
+  groupIndex,
+  fieldIndex,
+  onExchangeField,
+}) {
   const groupFields = getFieldsForGroup();
 
   const exchangeTo = (type) => () => {
@@ -24,10 +32,21 @@ export function GroupFieldTypeChooser({ groupIndex, fieldIndex, onExchangeField 
   );
 }
 
-export function renderGroupFieldComponent({ field, index, groupIndex, onExchangeField }) {
+export function renderGroupFieldComponent({
+  field,
+  index,
+  groupIndex,
+  onExchangeField,
+}) {
   // Special case: chooser field
   if (field.type === FIELD_TYPES.CHOOSER) {
-    return <GroupFieldTypeChooser groupIndex={groupIndex} fieldIndex={index} onExchangeField={onExchangeField} />;
+    return (
+      <GroupFieldTypeChooser
+        groupIndex={groupIndex}
+        fieldIndex={index}
+        onExchangeField={onExchangeField}
+      />
+    );
   }
 
   // Get component from registry for all other field types
@@ -65,7 +84,7 @@ export function FieldGroup({
   onSelectField,
   selectedFieldIndex,
   FieldContainer,
-  DropArea
+  DropArea,
 }) {
   const groupFields = field.fields || [];
 
@@ -86,7 +105,9 @@ export function FieldGroup({
       <div className="field-group">
         {groupFields.map((currentField, index) => {
           const Component = getFieldComponent(currentField.type);
-          return Component ? <Component key={index} field={currentField} /> : null;
+          return Component ? (
+            <Component key={index} field={currentField} />
+          ) : null;
         })}
       </div>
     );
@@ -115,7 +136,7 @@ export function FieldGroup({
               field: currentField,
               index,
               groupIndex: fieldIndex,
-              onExchangeField
+              onExchangeField,
             })}
           </FieldContainer>
           <DropArea

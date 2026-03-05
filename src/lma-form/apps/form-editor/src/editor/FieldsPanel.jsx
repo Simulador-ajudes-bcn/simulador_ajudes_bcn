@@ -7,7 +7,12 @@ import { FieldContainer } from "./fields/FieldContainer";
 import { DropArea } from "./components/DropArea";
 import { getFieldComponent, FIELD_TYPES } from "form-base";
 
-function renderFieldComponent({ field, index, groupHandlers, selectedGroupFieldIndex }) {
+function renderFieldComponent({
+  field,
+  index,
+  groupHandlers,
+  selectedGroupFieldIndex,
+}) {
   // Special case: chooser field
   if (field.type === FIELD_TYPES.CHOOSER) {
     return <FieldTypeChooser index={index} />;
@@ -39,7 +44,6 @@ function renderFieldComponent({ field, index, groupHandlers, selectedGroupFieldI
 
   return <Component field={field} />;
 }
-
 
 export function FieldsPanel() {
   const {
@@ -112,7 +116,8 @@ export function FieldsPanel() {
               field: currentField,
               index,
               groupHandlers,
-              selectedGroupFieldIndex: selectedFieldIndex === index ? selectedGroupFieldIndex : -1
+              selectedGroupFieldIndex:
+                selectedFieldIndex === index ? selectedGroupFieldIndex : -1,
             })}
           </FieldContainer>
           <DropArea

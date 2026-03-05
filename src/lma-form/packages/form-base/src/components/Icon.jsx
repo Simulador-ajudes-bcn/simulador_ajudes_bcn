@@ -25,7 +25,7 @@ const filenames = {
   group: Group,
   separator: Separator,
   help: Help,
-  select: Select
+  select: Select,
 };
 
 /**

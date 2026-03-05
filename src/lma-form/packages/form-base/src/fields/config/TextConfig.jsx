@@ -9,7 +9,7 @@ export function TextConfig({ field, fieldIndex, onFieldChange }) {
     onFieldChange(fieldIndex, {
       ...field,
       text: { ...text, text: e.target.value },
-      config: field.config || []
+      config: field.config || [],
     });
   };
 
@@ -17,7 +17,7 @@ export function TextConfig({ field, fieldIndex, onFieldChange }) {
     onFieldChange(fieldIndex, {
       ...field,
       text: { ...text, mode: newMode },
-      config: field.config || []
+      config: field.config || [],
     });
   };
 

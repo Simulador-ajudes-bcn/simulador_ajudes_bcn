@@ -33,11 +33,29 @@ export const useFormFields = () => {
   const addNewFieldToGroup = (groupIndex, fieldIndex) =>
     dispatch(addNewFieldInGroup(pages, currentPageIdx, groupIndex, fieldIndex));
   const removeFieldFromGroupAtIndex = (groupIndex, fieldIndex) =>
-    dispatch(removeFieldFromGroup(pages, currentPageIdx, groupIndex, fieldIndex));
+    dispatch(
+      removeFieldFromGroup(pages, currentPageIdx, groupIndex, fieldIndex),
+    );
   const exchangeFieldInGroupAtIndex = (groupIndex, fieldIndex, field) =>
-    dispatch(exchangeFieldInGroup(pages, currentPageIdx, groupIndex, fieldIndex, field));
+    dispatch(
+      exchangeFieldInGroup(
+        pages,
+        currentPageIdx,
+        groupIndex,
+        fieldIndex,
+        field,
+      ),
+    );
   const moveFieldInGroup = (groupIndex, fromIndex, toIndex) =>
-    dispatch(updateGroupFieldsOrder(pages, currentPageIdx, groupIndex, fromIndex, toIndex));
+    dispatch(
+      updateGroupFieldsOrder(
+        pages,
+        currentPageIdx,
+        groupIndex,
+        fromIndex,
+        toIndex,
+      ),
+    );
   const selectGroupField = (groupIndex, fieldIndex) =>
     dispatch(activateGroupField(groupIndex, fieldIndex));
 

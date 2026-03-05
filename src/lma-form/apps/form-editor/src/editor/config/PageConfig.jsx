@@ -45,9 +45,13 @@ export function PageConfig({ page }) {
         ) : (
           <h2>{page.name}</h2>
         )}
-        <button onClick={handleEditClick}><Icon name="pencil" /></button>
+        <button onClick={handleEditClick}>
+          <Icon name="pencil" />
+        </button>
       </div>
-      <button onClick={removeCurrentPage}><Icon name="trash" /></button>
+      <button onClick={removeCurrentPage}>
+        <Icon name="trash" />
+      </button>
     </div>
   );
 }

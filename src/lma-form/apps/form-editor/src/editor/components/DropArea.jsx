@@ -2,13 +2,13 @@ import { useState } from "react";
 
 function AddFieldButton({ onClick, position }) {
   return (
-      <button
-        onClick={onClick}
-        aria-label={`Add field at position ${position}`}
-        className="add-field"
-      >
-        +
-      </button>
+    <button
+      onClick={onClick}
+      aria-label={`Add field at position ${position}`}
+      className="add-field"
+    >
+      +
+    </button>
   );
 }
 

@@ -11,8 +11,16 @@ export function HelpIcon({ title, text, onChange }) {
 
   return (
     <div>
-      <Text label="Title" text={title || ""} handleTextChange={handleTitleChange} />
-      <Text label="Text" text={text || ""} handleTextChange={handleTextChange} />
+      <Text
+        label="Title"
+        text={title || ""}
+        handleTextChange={handleTitleChange}
+      />
+      <Text
+        label="Text"
+        text={text || ""}
+        handleTextChange={handleTextChange}
+      />
     </div>
   );
 }

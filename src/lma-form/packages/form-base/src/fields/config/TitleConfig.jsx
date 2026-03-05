@@ -11,7 +11,7 @@ export function TitleConfig({ field, fieldIndex, onFieldChange }) {
     onFieldChange(fieldIndex, {
       ...field,
       text: { ...text, text: e.target.value },
-      config: field.config || []
+      config: field.config || [],
     });
   };
 
@@ -19,7 +19,7 @@ export function TitleConfig({ field, fieldIndex, onFieldChange }) {
     onFieldChange(fieldIndex, {
       ...field,
       text: { ...text, mode: newMode },
-      config: field.config || []
+      config: field.config || [],
     });
   };
 
@@ -27,7 +27,7 @@ export function TitleConfig({ field, fieldIndex, onFieldChange }) {
     onFieldChange(fieldIndex, {
       ...field,
       level: e.target.value,
-      config: field.config || []
+      config: field.config || [],
     });
   };
 
@@ -46,10 +46,7 @@ export function TitleConfig({ field, fieldIndex, onFieldChange }) {
       />
       <label>
         Tipus
-        <select
-          value={field.level || "h2"}
-          onChange={handleLevelChange}
-        >
+        <select value={field.level || "h2"} onChange={handleLevelChange}>
           {headingLevels.map((level) => (
             <option key={level} value={level}>
               {level.toUpperCase()}

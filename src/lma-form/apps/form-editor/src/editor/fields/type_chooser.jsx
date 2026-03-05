@@ -10,24 +10,27 @@ export const getChoosers = () => {
   if (!_choosersCache) {
     const fields = getFieldsForChooser();
     _choosersCache = Object.fromEntries(
-      fields.map(({ type, icon, label }) => [type, [icon, label]])
+      fields.map(({ type, icon, label }) => [type, [icon, label]]),
     );
   }
   return _choosersCache;
 };
 
 // Deprecated: use getChoosers() instead
-export const choosers = new Proxy({}, {
-  get(target, prop) {
-    return getChoosers()[prop];
+export const choosers = new Proxy(
+  {},
+  {
+    get(target, prop) {
+      return getChoosers()[prop];
+    },
+    ownKeys() {
+      return Object.keys(getChoosers());
+    },
+    getOwnPropertyDescriptor(target, prop) {
+      return Object.getOwnPropertyDescriptor(getChoosers(), prop);
+    },
   },
-  ownKeys() {
-    return Object.keys(getChoosers());
-  },
-  getOwnPropertyDescriptor(target, prop) {
-    return Object.getOwnPropertyDescriptor(getChoosers(), prop);
-  }
-});
+);
 
 function getChooserButton(fieldDef, exchangeFunc, index) {
   const { type, icon, label } = fieldDef;

@@ -4,7 +4,7 @@ import {
   UPDATE_FIELDS,
   UPDATE_TMP_FIELDS,
 } from "../../state/messages";
-import { v4 as uuidv4 } from 'uuid';
+import { v4 as uuidv4 } from "uuid";
 
 export function addNewFieldInIndex(pages, pageIdx, fieldIdx) {
   const newField = {
@@ -107,7 +107,13 @@ export function removeFieldFromGroup(pages, pageIdx, groupIdx, fieldIdx) {
   };
 }
 
-export function exchangeFieldInGroup(pages, pageIdx, groupIdx, fieldIdx, newField) {
+export function exchangeFieldInGroup(
+  pages,
+  pageIdx,
+  groupIdx,
+  fieldIdx,
+  newField,
+) {
   let page = { ...pages[pageIdx] };
   let group = { ...page.fields[groupIdx] };
 
@@ -115,9 +121,7 @@ export function exchangeFieldInGroup(pages, pageIdx, groupIdx, fieldIdx, newFiel
     idx === fieldIdx ? newField : f,
   );
 
-  page.fields = page.fields.map((f, idx) =>
-    idx === groupIdx ? group : f,
-  );
+  page.fields = page.fields.map((f, idx) => (idx === groupIdx ? group : f));
 
   const newPages = pages.map((p, currentIdx) =>
     pageIdx === currentIdx ? page : p,
@@ -129,7 +133,13 @@ export function exchangeFieldInGroup(pages, pageIdx, groupIdx, fieldIdx, newFiel
   };
 }
 
-export function updateGroupFieldsOrder(pages, pageIdx, groupIdx, fromIndex, toIndex) {
+export function updateGroupFieldsOrder(
+  pages,
+  pageIdx,
+  groupIdx,
+  fromIndex,
+  toIndex,
+) {
   let page = pages[pageIdx];
   let group = page.fields[groupIdx];
 

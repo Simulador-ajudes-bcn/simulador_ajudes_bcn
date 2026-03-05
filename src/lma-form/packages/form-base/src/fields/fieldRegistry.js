@@ -1,30 +1,30 @@
-import { FieldTitle } from './renderers/FieldTitle';
-import { FieldText } from './renderers/FieldText';
-import { FieldInputText } from './renderers/FieldInputText';
-import { FieldInputNumber } from './renderers/FieldInputNumber';
-import { FieldSelect } from './renderers/FieldSelect';
-import { FieldSeparator } from './renderers/FieldSeparator';
-import { FieldGroup } from './FieldGroup';
+import { FieldTitle } from "./renderers/FieldTitle";
+import { FieldText } from "./renderers/FieldText";
+import { FieldInputText } from "./renderers/FieldInputText";
+import { FieldInputNumber } from "./renderers/FieldInputNumber";
+import { FieldSelect } from "./renderers/FieldSelect";
+import { FieldSeparator } from "./renderers/FieldSeparator";
+import { FieldGroup } from "./FieldGroup";
 
-import { TitleConfig } from './config/TitleConfig';
-import { TextConfig } from './config/TextConfig';
-import { InputTextConfig } from './config/InputTextConfig';
-import { InputNumberConfig } from './config/InputNumberConfig';
-import { SelectConfig } from './config/SelectConfig';
-import { GroupConfig } from './config/GroupConfig';
+import { TitleConfig } from "./config/TitleConfig";
+import { TextConfig } from "./config/TextConfig";
+import { InputTextConfig } from "./config/InputTextConfig";
+import { InputNumberConfig } from "./config/InputNumberConfig";
+import { SelectConfig } from "./config/SelectConfig";
+import { GroupConfig } from "./config/GroupConfig";
 
 /**
  * Field type constants
  */
 export const FIELD_TYPES = {
-  CHOOSER: 'chooser',
-  TITLE: 'title',
-  TEXT: 'text',
-  INPUT_TEXT: 'input-text',
-  INPUT_NUMBER: 'input-number',
-  SELECT: 'select',
-  SEPARATOR: 'separator',
-  GROUP: 'group',
+  CHOOSER: "chooser",
+  TITLE: "title",
+  TEXT: "text",
+  INPUT_TEXT: "input-text",
+  INPUT_NUMBER: "input-number",
+  SELECT: "select",
+  SEPARATOR: "separator",
+  GROUP: "group",
 };
 
 /**
@@ -39,50 +39,50 @@ export const FIELD_TYPES = {
  */
 export const fieldRegistry = {
   [FIELD_TYPES.TITLE]: {
-    icon: 'title',
-    label: 'Títol',
+    icon: "title",
+    label: "Títol",
     component: FieldTitle,
     config: TitleConfig,
     allowInGroup: true,
   },
   [FIELD_TYPES.TEXT]: {
-    icon: 'text',
-    label: 'Paràgraf',
+    icon: "text",
+    label: "Paràgraf",
     component: FieldText,
     config: TextConfig,
     allowInGroup: true,
   },
   [FIELD_TYPES.INPUT_TEXT]: {
-    icon: 'input',
-    label: 'Camp de text',
+    icon: "input",
+    label: "Camp de text",
     component: FieldInputText,
     config: InputTextConfig,
     allowInGroup: true,
   },
   [FIELD_TYPES.INPUT_NUMBER]: {
-    icon: 'inputnumber',
-    label: 'Camp numèric',
+    icon: "inputnumber",
+    label: "Camp numèric",
     component: FieldInputNumber,
     config: InputNumberConfig,
     allowInGroup: true,
   },
   [FIELD_TYPES.SELECT]: {
-    icon: 'select',
-    label: 'Selector',
+    icon: "select",
+    label: "Selector",
     component: FieldSelect,
     config: SelectConfig,
     allowInGroup: true,
   },
   [FIELD_TYPES.SEPARATOR]: {
-    icon: 'separator',
-    label: 'Separador',
+    icon: "separator",
+    label: "Separador",
     component: FieldSeparator,
     config: null, // No config panel needed
     allowInGroup: true,
   },
   [FIELD_TYPES.GROUP]: {
-    icon: 'group',
-    label: 'Grup',
+    icon: "group",
+    label: "Grup",
     component: FieldGroup,
     config: GroupConfig,
     allowInGroup: true,
