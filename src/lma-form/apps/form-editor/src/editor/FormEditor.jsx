@@ -1,30 +1,36 @@
 import "../styles/editor.css";
 import { PagesList } from "./PagesList";
 import { useEffect } from "react";
-import { useGlobalState } from "../state/context";
+import { useGlobalState, GlobalStateProvider } from "../state/context";
 import { Server } from "../shared";
 import { ConfigPanel } from "./ConfigPanel";
 import { FieldsPanel } from "./FieldsPanel";
 import { createNewState } from "./actions/state";
 
 /**
- * Component base del formulari. Obté la configuració actual per carregar-la i
- * mostra l'estructura del editor.
+ * Internal FormEditor component that expects GlobalStateProvider context.
+ * Handles config loading and renders the editor UI.
  */
-export function FormEditor() {
+function FormEditorInternal({ initialConfig }) {
   const { dispatch } = useGlobalState();
 
   useEffect(() => {
-    const fetchConfig = async () => {
-      try {
-        const config = await Server.getConfig();
-        dispatch(createNewState(config));
-      } catch (error) {
-        console.error("Error fetching configuration:", error);
-      }
-    };
-    fetchConfig();
-  }, [dispatch]);
+    if (initialConfig) {
+      // Use provided config
+      dispatch(createNewState(initialConfig));
+    } else {
+      // Fetch from server (current behavior)
+      const fetchConfig = async () => {
+        try {
+          const config = await Server.getConfig();
+          dispatch(createNewState(config));
+        } catch (error) {
+          console.error("Error fetching configuration:", error);
+        }
+      };
+      fetchConfig();
+    }
+  }, [dispatch, initialConfig]);
 
   // El layout de l'aplicació. view-panel i config-panel son les dues columnes.
   // La primera on es mostren les pàgines (PagesList) i els camps afegits al
@@ -40,5 +46,31 @@ export function FormEditor() {
         <ConfigPanel />
       </div>
     </div>
+  );
+}
+
+/**
+ * FormEditor - Self-contained form editor component
+ *
+ * Can be used standalone or imported into other applications.
+ * Includes its own GlobalStateProvider for state management.
+ *
+ * @param {Object} props
+ * @param {Object} [props.initialConfig] - Optional initial form configuration
+ *   If not provided, will fetch from Server.getConfig()
+ *
+ * @example
+ * // Standalone usage (fetches from server)
+ * <FormEditor />
+ *
+ * @example
+ * // With initial config
+ * <FormEditor initialConfig={myConfig} />
+ */
+export function FormEditor({ initialConfig }) {
+  return (
+    <GlobalStateProvider>
+      <FormEditorInternal initialConfig={initialConfig} />
+    </GlobalStateProvider>
   );
 }
