@@ -1,5 +1,5 @@
 import { Tabs } from "./Tabs";
-import { Icon } from "../../shared/icons";
+import { Icon } from "form-base";
 
 export function Text({
   label,

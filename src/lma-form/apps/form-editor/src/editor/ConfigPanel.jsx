@@ -1,7 +1,6 @@
 import { AppConfig } from "./config/AppConfig";
 import { PageConfig } from "./config/PageConfig";
-import { FieldConfig } from "./config/FieldConfig";
-import { ConfigContainer } from "./config/ConfigContainer";
+import { FieldConfig, FieldConfigContainer, ConfigContainer } from "form-base";
 import { useNavigation } from "./hooks/navigation";
 import { useForm } from "./hooks/form";
 import { useFormFields } from "./hooks/fields";
@@ -14,7 +13,7 @@ import { useFormFields } from "./hooks/fields";
 export function ConfigPanel() {
   const { currentConfig } = useNavigation();
   const { getPageByIndex } = useForm();
-  const { currentPageFields } = useFormFields();
+  const { currentPageFields, exchangeField } = useFormFields();
 
   if (!currentConfig) return <></>;
 
@@ -28,7 +27,17 @@ export function ConfigPanel() {
     const field = currentPageFields[currentConfig.index];
     if (field) {
       configObject = (
-        <FieldConfig field={field} fieldIndex={currentConfig.index} />
+        <FieldConfigContainer
+          field={field}
+          fieldIndex={currentConfig.index}
+          onFieldChange={exchangeField}
+        >
+          <FieldConfig
+            field={field}
+            fieldIndex={currentConfig.index}
+            onFieldChange={exchangeField}
+          />
+        </FieldConfigContainer>
       );
     }
   }

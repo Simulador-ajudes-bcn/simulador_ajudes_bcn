@@ -1,11 +1,16 @@
 import { getFieldConfig, FIELD_TYPES } from "../fields/fieldRegistry";
-import { FieldConfigContainer } from "./FieldConfigContainer";
 
 function NotImplemented({ field }) {
   return <p>Camp «{field.type}»: not implemented</p>;
 }
 
-export function FieldConfig({ field, fieldIndex }) {
+/**
+ * FieldConfig - Renders the configuration panel for a field
+ * @param {Object} field - The field to configure
+ * @param {number} fieldIndex - Index of the field
+ * @param {Function} onFieldChange - Callback when field changes
+ */
+export function FieldConfig({ field, fieldIndex, onFieldChange }) {
   // Don't show config for chooser fields
   if (!field || field.type === FIELD_TYPES.CHOOSER) {
     return null;
@@ -15,8 +20,10 @@ export function FieldConfig({ field, fieldIndex }) {
   const Component = getFieldConfig(field.type) || NotImplemented;
 
   return (
-    <FieldConfigContainer field={field} fieldIndex={fieldIndex}>
-      <Component field={field} fieldIndex={fieldIndex} />
-    </FieldConfigContainer>
+    <Component
+      field={field}
+      fieldIndex={fieldIndex}
+      onFieldChange={onFieldChange}
+    />
   );
 }

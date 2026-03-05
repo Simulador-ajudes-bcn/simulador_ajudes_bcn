@@ -1,6 +1,6 @@
+import { RAW } from "../../constants";
 import { Text } from "../../components/Text";
 import { SimpleText } from "../../components/SimpleText";
-import { RAW } from "../../constants";
 
 export function SelectOptionConfig({ option, onChange }) {
   const label = option.label || { text: "", mode: RAW };

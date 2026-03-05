@@ -5,7 +5,7 @@ import { usePages } from "./hooks/pages";
 import { FieldTypeChooser, FieldGroup } from "./fields";
 import { FieldContainer } from "./fields/FieldContainer";
 import { DropArea } from "./components/DropArea";
-import { getFieldComponent, FIELD_TYPES } from "./fields/fieldRegistry";
+import { getFieldComponent, FIELD_TYPES } from "form-base";
 
 function renderFieldComponent({ field, index, groupHandlers, selectedGroupFieldIndex }) {
   // Special case: chooser field
@@ -25,6 +25,8 @@ function renderFieldComponent({ field, index, groupHandlers, selectedGroupFieldI
         onMoveField={groupHandlers.moveFieldInGroup}
         onSelectField={groupHandlers.selectGroupField}
         selectedFieldIndex={selectedGroupFieldIndex}
+        FieldContainer={FieldContainer}
+        DropArea={DropArea}
       />
     );
   }

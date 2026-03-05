@@ -1,7 +1,6 @@
 import { useState } from "react";
-import { Icon } from "../../shared/icons";
+import { Icon } from "../components/Icon";
 import { HelpIcon } from "./elements/HelpIcon";
-import { useFormFields } from "../hooks/fields";
 
 /**
  * El chooser és un diccionari que conté els següents valors, en una llista, per una key:
@@ -70,8 +69,13 @@ function ConfigElement({ element, index, onRemove, onUpdate }) {
   );
 }
 
-export function ConfigElementContainer({ field, fieldIndex }) {
-  const { exchangeField } = useFormFields();
+/**
+ * ConfigElementContainer - Manages config elements for a field
+ * @param {Object} field - The field being configured
+ * @param {number} fieldIndex - Index of the field
+ * @param {Function} onFieldChange - Callback when field changes
+ */
+export function ConfigElementContainer({ field, fieldIndex, onFieldChange }) {
   const [showChooser, setShowChooser] = useState(false);
 
   const config = field.config || [];
@@ -81,7 +85,7 @@ export function ConfigElementContainer({ field, fieldIndex }) {
       type: elementType,
       props: {},
     };
-    exchangeField(fieldIndex, {
+    onFieldChange(fieldIndex, {
       ...field,
       config: [...config, newElement],
     });
@@ -89,7 +93,7 @@ export function ConfigElementContainer({ field, fieldIndex }) {
   };
 
   const handleRemove = (index) => {
-    exchangeField(fieldIndex, {
+    onFieldChange(fieldIndex, {
       ...field,
       config: config.filter((_, i) => i !== index),
     });
@@ -98,7 +102,7 @@ export function ConfigElementContainer({ field, fieldIndex }) {
   const handleUpdate = (index, updatedElement) => {
     const newConfig = [...config];
     newConfig[index] = updatedElement;
-    exchangeField(fieldIndex, {
+    onFieldChange(fieldIndex, {
       ...field,
       config: newConfig,
     });
@@ -128,13 +132,20 @@ export function ConfigElementContainer({ field, fieldIndex }) {
   );
 }
 
-export function FieldConfigContainer({ children, field, fieldIndex }) {
+/**
+ * FieldConfigContainer - Container for field configuration panel
+ * @param {ReactNode} children - Main config content
+ * @param {Object} field - The field being configured
+ * @param {number} fieldIndex - Index of the field
+ * @param {Function} onFieldChange - Callback when field changes
+ */
+export function FieldConfigContainer({ children, field, fieldIndex, onFieldChange }) {
   return (
     <div className="field-config-container">
       <div className="field-config-main">
         {children}
       </div>
-      <ConfigElementContainer field={field} fieldIndex={fieldIndex} />
+      <ConfigElementContainer field={field} fieldIndex={fieldIndex} onFieldChange={onFieldChange} />
     </div>
   );
 }

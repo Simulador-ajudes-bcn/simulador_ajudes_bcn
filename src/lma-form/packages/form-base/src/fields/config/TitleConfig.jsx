@@ -1,17 +1,14 @@
-import { useFormFields } from "../../hooks/fields";
-import { Icon } from "../../../shared/icons";
-import { Text } from "../../components/Text";
+import { Icon } from "../../components/Icon";
 import { RAW, I18N } from "../../constants";
+import { Text } from "../../components/Text";
 
 const headingLevels = ["h1", "h2", "h3", "h4", "h5", "h6"];
 
-export function TitleConfig({ field, fieldIndex }) {
-  const { exchangeField } = useFormFields();
-
+export function TitleConfig({ field, fieldIndex, onFieldChange }) {
   const text = field.text || { text: "", mode: RAW };
 
   const handleTextChange = (e) => {
-    exchangeField(fieldIndex, {
+    onFieldChange(fieldIndex, {
       ...field,
       text: { ...text, text: e.target.value },
       config: field.config || []
@@ -19,7 +16,7 @@ export function TitleConfig({ field, fieldIndex }) {
   };
 
   const handleModeChange = (newMode) => {
-    exchangeField(fieldIndex, {
+    onFieldChange(fieldIndex, {
       ...field,
       text: { ...text, mode: newMode },
       config: field.config || []
@@ -27,7 +24,7 @@ export function TitleConfig({ field, fieldIndex }) {
   };
 
   const handleLevelChange = (e) => {
-    exchangeField(fieldIndex, {
+    onFieldChange(fieldIndex, {
       ...field,
       level: e.target.value,
       config: field.config || []

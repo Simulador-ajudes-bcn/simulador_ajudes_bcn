@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { choosers } from "../fields/type_chooser";
-import { Icon } from "../../shared/icons";
-import { configElementChoosers } from "../config/FieldConfigContainer";
+import { Icon, configElementChoosers } from "form-base";
 
 export function FieldContainer({ field, index, onRemove, onSelect, isSelected, children }) {
   const [isDragging, setIsDragging] = useState(false);

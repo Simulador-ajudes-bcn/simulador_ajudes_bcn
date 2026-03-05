@@ -1,17 +1,14 @@
-import { useFormFields } from "../../hooks/fields";
-import { Icon } from "../../../shared/icons";
+import { Icon } from "../../components/Icon";
+import { RAW, I18N } from "../../constants";
 import { Text } from "../../components/Text";
 import { SimpleText } from "../../components/SimpleText";
-import { RAW, I18N } from "../../constants";
 
-export function InputTextConfig({ field, fieldIndex }) {
-  const { exchangeField } = useFormFields();
-
+export function InputTextConfig({ field, fieldIndex, onFieldChange }) {
   const label = field.label || { text: "", mode: RAW };
   const name = field.name || "";
 
   const handleLabelChange = (e) => {
-    exchangeField(fieldIndex, {
+    onFieldChange(fieldIndex, {
       ...field,
       label: { ...label, text: e.target.value },
       config: field.config || []
@@ -19,7 +16,7 @@ export function InputTextConfig({ field, fieldIndex }) {
   };
 
   const handleModeChange = (newMode) => {
-    exchangeField(fieldIndex, {
+    onFieldChange(fieldIndex, {
       ...field,
       label: { ...label, mode: newMode },
       config: field.config || []
@@ -27,7 +24,7 @@ export function InputTextConfig({ field, fieldIndex }) {
   };
 
   const handleNameChange = (e) => {
-    exchangeField(fieldIndex, {
+    onFieldChange(fieldIndex, {
       ...field,
       name: e.target.value,
       config: field.config || []

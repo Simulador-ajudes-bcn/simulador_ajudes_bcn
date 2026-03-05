@@ -1,6 +1,6 @@
-import { Icon } from "../../../shared/icons";
+import { Icon } from "../../components/Icon";
 
-export function GroupConfig({ field, fieldIndex }) {
+export function GroupConfig({ field, fieldIndex, onFieldChange }) {
   return (
     <div className="config-field-group">
       <h3>

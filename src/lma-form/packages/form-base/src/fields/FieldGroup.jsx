@@ -1,12 +1,10 @@
 import { Fragment } from "react";
-import { Icon } from "../../shared/icons";
-import { FieldContainer } from "./FieldContainer";
-import { DropArea } from "../components/DropArea";
+import { Icon } from "../components/Icon";
 import { getFieldsForGroup, getFieldComponent, FIELD_TYPES } from "./fieldRegistry";
 
 // Group-specific type chooser that uses group exchange function
 // Automatically uses only fields that are allowed in groups (from registry)
-function GroupFieldTypeChooser({ groupIndex, fieldIndex, onExchangeField }) {
+export function GroupFieldTypeChooser({ groupIndex, fieldIndex, onExchangeField }) {
   const groupFields = getFieldsForGroup();
 
   const exchangeTo = (type) => () => {
@@ -26,7 +24,7 @@ function GroupFieldTypeChooser({ groupIndex, fieldIndex, onExchangeField }) {
   );
 }
 
-function renderGroupFieldComponent({ field, index, groupIndex, onExchangeField }) {
+export function renderGroupFieldComponent({ field, index, groupIndex, onExchangeField }) {
   // Special case: chooser field
   if (field.type === FIELD_TYPES.CHOOSER) {
     return <GroupFieldTypeChooser groupIndex={groupIndex} fieldIndex={index} onExchangeField={onExchangeField} />;
@@ -41,7 +39,34 @@ function renderGroupFieldComponent({ field, index, groupIndex, onExchangeField }
   return <Component field={field} />;
 }
 
-export function FieldGroup({ field, fieldIndex, onAddField, onRemoveField, onExchangeField, onMoveField, onSelectField, selectedFieldIndex }) {
+/**
+ * FieldGroup component - displays a group of fields
+ * Can be used with or without editor features (FieldContainer/DropArea)
+ *
+ * @param {Object} props
+ * @param {Object} props.field - Field data containing fields array
+ * @param {number} props.fieldIndex - Index of this group in parent
+ * @param {Function} [props.onAddField] - Callback for adding field (editor only)
+ * @param {Function} [props.onRemoveField] - Callback for removing field (editor only)
+ * @param {Function} [props.onExchangeField] - Callback for exchanging field type (editor only)
+ * @param {Function} [props.onMoveField] - Callback for moving field (editor only)
+ * @param {Function} [props.onSelectField] - Callback for selecting field (editor only)
+ * @param {number} [props.selectedFieldIndex] - Currently selected field index (editor only)
+ * @param {Component} [props.FieldContainer] - Editor's FieldContainer component (optional)
+ * @param {Component} [props.DropArea] - Editor's DropArea component (optional)
+ */
+export function FieldGroup({
+  field,
+  fieldIndex,
+  onAddField,
+  onRemoveField,
+  onExchangeField,
+  onMoveField,
+  onSelectField,
+  selectedFieldIndex,
+  FieldContainer,
+  DropArea
+}) {
   const groupFields = field.fields || [];
 
   const handleDrop = (fromType, fromIndex, toIndex) => {
@@ -55,6 +80,19 @@ export function FieldGroup({ field, fieldIndex, onAddField, onRemoveField, onExc
     }
   };
 
+  // Simple render without editor features
+  if (!FieldContainer || !DropArea) {
+    return (
+      <div className="field-group">
+        {groupFields.map((currentField, index) => {
+          const Component = getFieldComponent(currentField.type);
+          return Component ? <Component key={index} field={currentField} /> : null;
+        })}
+      </div>
+    );
+  }
+
+  // Full editor render with FieldContainer and DropArea
   return (
     <div className="field-group">
       <DropArea

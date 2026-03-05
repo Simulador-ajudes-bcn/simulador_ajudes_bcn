@@ -1,6 +1,5 @@
 import { useFormFields } from "../hooks/fields";
-import { Icon } from "../../shared/icons";
-import { getFieldsForChooser, FIELD_TYPES } from "./fieldRegistry";
+import { Icon, getFieldsForChooser, FIELD_TYPES } from "form-base";
 
 /**
  * Export choosers in the old format for backward compatibility

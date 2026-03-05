@@ -1,10 +1,9 @@
 import { useState } from "react";
-import { useFormFields } from "../../hooks/fields";
-import { Icon } from "../../../shared/icons";
+import { Icon } from "../../components/Icon";
+import { RAW } from "../../constants";
 import { Text } from "../../components/Text";
 import { SimpleText } from "../../components/SimpleText";
 import { SelectOptionConfig } from "./SelectOptionConfig";
-import { RAW } from "../../constants";
 
 function SelectOption({ option, index, onRemove, onUpdate }) {
   const label = option.label?.text || option.value || "Opció";
@@ -72,15 +71,13 @@ function SelectOptionsContainer({ items, onItemsChange }) {
   );
 }
 
-export function SelectConfig({ field, fieldIndex }) {
-  const { exchangeField } = useFormFields();
-
+export function SelectConfig({ field, fieldIndex, onFieldChange }) {
   const label = field.label || { text: "", mode: RAW };
   const name = field.name || "";
   const items = field.items || [];
 
   const handleLabelChange = (e) => {
-    exchangeField(fieldIndex, {
+    onFieldChange(fieldIndex, {
       ...field,
       label: { ...label, text: e.target.value },
       config: field.config || []
@@ -88,7 +85,7 @@ export function SelectConfig({ field, fieldIndex }) {
   };
 
   const handleModeChange = (newMode) => {
-    exchangeField(fieldIndex, {
+    onFieldChange(fieldIndex, {
       ...field,
       label: { ...label, mode: newMode },
       config: field.config || []
@@ -96,7 +93,7 @@ export function SelectConfig({ field, fieldIndex }) {
   };
 
   const handleNameChange = (e) => {
-    exchangeField(fieldIndex, {
+    onFieldChange(fieldIndex, {
       ...field,
       name: e.target.value,
       config: field.config || []
@@ -104,7 +101,7 @@ export function SelectConfig({ field, fieldIndex }) {
   };
 
   const handleItemsChange = (newItems) => {
-    exchangeField(fieldIndex, {
+    onFieldChange(fieldIndex, {
       ...field,
       items: newItems,
       config: field.config || []

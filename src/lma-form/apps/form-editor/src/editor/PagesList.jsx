@@ -2,7 +2,7 @@ import { useNavigation } from "./hooks/navigation";
 import { usePages } from "./hooks/pages";
 import { useGlobalState } from "../state/context";
 import { ACTIVATE_APP } from "../state/messages";
-import { Icon } from "../shared/icons";
+import { Icon } from "form-base";
 
 /**
  * Una pestanya corresponent a una pàgina del formulari.

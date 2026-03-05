@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { usePages } from "../hooks/pages";
-import { Icon } from "../../shared/icons";
+import { Icon } from "form-base";
 
 export function PageConfig({ page }) {
   const { removeCurrentPage, updateCurrentPageName } = usePages();

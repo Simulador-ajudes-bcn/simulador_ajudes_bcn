@@ -1,6 +1,6 @@
 import { useGlobalState } from "../../state/context";
 import { UPDATE_APP } from "../../state/messages";
-import { Icon } from "../../shared/icons";
+import { Icon } from "form-base";
 
 export function AppConfig() {
   const { state, dispatch } = useGlobalState();
