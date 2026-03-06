@@ -9,7 +9,7 @@ import { registerIcon } from "../components/Icon";
  * @param {string} options.label - Display label for chooser
  * @param {string} options.icon - Icon name
  * @param {string} [options.iconSvg] - SVG content for icon (if new icon)
- * @param {React.Component} options.component - Field renderer component
+ * @param {React.Component} options.renderer - Field renderer component
  * @param {React.Component} [options.config] - Config panel component (optional)
  * @param {boolean} [options.allowInGroup=true] - Can field be used in groups
  *
@@ -19,7 +19,7 @@ import { registerIcon } from "../components/Icon";
  *   label: 'Rating',
  *   icon: 'rating',
  *   iconSvg: '<svg>...</svg>',
- *   component: MyRatingField,
+ *   renderer: MyRatingField,
  *   config: MyRatingConfig,
  *   allowInGroup: true,
  * });
@@ -29,7 +29,7 @@ export const registerCustomField = ({
   label,
   icon,
   iconSvg,
-  component,
+  renderer,
   config,
   allowInGroup = true,
 }) => {
@@ -43,8 +43,8 @@ export const registerCustomField = ({
   if (!icon) {
     throw new Error("Field icon name is required");
   }
-  if (!component) {
-    throw new Error("Field component is required");
+  if (!renderer) {
+    throw new Error("Field renderer is required");
   }
 
   // Register icon if SVG provided
@@ -56,7 +56,7 @@ export const registerCustomField = ({
   registerField(type, {
     icon,
     label,
-    component,
+    renderer,
     config,
     allowInGroup,
   });

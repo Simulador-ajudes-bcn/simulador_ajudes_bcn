@@ -3,6 +3,7 @@ export {
   FIELD_TYPES,
   fieldRegistry,
   getFieldDefinition,
+  getFieldRenderer,
   getFieldComponent,
   getFieldConfig,
   getFieldsForChooser,

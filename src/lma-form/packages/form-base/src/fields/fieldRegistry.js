@@ -41,49 +41,49 @@ const initializeBuiltInFields = () => {
     [FIELD_TYPES.TITLE]: {
       icon: "title",
       label: "Títol",
-      component: FieldTitle,
+      renderer: FieldTitle,
       config: TitleConfig,
       allowInGroup: true,
     },
     [FIELD_TYPES.TEXT]: {
       icon: "text",
       label: "Paràgraf",
-      component: FieldText,
+      renderer: FieldText,
       config: TextConfig,
       allowInGroup: true,
     },
     [FIELD_TYPES.INPUT_TEXT]: {
       icon: "input",
       label: "Camp de text",
-      component: FieldInputText,
+      renderer: FieldInputText,
       config: InputTextConfig,
       allowInGroup: true,
     },
     [FIELD_TYPES.INPUT_NUMBER]: {
       icon: "inputnumber",
       label: "Camp numèric",
-      component: FieldInputNumber,
+      renderer: FieldInputNumber,
       config: InputNumberConfig,
       allowInGroup: true,
     },
     [FIELD_TYPES.SELECT]: {
       icon: "select",
       label: "Selector",
-      component: FieldSelect,
+      renderer: FieldSelect,
       config: SelectConfig,
       allowInGroup: true,
     },
     [FIELD_TYPES.SEPARATOR]: {
       icon: "separator",
       label: "Separador",
-      component: FieldSeparator,
+      renderer: FieldSeparator,
       config: null, // No config panel needed
       allowInGroup: true,
     },
     [FIELD_TYPES.GROUP]: {
       icon: "group",
       label: "Grup",
-      component: FieldGroup,
+      renderer: FieldGroup,
       config: GroupConfig,
       allowInGroup: true,
     },
@@ -96,7 +96,7 @@ const initializeBuiltInFields = () => {
  * @param {Object} definition - Field definition
  * @param {string} definition.icon - Icon name
  * @param {string} definition.label - Display label
- * @param {React.Component} definition.component - Field renderer component
+ * @param {React.Component} definition.renderer - Field renderer component
  * @param {React.Component} [definition.config] - Config panel component (optional)
  * @param {boolean} [definition.allowInGroup=true] - Can field be used in groups
  */
@@ -104,14 +104,14 @@ export const registerField = (type, definition) => {
   if (!type || typeof type !== "string") {
     throw new Error("Field type must be a non-empty string");
   }
-  if (!definition.component) {
-    throw new Error("Field definition must include a component");
+  if (!definition.renderer) {
+    throw new Error("Field definition must include a renderer");
   }
 
   _fieldRegistry[type] = {
     icon: definition.icon || "default",
     label: definition.label || type,
-    component: definition.component,
+    renderer: definition.renderer,
     config: definition.config || null,
     allowInGroup: definition.allowInGroup !== false, // default true
   };
@@ -155,12 +155,17 @@ export const getFieldDefinition = (fieldType) => {
 /**
  * Get the React component for rendering a field type
  * @param {string} fieldType - The field type string
- * @returns {React.Component|null} Field component or null if not found
+ * @returns {React.Component|null} Field renderer component or null if not found
  */
-export const getFieldComponent = (fieldType) => {
+export const getFieldRenderer = (fieldType) => {
   const def = getFieldDefinition(fieldType);
-  return def?.component || null;
+  return def?.renderer || null;
 };
+
+/**
+ * @deprecated Use getFieldRenderer instead
+ */
+export const getFieldComponent = getFieldRenderer;
 
 /**
  * Get the config panel component for a field type

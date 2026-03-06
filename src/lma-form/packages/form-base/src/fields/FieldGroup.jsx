@@ -2,7 +2,7 @@ import { Fragment } from "react";
 import { Icon } from "../components/Icon";
 import {
   getFieldsForGroup,
-  getFieldComponent,
+  getFieldRenderer,
   FIELD_TYPES,
 } from "./fieldRegistry";
 
@@ -49,13 +49,13 @@ export function renderGroupFieldComponent({
     );
   }
 
-  // Get component from registry for all other field types
-  const Component = getFieldComponent(field.type);
-  if (!Component) {
+  // Get renderer from registry for all other field types
+  const Renderer = getFieldRenderer(field.type);
+  if (!Renderer) {
     return <div>Unknown field type: {field.type}</div>;
   }
 
-  return <Component field={field} />;
+  return <Renderer field={field} />;
 }
 
 /**
@@ -104,9 +104,9 @@ export function FieldGroup({
     return (
       <div className="field-group">
         {groupFields.map((currentField, index) => {
-          const Component = getFieldComponent(currentField.type);
-          return Component ? (
-            <Component key={index} field={currentField} />
+          const Renderer = getFieldRenderer(currentField.type);
+          return Renderer ? (
+            <Renderer key={index} field={currentField} />
           ) : null;
         })}
       </div>

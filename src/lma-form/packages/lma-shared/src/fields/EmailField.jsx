@@ -1,5 +1,3 @@
-import React from "react";
-
 /**
  * Email field component - renders an email input
  * This is an example custom field to demonstrate extensibility

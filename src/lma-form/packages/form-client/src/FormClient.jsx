@@ -1,4 +1,4 @@
-import { getFieldComponent } from "form-base";
+import { getFieldRenderer } from "form-base";
 
 /**
  * FormClient - Renders a form based on configuration
@@ -31,10 +31,10 @@ export function FormClient({ config, onSubmit }) {
           <div key={pageIndex} className="form-page">
             <h2>{page.name}</h2>
             {page.fields?.map((field, fieldIndex) => {
-              const Component = getFieldComponent(field.type);
-              return Component ? (
+              const Renderer = getFieldRenderer(field.type);
+              return Renderer ? (
                 <div key={fieldIndex} className="form-field">
-                  <Component field={field} />
+                  <Renderer field={field} />
                 </div>
               ) : null;
             })}
