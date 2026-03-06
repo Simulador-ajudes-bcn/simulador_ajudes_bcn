@@ -1,7 +1,7 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { FormEditor } from "form-editor";
-import { registerCustomFields } from "./customFields";
+import { registerCustomFields } from "lma-shared";
 import "form-editor/styles";
 
 // Register custom fields before rendering
