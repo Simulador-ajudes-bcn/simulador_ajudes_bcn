@@ -1,0 +1,35 @@
+/**
+ * Custom styles for LMA Form Client
+ *
+ * This file allows you to override the default styles.
+ * Add your custom CSS rules here to personalize the appearance of the form.
+ *
+ * Examples:
+ * - Change colors: :root { color: #333; background-color: #fff; }
+ * - Customize buttons: button { background-color: #007bff; }
+ * - Modify form styling: .form-page { border-color: #ddd; }
+ */
+
+/* Example customizations (uncomment to use): */
+
+:root {
+  color: #333;
+  background-color: lightgray;
+}
+
+.form-page {
+  border-color: red;
+  background-color: white;
+}
+
+.form-page h2 {
+  color: green;
+}
+
+button {
+  background-color: red;
+}
+
+button:hover {
+  background-color: #0056b3;
+}
