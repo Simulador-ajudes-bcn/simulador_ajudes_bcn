@@ -2,6 +2,11 @@ from functools import wraps
 from django.http import Http404
 from django.conf import settings
 
+import logging
+
+# Get an instance of a logger
+logger = logging.getLogger(__name__)
+
 
 def allowed_admin_hosts(view_func):
     @wraps(view_func)
@@ -10,6 +15,7 @@ def allowed_admin_hosts(view_func):
         is_debug = getattr(settings, "DEBUG", False)
 
         if is_debug:
+            logger.error("Allowing because it's debug")
             return view_func(request, *args, **kwargs)
 
         current_host = request.get_host()
@@ -20,8 +26,10 @@ def allowed_admin_hosts(view_func):
         )
 
         if not host_allowed:
+            logger.error(f"Not allowed for host {current_host}")
             raise Http404()
 
+        logger.error(f"Allowed for host {current_host}")
         return view_func(request, *args, **kwargs)
 
     return _wrapped_view
