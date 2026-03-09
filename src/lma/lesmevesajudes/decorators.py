@@ -3,24 +3,23 @@ from django.http import Http404
 from django.conf import settings
 
 
-def require_allowed_login_domain(view_func):
+def allowed_admin_hosts(view_func):
     @wraps(view_func)
     def _wrapped_view(request, *args, **kwargs):
-        allowed_domains = getattr(settings, "ALLOWED_LOGIN_DOMAINS", [])
+        allowed_hosts = getattr(settings, "ADMIN_ALLOWED_HOSTS", [])
         is_debug = getattr(settings, "DEBUG", False)
 
         if is_debug:
             return view_func(request, *args, **kwargs)
 
         current_host = request.get_host()
-        current_url = request.build_absolute_uri()
 
-        domain_allowed = any(
-            domain in current_host or domain in current_url
-            for domain in allowed_domains
+        host_allowed = any(
+            host in current_host
+            for host in allowed_hosts
         )
 
-        if not domain_allowed:
+        if not host_allowed:
             raise Http404()
 
         return view_func(request, *args, **kwargs)

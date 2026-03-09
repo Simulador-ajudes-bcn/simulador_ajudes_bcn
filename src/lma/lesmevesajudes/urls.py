@@ -26,7 +26,7 @@ from wagtail import urls as wagtail_urls
 from wagtail.documents import urls as wagtaildocs_urls
 from django.conf.urls.i18n import i18n_patterns
 from django.contrib.auth.views import LoginView
-from .decorators import require_allowed_login_domain
+from .decorators import allowed_admin_hosts
 from .views import ExportView, ClientIdView
 
 urlpatterns = [
@@ -42,19 +42,18 @@ urlpatterns = urlpatterns + static(
     settings.MEDIA_URL, document_root=settings.MEDIA_ROOT
 )
 
-login_view = require_allowed_login_domain(
+login_view = allowed_admin_hosts(
     LoginView.as_view(template_name="lma/login.html")
 )
 
-if settings.ADMIN_ALLOWED:
-    urlpatterns = urlpatterns + [
-        path("admin/login/", login_view, name="admin_login"),
-        path("edit/login/", login_view, name="wagtail_login"),
-        path("login/", login_view, name="login"),
-        path("menu/", MenuView.as_view(), name="staff-menu"),
-        path("admin/", admin.site.urls),
-        path("edit/", include(wagtailadmin_urls)),
-    ]
+urlpatterns = urlpatterns + [
+    path("admin/login/", login_view, name="admin_login"),
+    path("edit/login/", login_view, name="wagtail_login"),
+    path("login/", login_view, name="login"),
+    path("menu/", allowed_admin_hosts(MenuView.as_view()), name="staff-menu"),
+    path("admin/", admin.site.urls),
+    path("edit/", include(wagtailadmin_urls)),
+]
 
 urlpatterns = urlpatterns + i18n_patterns(
     # For anything not caught by a more specific rule above, hand over to

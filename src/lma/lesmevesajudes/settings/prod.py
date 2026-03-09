@@ -30,13 +30,8 @@ MIDDLEWARE = [
 ALLOWED_HOSTS = [
     "127.0.0.1",
     #
-    "lesmevesajudes-bck.int.ocp.ajuntament.bcn",
-    "lesmevesajudes-bck.pre.ocp.ajuntament.bcn",
-    "lesmevesajudes-bck.ocp.ajuntament.bcn",
-    #
     "lesmevesajudes.int.ocp.bcn.cat",
     "lesmevesajudes.pre.ocp.bcn.cat",
-    "lesmevesajudes-bck.pre.ocp.bcn.cat",
     #
     "lesmevesajudes.ocp.bcn.cat",
     "lesmevesajudes.barcelona.cat",
@@ -45,15 +40,14 @@ ALLOWED_HOSTS = [
     "lmadashboard-pre.ajuntament.bcn",
 ]
 
+ADMIN_ALLOWED_HOSTS = [
+    "lesmevesajudes.ocp.bcn.cat",
+    "lesmevesajudes.pre.ocp.bcn.cat"
+]
+
 CORS_ALLOWED_ORIGINS = [
     # Local
     "http://127.0.0.1:3000",
-    #
-    "http://lesmevesajudes-bck.int.ocp.ajuntament.bcn",
-    "http://lesmevesajudes-bck.pre.ocp.ajuntament.bcn",
-    "https://lesmevesajudes-bck.pre.ocp.ajuntament.bcn",
-    "http://lesmevesajudes-bck.ocp.ajuntament.bcn",
-    "https://lesmevesajudes-bck.ocp.ajuntament.bcn",
     #
     "http://lesmevesajudes.int.ocp.bcn.cat",
     "https://lesmevesajudes.int.ocp.bcn.cat",
