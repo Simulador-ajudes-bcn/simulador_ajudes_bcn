@@ -40,6 +40,7 @@ ALLOWED_HOSTS = [
     "lmadashboard-pre.ajuntament.bcn",
 ]
 
+# Únicament permetem l'accés al admin des de les urls internes
 ADMIN_ALLOWED_HOSTS = [
     "lesmevesajudes.ocp.bcn.cat",
     "lesmevesajudes.pre.ocp.bcn.cat"
