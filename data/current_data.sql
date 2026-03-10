@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict yUZoVr2JBHISK9SI3SamFZf2LZUYl0HC0zeYBFiE9PP0Jjkr31BegeVeYx79mCk
+\restrict UrUjURIRcPrYN2xqwaNd57yHCM2EDXMvL32HJ6G4Fren497rLyjCusm3g0Qb0Ti
 
 -- Dumped from database version 15.4
 -- Dumped by pg_dump version 15.15
@@ -2200,7 +2200,8 @@ COPY lesmevesajudes.auth_permission (id, name, content_type_id, codename) FROM s
 --
 
 COPY lesmevesajudes.auth_user (id, password, last_login, is_superuser, username, first_name, last_name, email, is_staff, is_active, date_joined) FROM stdin;
-1	pbkdf2_sha256$1000000$k7M5Uoh9ZkJoOfEO3xcesW$exLuEm27fPYaecAH7xsrzHMMpWZ64GPqvtEEFck+2lQ=	2026-03-05 09:55:35.352137+01	t	jamgo			info@jamgo.coop	t	t	2025-08-08 16:52:15.32118+02
+1	pbkdf2_sha256$1000000$k7M5Uoh9ZkJoOfEO3xcesW$exLuEm27fPYaecAH7xsrzHMMpWZ64GPqvtEEFck+2lQ=	2026-03-10 09:41:11.232021+01	t	jamgo			info@jamgo.coop	t	t	2025-08-08 16:52:15.32118+02
+4	pbkdf2_sha256$1000000$KpSWY7r0NlaHxiTjAC7iaE$f+YUXOkrgcj7as8LGWPHCUExOhTtPEpQSVd6u5q42Rc=	2026-03-10 09:41:31.752287+01	t	admin				t	t	2026-03-10 09:37:00+01
 \.
 
 
@@ -2792,6 +2793,9 @@ COPY lesmevesajudes.django_admin_log (id, action_time, object_id, object_repr, a
 1323	2026-03-05 09:57:43.422272+01	HG_08_00	HG_08_00: Bo Lloguer Jove	2	[{"changed": {"fields": ["Activa", "Des del", "Fins al"]}}]	70	1
 1324	2026-03-05 11:46:33.156693+01	HG_08_00	HG_08_00: Bo Lloguer Jove	2	[{"changed": {"fields": ["P\\u00e0gina"]}}]	70	1
 1325	2026-03-05 11:47:27.946979+01	HG_08_00	HG_08_00: Bo Lloguer Jove	2	[]	70	1
+1326	2026-03-10 09:37:01.076419+01	4	admin	1	[{"added": {}}]	63	1
+1327	2026-03-10 09:37:18.485721+01	4	admin	2	[{"changed": {"fields": ["Superuser status"]}}]	63	1
+1328	2026-03-10 09:41:21.453579+01	4	admin	2	[{"changed": {"fields": ["Staff status"]}}]	63	1
 \.
 
 
@@ -8731,6 +8735,7 @@ COPY lesmevesajudes.wagtailsearch_indexentry (id, object_id, title_norm, content
 
 COPY lesmevesajudes.wagtailusers_userprofile (id, submitted_notifications, approved_notifications, rejected_notifications, user_id, preferred_language, current_time_zone, avatar, updated_comments_notifications, dismissibles, theme, density, contrast, keyboard_shortcuts) FROM stdin;
 1	t	t	t	1				t	{"help": true, "editor-guide": true, "last_upgrade_check": 7.3, "whats-new-in-wagtail-7.0": true, "whats-new-in-wagtail-7.2": true}	system	default	system	t
+2	t	t	t	4				t	{}	system	default	system	t
 \.
 
 
@@ -8766,7 +8771,7 @@ SELECT pg_catalog.setval('lesmevesajudes.auth_user_groups_id_seq', 1, false);
 -- Name: auth_user_id_seq; Type: SEQUENCE SET; Schema: lesmevesajudes; Owner: postgres
 --
 
-SELECT pg_catalog.setval('lesmevesajudes.auth_user_id_seq', 3, true);
+SELECT pg_catalog.setval('lesmevesajudes.auth_user_id_seq', 4, true);
 
 
 --
@@ -8815,7 +8820,7 @@ SELECT pg_catalog.setval('lesmevesajudes.cms_translationsettings_id_seq', 1, fal
 -- Name: django_admin_log_id_seq; Type: SEQUENCE SET; Schema: lesmevesajudes; Owner: postgres
 --
 
-SELECT pg_catalog.setval('lesmevesajudes.django_admin_log_id_seq', 1325, true);
+SELECT pg_catalog.setval('lesmevesajudes.django_admin_log_id_seq', 1328, true);
 
 
 --
@@ -9109,7 +9114,7 @@ SELECT pg_catalog.setval('lesmevesajudes.wagtailsearch_indexentry_id_seq', 326, 
 -- Name: wagtailusers_userprofile_id_seq; Type: SEQUENCE SET; Schema: lesmevesajudes; Owner: postgres
 --
 
-SELECT pg_catalog.setval('lesmevesajudes.wagtailusers_userprofile_id_seq', 1, false);
+SELECT pg_catalog.setval('lesmevesajudes.wagtailusers_userprofile_id_seq', 2, true);
 
 
 --
@@ -11655,5 +11660,5 @@ ALTER TABLE ONLY lesmevesajudes.wagtailusers_userprofile
 -- PostgreSQL database dump complete
 --
 
-\unrestrict yUZoVr2JBHISK9SI3SamFZf2LZUYl0HC0zeYBFiE9PP0Jjkr31BegeVeYx79mCk
+\unrestrict UrUjURIRcPrYN2xqwaNd57yHCM2EDXMvL32HJ6G4Fren497rLyjCusm3g0Qb0Ti
 
