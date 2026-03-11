@@ -1,4 +1,4 @@
-import { getFieldRenderer } from "form-base";
+import { PageFormClient } from "./PageFormClient";
 
 /**
  * FormClient - Renders a form based on configuration
@@ -28,17 +28,7 @@ export function FormClient({ config, onSubmit }) {
     <div className="form-client">
       <form onSubmit={handleSubmit}>
         {pages.map((page, pageIndex) => (
-          <div key={pageIndex} className="form-page">
-            <h2>{page.name}</h2>
-            {page.fields?.map((field, fieldIndex) => {
-              const Renderer = getFieldRenderer(field.type);
-              return Renderer ? (
-                <div key={fieldIndex} className="form-field">
-                  <Renderer field={field} />
-                </div>
-              ) : null;
-            })}
-          </div>
+          <PageFormClient key={pageIndex} page={page} pageIndex={pageIndex} />
         ))}
         <button type="submit">Submit</button>
       </form>
