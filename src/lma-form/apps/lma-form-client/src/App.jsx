@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { FormClient } from "form-client";
+import { StepperFormClient } from "form-client";
 
 /**
  * Main App component for the form client
@@ -30,11 +30,6 @@ export function App() {
     fetchConfig();
   }, []);
 
-  const handleSubmit = (formData) => {
-    console.log("Form submitted:", formData);
-    // TODO: Send form data to server
-  };
-
   if (loading) {
     return <div>Loading form...</div>;
   }
@@ -50,7 +45,51 @@ export function App() {
   return (
     <div className="app">
       <h1>Form Client</h1>
-      <FormClient config={config} onSubmit={handleSubmit} />
+      <StepperFormClient config={config} initialPage={1}>
+        {({ FormContent, pages, goToPage, goToNextPage, goToPreviousPage, currentPageIndex, totalPages, isFirstPage, isLastPage }) => (
+          <>
+            {/* Page selector tabs - placed at the top */}
+            <div className="page-selector">
+              {pages.map((page, index) => (
+                <button
+                  key={index}
+                  type="button"
+                  onClick={() => goToPage(index)}
+                  disabled={currentPageIndex === index}
+                >
+                  {page.name || `Page ${index + 1}`}
+                </button>
+              ))}
+            </div>
+
+            {/* The actual form content - placed in the middle */}
+            <FormContent />
+
+            {/* Navigation buttons - placed at the bottom */}
+            <div className="stepper-navigation">
+              <button
+                type="button"
+                onClick={goToPreviousPage}
+                disabled={isFirstPage}
+              >
+                Previous
+              </button>
+
+              <span className="page-indicator">
+                Page {currentPageIndex + 1} of {totalPages}
+              </span>
+
+              <button
+                type="button"
+                onClick={goToNextPage}
+                disabled={isLastPage}
+              >
+                Next
+              </button>
+            </div>
+          </>
+        )}
+      </StepperFormClient>
     </div>
   );
 }
