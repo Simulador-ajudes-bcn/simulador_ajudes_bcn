@@ -37,4 +37,3 @@ class ClientIdView(View):
                 return JsonResponse(value)
         except FileNotFoundError:
             return JsonResponse({"ClientId": "not-found"})
-

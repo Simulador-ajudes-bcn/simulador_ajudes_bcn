@@ -14,10 +14,7 @@ def allowed_admin_hosts(view_func):
 
         current_host = request.get_host()
 
-        host_allowed = any(
-            host in current_host
-            for host in allowed_hosts
-        )
+        host_allowed = any(host in current_host for host in allowed_hosts)
 
         if not host_allowed:
             raise Http404()

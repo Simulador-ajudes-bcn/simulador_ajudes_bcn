@@ -44,10 +44,7 @@ ALLOWED_HOSTS = [
 USE_X_FORWARDED_HOST = True
 
 # Únicament permetem l'accés al admin des de les urls internes
-ADMIN_ALLOWED_HOSTS = [
-    "lesmevesajudes.ocp.bcn.cat",
-    "lesmevesajudes.pre.ocp.bcn.cat"
-]
+ADMIN_ALLOWED_HOSTS = ["lesmevesajudes.ocp.bcn.cat", "lesmevesajudes.pre.ocp.bcn.cat"]
 
 CORS_ALLOWED_ORIGINS = [
     # Local
@@ -98,4 +95,3 @@ LOGGING = {
         },
     },
 }
-

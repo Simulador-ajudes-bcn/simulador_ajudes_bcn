@@ -42,9 +42,7 @@ urlpatterns = urlpatterns + static(
     settings.MEDIA_URL, document_root=settings.MEDIA_ROOT
 )
 
-login_view = allowed_admin_hosts(
-    LoginView.as_view(template_name="lma/login.html")
-)
+login_view = allowed_admin_hosts(LoginView.as_view(template_name="lma/login.html"))
 
 urlpatterns = urlpatterns + [
     path("admin/login/", login_view, name="admin_login"),

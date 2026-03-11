@@ -25,7 +25,9 @@ ADMIN_ALLOWED = True
 # See https://docs.djangoproject.com/en/4.2/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-DEFAULT_SECRET_KEY = "django-insecure-q2qdonq5w=cre)a2balxxk3zf4k_&(-%6@@okzj6&rvp0qsyvp"
+DEFAULT_SECRET_KEY = (
+    "django-insecure-q2qdonq5w=cre)a2balxxk3zf4k_&(-%6@@okzj6&rvp0qsyvp"
+)
 SECRET_KEY = os.getenv("SECRET_KEY", DEFAULT_SECRET_KEY)
 
 # SECURITY WARNING: don't run with debug turned on in production!
@@ -137,10 +139,10 @@ DATABASES = {
         "TEST": {
             "NAME": "lesmevesajudes_test",
         },
-    }
+    },
 }
 
-DATABASE_ROUTERS = ['lesmevesajudes.router.LmaSchemaRouter']
+DATABASE_ROUTERS = ["lesmevesajudes.router.LmaSchemaRouter"]
 
 # Password validation
 # https://docs.djangoproject.com/en/4.2/ref/settings/#auth-password-validators
