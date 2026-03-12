@@ -2,9 +2,10 @@ import { SET_INITIAL_STATE } from "../../state/messages";
 
 export function createNewState(config) {
   const newState = {
-    form: config,
+    app: config.app,
+    form: config.form,
     navigation:
-      config.pages.length === 0
+    config.form.pages.length === 0
         ? {}
         : { page: 0, config: { type: "page", index: 0 } },
   };

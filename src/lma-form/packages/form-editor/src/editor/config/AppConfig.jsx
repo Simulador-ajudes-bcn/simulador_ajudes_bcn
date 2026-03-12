@@ -3,9 +3,10 @@
 import { Icon } from "form-base";
 
 export function AppConfig() {
-  // const { state, dispatch } = useGlobalState();
-  // const app = state.form?.app || {};
-  const formBackendUrl = import.meta.env.FORM_BACKEND_URL;
+  const { state } = useGlobalState();
+  const app = state.form?.app || {};
+  const formBackendUrl = app.formBackendUrl || "";
+  const i18nBackendUrl = app.formBackendI18n || "";
 
   return (
     <div className="config-app">
@@ -17,8 +18,8 @@ export function AppConfig() {
         <div>{ formBackendUrl }</div>
       </label>
       <label>
-        i18n path
-        <div></div>
+        i18n Backend Url
+        <div>{ i18nBackendUrl }</div>
       </label>
     </div>
   );

@@ -4,4 +4,5 @@ pkgs.mkShell {
     pkgs.pnpm
     pkgs.nodejs_24
   ];
+  FORM_BACKEND_URL="http://127.0.0.1:8000/frontend/survey";
 }

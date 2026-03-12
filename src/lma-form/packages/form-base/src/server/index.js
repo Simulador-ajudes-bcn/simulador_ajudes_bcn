@@ -1,19 +1,28 @@
 export class FormServer {
-  constructor(options = {}) {
-    this.configUrl = options.configUrl || "http://localhost:3000";
+  constructor(appConfig = {}) {
+    console.log("backend: ", import.meta.env.FORM_BACKEND_URL);
+    this.formBackendUrl = appConfig.formBackendUrl || import.meta.env.FORM_BACKEND_URL || "http://localhost:3000";
+    this.i18nBackendUrl = appConfig.i18nBackendUrl || import.meta.env.I18N_BACKEND_URL || null;
   }
 
   async getConfig() {
-    const response = await fetch(this.configUrl);
-    const data = await response.json();
+    const response = await fetch(this.formBackendUrl);
+    const form_data = await response.json();
+    const data = {
+      app: {
+        formBackendUrl: this.formBackendUrl,
+        i18nBackendUrl: this.i18nBackendUrl
+      },
+      form: form_data
+    }
     return data;
   }
 
-  async updateConfig(newConfig) {
-    fetch(this.configUrl, {
+  async updateForm(formData) {
+    fetch(this.formBackendUrl, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(newConfig),
+      body: JSON.stringify(formData),
     });
   }
 }

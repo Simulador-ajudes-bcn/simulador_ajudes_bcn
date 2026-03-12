@@ -1,5 +1,5 @@
 import { ADD_PAGE, REMOVE_PAGE, UPDATE_APP, UPDATE_FIELDS } from "../messages";
-import { Server } from "../../shared";
+import { FormServer as Server } from "form-base";
 
 /**
  * Middleware que actualitza la configuració del formulari al servidor.
@@ -19,7 +19,8 @@ export const StoreFormMiddleware = (prevState, action) => {
           fields: page.fields.filter((field) => !field.avoidPersistence),
         };
       });
-      Server.updateConfig(formToStore);
+      const server = new Server();
+      server.updateForm(formToStore);
     }
     return result;
   };

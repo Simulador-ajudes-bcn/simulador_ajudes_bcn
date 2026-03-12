@@ -2,7 +2,7 @@ import "../styles/editor.css";
 import { PagesList } from "./PagesList";
 import { useEffect } from "react";
 import { useGlobalState, GlobalStateProvider } from "../state/context";
-import { Server } from "../shared/server";
+import { FormServer as Server } from "form-base";
 import { ConfigPanel } from "./ConfigPanel";
 import { FieldsPanel } from "./FieldsPanel";
 import { createNewState } from "./actions/state";
@@ -22,7 +22,8 @@ function FormEditorInternal({ initialConfig }) {
       // Fetch from server (current behavior)
       const fetchConfig = async () => {
         try {
-          const config = await Server.getConfig();
+          const server = new Server();
+          const config = await server.getConfig();
           dispatch(createNewState(config));
         } catch (error) {
           console.error("Error fetching configuration:", error);

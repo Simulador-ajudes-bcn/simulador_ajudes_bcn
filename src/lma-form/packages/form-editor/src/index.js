@@ -7,4 +7,3 @@ export { registerCustomField } from "form-base";
 // Optional: Export all editor modules for advanced use cases
 export * from "./editor";
 export * from "./state";
-export * from "./shared";
