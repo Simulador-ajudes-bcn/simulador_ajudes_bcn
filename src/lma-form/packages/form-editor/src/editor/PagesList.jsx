@@ -30,9 +30,9 @@ function AddPageButton({ onClick }) {
 /**
  * Botó de configuració del formulari
  */
-function AppConfigButton({ onClick }) {
+function AppConfigButton({ onClick, isSaving }) {
   return (
-    <li className="app-config-button" onClick={onClick}>
+    <li className={`app-config-button ${isSaving ? 'saving' : ''}`} onClick={onClick}>
       <Icon name="gear" />
     </li>
   );
@@ -44,13 +44,14 @@ function AppConfigButton({ onClick }) {
 export function PagesList() {
   const { pages, addPage, changeActivePage, activePage } = usePages();
   const { currentPageIdx } = useNavigation();
-  const { dispatch } = useGlobalState();
+  const { state, dispatch } = useGlobalState();
 
   const openAppConfig = () => dispatch({ type: ACTIVATE_APP });
+  const isSaving = state?.app?.saving || false;
 
   return (
     <ul className="pages-list">
-      <AppConfigButton onClick={openAppConfig} />
+      <AppConfigButton onClick={openAppConfig} isSaving={isSaving} />
       {pages.map((page, idx) => (
         <PageTab
           key={`page-${idx}`}

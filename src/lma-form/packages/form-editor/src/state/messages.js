@@ -18,3 +18,6 @@ export const UPDATE_APP = "UPDATE_APP";
 export const ACTIVATE_APP = "ACTIVATE_APP";
 export const ACTIVATE_PAGE = "ACTIVATE_PAGE";
 export const ACTIVATE_FIELD = "ACTIVATE_FIELD";
+
+// Saving state
+export const SET_SAVING = "SET_SAVING";

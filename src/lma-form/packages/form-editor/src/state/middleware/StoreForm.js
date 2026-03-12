@@ -1,10 +1,15 @@
-import { ADD_PAGE, REMOVE_PAGE, UPDATE_APP, UPDATE_FIELDS } from "../messages";
+import { ADD_PAGE, REMOVE_PAGE, UPDATE_APP, UPDATE_FIELDS, SET_SAVING } from "../messages";
 import { FormServer as Server } from "form-base";
+
+// Shared debounce timer and dispatch function
+let debounceTimer = null;
+let globalDispatch = null;
 
 /**
  * Middleware que actualitza la configuració del formulari al servidor.
  * S'agafa l'estat un cop ha sigut actualitzat i s'envia la part del formulari si el missatge
  * tractat requereix persistencia. No envia els camps configurats amb avoidPersistence=true.
+ * Implementa un debounce de 5 segons per evitar guardar massa sovint.
  * */
 export const StoreFormMiddleware = (prevState, action) => {
   return (next) => (updatedState) => {
@@ -12,15 +17,38 @@ export const StoreFormMiddleware = (prevState, action) => {
     if (
       [ADD_PAGE, REMOVE_PAGE, UPDATE_APP, UPDATE_FIELDS].includes(action.type)
     ) {
-      let formToStore = { ...result.form };
-      formToStore.pages = formToStore.pages.map((page) => {
-        return {
-          ...page,
-          fields: page.fields.filter((field) => !field.avoidPersistence),
-        };
-      });
-      const server = new Server();
-      server.updateForm(formToStore);
+      // Clear existing timer
+      if (debounceTimer) {
+        clearTimeout(debounceTimer);
+      }
+
+      // Get dispatch from the window (we'll set it from the component)
+      if (!globalDispatch && window.__formEditorDispatch) {
+        globalDispatch = window.__formEditorDispatch;
+      }
+
+      // Set saving state to true
+      if (globalDispatch) {
+        globalDispatch({ type: SET_SAVING, payload: true });
+      }
+
+      // Set new timer for 5 seconds
+      debounceTimer = setTimeout(() => {
+        let formToStore = { ...result.form };
+        formToStore.pages = formToStore.pages.map((page) => {
+          return {
+            ...page,
+            fields: page.fields.filter((field) => !field.avoidPersistence),
+          };
+        });
+        const server = new Server();
+        server.updateForm(formToStore);
+
+        // Set saving state to false
+        if (globalDispatch) {
+          globalDispatch({ type: SET_SAVING, payload: false });
+        }
+      }, 3000);
     }
     return result;
   };

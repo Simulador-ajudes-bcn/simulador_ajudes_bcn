@@ -15,10 +15,12 @@ class SurveyFieldBaseSchema(BaseModel):
 
 class SurveyInputTextFieldSchema(SurveyFieldBaseSchema):
     type: t.Literal["input-text"]
+    name: t.Optional[str]
 
 
 class SurveyInputNumberFieldSchema(SurveyFieldBaseSchema):
     type: t.Literal["input-number"]
+    name: t.Optional[str]
 
 
 class SurveyTextFieldSchema(SurveyFieldBaseSchema):
