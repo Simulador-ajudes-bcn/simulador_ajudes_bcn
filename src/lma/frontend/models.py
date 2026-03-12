@@ -212,6 +212,7 @@ class Survey(models.Model):
     published = models.BooleanField(default=False)
     name = models.CharField(max_length=255, null=True, blank=False, default=None)
     form = SchemaField(schema=FormSchema, default=dict)
+    created_on = models.DateTimeField(auto_now=True)
 
     def save(self, *args, **kwargs):
         # Version is always set here, taking the maximum value of that field

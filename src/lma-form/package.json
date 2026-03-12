@@ -7,6 +7,8 @@
     "dev-client": "pnpm --filter lma-form-client dev --port 3001",
     "dev-editor": "pnpm --filter lma-form-editor dev --port 3002",
     "dev-server": "node apps/form-server/server.js",
+    "build-client": "pnpm --filter lma-form-client build",
+    "build-editor": "pnpm --filter lma-form-editor build",
     "format": "pnpm exec prettier . --write",
     "prepare": "husky"
   },

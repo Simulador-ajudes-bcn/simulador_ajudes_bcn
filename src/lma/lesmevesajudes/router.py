@@ -1,7 +1,7 @@
 class LmaSchemaRouter:
     # Apps con datos locales/específicos del entorn
     # Per aplicar les migracions quan no pertanyen a les taules específiques (default):
-    # python manage.py migrate frontend --database=shared
+    # python manage.py migrate --database=shared
     # I després sempre pots fer: python manage.py migrate per registrar a la taula migracions.
     environment_specific_apps = ["django_migrations", "dashboard", "storage"]
 

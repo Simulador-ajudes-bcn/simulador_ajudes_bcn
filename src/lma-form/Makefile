@@ -24,3 +24,10 @@ run-server:  ## Carrega el servidor de desenvolupament
 
 format:  ## Dona format al codi
 	pnpm exec prettier . --write
+
+build:
+	pnpm build-editor
+	pnpm build-client
+	mkdir -p ../lma/lesmevesajudes/static/front/editor ../lma/lesmevesajudes/static/front/client
+	mv apps/lma-form-editor/dist/assets/* ../lma/lesmevesajudes/static/front/editor
+	mv apps/lma-form-client/dist/assets/* ../lma/lesmevesajudes/static/front/client

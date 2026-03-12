@@ -30,7 +30,7 @@ class SurveyTextFieldSchema(SurveyFieldBaseSchema):
 
 class SurveyTitleFieldSchema(SurveyFieldBaseSchema):
     type: t.Literal["title"]
-    level: t.Literal["h1", "h2", "h3", "h4", "h5", "h6"]
+    level: t.Optional[t.Literal["h1", "h2", "h3", "h4", "h5", "h6"]]
 
 
 class SurveySeparatorFieldSchema(SurveyFieldBaseSchema):
