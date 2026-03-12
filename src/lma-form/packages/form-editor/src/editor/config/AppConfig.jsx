@@ -1,10 +1,9 @@
-// import { useGlobalState } from "../../state/context";
-// import { UPDATE_APP } from "../../state/messages";
+import { useGlobalState } from "../../state/context";
 import { Icon } from "form-base";
 
 export function AppConfig() {
   const { state } = useGlobalState();
-  const app = state.form?.app || {};
+  const app = state.app || {};
   const formBackendUrl = app.formBackendUrl || "";
   const i18nBackendUrl = app.formBackendI18n || "";
 
