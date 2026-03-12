@@ -1,6 +1,7 @@
 import { Icon } from "../../components/Icon";
 import { RAW, I18N } from "../../constants";
 import { Text } from "../../components/Text";
+import { SimpleText } from "../../components/SimpleText";
 
 const headingLevels = ["h1", "h2", "h3", "h4", "h5", "h6"];
 
@@ -31,6 +32,14 @@ export function TitleConfig({ field, fieldIndex, onFieldChange }) {
     });
   };
 
+  const handleCssClassesChange = (e) => {
+    onFieldChange(fieldIndex, {
+      ...field,
+      css_classes: e.target.value,
+      config: field.config || [],
+    });
+  };
+
   return (
     <div className="config-field-title">
       <h3>
@@ -54,6 +63,12 @@ export function TitleConfig({ field, fieldIndex, onFieldChange }) {
           ))}
         </select>
       </label>
+      <SimpleText
+        label="Classes CSS"
+        value={field.css_classes || ""}
+        placeholder="Classes CSS separades per espais"
+        onChange={handleCssClassesChange}
+      />
     </div>
   );
 }

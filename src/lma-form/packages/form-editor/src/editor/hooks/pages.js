@@ -4,6 +4,7 @@ import {
   activatePage,
   removePage,
   updatePageName,
+  updatePage,
 } from "../actions/pages";
 import { useNavigation } from "./navigation";
 
@@ -17,6 +18,8 @@ export const usePages = () => {
   const removeCurrentPage = () => dispatch(removePage(pages, currentPageIdx));
   const updateCurrentPageName = (newName) =>
     dispatch(updatePageName(pages, currentPageIdx, newName));
+  const updateCurrentPage = (updates) =>
+    dispatch(updatePage(pages, currentPageIdx, updates));
 
   return {
     pages,
@@ -24,5 +27,6 @@ export const usePages = () => {
     changeActivePage,
     removeCurrentPage,
     updateCurrentPageName,
+    updateCurrentPage,
   };
 };

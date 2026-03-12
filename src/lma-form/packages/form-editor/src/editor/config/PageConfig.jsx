@@ -3,7 +3,7 @@ import { usePages } from "../hooks/pages";
 import { Icon } from "form-base";
 
 export function PageConfig({ page }) {
-  const { removeCurrentPage, updateCurrentPageName } = usePages();
+  const { removeCurrentPage, updateCurrentPageName, updateCurrentPage } = usePages();
   const [isEditing, setIsEditing] = useState(false);
   const [editName, setEditName] = useState(page?.name || "");
 
@@ -30,28 +30,45 @@ export function PageConfig({ page }) {
     }
   };
 
+  const handleCssClassesChange = (e) => {
+    updateCurrentPage({ css_classes: e.target.value });
+  };
+
   return (
-    <div className="config-page-header">
-      <div>
-        {isEditing ? (
-          <input
-            type="text"
-            value={editName}
-            onChange={(e) => setEditName(e.target.value)}
-            onBlur={handleSave}
-            onKeyDown={handleKeyDown}
-            autoFocus
-          />
-        ) : (
-          <h2>{page.name}</h2>
-        )}
-        <button onClick={handleEditClick}>
-          <Icon name="pencil" />
+    <>
+      <div className="config-page-header">
+        <div>
+          {isEditing ? (
+            <input
+              type="text"
+              value={editName}
+              onChange={(e) => setEditName(e.target.value)}
+              onBlur={handleSave}
+              onKeyDown={handleKeyDown}
+              autoFocus
+            />
+          ) : (
+            <h2>{page.name}</h2>
+          )}
+          <button onClick={handleEditClick}>
+            <Icon name="pencil" />
+          </button>
+        </div>
+        <button onClick={removeCurrentPage}>
+          <Icon name="trash" />
         </button>
       </div>
-      <button onClick={removeCurrentPage}>
-        <Icon name="trash" />
-      </button>
-    </div>
+      <div className="config-page-content">
+        <label>
+          Classes CSS
+          <input
+            type="text"
+            value={page.css_classes || ""}
+            onChange={handleCssClassesChange}
+            placeholder="Classes CSS separades per espais"
+          />
+        </label>
+      </div>
+    </>
   );
 }

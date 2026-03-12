@@ -41,3 +41,13 @@ export const updatePageName = (pages, index, newName) => {
     payload: { pages: updatedPages },
   };
 };
+
+export const updatePage = (pages, index, updates) => {
+  const updatedPages = pages.map((page, i) =>
+    i === index ? { ...page, ...updates } : page,
+  );
+  return {
+    type: UPDATE_CURRENT_PAGE,
+    payload: { pages: updatedPages },
+  };
+};

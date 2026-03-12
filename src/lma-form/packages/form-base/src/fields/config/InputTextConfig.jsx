@@ -31,6 +31,14 @@ export function InputTextConfig({ field, fieldIndex, onFieldChange }) {
     });
   };
 
+  const handleCssClassesChange = (e) => {
+    onFieldChange(fieldIndex, {
+      ...field,
+      css_classes: e.target.value,
+      config: field.config || [],
+    });
+  };
+
   return (
     <div className="config-field-input-text">
       <h3>
@@ -49,6 +57,12 @@ export function InputTextConfig({ field, fieldIndex, onFieldChange }) {
         handleTextChange={handleLabelChange}
         mode={label.mode}
         onModeChange={handleModeChange}
+      />
+      <SimpleText
+        label="Classes CSS"
+        value={field.css_classes || ""}
+        placeholder="Classes CSS separades per espais"
+        onChange={handleCssClassesChange}
       />
     </div>
   );

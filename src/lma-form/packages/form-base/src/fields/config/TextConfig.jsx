@@ -1,6 +1,7 @@
 import { Icon } from "../../components/Icon";
 import { RAW, I18N } from "../../constants";
 import { Text } from "../../components/Text";
+import { SimpleText } from "../../components/SimpleText";
 
 export function TextConfig({ field, fieldIndex, onFieldChange }) {
   const text = field.text || { text: "", mode: RAW };
@@ -21,6 +22,14 @@ export function TextConfig({ field, fieldIndex, onFieldChange }) {
     });
   };
 
+  const handleCssClassesChange = (e) => {
+    onFieldChange(fieldIndex, {
+      ...field,
+      css_classes: e.target.value,
+      config: field.config || [],
+    });
+  };
+
   return (
     <div className="config-field-text">
       <h3>
@@ -33,6 +42,12 @@ export function TextConfig({ field, fieldIndex, onFieldChange }) {
         handleTextChange={handleTextChange}
         mode={text.mode}
         onModeChange={handleModeChange}
+      />
+      <SimpleText
+        label="Classes CSS"
+        value={field.css_classes || ""}
+        placeholder="Classes CSS separades per espais"
+        onChange={handleCssClassesChange}
       />
     </div>
   );

@@ -11,6 +11,7 @@ SurveyConfigSchema = t.Union[SurveyConfigInfoSchema]
 
 class SurveyFieldBaseSchema(BaseModel):
     config: t.List[SurveyConfigSchema] = Field(default_factory=list)
+    css_classes: t.Optional[str]
 
 
 class SurveyInputTextFieldSchema(SurveyFieldBaseSchema):
@@ -49,6 +50,7 @@ class SurveyPageSchema(BaseModel):
     fields: t.List[SurveyFieldSchema] = Field(default_factory=list)
     name: str
     type: str
+    css_classes: t.Optional[str]
 
 
 class FormSchema(BaseModel):
