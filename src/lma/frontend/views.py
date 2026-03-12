@@ -1,9 +1,9 @@
 from django.views.generic import ListView, View
-from django.http.response import JsonResponse
-from frontend.models import Translations, WealthValue
+from django.http.response import JsonResponse, HttpResponse
+from frontend.models import Translations, WealthValue, Survey
 from django.utils.translation import override
 from lesmevesajudes.generic_views import ExportView
-from .schemas import WealthValueSchema, WealthValuesSchema
+from .schemas import WealthValueSchema, WealthValuesSchema, FormSchema
 
 
 class TranslationsView(ListView):
@@ -41,3 +41,22 @@ class WealthValuesView(View):
                 ]
             )
             return JsonResponse(data=wealth.dict())
+
+
+class SurveyView(View):
+    def get(self, request, *args, **kwargs):
+        pk = kwargs.get("pk")
+        if pk is None:
+            return JsonResponse(data=FormSchema().dict())
+        instance = Survey.objects.get(pk=int(pk))
+        return JsonResponse(data=instance.survey.dict())
+
+    def post(self, request, *args, **kwargs):
+        form = FormSchema.parse_raw(request.body)
+        return HttpResponse()
+
+
+class GetPublishedSurveyView(View):
+    def get(self, request, *args, **kwargs):
+        instance = Survey.objects.get(published=True).first()
+        return JsonResponse(data=instance.survey.dict())

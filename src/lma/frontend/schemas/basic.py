@@ -9,3 +9,9 @@ class WealthValueSchema(BaseModel):
 
 class WealthValuesSchema(BaseModel):
     values: t.List[WealthValueSchema]
+
+
+class SurveyListSchema(BaseModel):
+    name: str
+    version: int
+    pinned: bool

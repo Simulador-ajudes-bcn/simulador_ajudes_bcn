@@ -2,6 +2,9 @@ from django.db import models
 from modeltrans.fields import TranslationField
 from django.utils.translation import override
 from django.core.validators import MinValueValidator
+from .schemas import FormSchema
+from django_pydantic_field import SchemaField
+
 
 CP_TERRES_DE_LEBRE = [
     "43500",
@@ -198,3 +201,11 @@ class WealthValue(models.Model):
 
     def __str__(self):
         return f"{self.label} ({self.min_numeric_value} - {self.max_numeric_value})"
+
+
+class Survey(models.Model):
+    version = models.BigIntegerField(unique=True)
+    pinned = models.BooleanField(default=False)
+    published = models.BooleanField(default=False)
+    name = models.CharField(max_length=255, null=True, blank=False, default=None)
+    survey = SchemaField(schema=FormSchema, default=dict)

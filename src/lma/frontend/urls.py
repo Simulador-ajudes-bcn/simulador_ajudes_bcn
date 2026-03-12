@@ -1,4 +1,5 @@
 from django.urls import path
+from django.views.decorators.csrf import csrf_exempt
 from . import views
 from django.contrib.admin.views.decorators import staff_member_required
 
@@ -19,4 +20,19 @@ urlpatterns = [
         staff_member_required(views.ExportTranslationsView.as_view()),
         name="export_translations",
     ),
+    path(
+        "survey",
+        csrf_exempt(views.SurveyView.as_view()),  # FIXME: Remove this CSRF exempt. Just exempt it on dev
+       name="get-survey"
+    ),
+    path(
+        "survey/<pk>",
+        views.SurveyView.as_view(),
+       name="get-survey-by-pk"
+    ),
+    path(
+        "form",
+        views.GetPublishedSurveyView.as_view(),
+        name="get-published-survey"
+    )
 ]
