@@ -22,17 +22,11 @@ urlpatterns = [
     ),
     path(
         "survey",
-        csrf_exempt(views.SurveyView.as_view()),  # FIXME: Remove this CSRF exempt. Just exempt it on dev
-       name="get-survey"
+        csrf_exempt(
+            views.SurveyView.as_view()
+        ),  # FIXME: Remove this CSRF exempt. Just exempt it on dev
+        name="get-survey",
     ),
-    path(
-        "survey/<pk>",
-        views.SurveyView.as_view(),
-       name="get-survey-by-pk"
-    ),
-    path(
-        "form",
-        views.GetPublishedSurveyView.as_view(),
-        name="get-published-survey"
-    )
+    path("survey/<pk>", views.SurveyView.as_view(), name="get-survey-by-pk"),
+    path("form", views.GetPublishedSurveyView.as_view(), name="get-published-survey"),
 ]

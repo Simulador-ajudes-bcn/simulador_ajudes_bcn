@@ -21,6 +21,10 @@ class SurveyInputNumberFieldSchema(SurveyFieldBaseSchema):
     type: t.Literal["input-number"]
 
 
+class SurveyTextFieldSchema(SurveyFieldBaseSchema):
+    type: t.Literal["text"]
+
+
 class SurveyTitleFieldSchema(SurveyFieldBaseSchema):
     type: t.Literal["title"]
     level: t.Literal["h1", "h2", "h3", "h4", "h5", "h6"]
@@ -35,6 +39,7 @@ SurveyFieldSchema = t.Union[
     SurveyInputNumberFieldSchema,
     SurveyTitleFieldSchema,
     SurveySeparatorFieldSchema,
+    SurveyTextFieldSchema,
 ]
 
 

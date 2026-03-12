@@ -204,8 +204,33 @@ class WealthValue(models.Model):
 
 
 class Survey(models.Model):
+    class Meta:
+        ordering = ("-version",)
+
     version = models.BigIntegerField(unique=True)
     pinned = models.BooleanField(default=False)
     published = models.BooleanField(default=False)
     name = models.CharField(max_length=255, null=True, blank=False, default=None)
-    survey = SchemaField(schema=FormSchema, default=dict)
+    form = SchemaField(schema=FormSchema, default=dict)
+
+    def save(self, *args, **kwargs):
+        # Version is always set here, taking the maximum value of that field
+        max_version = Survey.objects.aggregate(models.Max("version"))["version__max"]
+        self.version = (max_version or 0) + 1
+
+        # There can only be one published survey
+        if self.published:
+            Survey.objects.filter(published=True).exclude(pk=self.pk).update(
+                published=False
+            )
+
+        super().save(*args, **kwargs)
+
+        # Excluding pinned and published, there should not be more than 100 surveys
+        unpinned_unpublished = Survey.objects.filter(
+            pinned=False, published=False
+        ).order_by("-version")
+        count = unpinned_unpublished.count()
+        if count > 100:
+            surveys_to_delete = unpinned_unpublished[100:]
+            Survey.objects.filter(pk__in=[s.pk for s in surveys_to_delete]).delete()

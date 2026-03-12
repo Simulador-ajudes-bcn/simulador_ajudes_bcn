@@ -47,12 +47,15 @@ class SurveyView(View):
     def get(self, request, *args, **kwargs):
         pk = kwargs.get("pk")
         if pk is None:
-            return JsonResponse(data=FormSchema().dict())
+            survey = Survey.objects.first()
+            form = survey.form if survey is not None else FormSchema()
+            return JsonResponse(data=form.dict())
         instance = Survey.objects.get(pk=int(pk))
-        return JsonResponse(data=instance.survey.dict())
+        return JsonResponse(data=instance.form.dict())
 
     def post(self, request, *args, **kwargs):
         form = FormSchema.parse_raw(request.body)
+        Survey.objects.create(form=form)
         return HttpResponse()
 
 
