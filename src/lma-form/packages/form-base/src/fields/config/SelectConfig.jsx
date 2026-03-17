@@ -3,6 +3,7 @@ import { Icon } from "../../components/Icon";
 import { RAW } from "../../constants";
 import { Text } from "../../components/Text";
 import { SimpleText } from "../../components/SimpleText";
+import { InputPairs } from "../../components/InputPairs";
 import { SelectOptionConfig } from "./SelectOptionConfig";
 
 function SelectOption({ option, index, onRemove, onUpdate }) {
@@ -123,6 +124,14 @@ export function SelectConfig({ field, fieldIndex, onFieldChange }) {
     });
   };
 
+  const handlePairsChange = (newPairs) => {
+    onFieldChange(fieldIndex, {
+      ...field,
+      customPairs: newPairs,
+      config: field.config || [],
+    });
+  };
+
   return (
     <div className="config-field-select">
       <h3>
@@ -147,6 +156,12 @@ export function SelectConfig({ field, fieldIndex, onFieldChange }) {
         value={field.css_classes || ""}
         placeholder="Classes CSS separades per espais"
         onChange={handleCssClassesChange}
+      />
+      <h4>Configuració de paràmetres</h4>
+      <InputPairs
+        label="Parells personalitzats"
+        value={field.customPairs || []}
+        onChange={handlePairsChange}
       />
       <SelectOptionsContainer items={items} onItemsChange={handleItemsChange} />
     </div>

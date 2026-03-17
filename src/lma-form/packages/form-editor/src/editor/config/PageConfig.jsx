@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { usePages } from "../hooks/pages";
-import { Icon } from "form-base";
+import { Icon, InputPairs } from "form-base";
 
 export function PageConfig({ page }) {
   const { removeCurrentPage, updateCurrentPageName, updateCurrentPage } = usePages();
@@ -32,6 +32,10 @@ export function PageConfig({ page }) {
 
   const handleCssClassesChange = (e) => {
     updateCurrentPage({ css_classes: e.target.value });
+  };
+
+  const handlePairsChange = (newPairs) => {
+    updateCurrentPage({ customPairs: newPairs });
   };
 
   return (
@@ -68,6 +72,12 @@ export function PageConfig({ page }) {
             placeholder="Classes CSS separades per espais"
           />
         </label>
+        <h4>Configuració de paràmetres</h4>
+        <InputPairs
+          label="Parells personalitzats"
+          value={page.customPairs || []}
+          onChange={handlePairsChange}
+        />
       </div>
     </>
   );

@@ -1,5 +1,5 @@
 import { useGlobalState } from "../../state/context";
-import { Icon } from "form-base";
+import { Icon, InputPairs } from "form-base";
 
 export function AppConfig() {
   const { state } = useGlobalState();
@@ -20,6 +20,14 @@ export function AppConfig() {
         i18n Backend Url
         <div>{ i18nBackendUrl }</div>
       </label>
+      <h4>Configuració de paràmetres</h4>
+      <InputPairs
+        label="Parells de configuració"
+        value={app.configPairs || []}
+        onChange={(newPairs) => {
+          // TODO: Add state update logic
+        }}
+      />
     </div>
   );
 }

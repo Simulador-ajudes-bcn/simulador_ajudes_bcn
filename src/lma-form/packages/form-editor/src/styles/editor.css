@@ -801,3 +801,74 @@ button {
   flex-direction: column;
   gap: var(--spacing-sm);
 }
+
+/* ============================================
+   Input Pairs Component
+   ============================================ */
+.input-pairs {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1px solid var(--color-border-primary);
+    border-radius: var(--radius-md);
+    background: var(--color-bg-secondary);
+    overflow: hidden;
+  }
+
+  tbody {
+    display: table-row-group;
+  }
+
+  tr {
+    border-bottom: 1px solid var(--color-border-primary);
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    &:hover {
+      background: var(--color-bg-tertiary);
+    }
+  }
+
+  td {
+    padding: var(--spacing-xs);
+    border-right: 1px solid var(--color-border-primary);
+
+    &:first-child input {
+      font-weight: bold;
+    }
+
+    &:last-child {
+      border-right: none;
+    }
+  }
+
+  input[type="text"] {
+    width: 100%;
+    padding: var(--spacing-sm);
+    border: 1px solid var(--color-border-primary);
+    border-radius: var(--radius-sm);
+    font-size: 0.85rem;
+    font-family: inherit;
+    background: var(--color-bg-secondary);
+    box-sizing: border-box;
+    color: var(--color-text-primary);
+
+    &:focus {
+      outline: none;
+      border-color: var(--color-bg-accent-dark);
+      box-shadow: 0 0 0 2px var(--color-focus);
+      background: var(--color-bg-primary);
+    }
+
+    &::placeholder {
+      color: var(--color-text-secondary);
+      opacity: 0.6;
+    }
+  }
+}
