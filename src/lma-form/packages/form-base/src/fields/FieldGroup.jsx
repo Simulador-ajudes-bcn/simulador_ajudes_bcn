@@ -55,7 +55,7 @@ export function renderGroupFieldComponent({
     return <div>Unknown field type: {field.type}</div>;
   }
 
-  return <Renderer field={field} />;
+  return <Renderer field={field} oneditor={true} />;
 }
 
 /**

@@ -45,7 +45,7 @@ export function App() {
   return (
     <div className="app">
       <h1>Form Client</h1>
-      <StepperFormClient config={config} initialPage={1}>
+      <StepperFormClient config={config} initialPage={0}>
         {({ FormContent, pages, goToPage, goToNextPage, goToPreviousPage, currentPageIndex, totalPages, isFirstPage, isLastPage }) => (
           <>
             {/* Page selector tabs - placed at the top */}

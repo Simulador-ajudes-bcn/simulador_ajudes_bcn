@@ -42,7 +42,7 @@ function renderFieldComponent({
     return <div>Unknown field type: {field.type}</div>;
   }
 
-  return <Component field={field} />;
+  return <Component field={field} oneditor={true} />;
 }
 
 export function FieldsPanel() {
