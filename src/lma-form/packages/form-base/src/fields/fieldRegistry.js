@@ -4,6 +4,7 @@ import { FieldInputText } from "./renderers/FieldInputText";
 import { FieldInputNumber } from "./renderers/FieldInputNumber";
 import { FieldSelect } from "./renderers/FieldSelect";
 import { FieldSeparator } from "./renderers/FieldSeparator";
+import { FieldYesNo } from "./renderers/FieldYesNo";
 import { FieldGroup } from "./FieldGroup";
 
 import { TitleConfig } from "./config/TitleConfig";
@@ -11,6 +12,7 @@ import { TextConfig } from "./config/TextConfig";
 import { InputTextConfig } from "./config/InputTextConfig";
 import { InputNumberConfig } from "./config/InputNumberConfig";
 import { SelectConfig } from "./config/SelectConfig";
+import { YesNoConfig } from "./config/YesNoConfig";
 import { GroupConfig } from "./config/GroupConfig";
 
 /**
@@ -23,6 +25,7 @@ export const FIELD_TYPES = {
   INPUT_TEXT: "input-text",
   INPUT_NUMBER: "input-number",
   SELECT: "select",
+  YESNO: "yesno",
   SEPARATOR: "separator",
   GROUP: "group",
 };
@@ -71,6 +74,13 @@ const initializeBuiltInFields = () => {
       label: "Selector",
       renderer: FieldSelect,
       config: SelectConfig,
+      allowInGroup: true,
+    },
+    [FIELD_TYPES.YESNO]: {
+      icon: "yesno",
+      label: "Sí/No",
+      renderer: FieldYesNo,
+      config: YesNoConfig,
       allowInGroup: true,
     },
     [FIELD_TYPES.SEPARATOR]: {
