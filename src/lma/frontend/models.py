@@ -210,7 +210,6 @@ class Survey(models.Model):
     version = models.BigIntegerField(unique=True)
     pinned = models.BooleanField(default=False)
     published = models.BooleanField(default=False)
-    name = models.CharField(max_length=255, null=True, blank=False, default=None)
     form = SchemaField(schema=FormSchema, default=dict)
     created_on = models.DateTimeField(auto_now=True)
 

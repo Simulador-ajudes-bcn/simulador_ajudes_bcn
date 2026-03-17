@@ -29,4 +29,6 @@ urlpatterns = [
     ),
     path("survey/<pk>", views.SurveyView.as_view(), name="get-survey-by-pk"),
     path("form", views.GetPublishedSurveyView.as_view(), name="get-published-survey"),
+    path("form-client", views.FormEditorClientView.as_view(), name="show-form-client"),
+    path("form-editor", views.FormEditorClientView.as_view(), name="show-form-editor"),
 ]

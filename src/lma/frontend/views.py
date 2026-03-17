@@ -1,4 +1,4 @@
-from django.views.generic import ListView, View
+from django.views.generic import ListView, View, TemplateView
 from django.http.response import JsonResponse, HttpResponse
 from frontend.models import Translations, WealthValue, Survey
 from django.utils.translation import override
@@ -63,3 +63,13 @@ class GetPublishedSurveyView(View):
     def get(self, request, *args, **kwargs):
         instance = Survey.objects.get(published=True).first()
         return JsonResponse(data=instance.survey.dict())
+
+
+class FormEditorClientView(TemplateView):
+    template_name = "frontend/form-editor.html"
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["mode"] = "editor" if "/form-editor" in self.request.path else "client"
+        context["surveys"] = Survey.objects.all()
+        return context
