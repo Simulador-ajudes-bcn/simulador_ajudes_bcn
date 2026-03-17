@@ -150,3 +150,267 @@ a {
 a:hover {
   text-decoration: underline;
 }
+
+/* ============================================
+   Page Navigation Circles (Stepper)
+   ============================================ */
+.page-navigation {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 4rem;
+  margin-bottom: 3rem;
+  padding: 2rem 0;
+}
+
+.page-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  cursor: pointer;
+  max-width: 140px;
+  text-align: center;
+}
+
+.page-nav-circle {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: #d0d0d0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.page-nav-circle.active {
+  background: var(--color-primary);
+}
+
+.page-nav-circle svg,
+.page-nav-circle i {
+  width: 35px;
+  height: 35px;
+  color: var(--color-white);
+  font-size: 3.5rem;
+}
+
+.page-nav-label {
+  font-size: 1.3rem;
+  color: var(--color-darkest-gray);
+  line-height: 1.4;
+}
+
+.page-nav-item.active .page-nav-label {
+  font-weight: 600;
+  color: var(--color-black);
+}
+
+/* ============================================
+   Form Page Header with Icon
+   ============================================ */
+.page-header {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+}
+
+.page-header-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: var(--color-tertiary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.page-header-icon svg,
+.page-header-icon i {
+  width: 28px;
+  height: 28px;
+  color: var(--color-white);
+  font-size: 2.8rem;
+}
+
+.page-header-title {
+  font-size: 2.2rem;
+  font-weight: 400;
+  color: var(--color-black);
+  margin: 0;
+}
+
+/* ============================================
+   Section Headings (h3)
+   ============================================ */
+h3 {
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--color-secondary);
+  margin-top: 3rem;
+  margin-bottom: 2rem;
+  text-transform: none;
+}
+
+h3:first-child {
+  margin-top: 0;
+}
+
+/* ============================================
+   Form Fields
+   ============================================ */
+.form-field label {
+  font-size: 1.4rem;
+  font-weight: 400;
+  color: var(--color-darkest-gray);
+  margin-bottom: 0.8rem;
+  display: block;
+}
+
+.form-field input[type="text"],
+.form-field input[type="number"],
+.form-field input[type="email"],
+.form-field select {
+  width: 100%;
+  padding: 1rem 1.2rem;
+  font-size: 1.4rem;
+  font-family: 'Source Sans Pro', sans-serif;
+  color: var(--color-black);
+  background: var(--color-white);
+  border: 1px solid #d0d0d0;
+  border-radius: 4px;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease;
+}
+
+.form-field input[type="text"]:focus,
+.form-field input[type="number"]:focus,
+.form-field input[type="email"]:focus,
+.form-field select:focus {
+  outline: none;
+  border-color: var(--color-secondary);
+  box-shadow: 0 0 0 2px rgba(0, 74, 142, 0.1);
+}
+
+.form-field select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23696973' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1.2rem center;
+  padding-right: 3.5rem;
+}
+
+/* ============================================
+   Yes/No Button Groups
+   ============================================ */
+.yesno-buttons {
+  display: flex;
+  gap: 0;
+  border: 1px solid #d0d0d0;
+  border-radius: 4px;
+  overflow: hidden;
+  width: fit-content;
+}
+
+.yesno-button {
+  min-width: 70px;
+  padding: 0.8rem 2rem;
+  font-size: 1.4rem;
+  font-weight: 400;
+  background: var(--color-white);
+  color: var(--color-darkest-gray);
+  border: none;
+  border-right: 1px solid #d0d0d0;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: none;
+}
+
+.yesno-button:last-child {
+  border-right: none;
+}
+
+.yesno-button:hover {
+  background: #f5f5f5;
+}
+
+.yesno-button.active,
+.yesno-button:active {
+  background: var(--color-secondary);
+  color: var(--color-white);
+}
+
+.yesno-button:focus {
+  outline: none;
+  box-shadow: inset 0 0 0 2px rgba(0, 74, 142, 0.3);
+}
+
+/* ============================================
+   Help Icons
+   ============================================ */
+.help-icon,
+.field-help-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #b0b0b0;
+  color: var(--color-white);
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-left: 0.5rem;
+  cursor: help;
+  vertical-align: middle;
+  line-height: 1;
+}
+
+/* ============================================
+   Info Boxes
+   ============================================ */
+.info-box {
+  background: #f9f9f9;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.info-box-title {
+  font-weight: 600;
+  font-size: 1.4rem;
+  margin-bottom: 0.8rem;
+  color: var(--color-black);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.info-box-content {
+  font-size: 1.3rem;
+  line-height: 1.6;
+  color: var(--color-darkest-gray);
+}
+
+/* ============================================
+   Form Page Adjustments
+   ============================================ */
+.form-page {
+  margin-bottom: 1.6rem;
+  padding: 4rem;
+  background: var(--color-white);
+  border-radius: 4px;
+  box-shadow: 0px 0px 7px rgba(0, 0, 0, 0.15);
+}
+
+.form-page h2 {
+  margin-top: 0;
+  margin-bottom: 2.5rem;
+  color: var(--color-secondary);
+  font-size: 2.4rem;
+}
