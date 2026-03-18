@@ -6,6 +6,11 @@ from django.contrib.admin.views.decorators import staff_member_required
 
 urlpatterns = [
     path(
+        "translations",
+        views.TranslationsView.as_view(),
+        name="translations",
+    ),
+    path(
         "translations/<lang>",
         views.TranslationsView.as_view(),
         name="translations",

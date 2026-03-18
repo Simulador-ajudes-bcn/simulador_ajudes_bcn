@@ -11,8 +11,14 @@ class TranslationsView(ListView):
     context_object_name = "translations"
 
     def render_to_response(self, context, **response_kwargs):
+        lang = self.kwargs.get("lang")
+        if lang is None:
+            return JsonResponse(data={
+                text.identifier: dict(ca=text.text, en=text.text_en, es=text.text_es)
+                for text in context["translations"].all()
+            })
         # TODO: Put this method in cache
-        with override(self.kwargs["lang"]):
+        with override(lang):
             translations = {
                 text.identifier: text.text_i18n
                 for text in context["translations"].all()

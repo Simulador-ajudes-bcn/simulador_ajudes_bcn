@@ -1,3 +1,11 @@
+function normalizeText(text) {
+  if (typeof text !== 'string') return text;
+  return text
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '');
+}
+
 export class FormServer {
   constructor(appConfig = {}) {
     this.formBackendUrl = appConfig.formBackendUrl || import.meta.env.FORM_BACKEND_URL || "http://localhost:3000";
@@ -23,5 +31,13 @@ export class FormServer {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(formData),
     });
+  }
+
+  async getI18N() {
+    if (!this.i18nBackendUrl) {
+      throw new Error("i18nBackendUrl is not configured");
+    }
+    const response = await fetch(this.i18nBackendUrl);
+    return await response.json();
   }
 }

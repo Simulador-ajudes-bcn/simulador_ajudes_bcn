@@ -2,7 +2,7 @@ import "../styles/editor.css";
 import { PagesList } from "./PagesList";
 import { useEffect } from "react";
 import { useGlobalState, GlobalStateProvider } from "../state/context";
-import { FormServer as Server } from "form-base";
+import { FormServer as Server, AppProvider } from "form-base";
 import { ConfigPanel } from "./ConfigPanel";
 import { FieldsPanel } from "./FieldsPanel";
 import { createNewState } from "./actions/state";
@@ -12,7 +12,7 @@ import { createNewState } from "./actions/state";
  * Handles config loading and renders the editor UI.
  */
 function FormEditorInternal({ initialConfig }) {
-  const { dispatch } = useGlobalState();
+  const { state, dispatch } = useGlobalState();
 
   useEffect(() => {
     if (initialConfig) {
@@ -24,6 +24,22 @@ function FormEditorInternal({ initialConfig }) {
         try {
           const server = new Server();
           const config = await server.getConfig();
+          const i18nData = await server.getI18N();
+
+          // Store the original i18n data
+          config.app.langs = i18nData;
+
+          // Create normalized cache for queries
+          config.app.cache = {};
+          config.app.language = "ca";
+          for (const [key, value] of Object.entries(i18nData)) {
+            const concatenated = [key, value?.ca || '', value?.es || '', value?.en || ''].join(' ');
+            config.app.cache[key] = concatenated
+              .toLowerCase()
+              .normalize('NFD')
+              .replace(/[\u0300-\u036f]/g, '');
+          }
+
           dispatch(createNewState(config));
         } catch (error) {
           console.error("Error fetching configuration:", error);
@@ -38,15 +54,17 @@ function FormEditorInternal({ initialConfig }) {
   // formulari (FieldsPanel). La segona columna mostra la configuració de
   // l'element seleccionat (ConfigPanel).
   return (
-    <div className="form-editor-container">
-      <div className="view-panel">
-        <PagesList />
-        <FieldsPanel />
+    <AppProvider value={state?.app || null}>
+      <div className="form-editor-container">
+        <div className="view-panel">
+          <PagesList />
+          <FieldsPanel />
+        </div>
+        <div className="config-panel">
+          <ConfigPanel />
+        </div>
       </div>
-      <div className="config-panel">
-        <ConfigPanel />
-      </div>
-    </div>
+    </AppProvider>
   );
 }
 

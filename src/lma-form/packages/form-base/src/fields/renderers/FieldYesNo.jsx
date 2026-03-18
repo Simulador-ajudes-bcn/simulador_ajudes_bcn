@@ -1,21 +1,32 @@
+import { RenderedText } from "../../components/RenderedText";
+
 export function FieldYesNo({ field, oneditor = false }) {
-  const label = field.label?.text;
-  const yesText = field.yesText?.text || "Sí";
-  const noText = field.noText?.text || "No";
   const hasHelp = field.config?.some((el) => el.type === "help");
 
   return (
     <div>
       <label>
-        {label || "Etiqueta"}
+        <RenderedText
+          text={field.label?.text}
+          mode={field.label?.mode}
+          fallback="Etiqueta"
+        />
         {hasHelp && !oneditor && <span className="field-help-icon">?</span>}
       </label>
       <div className="yesno-buttons">
         <button type="button" className="yesno-button yes">
-          {yesText}
+          <RenderedText
+            text={field.yesText?.text}
+            mode={field.yesText?.mode}
+            fallback="Sí"
+          />
         </button>
         <button type="button" className="yesno-button no">
-          {noText}
+          <RenderedText
+            text={field.noText?.text}
+            mode={field.noText?.mode}
+            fallback="No"
+          />
         </button>
       </div>
     </div>
