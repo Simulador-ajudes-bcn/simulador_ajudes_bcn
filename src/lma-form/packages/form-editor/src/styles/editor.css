@@ -692,6 +692,10 @@ button {
   display: flex;
   flex-direction: column;
   gap: var(--spacing-sm);
+
+  &:empty {
+    padding: 0;
+  }
 }
 
 /* Config Element Chooser */
