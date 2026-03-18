@@ -1,11 +1,13 @@
 import { useGlobalState } from "../../state/context";
 import { Icon, InputPairs } from "form-base";
+import { UPDATE_APP } from "../../state/messages";
 
 export function AppConfig() {
-  const { state } = useGlobalState();
+  const { state, dispatch } = useGlobalState();
   const app = state.app || {};
   const formBackendUrl = app.formBackendUrl || "";
   const i18nBackendUrl = app.formBackendI18n || "";
+  const language = app.language || "ca";
 
   return (
     <div className="config-app">
@@ -20,14 +22,25 @@ export function AppConfig() {
         i18n Backend Url
         <div>{ i18nBackendUrl }</div>
       </label>
-      <h4>Configuració de paràmetres</h4>
-      <InputPairs
-        label="Parells de configuració"
-        value={app.configPairs || []}
-        onChange={(newPairs) => {
-          // TODO: Add state update logic
-        }}
-      />
+      <label>
+        Idioma
+        <div className="language-selector">
+          {["ca", "es", "en"].map((lang) => (
+            <button
+              key={lang}
+              className={language === lang ? "active" : ""}
+              onClick={() => {
+                dispatch({
+                  type: UPDATE_APP,
+                  payload: { app: { ...app, language: lang } },
+                });
+              }}
+            >
+              {lang.toUpperCase()}
+            </button>
+          ))}
+        </div>
+      </label>
     </div>
   );
 }

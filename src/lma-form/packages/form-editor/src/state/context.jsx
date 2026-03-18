@@ -8,6 +8,14 @@ const reducer = (state, action) => {
     switch (action.type) {
       case SET_INITIAL_STATE:
         return persistenceReducer(currentState, action);
+      case "UPDATE_APP":
+        return {
+          ...currentState,
+          app: {
+            ...currentState.app,
+            ...action.payload.app,
+          },
+        };
       default:
         return {
           ...currentState,

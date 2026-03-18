@@ -1,4 +1,4 @@
-import { ADD_PAGE, REMOVE_PAGE, UPDATE_APP, UPDATE_FIELDS, SET_SAVING } from "../messages";
+import { ADD_PAGE, REMOVE_PAGE, UPDATE_FIELDS, SET_SAVING } from "../messages";
 import { FormServer as Server } from "form-base";
 
 // Shared debounce timer and dispatch function
@@ -15,7 +15,7 @@ export const StoreFormMiddleware = (prevState, action) => {
   return (next) => (updatedState) => {
     const result = next(updatedState);
     if (
-      [ADD_PAGE, REMOVE_PAGE, UPDATE_APP, UPDATE_FIELDS].includes(action.type)
+      [ADD_PAGE, REMOVE_PAGE, UPDATE_FIELDS].includes(action.type)
     ) {
       // Clear existing timer
       if (debounceTimer) {

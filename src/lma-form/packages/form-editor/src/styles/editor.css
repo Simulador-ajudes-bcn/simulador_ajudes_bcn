@@ -918,3 +918,41 @@ button {
     }
   }
 }
+
+/* ============================================
+   Language Selector
+   ============================================ */
+.language-selector {
+  display: flex;
+  flex-direction: row;
+  border: 1px solid var(--color-border-primary);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--color-bg-tertiary);
+
+  button {
+    flex: 1;
+    padding: 0.45rem 0.6rem;
+    border: none;
+    font-size: 0.9rem;
+    font-family: inherit;
+    color: var(--color-text-primary);
+    background: var(--color-bg-tertiary);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+
+    &:not(:last-child) {
+      border-right: 1px solid var(--color-border-primary);
+    }
+
+    &:hover {
+      background: var(--color-bg-primary);
+    }
+
+    &.active {
+      background: var(--color-bg-accent);
+      color: var(--color-bg-secondary);
+      font-weight: bold;
+    }
+  }
+}
