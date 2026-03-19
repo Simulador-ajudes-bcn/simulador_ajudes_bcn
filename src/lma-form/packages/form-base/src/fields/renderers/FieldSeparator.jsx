@@ -1,3 +1,7 @@
+import { getFieldProps } from "../fieldUtils";
+
 export function FieldSeparator({ field }) {
-  return <hr />;
+  const fieldProps = getFieldProps(field);
+
+  return <hr {...fieldProps} />;
 }

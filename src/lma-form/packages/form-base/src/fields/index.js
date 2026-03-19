@@ -13,6 +13,9 @@ export {
   isFieldRegistered,
 } from "./fieldRegistry";
 
+// Field Utilities
+export { getFieldProps } from "./fieldUtils";
+
 // Field Extension API
 export { registerCustomField } from "./registerCustomField";
 

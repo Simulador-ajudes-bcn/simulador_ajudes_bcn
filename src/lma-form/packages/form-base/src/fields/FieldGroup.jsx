@@ -5,6 +5,7 @@ import {
   getFieldRenderer,
   FIELD_TYPES,
 } from "./fieldRegistry";
+import { getFieldProps } from "./fieldUtils";
 
 // Group-specific type chooser that uses group exchange function
 // Automatically uses only fields that are allowed in groups (from registry)
@@ -99,10 +100,12 @@ export function FieldGroup({
     }
   };
 
+  const fieldProps = getFieldProps(field);
+
   // Simple render without editor features
   if (!FieldContainer || !DropArea) {
     return (
-      <div className="field-group">
+      <div className="field-group" {...fieldProps}>
         {groupFields.map((currentField, index) => {
           const Renderer = getFieldRenderer(currentField.type);
           return Renderer ? (
@@ -115,7 +118,7 @@ export function FieldGroup({
 
   // Full editor render with FieldContainer and DropArea
   return (
-    <div className="field-group">
+    <div className="field-group" {...fieldProps}>
       <DropArea
         key="button-0"
         onClick={() => onAddField(fieldIndex, 0)}
