@@ -1,25 +1,42 @@
 import { useState, useEffect } from "react";
 import { StepperFormClient } from "form-client";
+import { AppProvider } from "form-base";
 
 /**
  * Main App component for the form client
- * Fetches form configuration and renders it using FormClient
+ * Fetches form configuration and i18n data, renders it using FormClient
  */
 export function App() {
   const [config, setConfig] = useState(null);
+  const [langs, setLangs] = useState(null);
+  const [language] = useState("ca"); // setLanguage removed - language switching not yet implemented
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    // Fetch form configuration from server
-    const fetchConfig = async () => {
+    // Read environment variables (same as editor)
+    const formBackendUrl = import.meta.env.FORM_BACKEND_URL || "http://localhost:3000";
+    const i18nBackendUrl = import.meta.env.I18N_BACKEND_URL || null;
+
+    // Fetch form configuration and i18n data
+    const fetchData = async () => {
       try {
-        const response = await fetch("http://localhost:3000/");
-        if (!response.ok) {
+        // Fetch form configuration
+        const formResponse = await fetch(formBackendUrl);
+        if (!formResponse.ok) {
           throw new Error("Failed to fetch form configuration");
         }
-        const data = await response.json();
-        setConfig(data);
+        const formData = await formResponse.json();
+        setConfig(formData);
+
+        // Fetch i18n data if URL is configured
+        if (i18nBackendUrl) {
+          const i18nResponse = await fetch(i18nBackendUrl);
+          if (i18nResponse.ok) {
+            const i18nData = await i18nResponse.json();
+            setLangs(i18nData);
+          }
+        }
       } catch (err) {
         setError(err.message);
       } finally {
@@ -27,7 +44,7 @@ export function App() {
       }
     };
 
-    fetchConfig();
+    fetchData();
   }, []);
 
   if (loading) {
@@ -43,53 +60,55 @@ export function App() {
   }
 
   return (
-    <div className="app">
-      <h1>Form Client</h1>
-      <StepperFormClient config={config} initialPage={0}>
-        {({ FormContent, pages, goToPage, goToNextPage, goToPreviousPage, currentPageIndex, totalPages, isFirstPage, isLastPage }) => (
-          <>
-            {/* Page selector tabs - placed at the top */}
-            <div className="page-selector">
-              {pages.map((page, index) => (
+    <AppProvider langs={langs} language={language}>
+      <div className="app">
+        <h1>Form Client</h1>
+        <StepperFormClient config={config} initialPage={0}>
+          {({ FormContent, pages, goToPage, goToNextPage, goToPreviousPage, currentPageIndex, totalPages, isFirstPage, isLastPage }) => (
+            <>
+              {/* Page selector tabs - placed at the top */}
+              <div className="page-selector">
+                {pages.map((page, index) => (
+                  <button
+                    key={index}
+                    type="button"
+                    onClick={() => goToPage(index)}
+                    disabled={currentPageIndex === index}
+                  >
+                    {page.name || `Page ${index + 1}`}
+                  </button>
+                ))}
+              </div>
+
+              {/* The actual form content - placed in the middle */}
+              <FormContent />
+
+              {/* Navigation buttons - placed at the bottom */}
+              <div className="stepper-navigation">
                 <button
-                  key={index}
                   type="button"
-                  onClick={() => goToPage(index)}
-                  disabled={currentPageIndex === index}
+                  onClick={goToPreviousPage}
+                  disabled={isFirstPage}
                 >
-                  {page.name || `Page ${index + 1}`}
+                  Previous
                 </button>
-              ))}
-            </div>
 
-            {/* The actual form content - placed in the middle */}
-            <FormContent />
+                <span className="page-indicator">
+                  Page {currentPageIndex + 1} of {totalPages}
+                </span>
 
-            {/* Navigation buttons - placed at the bottom */}
-            <div className="stepper-navigation">
-              <button
-                type="button"
-                onClick={goToPreviousPage}
-                disabled={isFirstPage}
-              >
-                Previous
-              </button>
-
-              <span className="page-indicator">
-                Page {currentPageIndex + 1} of {totalPages}
-              </span>
-
-              <button
-                type="button"
-                onClick={goToNextPage}
-                disabled={isLastPage}
-              >
-                Next
-              </button>
-            </div>
-          </>
-        )}
-      </StepperFormClient>
-    </div>
+                <button
+                  type="button"
+                  onClick={goToNextPage}
+                  disabled={isLastPage}
+                >
+                  Next
+                </button>
+              </div>
+            </>
+          )}
+        </StepperFormClient>
+      </div>
+    </AppProvider>
   );
 }

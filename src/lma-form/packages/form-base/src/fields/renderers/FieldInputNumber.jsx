@@ -7,7 +7,6 @@ export function FieldInputNumber({ field, oneditor = false }) {
 
   return (
     <>
-      {hasHelp && !oneditor && <span className="field-help-icon">?</span>}
       <div>
         <label>
           <RenderedText
@@ -18,6 +17,7 @@ export function FieldInputNumber({ field, oneditor = false }) {
         </label>
         <input type="number" placeholder="Camp de número" name={field.name} {...fieldProps} />
       </div>
+      {hasHelp && !oneditor && <span className="field-help-icon">?</span>}
     </>
   );
 }

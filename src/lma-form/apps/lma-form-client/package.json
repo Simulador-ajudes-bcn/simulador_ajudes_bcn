@@ -9,6 +9,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "form-base": "workspace:*",
     "form-client": "workspace:*",
     "lma-shared": "workspace:*",
     "react": "^19.2.0",

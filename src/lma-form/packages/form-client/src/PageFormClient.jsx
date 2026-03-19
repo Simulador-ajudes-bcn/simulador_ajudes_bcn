@@ -20,7 +20,7 @@ export function PageFormClient({ page, pageIndex }) {
       {page.fields?.map((field, fieldIndex) => {
         const Renderer = getFieldRenderer(field.type);
         return Renderer ? (
-          <div key={fieldIndex} className={`form-field ${field.type}`}>
+          <div key={fieldIndex} className={`form-field field-${field.type}${field.name ? ` field-${field.name}` : ''}`}>
             <Renderer field={field} />
           </div>
         ) : null;

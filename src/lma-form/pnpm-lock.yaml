@@ -30,6 +30,9 @@ importers:
 
   apps/lma-form-client:
     dependencies:
+      form-base:
+        specifier: workspace:*
+        version: link:../../packages/form-base
       form-client:
         specifier: workspace:*
         version: link:../../packages/form-client

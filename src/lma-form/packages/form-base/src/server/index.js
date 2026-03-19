@@ -33,11 +33,17 @@ export class FormServer {
     });
   }
 
-  async getI18N() {
+  async getI18N(language = null) {
     if (!this.i18nBackendUrl) {
       throw new Error("i18nBackendUrl is not configured");
     }
-    const response = await fetch(this.i18nBackendUrl);
+    let url = this.i18nBackendUrl;
+    if (language !== null) {
+      url = this.i18nBackendUrl.endsWith('/')
+        ? `${this.i18nBackendUrl}${language}`
+        : `${this.i18nBackendUrl}/${language}`;
+    }
+    const response = await fetch(url);
     return await response.json();
   }
 }
