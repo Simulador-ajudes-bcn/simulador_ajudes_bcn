@@ -28,4 +28,9 @@ endif
 create-network:
 	docker network create lma-network
 
+start-devenv:  ## Starts the development environment
+	# This should be the same command as rundb adding the -d flag
+	docker run -ti -d --rm --env-file .db.env --network lma-network --name lma-db -v ${DB_PATH}/lma:/var/lib/postgresql/data/ -v /tmp:/tmp -p 5432:5432 postgres:14 || true
+	NOTCHUNKED=1 DJANGO_SETTINGS_MODULE=lesmevesajudes.settings.development uv run manage.py runserver
+
 # end
