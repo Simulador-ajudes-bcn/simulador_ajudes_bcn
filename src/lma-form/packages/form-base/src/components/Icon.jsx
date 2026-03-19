@@ -13,6 +13,7 @@ import Select from "../icons/select.svg?raw";
 import YesNo from "../icons/yesno.svg?raw";
 import Magnet from "../icons/magnet.svg?raw";
 import X from "../icons/x.svg?raw";
+import Euro from "../icons/euro.svg?raw";
 
 // Some icons are from https://lucide.dev/ project
 
@@ -36,6 +37,7 @@ const iconRegistry = {
   yesno: YesNo,
   magnet: Magnet,
   x: X,
+  euro: Euro,
 };
 
 /**

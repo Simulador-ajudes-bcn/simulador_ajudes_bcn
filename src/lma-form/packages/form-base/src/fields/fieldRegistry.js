@@ -2,6 +2,7 @@ import { FieldTitle } from "./renderers/FieldTitle";
 import { FieldText } from "./renderers/FieldText";
 import { FieldInputText } from "./renderers/FieldInputText";
 import { FieldInputNumber } from "./renderers/FieldInputNumber";
+import { FieldInputMoney } from "./renderers/FieldInputMoney";
 import { FieldSelect } from "./renderers/FieldSelect";
 import { FieldSeparator } from "./renderers/FieldSeparator";
 import { FieldYesNo } from "./renderers/FieldYesNo";
@@ -11,6 +12,7 @@ import { TitleConfig } from "./config/TitleConfig";
 import { TextConfig } from "./config/TextConfig";
 import { InputTextConfig } from "./config/InputTextConfig";
 import { InputNumberConfig } from "./config/InputNumberConfig";
+import { InputMoneyConfig } from "./config/InputMoneyConfig";
 import { SelectConfig } from "./config/SelectConfig";
 import { YesNoConfig } from "./config/YesNoConfig";
 import { GroupConfig } from "./config/GroupConfig";
@@ -24,6 +26,7 @@ export const FIELD_TYPES = {
   TEXT: "text",
   INPUT_TEXT: "input-text",
   INPUT_NUMBER: "input-number",
+  INPUT_MONEY: "input-money",
   SELECT: "select",
   YESNO: "yesno",
   SEPARATOR: "separator",
@@ -67,6 +70,13 @@ const initializeBuiltInFields = () => {
       label: "Camp numèric",
       renderer: FieldInputNumber,
       config: InputNumberConfig,
+      allowInGroup: true,
+    },
+    [FIELD_TYPES.INPUT_MONEY]: {
+      icon: "euro",
+      label: "Camp de diners",
+      renderer: FieldInputMoney,
+      config: InputMoneyConfig,
       allowInGroup: true,
     },
     [FIELD_TYPES.SELECT]: {
