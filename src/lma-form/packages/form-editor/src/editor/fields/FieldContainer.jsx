@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Icon, configElementChoosers, getFieldDefinition } from "form-base";
+import { Icon, configElementChoosers, getFieldDefinition, ConfigElementIcon } from "form-base";
 
 export function FieldContainer({
   field,
@@ -67,7 +67,14 @@ export function FieldContainer({
           <div className="buttons">
             {config.map((element, idx) => {
               const [iconName] = configElementChoosers[element.type] || [];
-              return iconName ? <Icon key={idx} name={iconName} /> : null;
+              return iconName ? (
+                <ConfigElementIcon
+                  key={idx}
+                  type={element.type}
+                  props={element.props}
+                  iconName={iconName}
+                />
+              ) : null;
             })}
             <button onClick={onRemove} aria-label={"Remove field"}>
               <Icon name={"trash"} />
