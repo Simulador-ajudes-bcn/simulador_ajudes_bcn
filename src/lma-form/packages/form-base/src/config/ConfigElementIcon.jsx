@@ -2,6 +2,7 @@ import Tippy from "@tippyjs/react";
 import "tippy.js/dist/tippy.css";
 import "tippy.js/themes/light.css";
 import { Icon } from "../components/Icon";
+import { RenderedText } from "../components/RenderedText";
 
 /**
  * ConfigElementIcon - Displays an icon for a config element with appropriate behavior
@@ -11,7 +12,7 @@ import { Icon } from "../components/Icon";
  */
 export function ConfigElementIcon({ type, props, iconName }) {
   if (type === "help") {
-    const { title, body } = props || {};
+    const { title, titleMode, body, bodyMode } = props || {};
     const hasContent = title || body;
 
     if (!hasContent) {
@@ -22,8 +23,16 @@ export function ConfigElementIcon({ type, props, iconName }) {
       <Tippy
         content={
           <div>
-            {title && <div style={{ fontWeight: "bold", marginBottom: "4px" }}>{title}</div>}
-            {body && <div>{body}</div>}
+            {title && (
+              <div style={{ fontWeight: "bold", marginBottom: "4px" }}>
+                <RenderedText text={title} mode={titleMode} />
+              </div>
+            )}
+            {body && (
+              <div>
+                <RenderedText text={body} mode={bodyMode} />
+              </div>
+            )}
           </div>
         }
         placement="top"
