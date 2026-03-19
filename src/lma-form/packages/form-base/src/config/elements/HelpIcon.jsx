@@ -1,25 +1,38 @@
 import { Text } from "../../components/Text";
+import { RAW } from "../../constants";
 
-export function HelpIcon({ title, text, onChange }) {
+export function HelpIcon({ title, titleMode, body, bodyMode, onChange }) {
   const handleTitleChange = (e) => {
-    onChange({ title: e.target.value, text });
+    onChange({ title: e.target.value, titleMode, body, bodyMode });
   };
 
-  const handleTextChange = (e) => {
-    onChange({ title, text: e.target.value });
+  const handleTitleModeChange = (newMode) => {
+    onChange({ title, titleMode: newMode, body, bodyMode });
+  };
+
+  const handleBodyChange = (e) => {
+    onChange({ title, titleMode, body: e.target.value, bodyMode });
+  };
+
+  const handleBodyModeChange = (newMode) => {
+    onChange({ title, titleMode, body, bodyMode: newMode });
   };
 
   return (
     <div>
       <Text
-        label="Title"
+        label="Títol"
         text={title || ""}
         handleTextChange={handleTitleChange}
+        mode={titleMode ?? RAW}
+        onModeChange={handleTitleModeChange}
       />
       <Text
         label="Text"
-        text={text || ""}
-        handleTextChange={handleTextChange}
+        text={body || ""}
+        handleTextChange={handleBodyChange}
+        mode={bodyMode ?? RAW}
+        onModeChange={handleBodyModeChange}
       />
     </div>
   );
