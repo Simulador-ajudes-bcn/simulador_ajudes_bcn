@@ -8,8 +8,8 @@
     "./styles": "./src/styles/editor.css"
   },
   "dependencies": {
+    "@floating-ui/react": "^0.27.19",
     "form-base": "workspace:*",
-    "@tippyjs/react": "^4.2.6",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "uuid": "^13.0.0"
