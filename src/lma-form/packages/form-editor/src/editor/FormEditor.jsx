@@ -54,7 +54,11 @@ function FormEditorInternal({ initialConfig }) {
   // formulari (FieldsPanel). La segona columna mostra la configuració de
   // l'element seleccionat (ConfigPanel).
   return (
-    <AppProvider value={state?.app || null}>
+    <AppProvider
+      langs={state?.app?.langs}
+      language={state?.app?.language}
+      cache={state?.app?.cache}
+    >
       <div className="form-editor-container">
         <div className="view-panel">
           <PagesList />
