@@ -370,6 +370,16 @@ h3:first-child {
   line-height: 1;
 }
 
+/* Hide help text by default */
+.form-field .field-help {
+  display: none;
+}
+
+/* Show help text when input has focus */
+.form-field:focus-within .field-help {
+  display: block;
+}
+
 /* ============================================
    Info Boxes
    ============================================ */
