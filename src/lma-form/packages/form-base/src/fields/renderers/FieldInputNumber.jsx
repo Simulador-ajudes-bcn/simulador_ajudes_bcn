@@ -1,8 +1,8 @@
 import { RenderedText } from "../../components/RenderedText";
 import { getFieldProps } from "../fieldUtils";
 
-export function FieldInputNumber({ field, oneditor = false }) {
-  const hasHelp = field.config?.some((el) => el.type === "help");
+export function FieldInputNumber({ field, onEditor = false }) {
+  const helpConfig = field.config?.find((el) => el.type === "help");
   const fieldProps = getFieldProps(field);
 
   return (
@@ -17,7 +17,29 @@ export function FieldInputNumber({ field, oneditor = false }) {
         </label>
         <input type="number" placeholder="Camp de número" name={field.name} {...fieldProps} />
       </div>
-      {hasHelp && !oneditor && <span className="field-help-icon">?</span>}
+      {helpConfig && !onEditor && (
+        <>
+        <span className="field-help-icon">?</span>
+        <div className="field-help">
+          {helpConfig.props?.title && (
+            <div className="help-title">
+              <RenderedText
+                text={helpConfig.props.title}
+                mode={helpConfig.props.titleMode}
+              />
+            </div>
+          )}
+          {helpConfig.props?.body && (
+            <div className="help-body">
+              <RenderedText
+                text={helpConfig.props.body}
+                mode={helpConfig.props.bodyMode}
+              />
+            </div>
+          )}
+        </div>
+        </>
+      )}
     </>
   );
 }

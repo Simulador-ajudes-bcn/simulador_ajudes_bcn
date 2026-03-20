@@ -1,9 +1,9 @@
 import { RenderedText } from "../../components/RenderedText";
 import { getFieldProps } from "../fieldUtils";
 
-export function FieldSelect({ field, oneditor = false }) {
+export function FieldSelect({ field, onEditor = false }) {
   const items = field.items || [];
-  const hasHelp = field.config?.some((el) => el.type === "help");
+  const helpConfig = field.config?.find((el) => el.type === "help");
   const fieldProps = getFieldProps(field);
 
   return (
@@ -28,7 +28,29 @@ export function FieldSelect({ field, oneditor = false }) {
           ))}
         </select>
       </div>
-      {hasHelp && !oneditor && <span className="field-help-icon">?</span>}
+      {helpConfig && !onEditor && (
+        <>
+        <span className="field-help-icon">?</span>
+        <div className="field-help">
+          {helpConfig.props?.title && (
+            <div className="help-title">
+              <RenderedText
+                text={helpConfig.props.title}
+                mode={helpConfig.props.titleMode}
+              />
+            </div>
+          )}
+          {helpConfig.props?.body && (
+            <div className="help-body">
+              <RenderedText
+                text={helpConfig.props.body}
+                mode={helpConfig.props.bodyMode}
+              />
+            </div>
+          )}
+        </div>
+        </>
+      )}
     </>
   );
 }
