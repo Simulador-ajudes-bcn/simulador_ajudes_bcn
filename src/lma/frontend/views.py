@@ -13,10 +13,14 @@ class TranslationsView(ListView):
     def render_to_response(self, context, **response_kwargs):
         lang = self.kwargs.get("lang")
         if lang is None:
-            return JsonResponse(data={
-                text.identifier: dict(ca=text.text, en=text.text_en, es=text.text_es)
-                for text in context["translations"].all()
-            })
+            return JsonResponse(
+                data={
+                    text.identifier: dict(
+                        ca=text.text, en=text.text_en, es=text.text_es
+                    )
+                    for text in context["translations"].all()
+                }
+            )
         # TODO: Put this method in cache
         with override(lang):
             translations = {
@@ -78,4 +82,61 @@ class FormEditorClientView(TemplateView):
         context = super().get_context_data(**kwargs)
         context["mode"] = "editor" if "/form-editor" in self.request.path else "client"
         context["surveys"] = Survey.objects.all()
+        context["current_version"] = self.request.GET.get("version")
         return context
+
+
+class SurveyVersionsTableView(TemplateView):
+    template_name = "frontend/_survey_versions_table.html"
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        version_id = self.request.GET.get("id") or kwargs.get("pk")
+        if version_id:
+            context["surveys"] = Survey.objects.filter(pk=version_id)
+        else:
+            context["surveys"] = Survey.objects.all()
+        context["current_version"] = self.request.GET.get("version")
+        return context
+
+
+class TogglePublishSurveyView(View):
+    def post(self, request, pk, *args, **kwargs):
+        survey = Survey.objects.get(pk=pk)
+        survey.published = not survey.published
+        survey.save()
+
+        # Return the updated table
+        surveys = Survey.objects.all()
+        current_version = request.GET.get("version")
+        return HttpResponse(self.render_table(request, surveys, current_version))
+
+    def render_table(self, request, surveys, current_version=None):
+        from django.template.loader import render_to_string
+
+        return render_to_string(
+            "frontend/_survey_versions_table.html",
+            {"surveys": surveys, "current_version": current_version},
+            request=request,
+        )
+
+
+class TogglePinSurveyView(View):
+    def post(self, request, pk, *args, **kwargs):
+        survey = Survey.objects.get(pk=pk)
+        survey.pinned = not survey.pinned
+        survey.save()
+
+        # Return the updated table
+        surveys = Survey.objects.all()
+        current_version = request.GET.get("version")
+        return HttpResponse(self.render_table(request, surveys, current_version))
+
+    def render_table(self, request, surveys, current_version=None):
+        from django.template.loader import render_to_string
+
+        return render_to_string(
+            "frontend/_survey_versions_table.html",
+            {"surveys": surveys, "current_version": current_version},
+            request=request,
+        )

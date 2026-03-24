@@ -211,12 +211,15 @@ class Survey(models.Model):
     pinned = models.BooleanField(default=False)
     published = models.BooleanField(default=False)
     form = SchemaField(schema=FormSchema, default=dict)
-    created_on = models.DateTimeField(auto_now=True)
+    created_on = models.DateTimeField(auto_now_add=True)
 
     def save(self, *args, **kwargs):
-        # Version is always set here, taking the maximum value of that field
-        max_version = Survey.objects.aggregate(models.Max("version"))["version__max"]
-        self.version = (max_version or 0) + 1
+        # Version is only set on creation, not on updates
+        if self.pk is None:
+            max_version = Survey.objects.aggregate(models.Max("version"))[
+                "version__max"
+            ]
+            self.version = (max_version or 0) + 1
 
         # There can only be one published survey
         if self.published:

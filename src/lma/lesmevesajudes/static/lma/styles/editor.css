@@ -116,10 +116,26 @@ tr {
     &:last-child td {
         border-bottom: none;
     }
+
+    &.current {
+        background: var(--primary-light);
+        border-left: 4px solid var(--primary-color);
+
+        &:hover {
+            background: var(--primary-light);
+        }
+    }
 }
 
 td {
+    a {
+        color: #333;
+        text-decoration: none;
 
+        &:hover {
+            text-decoration: underline;
+        }
+    }
 }
 
 /* Keep your original td.interact styles */
@@ -132,12 +148,6 @@ td.interact {
 
     &:hover {
         background: rgba(67, 97, 238, 0.05);
-    }
-
-    &.selected {
-        background: var(--primary-light);
-        color: var(--primary-color);
-        border-left: 3px solid var(--primary-color);
     }
 }
 

@@ -32,8 +32,39 @@ urlpatterns = [
         ),  # FIXME: Remove this CSRF exempt. Just exempt it on dev
         name="get-survey",
     ),
-    path("survey/<pk>", views.SurveyView.as_view(), name="get-survey-by-pk"),
-    path("form", views.GetPublishedSurveyView.as_view(), name="get-published-survey"),
-    path("form-client", staff_member_required(views.FormEditorClientView.as_view()), name="show-form-client"),
-    path("form-editor", staff_member_required(views.FormEditorClientView.as_view()), name="show-form-editor"),
+    path(
+        "survey/<pk>",
+        staff_member_required(views.SurveyView.as_view()),
+        name="get-survey-by-pk",
+    ),
+    path(
+        "form-client",
+        staff_member_required(views.FormEditorClientView.as_view()),
+        name="show-form-client",
+    ),
+    path(
+        "form-editor",
+        staff_member_required(views.FormEditorClientView.as_view()),
+        name="show-form-editor",
+    ),
+    path(
+        "survey-versions-table",
+        staff_member_required(views.SurveyVersionsTableView.as_view()),
+        name="survey-versions-table",
+    ),
+    path(
+        "survey-versions-table/<int:pk>",
+        staff_member_required(views.SurveyVersionsTableView.as_view()),
+        name="survey-versions-table-by-id",
+    ),
+    path(
+        "toggle-publish-survey/<int:pk>",
+        staff_member_required(views.TogglePublishSurveyView.as_view()),
+        name="toggle-publish-survey",
+    ),
+    path(
+        "toggle-pin-survey/<int:pk>",
+        staff_member_required(views.TogglePinSurveyView.as_view()),
+        name="toggle-pin-survey",
+    ),
 ]
