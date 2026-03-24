@@ -10,30 +10,37 @@
     <script type="module" crossorigin src="{% static 'front/editor/lma-client.js' %}"></script>
     <link rel="stylesheet" crossorigin href="{% static 'front/editor/lma-client.css' %}">
     {% endif %}
+    <link rel="stylesheet" crossorigin href="{% static 'lma/styles/editor.css' %}">
 </head>
 <body class="form-editor">
  <div id="root"></div>
- <div>
-     <table>
-         <thead>
-         <tr>
-             <th>Versió</th>
-             <th>Moment</th>
-             <th>Pinned</th>
-             <th>Publicada</th>
-         </tr>
-         </thead>
-         <tbody>
-         {% for survey in surveys %}
-         <tr>
-             <td>{{ survey.version }}</td>
-             <td>{{ survey.created_on }}</td>
-             <td>{% if survey.pinned %}📌{% else %}❌{% endif %}</td>
-             <td>{% if survey.published %}✅{% else %}❌{% endif %}</td>
-         </tr>
-         {% endfor %}
-         </tbody>
-     </table>
+ <div class="controls">
+     <nav>
+         <ul>
+             <li><a href="#">👁️ Visualitzar</a></li>
+             <li><a href="{% url 'staff-menu' %}">⬅️ Torna a menú</a></li>
+         </ul>
+     </nav>
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Moment</th>
+                    <th>Fixada</th>
+                    <th>Publicada</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for survey in surveys %}
+                <tr>
+                    <td>{{ survey.created_on }}</td>
+                    <td class="interact">📌</td>
+                    <td class="interact">🟢</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
  </div>
 </body>
 </html>

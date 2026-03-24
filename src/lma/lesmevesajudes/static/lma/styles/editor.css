@@ -1,0 +1,181 @@
+:root {
+    --size: 0.7rem;
+    --primary-color: #4361ee;
+    --primary-light: #eef2ff;
+    --secondary-color: #7209b7;
+    --text-color: #2d3748;
+    --text-light: #718096;
+    --border-color: #e2e8f0;
+    --border-radius: 8px;
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    --transition: all 0.2s ease;
+}
+
+div.controls {
+    padding-top: 1rem;
+    padding-right: 1rem;
+}
+
+nav ul {
+    display: flex;
+    flex-direction: row;
+    padding: 0;
+    padding-top: 1rem;
+    margin: 0;
+    justify-content: space-between;
+    list-style: none;
+    margin-bottom: 2.5rem;
+
+    a {
+        color: var(--text-color);
+        text-decoration: none;
+        border: 2px solid var(--border-color);
+        padding: 0.5rem 1.25rem;
+        border-radius: var(--border-radius);
+        font-weight: 500;
+        transition: var(--transition);
+        background: white;
+
+        &:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        &:active {
+            transform: translateY(0);
+        }
+    }
+}
+
+/* Table container for scrolling */
+.table-container {
+    width: 100%;
+    height: 100%;
+    max-height: 500px;
+    overflow-y: auto;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-md);
+    background: white;
+}
+
+/* Keep your original table styles but remove the shadow and border-radius from table */
+table {
+    font-size: var(--size);
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: white;
+    margin: 0;
+}
+
+/* Fix the header */
+thead {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+/* Keep your original th styles but add a shadow for better separation */
+th {
+    text-align: left;
+    padding: 1rem 1.5rem;
+    background: var(--primary-light);
+    color: #333;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+    border-bottom: 2px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    box-shadow: 0 2px 2px -1px rgba(0, 0, 0, 0.1);
+}
+
+/* Keep your original td styles */
+td {
+    padding: .5rem;
+    border-bottom: 1px solid var(--border-color);
+    transition: var(--transition);
+
+    &:last-child {
+        border-right: none;
+    }
+}
+
+/* Keep your original tr styles */
+tr {
+    transition: var(--transition);
+
+    &:hover {
+        background: var(--primary-light);
+    }
+
+    &:last-child td {
+        border-bottom: none;
+    }
+}
+
+td {
+
+}
+
+/* Keep your original td.interact styles */
+td.interact {
+    cursor: pointer;
+    position: relative;
+    color: var(--text-color);
+    font-weight: 500;
+    text-align: center;
+
+    &:hover {
+        background: rgba(67, 97, 238, 0.05);
+    }
+
+    &.selected {
+        background: var(--primary-light);
+        color: var(--primary-color);
+        border-left: 3px solid var(--primary-color);
+    }
+}
+
+td.interact:not(.selected) {
+    opacity: 0.7;
+    filter: grayscale(100%);
+
+    &:hover {
+        opacity: 1;
+        color: var(--text-color);
+    }
+}
+
+/* Optional: Add a subtle animation for selected items */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+td.interact.selected {
+    animation: fadeIn 0.3s ease;
+}
+
+/* Optional: Add a scrollbar style for better appearance */
+.table-container::-webkit-scrollbar {
+    width: 8px;
+}
+
+.table-container::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+.table-container::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 4px;
+}
+
+.table-container::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}
