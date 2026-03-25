@@ -6,3 +6,10 @@ export { InputPairs } from "./InputPairs";
 export { Modal } from "./Modal";
 export { Table } from "./Table";
 export { RenderedText } from "./RenderedText";
+export {
+  HelpIconRenderer,
+  DefaultHelpIconRenderer,
+  registerHelpIconRenderer,
+  getHelpIconRenderer,
+  resetHelpIconRenderer,
+} from "./HelpIconRenderer";

@@ -1,4 +1,5 @@
 import { RenderedText } from "../../components/RenderedText";
+import { HelpIconRenderer } from "../../components/HelpIconRenderer";
 import { getFieldProps } from "../fieldUtils";
 
 export function FieldSelect({ field, onEditor = false }) {
@@ -28,29 +29,7 @@ export function FieldSelect({ field, onEditor = false }) {
           ))}
         </select>
       </div>
-      {helpConfig && !onEditor && (
-        <>
-        <span className="field-help-icon">?</span>
-        <div className="field-help">
-          {helpConfig.props?.title && (
-            <div className="help-title">
-              <RenderedText
-                text={helpConfig.props.title}
-                mode={helpConfig.props.titleMode}
-              />
-            </div>
-          )}
-          {helpConfig.props?.body && (
-            <div className="help-body">
-              <RenderedText
-                text={helpConfig.props.body}
-                mode={helpConfig.props.bodyMode}
-              />
-            </div>
-          )}
-        </div>
-        </>
-      )}
+      <HelpIconRenderer helpConfig={helpConfig} onEditor={onEditor} />
     </>
   );
 }
