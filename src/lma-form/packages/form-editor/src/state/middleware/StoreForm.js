@@ -1,4 +1,4 @@
-import { ADD_PAGE, REMOVE_PAGE, UPDATE_FIELDS, SET_SAVING } from "../messages";
+import { ADD_PAGE, REMOVE_PAGE, UPDATE_CURRENT_PAGE, UPDATE_FIELDS, SET_SAVING } from "../messages";
 import { FormServer as Server } from "form-base";
 
 // Shared debounce timer and dispatch function
@@ -9,13 +9,13 @@ let globalDispatch = null;
  * Middleware que actualitza la configuració del formulari al servidor.
  * S'agafa l'estat un cop ha sigut actualitzat i s'envia la part del formulari si el missatge
  * tractat requereix persistencia. No envia els camps configurats amb avoidPersistence=true.
- * Implementa un debounce de 5 segons per evitar guardar massa sovint.
+ * Implementa un debounce de 3 segons per evitar guardar massa sovint.
  * */
 export const StoreFormMiddleware = (prevState, action) => {
   return (next) => (updatedState) => {
     const result = next(updatedState);
     if (
-      [ADD_PAGE, REMOVE_PAGE, UPDATE_FIELDS].includes(action.type)
+      [ADD_PAGE, REMOVE_PAGE, UPDATE_CURRENT_PAGE, UPDATE_FIELDS].includes(action.type)
     ) {
       // Clear existing timer
       if (debounceTimer) {
