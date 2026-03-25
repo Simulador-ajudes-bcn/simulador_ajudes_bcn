@@ -11,7 +11,7 @@ import { createNewState } from "./actions/state";
  * Internal FormEditor component that expects GlobalStateProvider context.
  * Handles config loading and renders the editor UI.
  */
-function FormEditorInternal({ initialConfig }) {
+function FormEditorInternal({ initialConfig, appConfig }) {
   const { state, dispatch } = useGlobalState();
 
   useEffect(() => {
@@ -22,7 +22,7 @@ function FormEditorInternal({ initialConfig }) {
       // Fetch from server (current behavior)
       const fetchConfig = async () => {
         try {
-          const server = new Server();
+          const server = new Server(appConfig);
           const config = await server.getConfig();
           const i18nData = await server.getI18N();
 
@@ -47,7 +47,7 @@ function FormEditorInternal({ initialConfig }) {
       };
       fetchConfig();
     }
-  }, [dispatch, initialConfig]);
+  }, [dispatch, initialConfig, appConfig]);
 
   // El layout de l'aplicació. view-panel i config-panel son les dues columnes.
   // La primera on es mostren les pàgines (PagesList) i els camps afegits al
@@ -81,6 +81,9 @@ function FormEditorInternal({ initialConfig }) {
  * @param {Object} props
  * @param {Object} [props.initialConfig] - Optional initial form configuration
  *   If not provided, will fetch from Server.getConfig()
+ * @param {Object} [props.appConfig] - Optional app configuration for FormServer
+ * @param {string} [props.appConfig.formBackendUrl] - Form backend URL
+ * @param {string} [props.appConfig.i18nBackendUrl] - i18n backend URL
  *
  * @example
  * // Standalone usage (fetches from server)
@@ -89,11 +92,15 @@ function FormEditorInternal({ initialConfig }) {
  * @example
  * // With initial config
  * <FormEditor initialConfig={myConfig} />
+ *
+ * @example
+ * // With app config
+ * <FormEditor appConfig={{ formBackendUrl: "http://localhost:3000" }} />
  */
-export function FormEditor({ initialConfig }) {
+export function FormEditor({ initialConfig, appConfig }) {
   return (
     <GlobalStateProvider>
-      <FormEditorInternal initialConfig={initialConfig} />
+      <FormEditorInternal initialConfig={initialConfig} appConfig={appConfig} />
     </GlobalStateProvider>
   );
 }

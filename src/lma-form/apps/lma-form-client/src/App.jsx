@@ -14,9 +14,16 @@ export function App() {
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    // Read environment variables (same as editor)
-    const formBackendUrl = import.meta.env.FORM_BACKEND_URL || "http://localhost:3000";
-    const i18nBackendUrl = import.meta.env.I18N_BACKEND_URL || null;
+    // Read from dataset attributes on #root element first, fallback to env variables
+    const rootElement = document.getElementById("root");
+    const formBackendUrl =
+      rootElement?.dataset?.formbackendurl ||
+      import.meta.env.FORM_BACKEND_URL ||
+      "http://localhost:3000";
+    const i18nBackendUrl =
+      rootElement?.dataset?.i18nbackendurl ||
+      import.meta.env.I18N_BACKEND_URL ||
+      null;
 
     // Fetch form configuration and i18n data
     const fetchData = async () => {

@@ -11,4 +11,12 @@ registerCustomFields();
  * Standalone application entry point
  * FormEditor provides its own state management (GlobalStateProvider)
  */
-createRoot(document.getElementById("root")).render(<FormEditor />);
+
+// Read configuration from dataset attributes on #root element
+const rootElement = document.getElementById("root");
+const appConfig = {
+  formBackendUrl: rootElement?.dataset?.formbackendurl || undefined,
+  i18nBackendUrl: rootElement?.dataset?.i18nbackendurl || undefined,
+};
+
+createRoot(rootElement).render(<FormEditor appConfig={appConfig} />);
