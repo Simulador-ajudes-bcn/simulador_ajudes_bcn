@@ -48,6 +48,11 @@ urlpatterns = [
         name="show-form-editor",
     ),
     path(
+        "form-editor/<pk>",
+        staff_member_required(views.FormEditorClientView.as_view()),
+        name="show-form-editor-by-pk",
+    ),
+    path(
         "survey-versions-table",
         staff_member_required(views.SurveyVersionsTableView.as_view()),
         name="survey-versions-table",

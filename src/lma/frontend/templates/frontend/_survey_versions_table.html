@@ -8,9 +8,9 @@
     </thead>
     <tbody>
         {% for survey in surveys %}
-        <tr{% if current_version and survey.version|stringformat:"s" == current_version %} class="current"{% endif %}>
+        <tr{% if current_version and survey.pk|stringformat:"s" == current_version %} class="current"{% endif %}>
             <td>
-                <a href="?version={{ survey.version }}">{{ survey.created_on }}</a>
+                <a href="{% url 'show-form-editor-by-pk' survey.pk %}">{{ survey.created_on }}</a>
             </td>
             <td class="interact{% if survey.pinned %} selected{% endif %}"
                 hx-post="{% url 'toggle-pin-survey' survey.pk %}"

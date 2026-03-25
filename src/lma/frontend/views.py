@@ -82,7 +82,7 @@ class FormEditorClientView(TemplateView):
         context = super().get_context_data(**kwargs)
         context["mode"] = "editor" if "/form-editor" in self.request.path else "client"
         context["surveys"] = Survey.objects.all()
-        context["current_version"] = self.request.GET.get("version")
+        context["current_version"] = kwargs.get("pk")
         return context
 
 
