@@ -14,6 +14,7 @@ import YesNo from "../icons/yesno.svg?raw";
 import Magnet from "../icons/magnet.svg?raw";
 import X from "../icons/x.svg?raw";
 import Euro from "../icons/euro.svg?raw";
+import CircleCheck from "../icons/circle-check.svg?raw";
 
 // Some icons are from https://lucide.dev/ project
 
@@ -34,6 +35,7 @@ const iconRegistry = {
   separator: Separator,
   help: Help,
   select: Select,
+  radio: CircleCheck,
   yesno: YesNo,
   magnet: Magnet,
   x: X,

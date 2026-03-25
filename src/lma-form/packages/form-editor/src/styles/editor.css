@@ -404,6 +404,63 @@ button {
   }
 }
 
+/* Radio Selector Field */
+.field.radio-selector {
+  fieldset {
+    border: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  legend {
+    display: block;
+    font-weight: 500;
+    font-size: 0.85rem;
+    color: var(--color-text-secondary);
+    margin-bottom: 0.3rem;
+    padding: 0;
+  }
+
+  .radio-selector-options {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+  }
+
+  .radio-option {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-sm);
+    border: 1px solid var(--color-border-primary);
+    border-radius: var(--radius-md);
+    background: var(--color-bg-tertiary);
+    transition: all var(--transition-fast);
+    cursor: pointer;
+
+    &:hover {
+      background: var(--color-bg-primary);
+      border-color: var(--color-border-accent);
+    }
+
+    input[type="radio"] {
+      cursor: pointer;
+      width: 16px;
+      height: 16px;
+      margin: 0;
+    }
+
+    label {
+      cursor: pointer;
+      margin: 0;
+      flex: 1;
+      font-size: 0.9rem;
+      color: var(--color-text-primary);
+      font-weight: normal;
+    }
+  }
+}
+
 /* YesNo Field */
 .field.yesno {
   label {
@@ -555,6 +612,7 @@ button {
 .config-field-input-number,
 .config-field-input-money,
 .config-field-select,
+.config-field-radio-selector,
 .config-field-yesno {
   display: flex;
   flex-direction: column;

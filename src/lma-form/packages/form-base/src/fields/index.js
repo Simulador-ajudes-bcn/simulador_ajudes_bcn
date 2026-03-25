@@ -25,6 +25,7 @@ export { FieldText } from "./renderers/FieldText";
 export { FieldInputText } from "./renderers/FieldInputText";
 export { FieldInputNumber } from "./renderers/FieldInputNumber";
 export { FieldSelect } from "./renderers/FieldSelect";
+export { FieldRadioSelector } from "./renderers/FieldRadioSelector";
 export { FieldYesNo } from "./renderers/FieldYesNo";
 export { FieldSeparator } from "./renderers/FieldSeparator";
 
@@ -41,6 +42,7 @@ export { TextConfig } from "./config/TextConfig";
 export { InputTextConfig } from "./config/InputTextConfig";
 export { InputNumberConfig } from "./config/InputNumberConfig";
 export { SelectConfig } from "./config/SelectConfig";
+export { RadioSelectorConfig } from "./config/RadioSelectorConfig";
 export { SelectOptionConfig } from "./config/SelectOptionConfig";
 export { YesNoConfig } from "./config/YesNoConfig";
 export { GroupConfig } from "./config/GroupConfig";
