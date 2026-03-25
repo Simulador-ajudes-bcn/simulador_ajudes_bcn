@@ -8,6 +8,14 @@ COPY src/ui .
 RUN npm install
 RUN npm run build
 
+# FROM node:24 AS formeditor
+# 
+# ENV NODE_OPTIONS="--max-old-space-size=3072"
+# ENV NODE_ENV=production
+# COPY src/lma-form .
+# RUN npx pnpm --filter lma-form-editor build --mode production
+# RUN npx pnpm --filter lma-form-client build --mode production
+
 FROM registry.ajuntament.bcn/imi/python:3.13.9-slim-trixie-1
 
 RUN apt-get update --fix-missing || true
@@ -36,6 +44,11 @@ COPY --chown=lma:lma ./src/lma /app
 
 RUN mkdir -p /app/lesmevesajudes/static/form
 COPY --from=uibuilder build/ /app/lesmevesajudes/static/form
+
+# RUN mkdir -p /app/lesmevesajudes/static/front/editor
+# COPY --from=formeditor apps/lma-form-editor/dist/assets/ /app/lesmevesajudes/static/front/editor
+# RUN mkdir -p /app/lesmevesajudes/static/front/client
+# COPY --from=formeditor apps/lma-form-client/dist/assets/ /app/lesmevesajudes/static/front/client
 
 # The next two lines are a quick and dirty patch; the fix will come in the next form version
 RUN mkdir -p /app/lesmevesajudes/static/media
