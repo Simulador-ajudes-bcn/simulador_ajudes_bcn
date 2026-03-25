@@ -8,7 +8,7 @@ export function FieldRadioSelector({ field, onEditor = false }) {
 
   return (
     <>
-      <div>
+      <div className={onEditor ? "" : "radio-selector"}>
         <fieldset>
           <legend>
             <RenderedText

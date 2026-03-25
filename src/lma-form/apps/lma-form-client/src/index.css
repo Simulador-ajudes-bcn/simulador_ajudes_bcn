@@ -350,6 +350,80 @@ h3:first-child {
 }
 
 /* ============================================
+   Radio Selector Button Groups
+   ============================================ */
+.radio-selector fieldset {
+  border: none;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+
+.radio-selector legend {
+  font-size: 1.4rem;
+  font-weight: 400;
+  color: var(--color-darkest-gray);
+  margin-bottom: 0.8rem;
+  display: block;
+  padding: 0;
+  float: none;
+  width: auto;
+}
+
+.radio-selector-options {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.radio-option {
+  position: relative;
+}
+
+.radio-option input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.radio-option label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 100px;
+  padding: 0.8rem 2rem;
+  font-size: 1.4rem;
+  font-weight: 400;
+  background: var(--color-white);
+  color: var(--color-darkest-gray);
+  border: 2px solid #d0d0d0;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0px 1px 3px rgba(0, 0, 0, 0.1);
+  margin: 0;
+}
+
+.radio-option label:hover {
+  background: #f5f5f5;
+  border-color: #b0b0b0;
+}
+
+.radio-option input[type="radio"]:checked + label {
+  background: var(--color-white);
+  border-color: var(--color-secondary);
+  color: var(--color-secondary);
+  font-weight: 600;
+  box-shadow: 0px 2px 6px rgba(0, 74, 142, 0.2);
+}
+
+.radio-option input[type="radio"]:focus + label {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(0, 74, 142, 0.2);
+}
+
+/* ============================================
    Help Icons
    ============================================ */
 .help-icon,
