@@ -39,18 +39,23 @@ urlpatterns = [
     ),
     path(
         "form-client",
-        staff_member_required(views.FormEditorClientView.as_view()),
-        name="show-form-client",
+        staff_member_required(views.FormClientView.as_view()),
+        name="form-client",
+    ),
+    path(
+        "form-client/<pk>",
+        staff_member_required(views.FormClientView.as_view()),
+        name="form-client",
     ),
     path(
         "form-editor",
-        staff_member_required(views.FormEditorClientView.as_view()),
-        name="show-form-editor",
+        staff_member_required(views.FormEditorView.as_view()),
+        name="form-editor",
     ),
     path(
         "form-editor/<pk>",
-        staff_member_required(views.FormEditorClientView.as_view()),
-        name="show-form-editor-by-pk",
+        staff_member_required(views.FormEditorView.as_view()),
+        name="form-editor",
     ),
     path(
         "survey-versions-table",

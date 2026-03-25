@@ -47,26 +47,26 @@ class SurveyFieldBaseSchema(BaseModel):
 
 class SurveyInputTextFieldSchema(SurveyFieldBaseSchema):
     type: t.Literal["input-text"]
-    name: str
-    label: TextWithModeSchema
+    name: t.Optional[str] = None
+    label: t.Optional[TextWithModeSchema] = None
 
 
 class SurveyInputNumberFieldSchema(SurveyFieldBaseSchema):
     type: t.Literal["input-number"]
-    name: str
-    label: TextWithModeSchema
+    name: t.Optional[str] = None
+    label: t.Optional[TextWithModeSchema] = None
 
 
 class SurveyInputMoneyFieldSchema(SurveyFieldBaseSchema):
     type: t.Literal["input-money"]
-    name: str
-    label: TextWithModeSchema
+    name: t.Optional[str] = None
+    label: t.Optional[TextWithModeSchema] = None
 
 
 class SurveyYesNoFieldSchema(SurveyFieldBaseSchema):
     type: t.Literal["yesno"]
-    name: str
-    label: TextWithModeSchema
+    name: t.Optional[str] = None
+    label: t.Optional[TextWithModeSchema] = None
 
 
 class SurveySelectItemSchema(BaseModel):
@@ -76,8 +76,16 @@ class SurveySelectItemSchema(BaseModel):
 
 class SurveySelectFieldSchema(SurveyFieldBaseSchema):
     type: t.Literal["select"]
-    name: str
-    label: TextWithModeSchema
+    name: t.Optional[str] = None
+    label: t.Optional[TextWithModeSchema] = None
+    items: t.List[SurveySelectItemSchema] = Field(default_factory=list)
+    customPairs: t.Optional[t.List[t.List[str]]] = Field(default_factory=list)
+
+
+class SurveyRadioSelectorFieldSchema(SurveyFieldBaseSchema):
+    type: t.Literal["radio-selector"]
+    name: t.Optional[str] = None
+    label: t.Optional[TextWithModeSchema] = None
     items: t.List[SurveySelectItemSchema] = Field(default_factory=list)
     customPairs: t.Optional[t.List[t.List[str]]] = Field(default_factory=list)
 
@@ -89,8 +97,8 @@ class SurveyTextFieldSchema(SurveyFieldBaseSchema):
 
 class SurveyTitleFieldSchema(SurveyFieldBaseSchema):
     type: t.Literal["title"]
-    level: t.Literal["h1", "h2", "h3", "h4", "h5", "h6"]
-    text: TextWithModeSchema
+    level: t.Optional[t.Literal["h1", "h2", "h3", "h4", "h5", "h6"]] = None
+    text: t.Optional[TextWithModeSchema] = None
     customPairs: t.Optional[t.List[t.List[str]]] = Field(default_factory=list)
 
 
@@ -104,6 +112,7 @@ SurveyFieldSchema = t.Union[
     SurveyInputMoneyFieldSchema,
     SurveyYesNoFieldSchema,
     SurveySelectFieldSchema,
+    SurveyRadioSelectorFieldSchema,
     SurveyTitleFieldSchema,
     SurveySeparatorFieldSchema,
     SurveyTextFieldSchema,

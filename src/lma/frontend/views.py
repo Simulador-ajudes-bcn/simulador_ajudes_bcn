@@ -75,14 +75,32 @@ class GetPublishedSurveyView(View):
         return JsonResponse(data=instance.survey.dict())
 
 
-class FormEditorClientView(TemplateView):
+class FormEditorView(TemplateView):
     template_name = "frontend/form-editor.html"
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        context["mode"] = "editor" if "/form-editor" in self.request.path else "client"
         context["surveys"] = Survey.objects.all()
-        context["current_version"] = kwargs.get("pk")
+        pk = kwargs.get("pk")
+        if pk is None:
+            # Get the first survey if no pk is provided
+            survey = Survey.objects.first()
+            pk = survey.pk if survey else None
+        context["current_version"] = pk
+        return context
+
+
+class FormClientView(TemplateView):
+    template_name = "frontend/form-client.html"
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        pk = kwargs.get("pk")
+        if pk is None:
+            # Get the first survey if no pk is provided
+            survey = Survey.objects.first()
+            pk = survey.pk if survey else None
+        context["current_version"] = pk
         return context
 
 

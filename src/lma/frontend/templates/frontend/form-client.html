@@ -1,0 +1,88 @@
+<!DOCTYPE html>{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulari - Simulador d'ajudes socials</title>
+    <script type="module" crossorigin src="{% static 'front/client/lma-client.js' %}"></script>
+    <link rel="stylesheet" crossorigin href="{% static 'front/client/lma-client.css' %}">
+    <link rel="stylesheet" crossorigin href="{% static 'lma/styles/editor.css' %}">
+    <style>
+        body.form-client {
+            margin: 0;
+            padding-top: 80px;
+        }
+
+        body.form-client .controls {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%);
+            padding: 0.75rem 2rem;
+            box-shadow: 0 4px 12px rgba(67, 97, 238, 0.15);
+            backdrop-filter: blur(10px);
+        }
+
+        body.form-client nav {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        body.form-client nav ul {
+            margin-bottom: 0;
+            padding-top: 0;
+            justify-content: flex-end;
+            gap: 1rem;
+        }
+
+        body.form-client nav ul li {
+            margin: 0;
+        }
+
+        body.form-client nav ul li a {
+            background: white;
+            color: #333;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 0.65rem 1.5rem;
+            border: 2px solid transparent;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(67, 97, 238, 0.1);
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        body.form-client nav ul li a:hover {
+            color: #333;
+            text-decoration: none;
+            border-color: #4361ee;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(67, 97, 238, 0.25);
+        }
+
+        body.form-client nav ul li a:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 4px rgba(67, 97, 238, 0.15);
+        }
+
+        #root {
+            min-height: calc(100vh - 80px);
+        }
+    </style>
+</head>
+<body class="form-client">
+    <div class="controls">
+        <nav>
+            <ul>
+                <li><a href="{% url 'form-editor' current_version %}">✏️ Torna a l'editor</a></li>
+                <li><a href="{% url 'staff-menu' %}">⬅️ Menú principal</a></li>
+            </ul>
+        </nav>
+    </div>
+    <div id="root" data-formbackendurl="{% url 'get-survey-by-pk' current_version %}" data-i18nbackendurl="{% url 'translations' %}"></div>
+</body>
+</html>

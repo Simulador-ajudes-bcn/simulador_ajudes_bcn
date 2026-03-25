@@ -3,13 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <title>Editor de formulari</title>
-    {% if mode == "editor" %}
     <script type="module" crossorigin src="{% static 'front/editor/lma-editor.js' %}"></script>
     <link rel="stylesheet" crossorigin href="{% static 'front/editor/lma-editor.css' %}">
-    {% else %}
-    <script type="module" crossorigin src="{% static 'front/editor/lma-client.js' %}"></script>
-    <link rel="stylesheet" crossorigin href="{% static 'front/editor/lma-client.css' %}">
-    {% endif %}
     <link rel="stylesheet" crossorigin href="{% static 'lma/styles/editor.css' %}">
     <script src="{% static 'lma/scripts/htmx.min.js' %}"></script>
 </head>
@@ -18,7 +13,7 @@
  <div class="controls">
      <nav>
          <ul>
-             <li><a href="#">👁️ Visualitzar</a></li>
+             <li><a href="{% url 'form-client' current_version %}">👁️ Visualitzar</a></li>
              <li><a href="{% url 'staff-menu' %}">⬅️ Torna a menú</a></li>
          </ul>
      </nav>
