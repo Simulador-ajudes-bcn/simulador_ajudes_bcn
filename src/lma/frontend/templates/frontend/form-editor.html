@@ -14,7 +14,7 @@
     <script src="{% static 'lma/scripts/htmx.min.js' %}"></script>
 </head>
 <body class="form-editor">
- <div id="root"></div>
+ <div id="root" data-formbackendurl="{% url 'get-survey-by-pk' current_version %}" data-i18nbackendurl="{% url 'translations' %}"></div>
  <div class="controls">
      <nav>
          <ul>
