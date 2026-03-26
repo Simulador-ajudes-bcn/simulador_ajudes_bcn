@@ -47,6 +47,8 @@ const server = http.createServer((req, res) => {
       try {
         const jsonData = JSON.parse(body);
         fs.writeFileSync(STORAGE_FILE, JSON.stringify(jsonData, null, 2));
+        res.writeHead(200, { "Content-Type": "application/json" });
+        res.end(JSON.stringify({}));
       } catch (error) {
         res.writeHead(400, { "Content-Type": "application/json" });
         res.end(

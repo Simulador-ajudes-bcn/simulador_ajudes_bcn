@@ -101,11 +101,15 @@ export function FieldGroup({
   };
 
   const fieldProps = getFieldProps(field);
+  const { className: cssClasses, ...otherProps } = fieldProps;
 
   // Simple render without editor features
   if (!FieldContainer || !DropArea) {
     return (
-      <div className="field-group" {...fieldProps}>
+      <div
+        className={`field-group${cssClasses ? ` ${cssClasses}` : ""}`}
+        {...otherProps}
+      >
         {groupFields.map((currentField, index) => {
           const Renderer = getFieldRenderer(currentField.type);
           return Renderer ? (
@@ -118,7 +122,10 @@ export function FieldGroup({
 
   // Full editor render with FieldContainer and DropArea
   return (
-    <div className="field-group" {...fieldProps}>
+    <div
+      className={`field-group${cssClasses ? ` ${cssClasses}` : ""}`}
+      {...otherProps}
+    >
       <DropArea
         key="button-0"
         onClick={() => onAddField(fieldIndex, 0)}

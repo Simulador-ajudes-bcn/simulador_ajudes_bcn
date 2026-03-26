@@ -5,6 +5,7 @@ import { getFieldProps } from "../fieldUtils";
 export function FieldYesNo({ field, onEditor = false }) {
   const helpConfig = field.config?.find((el) => el.type === "help");
   const fieldProps = getFieldProps(field);
+  const { className: cssClasses, ...otherProps } = fieldProps;
 
   return (
     <>
@@ -16,7 +17,11 @@ export function FieldYesNo({ field, onEditor = false }) {
             fallback="Etiqueta"
           />
         </label>
-        <div className="yesno-buttons" data-field-name={field.name} {...fieldProps}>
+        <div
+          className={`yesno-buttons${cssClasses ? ` ${cssClasses}` : ""}`}
+          data-field-name={field.name}
+          {...otherProps}
+        >
           <button type="button" className="yesno-button yes">
             <RenderedText
               text={field.yesText?.text}
