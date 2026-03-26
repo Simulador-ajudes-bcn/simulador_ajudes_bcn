@@ -43,8 +43,8 @@ const reducer = (state, action) => {
 
 const GlobalStateContext = createContext();
 
-export const GlobalStateProvider = ({ children }) => {
-  const [state, dispatch] = useReducer(reducer, { app: { saving: false } });
+export const GlobalStateProvider = ({ children, appConfig }) => {
+  const [state, dispatch] = useReducer(reducer, { app: { saving: false, appConfig } });
 
   useEffect(() => {
     // Expose dispatch globally for middleware

@@ -4,6 +4,7 @@ from frontend.models import Translations, WealthValue, Survey
 from django.utils.translation import override
 from lesmevesajudes.generic_views import ExportView
 from .schemas import WealthValueSchema, WealthValuesSchema, FormSchema
+from django.urls import reverse
 
 
 class TranslationsView(ListView):
@@ -65,8 +66,8 @@ class SurveyView(View):
 
     def post(self, request, *args, **kwargs):
         form = FormSchema.parse_raw(request.body)
-        Survey.objects.create(form=form)
-        return HttpResponse()
+        survey = Survey.objects.create(form=form)
+        return JsonResponse({"url": reverse("form-client", args=(survey.pk,))})
 
 
 class GetPublishedSurveyView(View):

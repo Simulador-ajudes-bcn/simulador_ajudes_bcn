@@ -13,7 +13,7 @@
  <div class="controls">
      <nav>
          <ul>
-             <li><a href="{% url 'form-client' current_version %}">👁️ Visualitzar</a></li>
+             <li><a id="display-button" href="{% url 'form-client' current_version %}">👁️ Visualitzar</a></li>
              <li><a href="{% url 'staff-menu' %}">⬅️ Torna a menú</a></li>
          </ul>
      </nav>
@@ -21,5 +21,12 @@
         {% include "frontend/_survey_versions_table.html" %}
     </div>
  </div>
+<script>
+  document.body.addEventListener('EDITOR_FORM_UPDATED', (event) => {
+    document.getElementById("display-button").href = event.detail.response.url;
+    const url = "{% url 'survey-versions-table' %}";
+    htmx.ajax('GET', url, {target:'.table-container', swap:'innerHTML'})
+  });
+</script>
 </body>
 </html>

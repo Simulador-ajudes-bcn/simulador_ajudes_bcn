@@ -99,7 +99,7 @@ function FormEditorInternal({ initialConfig, appConfig }) {
  */
 export function FormEditor({ initialConfig, appConfig }) {
   return (
-    <GlobalStateProvider>
+    <GlobalStateProvider appConfig={appConfig}>
       <FormEditorInternal initialConfig={initialConfig} appConfig={appConfig} />
     </GlobalStateProvider>
   );

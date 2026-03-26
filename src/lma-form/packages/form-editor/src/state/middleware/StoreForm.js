@@ -33,7 +33,7 @@ export const StoreFormMiddleware = (prevState, action) => {
       }
 
       // Set new timer for 5 seconds
-      debounceTimer = setTimeout(() => {
+      debounceTimer = setTimeout(async () => {
         let formToStore = { ...result.form };
         formToStore.pages = formToStore.pages.map((page) => {
           return {
@@ -41,14 +41,19 @@ export const StoreFormMiddleware = (prevState, action) => {
             fields: page.fields.filter((field) => !field.avoidPersistence),
           };
         });
-        const server = new Server();
-        server.updateForm(formToStore);
+        const server = new Server(result.app);
+        const response = await server.updateForm(formToStore);
+
+        // Dispatch custom event to notify form was updated
+        document.body.dispatchEvent(new CustomEvent('EDITOR_FORM_UPDATED', {
+          detail: { form: formToStore, response }
+        }));
 
         // Set saving state to false
         if (globalDispatch) {
           globalDispatch({ type: SET_SAVING, payload: false });
         }
-      }, 3000);
+      }, 1000);
     }
     return result;
   };

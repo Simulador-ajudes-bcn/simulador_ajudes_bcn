@@ -26,11 +26,12 @@ export class FormServer {
   }
 
   async updateForm(formData) {
-    fetch(this.formBackendUrl, {
+    const response = await fetch(this.formBackendUrl, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(formData),
     });
+    return await response.json();
   }
 
   async getI18N(language = null) {
