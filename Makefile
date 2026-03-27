@@ -24,6 +24,8 @@ dump-data:
 		--schema lesmevesajudes \
 		--host $(QA_DB_HOST) \
 		--user $(QA_DB_USER) \
+		--no-owner \
+		--no-privileges \
 		lesmevesajudes > data/current_data.sql
 
 load-localdata:
