@@ -550,18 +550,18 @@ button:disabled {
 }
 
 /* Radio selector with 2 columns */
-.radio-selector.col-2 .radio-selector-options {
+.radio-selector.column-2 .radio-selector-options {
   grid-template-columns: repeat(2, 1fr);
   gap: 1rem;
   max-width: 480px;
 }
 
-.radio-selector.col-2 .radio-option {
+.radio-selector.column-2 .radio-option {
   width: auto;
   min-width: 0;
 }
 
-.radio-selector.col-2 .radio-option label {
+.radio-selector.column-2 .radio-option label {
   justify-items: center;
   width: 100%;
 }
@@ -759,12 +759,12 @@ button:disabled {
 
   /* Column placement */
   .form-field,
-  .form-field.col-1 {
+  .form-field.column-1 {
     grid-column: 1;
     min-width: 0;
   }
 
-  .form-field.col-2 {
+  .form-field.column-2 {
     grid-column: 2;
     min-width: 0;
   }

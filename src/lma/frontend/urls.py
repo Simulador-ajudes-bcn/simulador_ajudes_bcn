@@ -37,6 +37,7 @@ urlpatterns = [
         csrf_exempt(staff_member_required(views.SurveyView.as_view())),
         name="get-survey-by-pk",
     ),
+    path("form", views.GetPublishedFormView.as_view(), name="get-published-form"),
     path(
         "form-client",
         staff_member_required(views.FormClientView.as_view()),

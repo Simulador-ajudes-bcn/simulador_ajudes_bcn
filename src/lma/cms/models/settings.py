@@ -18,6 +18,18 @@ class FooterLink(blocks.StructBlock):
 
 @register_setting
 class GlobalSettings(BaseGenericSetting):
+    CHOICE_OPTIONS = [
+        ("old_form", "Formulari estàtic"),
+        ("new_dynamic_Form", "Formulari dinàmic"),
+    ]
+
+    selected_form = models.CharField(
+        max_length=50,
+        choices=CHOICE_OPTIONS,
+        default="old_form",
+        verbose_name="Formulari a mostrar",
+    )
+
     footer_links = StreamField(
         [
             (
@@ -28,5 +40,6 @@ class GlobalSettings(BaseGenericSetting):
     )
 
     panels = [
+        FieldPanel("selected_form"),
         FieldPanel("footer_links"),
     ]

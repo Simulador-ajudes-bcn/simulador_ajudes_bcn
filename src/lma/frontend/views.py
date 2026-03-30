@@ -70,10 +70,12 @@ class SurveyView(View):
         return JsonResponse({"url": reverse("form-client", args=(survey.pk,))})
 
 
-class GetPublishedSurveyView(View):
+class GetPublishedFormView(View):
     def get(self, request, *args, **kwargs):
-        instance = Survey.objects.get(published=True).first()
-        return JsonResponse(data=instance.survey.dict())
+        instance = (
+            Survey.objects.filter(published=True).first() or Survey.objects.first()
+        )
+        return JsonResponse(data=instance.form.dict())
 
 
 class FormEditorView(TemplateView):

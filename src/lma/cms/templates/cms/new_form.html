@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block head %}
+    <link href="{% static 'form/static/css/main.css' %}" rel="stylesheet" />
+    <script type="module" crossorigin src="{% static 'front/client/lma-client.js' %}"></script>
+    <link rel="stylesheet" crossorigin href="{% static 'front/client/lma-client.css' %}">
+{% endblock %}
+
+{% block content %}
+<div id="root" data-formbackendurl="{% url 'get-published-form' %}" data-i18nbackendurl="{% url 'translations' %}"></div>
+<script>window.CSRFTOKEN = '{{ csrf_token }}';</script>
+<noscript>You need to enable JavaScript to run this app.</noscript>
+{% endblock %}
