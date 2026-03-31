@@ -54,7 +54,21 @@ class WealthValuesView(View):
             return JsonResponse(data=wealth.dict())
 
 
-class SurveyView(View):
+class GetPublishedFormView(View):
+    """
+    To obtain the current published form.
+    """
+    def get(self, request, *args, **kwargs):
+        instance = (
+            Survey.objects.filter(published=True).first() or Survey.objects.first()
+        )
+        return JsonResponse(data=instance.form.dict())
+
+
+class SurveyDetailsView(View):
+    """
+    To obtain or create a form version details
+    """
     def get(self, request, *args, **kwargs):
         pk = kwargs.get("pk")
         if pk is None:
@@ -70,94 +84,33 @@ class SurveyView(View):
         return JsonResponse({"url": reverse("form-client", args=(survey.pk,))})
 
 
-class GetPublishedFormView(View):
+class SurveysListView(View):
     def get(self, request, *args, **kwargs):
-        instance = (
-            Survey.objects.filter(published=True).first() or Survey.objects.first()
+        surveys = Survey.objects.values(
+            'pk',
+            'pinned',
+            'published',
+            'created_on'
         )
-        return JsonResponse(data=instance.form.dict())
+        return JsonResponse(dict(surveys=list(surveys)))
 
 
-class FormEditorView(TemplateView):
-    template_name = "frontend/form-editor.html"
-
-    def get_context_data(self, **kwargs):
-        context = super().get_context_data(**kwargs)
-        context["surveys"] = Survey.objects.all()
-        pk = kwargs.get("pk")
-        if pk is None:
-            # Get the first survey if no pk is provided
-            survey = Survey.objects.first()
-            pk = survey.pk if survey else None
-        context["current_version"] = pk
-        return context
-
-
-class FormClientView(TemplateView):
-    template_name = "frontend/form-client.html"
-
-    def get_context_data(self, **kwargs):
-        context = super().get_context_data(**kwargs)
-        pk = kwargs.get("pk")
-        if pk is None:
-            # Get the first survey if no pk is provided
-            survey = Survey.objects.first()
-            pk = survey.pk if survey else None
-        context["current_version"] = pk
-        return context
-
-
-class SurveyVersionsTableView(TemplateView):
-    template_name = "frontend/_survey_versions_table.html"
-
-    def get_context_data(self, **kwargs):
-        context = super().get_context_data(**kwargs)
-        version_id = self.request.GET.get("id") or kwargs.get("pk")
-        if version_id:
-            context["surveys"] = Survey.objects.filter(pk=version_id)
-        else:
-            context["surveys"] = Survey.objects.all()
-        context["current_version"] = self.request.GET.get("version")
-        return context
-
-
-class TogglePublishSurveyView(View):
-    def post(self, request, pk, *args, **kwargs):
-        survey = Survey.objects.get(pk=pk)
-        survey.published = not survey.published
-        survey.save()
-
-        # Return the updated table
-        surveys = Survey.objects.all()
-        current_version = request.GET.get("version")
-        return HttpResponse(self.render_table(request, surveys, current_version))
-
-    def render_table(self, request, surveys, current_version=None):
-        from django.template.loader import render_to_string
-
-        return render_to_string(
-            "frontend/_survey_versions_table.html",
-            {"surveys": surveys, "current_version": current_version},
-            request=request,
-        )
-
-
-class TogglePinSurveyView(View):
-    def post(self, request, pk, *args, **kwargs):
-        survey = Survey.objects.get(pk=pk)
+class SurveyUpdateView(View):
+    def pin(self, survey):
         survey.pinned = not survey.pinned
         survey.save()
 
-        # Return the updated table
-        surveys = Survey.objects.all()
-        current_version = request.GET.get("version")
-        return HttpResponse(self.render_table(request, surveys, current_version))
+    def publish(self, survey):
+        survey.published = not survey.published
+        survey.save()
 
-    def render_table(self, request, surveys, current_version=None):
-        from django.template.loader import render_to_string
+    def post(self, request, *args, **kwargs):
+        survey_id = kwargs.get("pk")
+        update_action = kwargs.get("action")
+        survey = Survey.objects.filter(pk=survey_id).first()
+        getattr(self, update_action)(survey)
+        return HttpResponse()
 
-        return render_to_string(
-            "frontend/_survey_versions_table.html",
-            {"surveys": surveys, "current_version": current_version},
-            request=request,
-        )
+
+class SurveyEditorView(TemplateView):
+    template_name = "frontend/form-editor.html"

@@ -26,56 +26,41 @@ urlpatterns = [
         name="export_translations",
     ),
     path(
-        "survey",
-        csrf_exempt(
-            views.SurveyView.as_view()
-        ),  # FIXME: Remove this CSRF exempt. Just exempt it on dev
-        name="get-survey",
+        "form",
+        views.GetPublishedFormView.as_view(),
+        name="published-form"
     ),
     path(
-        "survey/<pk>",
-        csrf_exempt(staff_member_required(views.SurveyView.as_view())),
-        name="get-survey-by-pk",
-    ),
-    path("form", views.GetPublishedFormView.as_view(), name="get-published-form"),
-    path(
-        "form-client",
-        staff_member_required(views.FormClientView.as_view()),
-        name="form-client",
+        "survey-editor",
+        staff_member_required(views.SurveyEditorView.as_view()),
+        name="form-editor"
     ),
     path(
-        "form-client/<pk>",
-        staff_member_required(views.FormClientView.as_view()),
-        name="form-client",
+        "surveys",
+        staff_member_required(
+            views.SurveysListView.as_view()
+        ),
+        name="surveys-list"
     ),
     path(
-        "form-editor",
-        staff_member_required(views.FormEditorView.as_view()),
-        name="form-editor",
+        "survey-edit/<pk>",  # Specific survey
+        staff_member_required(
+            views.SurveyDetailsView.as_view()
+        ),
+        name="survey-details",
     ),
     path(
-        "form-editor/<pk>",
-        staff_member_required(views.FormEditorView.as_view()),
-        name="form-editor",
+        "survey-edit/<pk>/<action>",  # Specific survey
+        staff_member_required(
+            views.SurveyUpdateView.as_view()
+        ),
+        name="survey-details",
     ),
     path(
-        "survey-versions-table",
-        staff_member_required(views.SurveyVersionsTableView.as_view()),
-        name="survey-versions-table",
-    ),
-    path(
-        "survey-versions-table/<int:pk>",
-        staff_member_required(views.SurveyVersionsTableView.as_view()),
-        name="survey-versions-table-by-id",
-    ),
-    path(
-        "toggle-publish-survey/<int:pk>",
-        staff_member_required(views.TogglePublishSurveyView.as_view()),
-        name="toggle-publish-survey",
-    ),
-    path(
-        "toggle-pin-survey/<int:pk>",
-        staff_member_required(views.TogglePinSurveyView.as_view()),
-        name="toggle-pin-survey",
+        "survey-edit",  # Last survey or survey creation
+        staff_member_required(
+            views.SurveyDetailsView.as_view()
+        ),
+        name="survey-details",
     ),
 ]

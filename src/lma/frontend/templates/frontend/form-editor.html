@@ -2,31 +2,17 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Editor de formulari</title>
-    <script type="module" crossorigin src="{% static 'front/editor/lma-editor.js' %}"></script>
-    <link rel="stylesheet" crossorigin href="{% static 'front/editor/lma-editor.css' %}">
+    <title>Backend Form - Editor i Visualitzador</title>
+    <script type="module" crossorigin src="{% static 'front/backend-form/lma-backend-form.js' %}"></script>
+    <link rel="stylesheet" crossorigin href="{% static 'front/backend-form/lma-backend-form.css' %}">
     <link rel="stylesheet" crossorigin href="{% static 'lma/styles/editor.css' %}">
-    <script src="{% static 'lma/scripts/htmx.min.js' %}"></script>
 </head>
-<body class="form-editor">
- <div id="root" data-formbackendurl="{% url 'get-survey-by-pk' current_version %}" data-i18nbackendurl="{% url 'translations' %}"></div>
- <div class="controls">
-     <nav>
-         <ul>
-             <li><a id="display-button" href="{% url 'form-client' current_version %}">👁️ Visualitzar</a></li>
-             <li><a href="{% url 'staff-menu' %}">⬅️ Torna a menú</a></li>
-         </ul>
-     </nav>
-    <div class="table-container">
-        {% include "frontend/_survey_versions_table.html" %}
-    </div>
- </div>
-<script>
-  document.body.addEventListener('EDITOR_FORM_UPDATED', (event) => {
-    document.getElementById("display-button").href = event.detail.response.url;
-    const url = "{% url 'survey-versions-table' %}";
-    htmx.ajax('GET', url, {target:'.table-container', swap:'innerHTML'})
-  });
-</script>
+<body>
+ <div id="root"
+      data-formbackendurl="{% url 'survey-details' %}"
+      data-i18nbackendurl="{% url 'translations' %}"
+      data-formslisturl="{% url 'surveys-list' %}"
+      data-mainmenu="{% url 'staff-menu' %}"
+ ></div>
 </body>
 </html>
