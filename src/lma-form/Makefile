@@ -19,15 +19,18 @@ run-editor:  ## Carrega l'editor
 run-client:  ## Carrega el client
 	pnpm dev-client
 
+run-backend-form:  ## Carrega el formulari backend unificat
+	pnpm dev-backend-form
+
 run-server:  ## Carrega el servidor de desenvolupament
 	pnpm dev-server
 
 format:  ## Dona format al codi
 	pnpm exec prettier . --write
 
-build:
-	pnpm build-editor
+build:  ## Construeix l'aplicació i actual·litza el backend
 	pnpm build-client
-	mkdir -p ../lma/lesmevesajudes/static/front/editor ../lma/lesmevesajudes/static/front/client
-	mv apps/lma-form-editor/dist/assets/* ../lma/lesmevesajudes/static/front/editor
+	pnpm build-backend-form
+	mkdir -p ../lma/lesmevesajudes/static/front/client ../lma/lesmevesajudes/static/front/backend-form
 	mv apps/lma-form-client/dist/assets/* ../lma/lesmevesajudes/static/front/client
+	mv apps/lma-backend-form/dist/assets/* ../lma/lesmevesajudes/static/front/backend-form

@@ -26,10 +26,10 @@ export function FormClient({ config, onSubmit }) {
 
   return (
     <div className="form-client">
-        {pages.map((page, pageIndex) => (
-          <PageFormClient key={pageIndex} page={page} pageIndex={pageIndex} />
-        ))}
-        <button type="submit">Submit</button>
+      {pages.map((page, pageIndex) => (
+        <PageFormClient key={pageIndex} page={page} pageIndex={pageIndex} />
+      ))}
+      <button type="submit">Submit</button>
     </div>
   );
 }

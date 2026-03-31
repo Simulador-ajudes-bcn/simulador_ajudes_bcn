@@ -14,17 +14,13 @@ import { FormEditor, registerCustomField } from "form-editor";
 ## Editor Components
 
 ```javascript
-import { 
-  FormEditor,
-  ConfigPanel,
-  FieldsPanel,
-  PagesList 
-} from "form-editor";
+import { FormEditor, ConfigPanel, FieldsPanel, PagesList } from "form-editor";
 ```
 
 ### Sub-components
 
 **Actions**:
+
 ```javascript
 import {
   // From actions/fields.js
@@ -38,47 +34,51 @@ import {
   removeFieldFromGroup,
   exchangeFieldFromGroup,
   moveFieldFromGroup,
-  
+
   // From actions/pages.js
   addPage,
   removePage,
   renamePage,
   selectPage,
-  
+
   // From actions/state.js
-  createNewState
+  createNewState,
 } from "form-editor";
 ```
 
 **Components**:
+
 ```javascript
 import { DropArea } from "form-editor";
 ```
 
 **Config**:
+
 ```javascript
 import { AppConfig, PageConfig } from "form-editor";
 ```
 
 **Fields**:
+
 ```javascript
 import { FieldContainer, FieldTypeChooser } from "form-editor";
 ```
 
 **Hooks**:
+
 ```javascript
 import {
   // From hooks/fields.js
   useFormFields,
-  
+
   // From hooks/form.js
   useForm,
-  
+
   // From hooks/navigation.js
   useNavigation,
-  
+
   // From hooks/pages.js
-  usePages
+  usePages,
 } from "form-editor";
 ```
 
@@ -89,7 +89,7 @@ import {
   // Context and hooks
   GlobalStateProvider,
   useGlobalState,
-  
+
   // Action types/messages
   SET_INITIAL_STATE,
   ADD_FIELD,
@@ -99,14 +99,14 @@ import {
   SELECT_FIELD,
   DESELECT_FIELD,
   // ... other message types
-  
+
   // Reducers
   formReducer,
   navigationReducer,
   persistenceReducer,
-  
+
   // Middleware
-  StoreFormMiddleware
+  StoreFormMiddleware,
 } from "form-editor";
 ```
 
@@ -142,7 +142,11 @@ import { FormEditor } from "form-editor";
 import "form-editor/styles";
 
 function App() {
-  const config = { pages: [/* ... */] };
+  const config = {
+    pages: [
+      /* ... */
+    ],
+  };
   return <FormEditor initialConfig={config} />;
 }
 ```
@@ -175,14 +179,14 @@ import {
   PagesList,
   ConfigPanel,
   useFormFields,
-  usePages
+  usePages,
 } from "form-editor";
 import "form-editor/styles";
 
 function CustomEditor() {
   const { currentPageFields } = useFormFields();
   const { pages } = usePages();
-  
+
   return (
     <div>
       <PagesList />
@@ -200,7 +204,7 @@ import {
   GlobalStateProvider,
   useGlobalState,
   FieldsPanel,
-  createNewState
+  createNewState,
 } from "form-editor";
 import "form-editor/styles";
 
@@ -214,11 +218,11 @@ function App() {
 
 function CustomEditorWrapper() {
   const { state, dispatch } = useGlobalState();
-  
+
   useEffect(() => {
     dispatch(createNewState(myCustomConfig));
   }, []);
-  
+
   return <FieldsPanel />;
 }
 ```

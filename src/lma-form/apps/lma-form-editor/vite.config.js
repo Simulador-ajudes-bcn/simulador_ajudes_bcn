@@ -8,15 +8,15 @@ export default defineConfig({
   build: {
     rollupOptions: {
       output: {
-        entryFileNames: 'assets/lma-editor.js',
-        chunkFileNames: 'assets/lma-editor-[name].js',
+        entryFileNames: "assets/lma-editor.js",
+        chunkFileNames: "assets/lma-editor-[name].js",
         assetFileNames: (assetInfo) => {
-          if (assetInfo.name.endsWith('.css')) {
-            return 'assets/lma-editor.css';
+          if (assetInfo.name.endsWith(".css")) {
+            return "assets/lma-editor.css";
           }
-          return 'assets/[name][extname]';
-        }
-      }
-    }
-  }
+          return "assets/[name][extname]";
+        },
+      },
+    },
+  },
 });

@@ -18,7 +18,7 @@ export function getFieldProps(field) {
     field.customPairs.forEach(([key, value]) => {
       if (key && key.trim()) {
         // Convert key to valid data attribute name (lowercase, replace spaces with hyphens)
-        const dataKey = `data-${key.trim().toLowerCase().replace(/\s+/g, '-')}`;
+        const dataKey = `data-${key.trim().toLowerCase().replace(/\s+/g, "-")}`;
         props[dataKey] = value;
       }
     });

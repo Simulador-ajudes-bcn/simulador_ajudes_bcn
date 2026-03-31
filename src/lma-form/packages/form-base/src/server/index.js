@@ -1,15 +1,20 @@
 function normalizeText(text) {
-  if (typeof text !== 'string') return text;
+  if (typeof text !== "string") return text;
   return text
     .toLowerCase()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '');
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
 }
 
 export class FormServer {
   constructor(appConfig = {}) {
-    this.formBackendUrl = appConfig.formBackendUrl || import.meta.env.FORM_BACKEND_URL || "http://localhost:3000";
-    this.i18nBackendUrl = appConfig.i18nBackendUrl || import.meta.env.I18N_BACKEND_URL || null;
+    this.formBackendUrl =
+      appConfig.formBackendUrl ||
+      import.meta.env.FORM_BACKEND_URL ||
+      "http://localhost:3000";
+    this.i18nBackendUrl =
+      appConfig.i18nBackendUrl || import.meta.env.I18N_BACKEND_URL || null;
+    console.log(this.formBackendUrl, this.i18nBackendUrl)
   }
 
   async getConfig() {
@@ -18,10 +23,10 @@ export class FormServer {
     const data = {
       app: {
         formBackendUrl: this.formBackendUrl,
-        i18nBackendUrl: this.i18nBackendUrl
+        i18nBackendUrl: this.i18nBackendUrl,
       },
-      form: form_data
-    }
+      form: form_data,
+    };
     return data;
   }
 
@@ -40,7 +45,7 @@ export class FormServer {
     }
     let url = this.i18nBackendUrl;
     if (language !== null) {
-      url = this.i18nBackendUrl.endsWith('/')
+      url = this.i18nBackendUrl.endsWith("/")
         ? `${this.i18nBackendUrl}${language}`
         : `${this.i18nBackendUrl}/${language}`;
     }

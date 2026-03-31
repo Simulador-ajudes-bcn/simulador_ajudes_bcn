@@ -16,7 +16,12 @@ export function FieldInputNumber({ field, onEditor = false }) {
             fallback="Etiqueta"
           />
         </label>
-        <input type="number" placeholder="Camp de número" name={field.name} {...fieldProps} />
+        <input
+          type="number"
+          placeholder="Camp de número"
+          name={field.name}
+          {...fieldProps}
+        />
       </div>
       <HelpIconRenderer helpConfig={helpConfig} onEditor={onEditor} />
     </>

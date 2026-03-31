@@ -1,5 +1,10 @@
 import { useState } from "react";
-import { Icon, configElementChoosers, getFieldDefinition, ConfigElementIcon } from "form-base";
+import {
+  Icon,
+  configElementChoosers,
+  getFieldDefinition,
+  ConfigElementIcon,
+} from "form-base";
 
 export function FieldContainer({
   field,

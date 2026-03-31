@@ -18,7 +18,7 @@ export function App() {
     const rootElement = document.getElementById("root");
     const formBackendUrl =
       rootElement?.dataset?.formbackendurl ||
-      import.meta.env.FORM_BACKEND_URL ||
+          import.meta.env.FORM_BACKEND_URL ||
       "http://localhost:3000";
     const i18nBackendUrl =
       rootElement?.dataset?.i18nbackendurl ||
@@ -68,10 +68,20 @@ export function App() {
 
   return (
     <AppProvider langs={langs} language={language}>
-      <div className="app">
+      <div className="app lma-form-client">
         <h1>Form Client</h1>
         <StepperFormClient config={config} initialPage={0}>
-          {({ FormContent, pages, goToPage, goToNextPage, goToPreviousPage, currentPageIndex, totalPages, isFirstPage, isLastPage }) => (
+          {({
+            FormContent,
+            pages,
+            goToPage,
+            goToNextPage,
+            goToPreviousPage,
+            currentPageIndex,
+            totalPages,
+            isFirstPage,
+            isLastPage,
+          }) => (
             <>
               {/* Page selector tabs - placed at the top */}
               <div className="page-selector">

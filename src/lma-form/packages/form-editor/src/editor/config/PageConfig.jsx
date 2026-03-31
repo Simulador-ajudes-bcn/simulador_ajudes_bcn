@@ -3,7 +3,8 @@ import { usePages } from "../hooks/pages";
 import { Icon, InputPairs } from "form-base";
 
 export function PageConfig({ page }) {
-  const { removeCurrentPage, updateCurrentPageName, updateCurrentPage } = usePages();
+  const { removeCurrentPage, updateCurrentPageName, updateCurrentPage } =
+    usePages();
   const [isEditing, setIsEditing] = useState(false);
   const [editName, setEditName] = useState(page?.name || "");
 

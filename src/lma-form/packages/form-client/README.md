@@ -30,10 +30,10 @@ function App() {
         name: "Personal Info",
         fields: [
           { type: "title", text: "Welcome" },
-          { type: "input-text", name: "name", label: "Name" }
-        ]
-      }
-    ]
+          { type: "input-text", name: "name", label: "Name" },
+        ],
+      },
+    ],
   };
 
   return <FormClient config={config} />;
@@ -51,7 +51,7 @@ function App() {
     // Send to server
     fetch("/api/submit", {
       method: "POST",
-      body: JSON.stringify(formData)
+      body: JSON.stringify(formData),
     });
   };
 
@@ -70,7 +70,7 @@ function App() {
 
   useEffect(() => {
     fetch("/api/form-config")
-      .then(res => res.json())
+      .then((res) => res.json())
       .then(setConfig);
   }, []);
 
@@ -106,24 +106,24 @@ function App() {
       fields: [
         {
           type: "title",
-          text: "My Form"
+          text: "My Form",
         },
         {
           type: "input-text",
           name: "username",
-          placeholder: "Enter username"
+          placeholder: "Enter username",
         },
         {
           type: "select",
           name: "country",
           options: [
             { value: "us", label: "United States" },
-            { value: "uk", label: "United Kingdom" }
-          ]
-        }
-      ]
-    }
-  ]
+            { value: "uk", label: "United Kingdom" },
+          ],
+        },
+      ],
+    },
+  ];
 }
 ```
 
@@ -155,6 +155,7 @@ Custom field types registered via `registerCustomField` are also supported.
 The form-client package is located at `packages/form-client/` in the monorepo.
 
 **Structure:**
+
 ```
 packages/form-client/
 ├── src/

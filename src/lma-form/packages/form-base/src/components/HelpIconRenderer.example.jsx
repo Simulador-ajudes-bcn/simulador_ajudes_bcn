@@ -28,10 +28,7 @@ function PopupHelpIconRenderer({ helpConfig }) {
       </button>
       {isOpen && (
         <div className="help-popup-content">
-          <button
-            className="help-popup-close"
-            onClick={() => setIsOpen(false)}
-          >
+          <button className="help-popup-close" onClick={() => setIsOpen(false)}>
             ×
           </button>
           {helpConfig.props?.title && (

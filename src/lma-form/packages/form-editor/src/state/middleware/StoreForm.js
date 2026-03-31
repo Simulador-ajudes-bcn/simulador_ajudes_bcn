@@ -1,9 +1,24 @@
-import { ADD_PAGE, REMOVE_PAGE, UPDATE_CURRENT_PAGE, UPDATE_FIELDS, SET_SAVING } from "../messages";
+import {
+  ADD_PAGE,
+  REMOVE_PAGE,
+  UPDATE_CURRENT_PAGE,
+  UPDATE_FIELDS,
+  SET_SAVING,
+} from "../messages";
 import { FormServer as Server } from "form-base";
 
 // Shared debounce timer and dispatch function
 let debounceTimer = null;
 let globalDispatch = null;
+let onFormUpdateCallback = null;
+
+/**
+ * Set the callback to be called when form is updated
+ * @param {Function} callback - Function to call with { form, response }
+ */
+export const setFormUpdateCallback = (callback) => {
+  onFormUpdateCallback = callback;
+};
 
 /**
  * Middleware que actualitza la configuració del formulari al servidor.
@@ -15,7 +30,9 @@ export const StoreFormMiddleware = (prevState, action) => {
   return (next) => (updatedState) => {
     const result = next(updatedState);
     if (
-      [ADD_PAGE, REMOVE_PAGE, UPDATE_CURRENT_PAGE, UPDATE_FIELDS].includes(action.type)
+      [ADD_PAGE, REMOVE_PAGE, UPDATE_CURRENT_PAGE, UPDATE_FIELDS].includes(
+        action.type,
+      )
     ) {
       // Clear existing timer
       if (debounceTimer) {
@@ -44,10 +61,16 @@ export const StoreFormMiddleware = (prevState, action) => {
         const server = new Server(result.app);
         const response = await server.updateForm(formToStore);
 
-        // Dispatch custom event to notify form was updated
-        document.body.dispatchEvent(new CustomEvent('EDITOR_FORM_UPDATED', {
-          detail: { form: formToStore, response }
-        }));
+        // Call the callback if provided, otherwise dispatch event for backwards compatibility
+        if (onFormUpdateCallback) {
+          onFormUpdateCallback({ form: formToStore, response });
+        } else {
+          document.body.dispatchEvent(
+            new CustomEvent("EDITOR_FORM_UPDATED", {
+              detail: { form: formToStore, response },
+            }),
+          );
+        }
 
         // Set saving state to false
         if (globalDispatch) {

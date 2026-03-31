@@ -1,9 +1,8 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./App";
-import { registerCustomFields } from "lma-shared";
+import { registerCustomFields, CustomHelpIconRenderer } from "lma-shared";
 import { registerHelpIconRenderer } from "form-base";
-import { CustomHelpIconRenderer } from "./CustomHelpIconRenderer";
 import "./index.css";
 
 // Register custom fields before rendering
@@ -18,5 +17,5 @@ registerHelpIconRenderer(CustomHelpIconRenderer);
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <App />
-  </StrictMode>
+  </StrictMode>,
 );

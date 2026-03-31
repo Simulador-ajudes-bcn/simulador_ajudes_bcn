@@ -1,12 +1,12 @@
 /* ============================================
    IMPORTS
    ============================================ */
-@import url('https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,600');
+@import url("https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,600");
 @import url(https://fonts.googleapis.com/icon?family=Material+Icons);
 
 @font-face {
-    font-family: 'Ajuntament';
-    src: url('/icoajuntament.ttf') format('truetype');
+  font-family: "Ajuntament";
+  src: url("/icoajuntament.ttf") format("truetype");
 }
 
 /* ============================================
@@ -14,25 +14,25 @@
    ============================================ */
 :root {
   /* Primary colors */
-  --color-primary: #d50283;
-  --color-primary-dark: #be3175;
-  --color-primary-light: #D4317C;
+  --lmac-color-primary: #d50283;
+  --lmac-color-primary-dark: #be3175;
+  --lmac-color-primary-light: #d4317c;
 
   /* Secondary colors */
-  --color-secondary: #004A8E;
-  --color-secondary-dark: #014482;
-  --color-secondary-light: #0054A1;
+  --lmac-color-secondary: #004a8e;
+  --lmac-color-secondary-dark: #014482;
+  --lmac-color-secondary-light: #0054a1;
 
   /* Tertiary and utility colors */
-  --color-tertiary: #00ACD4;
-  --color-white: #fff;
-  --color-black: #202020;
-  --color-gray: #f2f2f2;
-  --color-dark-gray: #858585;
-  --color-darkest-gray: #696973;
-  --color-green: #009900;
-  --color-disabled: #f3f3f3;
-  --color-disabled-text: #f7f7f7;
+  --lmac-color-tertiary: #00acd4;
+  --lmac-color-white: #fff;
+  --lmac-color-black: #202020;
+  --lmac-color-gray: #f2f2f2;
+  --lmac-color-dark-gray: #858585;
+  --lmac-color-darkest-gray: #696973;
+  --lmac-color-green: #009900;
+  --lmac-color-disabled: #f3f3f3;
+  --lmac-color-disabled-text: #f7f7f7;
 }
 
 /* ============================================
@@ -41,16 +41,16 @@
 html {
   font-size: 10px;
   font-weight: 400;
-  font-family: 'Source Sans Pro', sans-serif;
+  font-family: "Source Sans Pro", sans-serif;
   overflow-x: hidden;
 }
 
 body {
   margin: 0;
   background: #fbfbfb !important;
-  font-family: 'Source Sans Pro', sans-serif;
+  font-family: "Source Sans Pro", sans-serif;
   font-size: 1.83rem;
-  color: var(--color-darkest-gray);
+  color: var(--lmac-color-darkest-gray);
   min-width: 320px;
   min-height: 100vh;
   overflow-x: hidden;
@@ -65,739 +65,741 @@ body {
   overflow-x: hidden;
 }
 
-/* ============================================
+.lma-form-client {
+  /* ============================================
    TYPOGRAPHY
    ============================================ */
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
-  font-weight: 600;
-}
+  h1 {
+    font-size: 3.2em;
+    line-height: 1.1;
+    font-weight: 600;
+  }
 
-h2 {
-  font-size: 2.8rem;
-  font-weight: 600;
-  color: var(--color-secondary);
-  margin-top: 3.2rem;
-  margin-bottom: 3.4rem;
-  text-transform: none;
-}
+  h2 {
+    font-size: 2.8rem;
+    font-weight: 600;
+    color: var(--lmac-color-secondary);
+    margin-top: 3.2rem;
+    margin-bottom: 3.4rem;
+    text-transform: none;
+  }
 
-h3 {
-  font-size: 2.29rem;
-  font-weight: 600;
-  color: var(--color-secondary);
-  margin-top: 3rem;
-  margin-bottom: 2rem;
-  text-transform: none;
-}
+  h3 {
+    font-size: 2.29rem;
+    font-weight: 600;
+    color: var(--lmac-color-secondary);
+    margin-top: 3rem;
+    margin-bottom: 2rem;
+    text-transform: none;
+  }
 
-h3:first-child {
-  margin-top: 0;
-}
+  h3:first-child {
+    margin-top: 0;
+  }
 
-.highlightedText {
-  font-size: 1.83rem;
-}
+  .highlightedText {
+    font-size: 1.83rem;
+  }
 
-label {
-  display: block;
-}
+  label {
+    display: block;
+  }
 
-a {
-  color: var(--color-secondary);
-  text-decoration: none;
-}
+  a {
+    color: var(--lmac-color-secondary);
+    text-decoration: none;
+  }
 
-a:hover {
-  text-decoration: underline;
-}
+  a:hover {
+    text-decoration: underline;
+  }
 
-/* ============================================
+  /* ============================================
    BUTTONS
    ============================================ */
-button {
-  font-family: 'Source Sans Pro', sans-serif;
-  font-weight: 500;
-  font-size: 1.83rem;
-  border-radius: 4px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  background-color: var(--color-primary);
-  color: var(--color-white);
-  cursor: pointer;
-  transition: background-color 0.25s;
-  text-transform: none;
-  box-shadow: none;
-}
+  button {
+    font-family: "Source Sans Pro", sans-serif;
+    font-weight: 500;
+    font-size: 1.83rem;
+    border-radius: 4px;
+    border: 1px solid transparent;
+    padding: 0.6em 1.2em;
+    background-color: var(--lmac-color-primary);
+    color: var(--lmac-color-white);
+    cursor: pointer;
+    transition: background-color 0.25s;
+    text-transform: none;
+    box-shadow: none;
+  }
 
-button:hover {
-  background-color: var(--color-primary-dark);
-}
+  button:hover {
+    background-color: var(--lmac-color-primary-dark);
+  }
 
-button:focus,
-button:focus-visible {
-  outline: 2px solid var(--color-secondary);
-  box-shadow: none;
-}
+  button:focus,
+  button:focus-visible {
+    outline: 2px solid var(--lmac-color-secondary);
+    box-shadow: none;
+  }
 
-button:disabled {
-  background: var(--color-disabled);
-  color: var(--color-disabled-text);
-  cursor: not-allowed;
-}
+  button:disabled {
+    background: var(--lmac-color-disabled);
+    color: var(--lmac-color-disabled-text);
+    cursor: not-allowed;
+  }
 
-/* ============================================
+  /* ============================================
    APP CONTAINER
    ============================================ */
-.app {
-  width: 100%;
-  max-width: 100%;
-  background: var(--color-gray);
-  border-radius: 4px;
-  padding: 3rem;
-  box-sizing: border-box;
-  overflow-x: hidden;
-}
+  .app {
+    width: 100%;
+    max-width: 100%;
+    background: var(--lmac-color-gray);
+    border-radius: 4px;
+    padding: 3rem;
+    box-sizing: border-box;
+    overflow-x: hidden;
+  }
 
-.app > h1 {
-  font-size: 1.4rem;
-  font-weight: 400;
-  color: var(--color-darkest-gray);
-  text-align: center;
-  padding: 1.5rem 2rem 0.5rem;
-  margin: 0;
-  opacity: 0.6;
-}
+  .app > h1 {
+    font-size: 1.4rem;
+    font-weight: 400;
+    color: var(--lmac-color-darkest-gray);
+    text-align: center;
+    padding: 1.5rem 2rem 0.5rem;
+    margin: 0;
+    opacity: 0.6;
+  }
 
-.form-client {
-  background: var(--color-white);
-  border-radius: 4px;
-}
+  .form-client {
+    background: var(--lmac-color-white);
+    border-radius: 4px;
+  }
 
-/* ============================================
+  /* ============================================
    FORM PAGE
    ============================================ */
-.form-page {
-  background: var(--color-white) !important;
-  box-shadow: none !important;
-  border-radius: 0 !important;
-  padding: 2.4rem 2rem !important;
-  margin-bottom: 0 !important;
-}
+  .form-page {
+    background: var(--lmac-color-white) !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    padding: 2.4rem 2rem !important;
+    margin-bottom: 0 !important;
+  }
 
-.form-page h2 {
-  margin-top: 0;
-  margin-bottom: 2.5rem;
-  color: var(--color-secondary);
-  font-size: 2.4rem;
-}
+  .form-page h2 {
+    margin-top: 0;
+    margin-bottom: 2.5rem;
+    color: var(--lmac-color-secondary);
+    font-size: 2.4rem;
+  }
 
-/* ============================================
+  /* ============================================
    PAGE SELECTOR (Progress Bar)
    ============================================ */
-.page-selector {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: 1fr;
-  gap: 4px;
-  align-items: center;
-  background: var(--color-gray);
-  padding: 3rem 2rem 1.5rem;
-  position: relative;
-  margin-bottom: 0;
-}
+  .page-selector {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    gap: 4px;
+    align-items: center;
+    background: var(--lmac-color-gray);
+    padding: 3rem 2rem 1.5rem;
+    position: relative;
+    margin-bottom: 0;
+  }
 
-.page-selector::before {
-  content: 'El vostre progrés';
-  position: absolute;
-  top: 0.8rem;
-  left: 50%;
-  transform: translateX(-50%);
-  font-size: 1.2rem;
-  color: var(--color-darkest-gray);
-  white-space: nowrap;
-}
+  .page-selector::before {
+    content: "El vostre progrés";
+    position: absolute;
+    top: 0.8rem;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 1.2rem;
+    color: var(--lmac-color-darkest-gray);
+    white-space: nowrap;
+  }
 
-.page-selector button {
-  flex: 1;
-  height: 6px;
-  border-radius: 3px;
-  background: #d0d0d0;
-  border: none;
-  cursor: pointer;
-  font-size: 0;
-  color: transparent;
-  padding: 0;
-  box-shadow: none;
-  min-width: 0;
-  transition: background 0.2s ease;
-}
+  .page-selector button {
+    flex: 1;
+    height: 6px;
+    border-radius: 3px;
+    background: #d0d0d0;
+    border: none;
+    cursor: pointer;
+    font-size: 0;
+    color: transparent;
+    padding: 0;
+    box-shadow: none;
+    min-width: 0;
+    transition: background 0.2s ease;
+  }
 
-.page-selector button:hover {
-  background: #c0c0c0;
-}
+  .page-selector button:hover {
+    background: #c0c0c0;
+  }
 
-.page-selector button:focus,
-.page-selector button:focus-visible {
-  outline: none;
-  box-shadow: none;
-}
+  .page-selector button:focus,
+  .page-selector button:focus-visible {
+    outline: none;
+    box-shadow: none;
+  }
 
-.page-selector button:disabled {
-  cursor: default;
-}
+  .page-selector button:disabled {
+    cursor: default;
+  }
 
-.page-selector:has(button:nth-child(1):disabled) button:nth-child(1) {
-  background: var(--color-primary);
-}
+  .page-selector:has(button:nth-child(1):disabled) button:nth-child(1) {
+    background: var(--lmac-color-primary);
+  }
 
-.page-selector:has(button:nth-child(2):disabled) button:nth-child(-n+2) {
-  background: var(--color-primary);
-}
+  .page-selector:has(button:nth-child(2):disabled) button:nth-child(-n + 2) {
+    background: var(--lmac-color-primary);
+  }
 
-.page-selector:has(button:nth-child(3):disabled) button {
-  background: var(--color-primary);
-}
+  .page-selector:has(button:nth-child(3):disabled) button {
+    background: var(--lmac-color-primary);
+  }
 
-/* ============================================
+  /* ============================================
    PAGE NAVIGATION (Circles)
    ============================================ */
-.page-navigation {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: max-content;
-  justify-content: center;
-  align-items: start;
-  gap: 4rem;
-  margin-bottom: 3rem;
-  padding: 2rem 0;
-}
+  .page-navigation {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: max-content;
+    justify-content: center;
+    align-items: start;
+    gap: 4rem;
+    margin-bottom: 3rem;
+    padding: 2rem 0;
+  }
 
-.page-nav-item {
-  display: grid;
-  grid-template-rows: auto auto;
-  justify-items: center;
-  gap: 1rem;
-  cursor: pointer;
-  max-width: 140px;
-  text-align: center;
-}
+  .page-nav-item {
+    display: grid;
+    grid-template-rows: auto auto;
+    justify-items: center;
+    gap: 1rem;
+    cursor: pointer;
+    max-width: 140px;
+    text-align: center;
+  }
 
-.page-nav-circle {
-  width: 70px;
-  height: 70px;
-  border-radius: 50%;
-  background: #d0d0d0;
-  display: grid;
-  place-items: center;
-  transition: all 0.3s ease;
-  box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1);
-}
+  .page-nav-circle {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: #d0d0d0;
+    display: grid;
+    place-items: center;
+    transition: all 0.3s ease;
+    box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1);
+  }
 
-.page-nav-circle.active {
-  background: var(--color-primary);
-}
+  .page-nav-circle.active {
+    background: var(--lmac-color-primary);
+  }
 
-.page-nav-circle svg,
-.page-nav-circle i {
-  width: 35px;
-  height: 35px;
-  color: var(--color-white);
-  font-size: 3.5rem;
-}
+  .page-nav-circle svg,
+  .page-nav-circle i {
+    width: 35px;
+    height: 35px;
+    color: var(--lmac-color-white);
+    font-size: 3.5rem;
+  }
 
-.page-nav-label {
-  font-size: 1.3rem;
-  color: var(--color-darkest-gray);
-  line-height: 1.4;
-}
+  .page-nav-label {
+    font-size: 1.3rem;
+    color: var(--lmac-color-darkest-gray);
+    line-height: 1.4;
+  }
 
-.page-nav-item.active .page-nav-label {
-  font-weight: 600;
-  color: var(--color-black);
-}
+  .page-nav-item.active .page-nav-label {
+    font-weight: 600;
+    color: var(--lmac-color-black);
+  }
 
-/* ============================================
+  /* ============================================
    PAGE HEADER
    ============================================ */
-.page-header {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  align-items: center;
-  gap: 1.5rem;
-  margin-bottom: 3rem;
-}
+  .page-header {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
 
-.page-header-icon {
-  width: 50px;
-  height: 50px;
-  border-radius: 50%;
-  background: var(--color-tertiary);
-  display: grid;
-  place-items: center;
-}
+  .page-header-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: var(--lmac-color-tertiary);
+    display: grid;
+    place-items: center;
+  }
 
-.page-header-icon svg,
-.page-header-icon i {
-  width: 28px;
-  height: 28px;
-  color: var(--color-white);
-  font-size: 2.8rem;
-}
+  .page-header-icon svg,
+  .page-header-icon i {
+    width: 28px;
+    height: 28px;
+    color: var(--lmac-color-white);
+    font-size: 2.8rem;
+  }
 
-.page-header-title {
-  font-size: 2.8rem;
-  font-weight: 600;
-  color: var(--color-black);
-  margin: 0;
-}
+  .page-header-title {
+    font-size: 2.8rem;
+    font-weight: 600;
+    color: var(--lmac-color-black);
+    margin: 0;
+  }
 
-/* ============================================
+  /* ============================================
    FORM FIELDS
    ============================================ */
-.form-field {
-  margin-bottom: 1.6rem;
-}
-
-.form-field label {
-  font-size: 1.83rem;
-  font-weight: 400;
-  color: var(--color-darkest-gray);
-  margin-bottom: 0.8rem;
-  display: block;
-}
-
-.form-field.field-title h2 {
-  font-size: 3rem;
-  line-height: 1.2;
-  font-weight: 600;
-  color: var(--color-black);
-  margin-top: 0.5rem;
-  margin-bottom: 1.5rem;
-}
-
-.form-field.field-text {
-  font-size: 1.83rem;
-  color: var(--color-darkest-gray);
-  line-height: 1.6;
-  margin-bottom: 1.6rem;
-}
-
-/* Input fields */
-.form-field input[type="text"],
-.form-field input[type="number"],
-.form-field input[type="email"],
-.form-field select {
-  width: 100%;
-  max-width: 480px;
-  padding: 1rem 1.2rem;
-  font-size: 1.83rem;
-  font-family: 'Source Sans Pro', sans-serif;
-  color: var(--color-black);
-  background: var(--color-white);
-  border: 1px solid #d0d0d0;
-  border-radius: 4px;
-  box-sizing: border-box;
-  transition: border-color 0.2s ease;
-}
-
-.form-field input[type="text"]:focus,
-.form-field input[type="number"]:focus,
-.form-field input[type="email"]:focus,
-.form-field select:focus {
-  outline: none;
-  border-color: var(--color-secondary);
-  box-shadow: 0 0 0 2px rgba(0, 74, 142, 0.1);
-}
-
-.form-field select {
-  appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23696973' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 1.2rem center;
-  padding-right: 3.5rem;
-}
-
-/* ============================================
-   YES/NO BUTTONS
-   ============================================ */
-.yesno-buttons {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: 1fr;
-  border: 1px solid #d0d0d0;
-  border-radius: 4px;
-  width: fit-content;
-  isolation: isolate;
-}
-
-.yesno-button {
-  min-width: 70px;
-  padding: 0.8rem 2rem;
-  font-size: 1.83rem;
-  font-weight: 400;
-  background: var(--color-white);
-  color: var(--color-darkest-gray);
-  border: 1px solid #d0d0d0;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  box-shadow: none;
-}
-
-.yesno-button:first-child {
-  border-radius: 4px 0 0 4px;
-}
-
-.yesno-button:last-child {
-  border-radius: 0 4px 4px 0;
-}
-
-.yesno-button:not(:last-child) {
-  border-right: none;
-}
-
-.yesno-button:hover {
-  background: #f5f5f5;
-}
-
-.yesno-button.active,
-.yesno-button:active {
-  background: var(--color-secondary);
-  color: var(--color-white);
-}
-
-.yesno-button:focus {
-  outline: none;
-  box-shadow: inset 0 0 0 2px rgba(0, 74, 142, 0.3);
-}
-
-/* ============================================
-   RADIO SELECTOR
-   ============================================ */
-.radio-selector fieldset {
-  border: none;
-  padding: 0;
-  margin: 0;
-  min-width: 0;
-}
-
-.radio-selector legend {
-  font-size: 1.83rem;
-  font-weight: 400;
-  color: var(--color-darkest-gray);
-  margin-bottom: 0.8rem;
-  display: block;
-  padding: 0;
-  float: none;
-  width: auto;
-}
-
-.radio-selector-options {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 0.8rem;
-  max-width: 480px;
-}
-
-.radio-option {
-  position: relative;
-  width: 100%;
-}
-
-.radio-option input[type="radio"] {
-  position: absolute;
-  opacity: 0;
-  pointer-events: none;
-}
-
-.radio-option label {
-  display: grid;
-  place-items: center;
-  justify-items: start;
-  min-width: 100px;
-  width: 100%;
-  padding: 0.8rem 2rem;
-  font-size: 1.83rem;
-  font-weight: 400;
-  background: var(--color-white);
-  color: var(--color-darkest-gray);
-  border: 2px solid #d0d0d0;
-  border-radius: 8px;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  box-shadow: 0px 1px 3px rgba(0, 0, 0, 0.1);
-  margin: 0;
-  box-sizing: border-box;
-}
-
-.radio-option label:hover {
-  background: #f5f5f5;
-  border-color: #b0b0b0;
-}
-
-.radio-option input[type="radio"]:checked + label {
-  background: var(--color-secondary);
-  border-color: var(--color-secondary);
-  color: var(--color-white);
-  font-weight: 600;
-  box-shadow: none;
-}
-
-.radio-option input[type="radio"]:focus + label {
-  outline: none;
-  box-shadow: 0 0 0 3px rgba(0, 74, 142, 0.2);
-}
-
-/* Radio selector with 2 columns */
-.radio-selector.column-2 .radio-selector-options {
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1rem;
-  max-width: 480px;
-}
-
-.radio-selector.column-2 .radio-option {
-  width: auto;
-  min-width: 0;
-}
-
-.radio-selector.column-2 .radio-option label {
-  justify-items: center;
-  width: 100%;
-}
-
-/* ============================================
-   HELP DETAILS
-   ============================================ */
-.help-details {
-  margin-top: 0.8rem;
-  max-width: 480px;
-  border: none;
-  border-radius: 0;
-  background: transparent;
-}
-
-.help-details[open] {
-  border: none;
-  background: transparent;
-}
-
-.help-summary {
-  padding: 0.4rem 0;
-  font-size: 1.3rem;
-  font-weight: 500;
-  color: var(--color-secondary);
-  cursor: pointer;
-  list-style: none;
-  user-select: none;
-  background: transparent;
-  transition: color 0.2s ease;
-  display: inline-grid;
-  grid-auto-flow: column;
-  align-items: center;
-  gap: 0.4rem;
-}
-
-.help-details[open] .help-summary {
-  padding: 0.4rem 0;
-}
-
-.help-summary::-webkit-details-marker {
-  display: none;
-}
-
-.help-summary::before {
-  content: '→';
-  display: inline-block;
-  font-size: 1.4rem;
-  line-height: 1;
-  transition: transform 0.2s ease;
-}
-
-.help-details[open] .help-summary::before {
-  transform: rotate(90deg);
-}
-
-.help-summary:hover {
-  color: var(--color-primary);
-}
-
-.help-content {
-  margin-top: 0.8rem;
-  padding: 1rem 1.2rem;
-  border-left: 3px solid var(--color-secondary);
-  background: #f0f4f9;
-  border-radius: 0 4px 4px 0;
-}
-
-.help-content .help-title {
-  font-size: 1.4rem;
-  font-weight: 600;
-  color: var(--color-secondary);
-  margin-bottom: 0.6rem;
-}
-
-.help-content .help-body {
-  font-size: 1.4rem;
-  line-height: 1.6;
-  color: var(--color-black);
-}
-
-/* ============================================
-   INFO BOXES
-   ============================================ */
-.info-box {
-  background: #f9f9f9;
-  border: 1px solid #e0e0e0;
-  border-radius: 4px;
-  padding: 1.5rem;
-  margin-bottom: 2rem;
-}
-
-.info-box-title {
-  font-weight: 600;
-  font-size: 1.83rem;
-  margin-bottom: 0.8rem;
-  color: var(--color-black);
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: max-content;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.info-box-content {
-  font-size: 1.83rem;
-  line-height: 1.6;
-  color: var(--color-darkest-gray);
-}
-
-/* ============================================
-   STEPPER NAVIGATION
-   ============================================ */
-.stepper-navigation {
-  display: grid;
-  grid-template-columns: auto auto;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0.5rem 2rem 3rem;
-  gap: 1rem;
-  margin-top: 1rem;
-}
-
-.stepper-navigation .page-indicator {
-  display: none;
-}
-
-.stepper-navigation button {
-  border-radius: 50px;
-  padding: 1.2rem 3rem;
-  font-size: 1.83rem;
-  font-weight: 600;
-  border: 2px solid #d0d0d0;
-  background: transparent;
-  color: var(--color-darkest-gray);
-  min-width: 130px;
-  transition: all 0.2s ease;
-}
-
-.stepper-navigation button:hover {
-  background: #f5f5f5;
-  border-color: #b0b0b0;
-  color: var(--color-darkest-gray);
-}
-
-.stepper-navigation button:last-child:not(:disabled) {
-  background: var(--color-primary);
-  border-color: var(--color-primary);
-  color: var(--color-white);
-}
-
-.stepper-navigation button:last-child:not(:disabled):hover {
-  background: var(--color-primary-dark);
-  border-color: var(--color-primary-dark);
-  color: var(--color-white);
-}
-
-.stepper-navigation button:first-child:disabled {
-  visibility: hidden;
-  cursor: default;
-}
-
-/* ============================================
-   MOBILE STYLES
-   ============================================ */
-@media (max-width: 850px) {
-  .app {
-    padding: 0;
-    border-radius: 0;
+  .form-field {
+    margin-bottom: 1.6rem;
   }
 
-  .form-client {
-    border-radius: 0;
-  }
-}
-
-/* ============================================
-   DESKTOP STYLES (Two-column layout)
-   ============================================ */
-@media (min-width: 1000px) {
-  .app {
-    padding: 0;
-    border-radius: 0;
+  .form-field label {
+    font-size: 1.83rem;
+    font-weight: 400;
+    color: var(--lmac-color-darkest-gray);
+    margin-bottom: 0.8rem;
+    display: block;
   }
 
-  .form-client {
-    border-radius: 0;
+  .form-field.field-title h2 {
+    font-size: 3rem;
+    line-height: 1.2;
+    font-weight: 600;
+    color: var(--lmac-color-black);
+    margin-top: 0.5rem;
+    margin-bottom: 1.5rem;
   }
 
-  .form-page {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 2rem;
+  .form-field.field-text {
+    font-size: 1.83rem;
+    color: var(--lmac-color-darkest-gray);
+    line-height: 1.6;
+    margin-bottom: 1.6rem;
   }
 
-  /* Column placement */
-  .form-field,
-  .form-field.column-1 {
-    grid-column: 1;
-    min-width: 0;
-  }
-
-  .form-field.column-2 {
-    grid-column: 2;
-    min-width: 0;
-  }
-
-  .form-field.full-row {
-    grid-column: 1 / -1;
-  }
-
-  /* Full width inputs in columns */
+  /* Input fields */
   .form-field input[type="text"],
   .form-field input[type="number"],
   .form-field input[type="email"],
-  .form-field select,
-  .form-field .radio-selector-options {
-    max-width: 100%;
+  .form-field select {
+    width: 100%;
+    max-width: 480px;
+    padding: 1rem 1.2rem;
+    font-size: 1.83rem;
+    font-family: "Source Sans Pro", sans-serif;
+    color: var(--lmac-color-black);
+    background: var(--lmac-color-white);
+    border: 1px solid #d0d0d0;
+    border-radius: 4px;
+    box-sizing: border-box;
+    transition: border-color 0.2s ease;
   }
 
-  /* Two-column radio options in full-row */
-  .form-field.full-row .radio-selector-options {
+  .form-field input[type="text"]:focus,
+  .form-field input[type="number"]:focus,
+  .form-field input[type="email"]:focus,
+  .form-field select:focus {
+    outline: none;
+    border-color: var(--lmac-color-secondary);
+    box-shadow: 0 0 0 2px rgba(0, 74, 142, 0.1);
+  }
+
+  .form-field select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23696973' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1.2rem center;
+    padding-right: 3.5rem;
+  }
+
+  /* ============================================
+   YES/NO BUTTONS
+   ============================================ */
+  .yesno-buttons {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    border: 1px solid #d0d0d0;
+    border-radius: 4px;
+    width: fit-content;
+    isolation: isolate;
+  }
+
+  .yesno-button {
+    min-width: 70px;
+    padding: 0.8rem 2rem;
+    font-size: 1.83rem;
+    font-weight: 400;
+    background: var(--lmac-color-white);
+    color: var(--lmac-color-darkest-gray);
+    border: 1px solid #d0d0d0;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: none;
+  }
+
+  .yesno-button:first-child {
+    border-radius: 4px 0 0 4px;
+  }
+
+  .yesno-button:last-child {
+    border-radius: 0 4px 4px 0;
+  }
+
+  .yesno-button:not(:last-child) {
+    border-right: none;
+  }
+
+  .yesno-button:hover {
+    background: #f5f5f5;
+  }
+
+  .yesno-button.active,
+  .yesno-button:active {
+    background: var(--lmac-color-secondary);
+    color: var(--lmac-color-white);
+  }
+
+  .yesno-button:focus {
+    outline: none;
+    box-shadow: inset 0 0 0 2px rgba(0, 74, 142, 0.3);
+  }
+
+  /* ============================================
+   RADIO SELECTOR
+   ============================================ */
+  .radio-selector fieldset {
+    border: none;
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+  }
+
+  .radio-selector legend {
+    font-size: 1.83rem;
+    font-weight: 400;
+    color: var(--lmac-color-darkest-gray);
+    margin-bottom: 0.8rem;
+    display: block;
+    padding: 0;
+    float: none;
+    width: auto;
+  }
+
+  .radio-selector-options {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.8rem;
+    max-width: 480px;
+  }
+
+  .radio-option {
+    position: relative;
+    width: 100%;
+  }
+
+  .radio-option input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .radio-option label {
+    display: grid;
+    place-items: center;
+    justify-items: start;
+    min-width: 100px;
+    width: 100%;
+    padding: 0.8rem 2rem;
+    font-size: 1.83rem;
+    font-weight: 400;
+    background: var(--lmac-color-white);
+    color: var(--lmac-color-darkest-gray);
+    border: 2px solid #d0d0d0;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0px 1px 3px rgba(0, 0, 0, 0.1);
+    margin: 0;
+    box-sizing: border-box;
+  }
+
+  .radio-option label:hover {
+    background: #f5f5f5;
+    border-color: #b0b0b0;
+  }
+
+  .radio-option input[type="radio"]:checked + label {
+    background: var(--lmac-color-secondary);
+    border-color: var(--lmac-color-secondary);
+    color: var(--lmac-color-white);
+    font-weight: 600;
+    box-shadow: none;
+  }
+
+  .radio-option input[type="radio"]:focus + label {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0, 74, 142, 0.2);
+  }
+
+  /* Radio selector with 2 columns */
+  .radio-selector.column-2 .radio-selector-options {
     grid-template-columns: repeat(2, 1fr);
-    max-width: 100%;
+    gap: 1rem;
+    max-width: 480px;
   }
 
-  .form-field.full-row .radio-option label {
+  .radio-selector.column-2 .radio-option {
+    width: auto;
+    min-width: 0;
+  }
+
+  .radio-selector.column-2 .radio-option label {
     justify-items: center;
+    width: 100%;
   }
 
-  /* Two-column radio options with double-column class */
-  .form-field.double-column .radio-selector-options {
-    grid-template-columns: repeat(2, 1fr);
+  /* ============================================
+   HELP DETAILS
+   ============================================ */
+  .help-details {
+    margin-top: 0.8rem;
+    max-width: 480px;
+    border: none;
+    border-radius: 0;
+    background: transparent;
   }
 
-  .form-field.double-column .radio-selector-options .radio-option label {
-    justify-items: center;
+  .help-details[open] {
+    border: none;
+    background: transparent;
+  }
+
+  .help-summary {
+    padding: 0.4rem 0;
+    font-size: 1.3rem;
+    font-weight: 500;
+    color: var(--lmac-color-secondary);
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+    background: transparent;
+    transition: color 0.2s ease;
+    display: inline-grid;
+    grid-auto-flow: column;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .help-details[open] .help-summary {
+    padding: 0.4rem 0;
+  }
+
+  .help-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .help-summary::before {
+    content: "→";
+    display: inline-block;
+    font-size: 1.4rem;
+    line-height: 1;
+    transition: transform 0.2s ease;
+  }
+
+  .help-details[open] .help-summary::before {
+    transform: rotate(90deg);
+  }
+
+  .help-summary:hover {
+    color: var(--lmac-color-primary);
+  }
+
+  .help-content {
+    margin-top: 0.8rem;
+    padding: 1rem 1.2rem;
+    border-left: 3px solid var(--lmac-color-secondary);
+    background: #f0f4f9;
+    border-radius: 0 4px 4px 0;
+  }
+
+  .help-content .help-title {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--lmac-color-secondary);
+    margin-bottom: 0.6rem;
+  }
+
+  .help-content .help-body {
+    font-size: 1.4rem;
+    line-height: 1.6;
+    color: var(--lmac-color-black);
+  }
+
+  /* ============================================
+   INFO BOXES
+   ============================================ */
+  .info-box {
+    background: #f9f9f9;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .info-box-title {
+    font-weight: 600;
+    font-size: 1.83rem;
+    margin-bottom: 0.8rem;
+    color: var(--lmac-color-black);
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: max-content;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .info-box-content {
+    font-size: 1.83rem;
+    line-height: 1.6;
+    color: var(--lmac-color-darkest-gray);
+  }
+
+  /* ============================================
+   STEPPER NAVIGATION
+   ============================================ */
+  .stepper-navigation {
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 2rem 3rem;
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+
+  .stepper-navigation .page-indicator {
+    display: none;
+  }
+
+  .stepper-navigation button {
+    border-radius: 50px;
+    padding: 1.2rem 3rem;
+    font-size: 1.83rem;
+    font-weight: 600;
+    border: 2px solid #d0d0d0;
+    background: transparent;
+    color: var(--lmac-color-darkest-gray);
+    min-width: 130px;
+    transition: all 0.2s ease;
+  }
+
+  .stepper-navigation button:hover {
+    background: #f5f5f5;
+    border-color: #b0b0b0;
+    color: var(--lmac-color-darkest-gray);
+  }
+
+  .stepper-navigation button:last-child:not(:disabled) {
+    background: var(--lmac-color-primary);
+    border-color: var(--lmac-color-primary);
+    color: var(--lmac-color-white);
+  }
+
+  .stepper-navigation button:last-child:not(:disabled):hover {
+    background: var(--lmac-color-primary-dark);
+    border-color: var(--lmac-color-primary-dark);
+    color: var(--lmac-color-white);
+  }
+
+  .stepper-navigation button:first-child:disabled {
+    visibility: hidden;
+    cursor: default;
+  }
+
+  /* ============================================
+   MOBILE STYLES
+   ============================================ */
+  @media (max-width: 850px) {
+    .app {
+      padding: 0;
+      border-radius: 0;
+    }
+
+    .form-client {
+      border-radius: 0;
+    }
+  }
+
+  /* ============================================
+   DESKTOP STYLES (Two-column layout)
+   ============================================ */
+  @media (min-width: 1000px) {
+    .app {
+      padding: 0;
+      border-radius: 0;
+    }
+
+    .form-client {
+      border-radius: 0;
+    }
+
+    .form-page {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2rem;
+    }
+
+    /* Column placement */
+    .form-field,
+    .form-field.column-1 {
+      grid-column: 1;
+      min-width: 0;
+    }
+
+    .form-field.column-2 {
+      grid-column: 2;
+      min-width: 0;
+    }
+
+    .form-field.full-row {
+      grid-column: 1 / -1;
+    }
+
+    /* Full width inputs in columns */
+    .form-field input[type="text"],
+    .form-field input[type="number"],
+    .form-field input[type="email"],
+    .form-field select,
+    .form-field .radio-selector-options {
+      max-width: 100%;
+    }
+
+    /* Two-column radio options in full-row */
+    .form-field.full-row .radio-selector-options {
+      grid-template-columns: repeat(2, 1fr);
+      max-width: 100%;
+    }
+
+    .form-field.full-row .radio-option label {
+      justify-items: center;
+    }
+
+    /* Two-column radio options with double-column class */
+    .form-field.double-column .radio-selector-options {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .form-field.double-column .radio-selector-options .radio-option label {
+      justify-items: center;
+    }
   }
 }

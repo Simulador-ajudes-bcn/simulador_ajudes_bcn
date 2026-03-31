@@ -14,7 +14,7 @@ import { getFieldRenderer } from "form-base";
  * <PageFormClient page={pageConfig} pageIndex={0} />
  */
 export function PageFormClient({ page, pageIndex }) {
-  const pageClasses = `form-page${page.css_classes ? ` ${page.css_classes}` : ''}`;
+  const pageClasses = `form-page${page.css_classes ? ` ${page.css_classes}` : ""}`;
 
   return (
     <div className={pageClasses}>
@@ -23,7 +23,7 @@ export function PageFormClient({ page, pageIndex }) {
         const Renderer = getFieldRenderer(field.type);
         if (!Renderer) return null;
 
-        const fieldClasses = `form-field field-${field.type}${field.name ? ` field-${field.name}` : ''}${field.css_classes ? ` ${field.css_classes}` : ''}`;
+        const fieldClasses = `form-field field-${field.type}${field.name ? ` field-${field.name}` : ""}${field.css_classes ? ` ${field.css_classes}` : ""}`;
 
         return (
           <div key={fieldIndex} className={fieldClasses}>

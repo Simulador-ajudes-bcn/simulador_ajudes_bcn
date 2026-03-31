@@ -5,7 +5,7 @@ export function createNewState(config) {
     app: config.app,
     form: config.form,
     navigation:
-    config.form.pages.length === 0
+      config.form.pages.length === 0
         ? {}
         : { page: 0, config: { type: "page", index: 0 } },
   };

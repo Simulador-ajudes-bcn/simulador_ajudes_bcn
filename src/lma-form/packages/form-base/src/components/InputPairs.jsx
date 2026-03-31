@@ -3,18 +3,20 @@ import { useState, useEffect } from "react";
 export function InputPairs({ value = [], onChange }) {
   const [pairs, setPairs] = useState(() => {
     if (value && value.length > 0) {
-      return [...value.map(pair => [...pair]), ["", ""]];
+      return [...value.map((pair) => [...pair]), ["", ""]];
     }
     return [["", ""]];
   });
 
   useEffect(() => {
     if (value && value.length > 0) {
-      const hasEmptyRow = value.some(([key, val]) => !key.trim() && !val.trim());
+      const hasEmptyRow = value.some(
+        ([key, val]) => !key.trim() && !val.trim(),
+      );
       if (!hasEmptyRow) {
-        setPairs([...value.map(pair => [...pair]), ["", ""]]);
+        setPairs([...value.map((pair) => [...pair]), ["", ""]]);
       } else {
-        setPairs(value.map(pair => [...pair]));
+        setPairs(value.map((pair) => [...pair]));
       }
     } else {
       setPairs([["", ""]]);
@@ -22,7 +24,7 @@ export function InputPairs({ value = [], onChange }) {
   }, [value]);
 
   const handleChange = (index, column, newValue) => {
-    const newPairs = pairs.map(pair => [...pair]);
+    const newPairs = pairs.map((pair) => [...pair]);
     newPairs[index][column] = newValue;
 
     const trimmedKey = newPairs[index][0].trim();
@@ -37,7 +39,7 @@ export function InputPairs({ value = [], onChange }) {
     setPairs(newPairs);
 
     const finalPairs = newPairs.filter(
-      ([key, val]) => key.trim() !== "" || val.trim() !== ""
+      ([key, val]) => key.trim() !== "" || val.trim() !== "",
     );
 
     if (onChange) {

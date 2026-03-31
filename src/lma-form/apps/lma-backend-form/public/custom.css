@@ -1,0 +1,24 @@
+/**
+ * Custom styles for LMA Form Client
+ *
+ * This file allows you to override the styles from @ui/ project.
+ * Add your custom CSS rules here to personalize the appearance of the form.
+ *
+ * Available CSS variables from @ui/ theme:
+ * - --color-primary: #d50283
+ * - --color-secondary: #004A8E
+ * - --color-tertiary: #00ACD4
+ * - --color-white: #fff
+ * - --color-black: #202020
+ * - --color-gray: #f2f2f2
+ * - --color-dark-gray: #858585
+ * - --color-darkest-gray: #696973
+ * - --color-green: #009900
+ *
+ * Examples:
+ * - Override primary color: :root { --color-primary: #your-color; }
+ * - Customize buttons: button { background-color: var(--color-tertiary); }
+ * - Modify form styling: .form-page { border: 1px solid var(--color-gray); }
+ */
+
+/* Add your custom overrides below: */

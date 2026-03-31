@@ -16,7 +16,13 @@ export function FieldInputMoney({ field, onEditor = false }) {
             fallback="Etiqueta"
           />
         </label>
-        <input type="number" placeholder="Quantitat en euros" step="0.01" name={field.name} {...fieldProps} />
+        <input
+          type="number"
+          placeholder="Quantitat en euros"
+          step="0.01"
+          name={field.name}
+          {...fieldProps}
+        />
       </div>
       <HelpIconRenderer helpConfig={helpConfig} onEditor={onEditor} />
     </>

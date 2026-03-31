@@ -16,7 +16,12 @@ export function FieldInputText({ field, onEditor = false }) {
             fallback="Etiqueta"
           />
         </label>
-        <input type="text" placeholder="Camp de text" name={field.name} {...fieldProps} />
+        <input
+          type="text"
+          placeholder="Camp de text"
+          name={field.name}
+          {...fieldProps}
+        />
       </div>
       <HelpIconRenderer helpConfig={helpConfig} onEditor={onEditor} />
     </>

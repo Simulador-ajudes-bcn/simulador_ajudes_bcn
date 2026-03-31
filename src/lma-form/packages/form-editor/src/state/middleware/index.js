@@ -1,1 +1,1 @@
-export { StoreFormMiddleware } from "./StoreForm";
+export { StoreFormMiddleware, setFormUpdateCallback } from "./StoreForm";

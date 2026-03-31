@@ -1,5 +1,10 @@
 import { createContext, useReducer, useContext, useEffect } from "react";
-import { formReducer, persistenceReducer, navigationReducer, savingReducer } from "./reducers";
+import {
+  formReducer,
+  persistenceReducer,
+  navigationReducer,
+  savingReducer,
+} from "./reducers";
 import { SET_INITIAL_STATE } from "./messages";
 import { StoreFormMiddleware } from "./middleware/StoreForm";
 
@@ -44,7 +49,9 @@ const reducer = (state, action) => {
 const GlobalStateContext = createContext();
 
 export const GlobalStateProvider = ({ children, appConfig }) => {
-  const [state, dispatch] = useReducer(reducer, { app: { saving: false, appConfig } });
+  const [state, dispatch] = useReducer(reducer, {
+    app: { saving: false, appConfig },
+  });
 
   useEffect(() => {
     // Expose dispatch globally for middleware

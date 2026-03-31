@@ -7,7 +7,7 @@ export function HelpIcon({ title, titleMode, body, bodyMode, onChange }) {
       title: e.target.value,
       titleMode: titleMode ?? I18N,
       body,
-      bodyMode: bodyMode ?? I18N
+      bodyMode: bodyMode ?? I18N,
     });
   };
 
@@ -16,7 +16,7 @@ export function HelpIcon({ title, titleMode, body, bodyMode, onChange }) {
       title,
       titleMode: newMode,
       body,
-      bodyMode: bodyMode ?? I18N
+      bodyMode: bodyMode ?? I18N,
     });
   };
 
@@ -25,7 +25,7 @@ export function HelpIcon({ title, titleMode, body, bodyMode, onChange }) {
       title,
       titleMode: titleMode ?? I18N,
       body: e.target.value,
-      bodyMode: bodyMode ?? I18N
+      bodyMode: bodyMode ?? I18N,
     });
   };
 
@@ -34,7 +34,7 @@ export function HelpIcon({ title, titleMode, body, bodyMode, onChange }) {
       title,
       titleMode: titleMode ?? I18N,
       body,
-      bodyMode: newMode
+      bodyMode: newMode,
     });
   };
 

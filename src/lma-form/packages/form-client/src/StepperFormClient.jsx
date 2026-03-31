@@ -33,7 +33,6 @@ export function StepperFormClient({ config, initialPage = 0, children }) {
   const pages = config?.pages || [];
   const [currentPageIndex, setCurrentPageIndex] = useState(initialPage);
 
-
   // Method to navigate to a specific page by index
   const goToPage = (pageIndex) => {
     if (pageIndex >= 0 && pageIndex < pages.length) {

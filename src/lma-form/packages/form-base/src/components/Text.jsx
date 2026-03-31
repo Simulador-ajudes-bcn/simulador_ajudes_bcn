@@ -25,11 +25,11 @@ export function Text({
 
   // Normalize text for search (lowercase + remove accents)
   const normalizeText = (text) => {
-    if (typeof text !== 'string') return '';
+    if (typeof text !== "string") return "";
     return text
       .toLowerCase()
-      .normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '');
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "");
   };
   const tabs = [
     {
@@ -61,10 +61,7 @@ export function Text({
                 handleTextChange(e);
               }}
             />
-            <button
-              aria-label="Search"
-              onClick={() => setIsModalOpen(true)}
-            >
+            <button aria-label="Search" onClick={() => setIsModalOpen(true)}>
               <Icon name="search" />
             </button>
           </div>
@@ -85,17 +82,18 @@ export function Text({
     : [];
 
   // Filter table data based on search query (search in cache)
-  const tableData = searchQuery && appContext?.cache
-    ? (() => {
-        const normalizedQuery = normalizeText(searchQuery);
-        // Find keys that match in the cache
-        const matchingKeys = Object.entries(appContext.cache)
-          .filter(([_, cacheValue]) => cacheValue.includes(normalizedQuery))
-          .map(([key]) => key);
-        // Filter table data by matching keys
-        return allTableData.filter(([key]) => matchingKeys.includes(key));
-      })()
-    : allTableData;
+  const tableData =
+    searchQuery && appContext?.cache
+      ? (() => {
+          const normalizedQuery = normalizeText(searchQuery);
+          // Find keys that match in the cache
+          const matchingKeys = Object.entries(appContext.cache)
+            .filter(([_, cacheValue]) => cacheValue.includes(normalizedQuery))
+            .map(([key]) => key);
+          // Filter table data by matching keys
+          return allTableData.filter(([key]) => matchingKeys.includes(key));
+        })()
+      : allTableData;
 
   const handleRowClick = (row) => {
     // Set the key (first column) as the i18n key

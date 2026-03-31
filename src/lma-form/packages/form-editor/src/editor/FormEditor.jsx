@@ -6,13 +6,25 @@ import { FormServer as Server, AppProvider } from "form-base";
 import { ConfigPanel } from "./ConfigPanel";
 import { FieldsPanel } from "./FieldsPanel";
 import { createNewState } from "./actions/state";
+import { setFormUpdateCallback } from "../state/middleware";
 
 /**
  * Internal FormEditor component that expects GlobalStateProvider context.
  * Handles config loading and renders the editor UI.
  */
-function FormEditorInternal({ initialConfig, appConfig }) {
+function FormEditorInternal({ initialConfig, appConfig, onFormUpdate }) {
   const { state, dispatch } = useGlobalState();
+
+  useEffect(() => {
+    // Set the callback for form updates
+    if (onFormUpdate) {
+      setFormUpdateCallback(onFormUpdate);
+    }
+    return () => {
+      // Clean up callback on unmount
+      setFormUpdateCallback(null);
+    };
+  }, [onFormUpdate]);
 
   useEffect(() => {
     if (initialConfig) {
@@ -33,11 +45,16 @@ function FormEditorInternal({ initialConfig, appConfig }) {
           config.app.cache = {};
           config.app.language = "ca";
           for (const [key, value] of Object.entries(i18nData)) {
-            const concatenated = [key, value?.ca || '', value?.es || '', value?.en || ''].join(' ');
+            const concatenated = [
+              key,
+              value?.ca || "",
+              value?.es || "",
+              value?.en || "",
+            ].join(" ");
             config.app.cache[key] = concatenated
               .toLowerCase()
-              .normalize('NFD')
-              .replace(/[\u0300-\u036f]/g, '');
+              .normalize("NFD")
+              .replace(/[\u0300-\u036f]/g, "");
           }
 
           dispatch(createNewState(config));
@@ -84,6 +101,8 @@ function FormEditorInternal({ initialConfig, appConfig }) {
  * @param {Object} [props.appConfig] - Optional app configuration for FormServer
  * @param {string} [props.appConfig.formBackendUrl] - Form backend URL
  * @param {string} [props.appConfig.i18nBackendUrl] - i18n backend URL
+ * @param {Function} [props.onFormUpdate] - Optional callback called when form is saved
+ *   Receives { form, response } as parameter
  *
  * @example
  * // Standalone usage (fetches from server)
@@ -96,11 +115,19 @@ function FormEditorInternal({ initialConfig, appConfig }) {
  * @example
  * // With app config
  * <FormEditor appConfig={{ formBackendUrl: "http://localhost:3000" }} />
+ *
+ * @example
+ * // With update callback
+ * <FormEditor onFormUpdate={({ form, response }) => console.log('Form updated!')} />
  */
-export function FormEditor({ initialConfig, appConfig }) {
+export function FormEditor({ initialConfig, appConfig, onFormUpdate }) {
   return (
     <GlobalStateProvider appConfig={appConfig}>
-      <FormEditorInternal initialConfig={initialConfig} appConfig={appConfig} />
+      <FormEditorInternal
+        initialConfig={initialConfig}
+        appConfig={appConfig}
+        onFormUpdate={onFormUpdate}
+      />
     </GlobalStateProvider>
   );
 }

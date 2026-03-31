@@ -1,7 +1,6 @@
-import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { FormEditor } from "form-editor";
-import { registerCustomFields } from "lma-shared";
+import { registerCustomFields, getAppConfigFromDataset } from "lma-shared";
 import "form-editor/styles";
 
 // Register custom fields before rendering
@@ -14,9 +13,6 @@ registerCustomFields();
 
 // Read configuration from dataset attributes on #root element
 const rootElement = document.getElementById("root");
-const appConfig = {
-  formBackendUrl: rootElement?.dataset?.formbackendurl || undefined,
-  i18nBackendUrl: rootElement?.dataset?.i18nbackendurl || undefined,
-};
+const appConfig = getAppConfigFromDataset();
 
 createRoot(rootElement).render(<FormEditor appConfig={appConfig} />);

@@ -16,11 +16,11 @@ export function AppConfig() {
       </h3>
       <label>
         Form Backend URL
-        <div>{ formBackendUrl }</div>
+        <div>{formBackendUrl}</div>
       </label>
       <label>
         i18n Backend Url
-        <div>{ i18nBackendUrl }</div>
+        <div>{i18nBackendUrl}</div>
       </label>
       <label>
         Idioma

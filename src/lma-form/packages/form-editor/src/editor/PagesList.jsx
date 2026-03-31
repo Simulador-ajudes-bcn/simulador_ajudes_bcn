@@ -32,7 +32,10 @@ function AddPageButton({ onClick }) {
  */
 function AppConfigButton({ onClick, isSaving }) {
   return (
-    <li className={`app-config-button ${isSaving ? 'saving' : ''}`} onClick={onClick}>
+    <li
+      className={`app-config-button ${isSaving ? "saving" : ""}`}
+      onClick={onClick}
+    >
       <Icon name="gear" />
     </li>
   );

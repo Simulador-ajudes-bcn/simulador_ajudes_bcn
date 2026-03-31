@@ -13,9 +13,11 @@ By default, help icons render as a simple "?" icon with help text that appears w
 Registers a custom help icon renderer that will be used throughout the form.
 
 **Parameters:**
+
 - `renderer` (React.Component): A React component that receives `helpConfig` as a prop
 
 **Example:**
+
 ```javascript
 import { registerHelpIconRenderer } from "form-base";
 
@@ -110,7 +112,10 @@ function ModalHelpRenderer({ helpConfig }) {
       </button>
       {isOpen && (
         <div className="help-modal" onClick={() => setIsOpen(false)}>
-          <div className="help-modal-content" onClick={e => e.stopPropagation()}>
+          <div
+            className="help-modal-content"
+            onClick={(e) => e.stopPropagation()}
+          >
             <h3>
               <RenderedText
                 text={helpConfig.props.title}
@@ -162,6 +167,7 @@ registerHelpIconRenderer(IconLibraryHelpRenderer);
 ## When to Use This API
 
 Use this API when you need to:
+
 - Match help icons to your application's design system
 - Implement custom help UX patterns (tooltips, popovers, modals)
 - Integrate with third-party UI libraries
@@ -195,7 +201,9 @@ interface HelpIconRendererProps {
   helpConfig: HelpConfig | null;
 }
 
-const CustomHelpRenderer: React.FC<HelpIconRendererProps> = ({ helpConfig }) => {
+const CustomHelpRenderer: React.FC<HelpIconRendererProps> = ({
+  helpConfig,
+}) => {
   // Your implementation
 };
 
