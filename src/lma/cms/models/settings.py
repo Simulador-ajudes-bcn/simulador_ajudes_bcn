@@ -20,7 +20,7 @@ class FooterLink(blocks.StructBlock):
 class GlobalSettings(BaseGenericSetting):
     CHOICE_OPTIONS = [
         ("old_form", "Formulari estàtic"),
-        ("new_dynamic_Form", "Formulari dinàmic"),
+        ("new_dynamic_form", "Formulari dinàmic"),
     ]
 
     selected_form = models.CharField(
