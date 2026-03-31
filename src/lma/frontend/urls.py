@@ -25,42 +25,30 @@ urlpatterns = [
         staff_member_required(views.ExportTranslationsView.as_view()),
         name="export_translations",
     ),
-    path(
-        "form",
-        views.GetPublishedFormView.as_view(),
-        name="published-form"
-    ),
+    path("form", views.GetPublishedFormView.as_view(), name="published-form"),
     path(
         "survey-editor",
         staff_member_required(views.SurveyEditorView.as_view()),
-        name="form-editor"
+        name="form-editor",
     ),
     path(
         "surveys",
-        staff_member_required(
-            views.SurveysListView.as_view()
-        ),
-        name="surveys-list"
+        staff_member_required(views.SurveysListView.as_view()),
+        name="surveys-list",
     ),
     path(
         "survey-edit/<pk>",  # Specific survey
-        staff_member_required(
-            views.SurveyDetailsView.as_view()
-        ),
+        staff_member_required(views.SurveyDetailsView.as_view()),
         name="survey-details",
     ),
     path(
         "survey-edit/<pk>/<action>",  # Specific survey
-        staff_member_required(
-            views.SurveyUpdateView.as_view()
-        ),
+        staff_member_required(views.SurveyUpdateView.as_view()),
         name="survey-details",
     ),
     path(
         "survey-edit",  # Last survey or survey creation
-        staff_member_required(
-            views.SurveyDetailsView.as_view()
-        ),
+        staff_member_required(views.SurveyDetailsView.as_view()),
         name="survey-details",
     ),
 ]

@@ -164,8 +164,8 @@ class GetBenefitsMixin:
                 name=benefit.title,
                 enabled=benefit.enabled,
                 secondary=benefit.secondary,
-                categories=[category.name for category in benefit.categories.all()],
-                organisation=(benefit.organisation and benefit.organisation.name)
+                categories=(benefit.page and [category.name for category in benefit.page.tags.all()]) or [],
+                organisation=(benefit.page and benefit.page.organization_manager  and benefit.page.organization_manager.name)
                 or None,
             )
             for benefit in Benefit.objects.all()
