@@ -58,6 +58,7 @@ class GetPublishedFormView(View):
     """
     To obtain the current published form.
     """
+
     def get(self, request, *args, **kwargs):
         instance = (
             Survey.objects.filter(published=True).first() or Survey.objects.first()
@@ -69,6 +70,7 @@ class SurveyDetailsView(View):
     """
     To obtain or create a form version details
     """
+
     def get(self, request, *args, **kwargs):
         pk = kwargs.get("pk")
         if pk is None:
@@ -86,12 +88,7 @@ class SurveyDetailsView(View):
 
 class SurveysListView(View):
     def get(self, request, *args, **kwargs):
-        surveys = Survey.objects.values(
-            'pk',
-            'pinned',
-            'published',
-            'created_on'
-        )
+        surveys = Survey.objects.values("pk", "pinned", "published", "created_on")
         return JsonResponse(dict(surveys=list(surveys)))
 
 
