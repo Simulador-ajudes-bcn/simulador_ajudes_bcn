@@ -4,7 +4,7 @@ import react from "@vitejs/plugin-react";
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
-  envPrefix: ["VITE_", "FORM_", "I18N_"],
+  envPrefix: ["VITE_", "FORM_", "I18N_", "SIMULATION_"],
   build: {
     rollupOptions: {
       output: {

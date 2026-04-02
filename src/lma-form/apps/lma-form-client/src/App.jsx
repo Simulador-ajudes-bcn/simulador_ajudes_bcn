@@ -9,13 +9,15 @@ import { AppProvider } from "form-base";
  *
  * @param {Object} props
  * @param {Object} [props.initialFormState] - Initial form state { pageIndex: { fieldName: value } }
+ * @param {string} [props.simulationIdentifier] - Simulation identifier from URL hash
  */
-export function App({ initialFormState = {} }) {
+export function App({ initialFormState = {}, simulationIdentifier = null }) {
   const [config, setConfig] = useState(null);
   const [langs, setLangs] = useState(null);
   const [language] = useState("ca"); // setLanguage removed - language switching not yet implemented
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [loadedFormState, setLoadedFormState] = useState(null);
 
   useEffect(() => {
     // Read from dataset attributes on #root element first, fallback to env variables
@@ -27,6 +29,10 @@ export function App({ initialFormState = {} }) {
     const i18nBackendUrl =
       rootElement?.dataset?.i18nbackendurl ||
       import.meta.env.I18N_BACKEND_URL ||
+      null;
+    const simulationLoadUrl =
+      rootElement?.dataset?.simulationloadurl ||
+      import.meta.env.SIMULATION_LOAD_URL ||
       null;
 
     // Fetch form configuration and i18n data
@@ -48,6 +54,25 @@ export function App({ initialFormState = {} }) {
             setLangs(i18nData);
           }
         }
+
+        console.log(">>>", simulationIdentifier, simulationLoadUrl, !initialFormState, Object.keys(initialFormState).length === 0);
+        // Fetch simulation data if identifier exists and no initial form state provided
+        const shouldLoadSimulation =
+          simulationIdentifier &&
+          simulationLoadUrl &&
+          (!initialFormState || Object.keys(initialFormState).length === 0);
+
+        if (shouldLoadSimulation) {
+          const simulationUrl = `${simulationLoadUrl}/${simulationIdentifier}`;
+          console.log("loading simulation", simulationUrl)
+          const simulationResponse = await fetch(simulationUrl);
+          if (simulationResponse.ok) {
+            const simulationData = await simulationResponse.json();
+            setLoadedFormState(simulationData);
+          } else {
+            console.warn(`Failed to load simulation data from ${simulationUrl}`);
+          }
+        }
       } catch (err) {
         setError(err.message);
       } finally {
@@ -56,7 +81,7 @@ export function App({ initialFormState = {} }) {
     };
 
     fetchData();
-  }, []);
+  }, [simulationIdentifier]);
 
   const handleSubmit = (formState) => {
     console.log("Form submitted with state:", formState);
@@ -64,8 +89,9 @@ export function App({ initialFormState = {} }) {
     // Example: { 0: { name: "John", age: 30 }, 1: { email: "john@example.com" } }
   };
 
-  // Merge any provided initialFormState
-  const mergedInitialState = { ...initialFormState };
+  // Merge any provided initialFormState with loaded simulation data
+  // Priority: initialFormState > loadedFormState
+  const mergedInitialState = { ...loadedFormState, ...initialFormState };
 
   if (loading) {
     return <div>Loading form...</div>;

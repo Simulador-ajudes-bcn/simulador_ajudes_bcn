@@ -8,6 +8,11 @@ import "./index.css";
 // Register custom fields before rendering
 registerCustomFields();
 
+// Extract identifier from URL hash if it matches /#/simulacio/<identifier>
+const hash = window.location.hash;
+const simulacioMatch = hash.match(/^#\/simulacio\/([a-zA-Z0-9]+)$/);
+const identifier = (simulacioMatch) ? simulacioMatch[1] : null;
+
 // Register custom help icon renderer
 registerHelpIconRenderer(CustomHelpIconRenderer);
 
@@ -18,6 +23,6 @@ registerHelpIconRenderer(CustomHelpIconRenderer);
  */
 createRoot(document.getElementById("root")).render(
   <StrictMode>
-    <App />
+    <App simulationIdentifier={identifier} />
   </StrictMode>,
 );
