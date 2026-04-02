@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% load wagtailmarkdown cms %}
+
+{% block container_class %}list-ayudas{% endblock %}
+
+{% block content %}
+<h1>Resultats</h1>
+{% if simulation_id %}
+<a href="/simulacio-dajudes-socials/#/simulacio/{{ simulation_id }}">Anar a la simulació</a> {# maybe recover the form page localized? as it happens on cms/templates/blocks/recover.html block #}
+{% endif %}
+{% endblock %}

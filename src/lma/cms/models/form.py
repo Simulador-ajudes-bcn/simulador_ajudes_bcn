@@ -1,7 +1,7 @@
 from wagtail.models import Page
 from .settings import GlobalSettings
 from storage import storage
-from simulations.schemas.schemas import SimulationResponseSchema
+
 
 
 class FormPage(Page):
@@ -24,11 +24,13 @@ class FormPage(Page):
         return "cms/new_form_page.html"
 
     def get_context(self, request, *args, **kwargs):
+        from simulations.schemas.schemas import SimulationResponseSchema
+
         context = super().get_context(request, *args, **kwargs)
         if self.selected_form == "old_form":
             return context
         if "/#/simulacio/" in request.path:
-            simulation_id = request.path[request.path.rfind("/"):].replace("/", "")
+            simulation_id = request.path[request.path.rfind("/") :].replace("/", "")
             simulation = storage.recover(simulation_id)
             context["simulation"] = SimulationResponseSchema(
                 simulation_id=simulation_id,

@@ -6,3 +6,4 @@ from .benefits_list import BenefitsListPage
 from .settings import GlobalSettings
 from .translations import TranslationSettings
 from .form import FormPage
+from .results import ResultsPage

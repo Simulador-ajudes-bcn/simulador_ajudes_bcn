@@ -6,6 +6,7 @@ from wagtail import blocks
 from wagtailmarkdown.blocks import MarkdownBlock
 from .help_texts import markdown_text
 from .before_simulation import BeforeSimulationPage
+from .results import ResultsPage
 from dashboard.views import PublicStatsView
 from django.utils import translation
 from django.utils.timezone import now
@@ -38,6 +39,19 @@ class RecoverSimulationBlock(blocks.StructBlock):
     body = blocks.TextBlock(label="Text de l'apartat")
     label = blocks.CharBlock(label="Etiqueta pel text identificador de la simulació")
     button_text = blocks.CharBlock(label="Etiqueta pel butó")
+
+    def get_context(self, struct_value, *args, **kwargs):
+        context = super().get_context(struct_value, *args, **kwargs)
+        current_language = translation.get_language()
+        try:
+            current_locale = Locale.objects.get(language_code=current_language)
+        except Locale.DoesNotExist:
+            # Fallback to default locale
+            current_locale = Locale.get_default()
+        context["results_page"] = ResultsPage.objects.filter(
+            locale=current_locale
+        ).first()
+        return context
 
 
 class CommonContentBox(blocks.StructBlock):
@@ -73,7 +87,13 @@ class ModalContentBlock(blocks.StructBlock):
 
 class HomePage(Page):
     max_count = 1
-    subpage_types = ["FaqPage", "BeforeSimulationPage", "BenefitsListPage", "FormPage"]
+    subpage_types = [
+        "FaqPage",
+        "BeforeSimulationPage",
+        "BenefitsListPage",
+        "FormPage",
+        "ResultsPage",
+    ]
 
     name = models.CharField(
         max_length=255,

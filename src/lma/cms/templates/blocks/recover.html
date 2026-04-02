@@ -1,3 +1,4 @@
+{% load wagtailcore_tags %}
 <div class="recuperar-simulacio">
     <div class="container">
         <div class="col-md-6">
@@ -27,7 +28,12 @@
                         <div class="MuiGrid-root MuiGrid-container MuiGrid-item MuiGrid-direction-xs-column MuiGrid-grid-xs-2">
                             <button
                                     class="MuiButtonBase-root MuiButton-root MuiButton-contained MuiButton-containedPrimary"
-                                    name="ButtonValidar" onclick="event.preventDefault(); window.location.href = `simulacio-dajudes-socials/#/simulacio/${document.getElementById('simulation_id').value}`;"
+                                    name="ButtonValidar"
+                                    {% if settings.cms.GlobalSettings..selected_form == 'old_form' %}
+                                    onclick="event.preventDefault(); window.location.href = `simulacio-dajudes-socials/#/simulacio/${document.getElementById('simulation_id').value}`;"
+                                    {% else %}
+                                    onclick="event.preventDefault(); window.location.href = `{% pageurl results_page %}simulation/${document.getElementById('simulation_id').value}`;"
+                                    {% endif %}
                                     tabindex="0">
                                 <span class="MuiButton-label">
                                 {{ self.button_text }}
