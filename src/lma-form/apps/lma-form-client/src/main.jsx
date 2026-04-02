@@ -13,6 +13,8 @@ registerHelpIconRenderer(CustomHelpIconRenderer);
 
 /**
  * Main entry point for the form client application
+* Example: const currentConfig = { 0: { name: "John", age: 30 }, 1: { email: "john@example.com" } };
+ * <App initialFormState={currentConfig} />
  */
 createRoot(document.getElementById("root")).render(
   <StrictMode>

@@ -6,8 +6,11 @@ import { AppProvider } from "form-base";
  * Main App component for the form client
  * Fetches form configuration and i18n data, renders it using FormClient
  * Demonstrates state management with page-fieldname-value structure
+ *
+ * @param {Object} props
+ * @param {Object} [props.initialFormState] - Initial form state { pageIndex: { fieldName: value } }
  */
-export function App() {
+export function App({ initialFormState = {} }) {
   const [config, setConfig] = useState(null);
   const [langs, setLangs] = useState(null);
   const [language] = useState("ca"); // setLanguage removed - language switching not yet implemented
@@ -61,6 +64,9 @@ export function App() {
     // Example: { 0: { name: "John", age: 30 }, 1: { email: "john@example.com" } }
   };
 
+  // Merge any provided initialFormState
+  const mergedInitialState = { ...initialFormState };
+
   if (loading) {
     return <div>Loading form...</div>;
   }
@@ -80,6 +86,7 @@ export function App() {
         <StepperFormClient
           config={config}
           initialPage={0}
+          initialState={mergedInitialState}
           onSubmit={handleSubmit}
         >
           {({
