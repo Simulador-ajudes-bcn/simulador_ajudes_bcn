@@ -1,3 +1,4 @@
+import { useCallback } from "react";
 import { RenderedText } from "../../components/RenderedText";
 import { HelpIconRenderer } from "../../components/HelpIconRenderer";
 import { getFieldProps } from "../fieldUtils";
@@ -6,6 +7,17 @@ export function FieldSelect({ field, onEditor = false }) {
   const items = field.items || [];
   const helpConfig = field.config?.find((el) => el.type === "help");
   const fieldProps = getFieldProps(field);
+
+  // Use state management if provided by wrapper
+  const hasState = field._stateOnChange !== undefined;
+  const value = field._stateValue ?? "";
+  const onChange = field._stateOnChange;
+
+  const handleChange = useCallback((e) => {
+    if (onChange) {
+      onChange(e.target.value);
+    }
+  }, [onChange]);
 
   return (
     <>
@@ -17,7 +29,11 @@ export function FieldSelect({ field, onEditor = false }) {
             fallback="Etiqueta"
           />
         </label>
-        <select name={field.name} {...fieldProps}>
+        <select
+          name={field.name}
+          {...(hasState ? { value, onChange: handleChange } : {})}
+          {...fieldProps}
+        >
           {items.map((item, index) => (
             <option key={index} value={item.value}>
               <RenderedText

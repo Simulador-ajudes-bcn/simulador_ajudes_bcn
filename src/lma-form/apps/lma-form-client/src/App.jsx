@@ -5,6 +5,7 @@ import { AppProvider } from "form-base";
 /**
  * Main App component for the form client
  * Fetches form configuration and i18n data, renders it using FormClient
+ * Demonstrates state management with page-fieldname-value structure
  */
 export function App() {
   const [config, setConfig] = useState(null);
@@ -54,6 +55,12 @@ export function App() {
     fetchData();
   }, []);
 
+  const handleSubmit = (formState) => {
+    console.log("Form submitted with state:", formState);
+    // formState structure: { pageIndex: { fieldName: value } }
+    // Example: { 0: { name: "John", age: 30 }, 1: { email: "john@example.com" } }
+  };
+
   if (loading) {
     return <div>Loading form...</div>;
   }
@@ -70,7 +77,11 @@ export function App() {
     <AppProvider langs={langs} language={language}>
       <div className="app lma-form-client">
         <h1>Form Client</h1>
-        <StepperFormClient config={config} initialPage={0}>
+        <StepperFormClient
+          config={config}
+          initialPage={0}
+          onSubmit={handleSubmit}
+        >
           {({
             FormContent,
             pages,
@@ -81,8 +92,10 @@ export function App() {
             totalPages,
             isFirstPage,
             isLastPage,
+            handleSubmit,
+            getAllValues,
           }) => (
-            <>
+            <form onSubmit={handleSubmit}>
               {/* Page selector tabs - placed at the top */}
               <div className="page-selector">
                 {pages.map((page, index) => (
@@ -121,8 +134,18 @@ export function App() {
                 >
                   Next
                 </button>
+                { (currentPageIndex + 1 === totalPages) &&
+                <button type="submit">
+                  Submit
+                </button>}
               </div>
-            </>
+
+              {/* Debug: Show current form state */}
+              <details style={{ marginTop: "20px" }}>
+                <summary>Form State (Debug)</summary>
+                <pre>{JSON.stringify(getAllValues(), null, 2)}</pre>
+              </details>
+            </form>
           )}
         </StepperFormClient>
       </div>

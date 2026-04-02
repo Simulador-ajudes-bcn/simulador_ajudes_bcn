@@ -1,3 +1,4 @@
+import { useCallback } from "react";
 import { RenderedText } from "../../components/RenderedText";
 import { HelpIconRenderer } from "../../components/HelpIconRenderer";
 import { getFieldProps } from "../fieldUtils";
@@ -6,6 +7,27 @@ export function FieldYesNo({ field, onEditor = false }) {
   const helpConfig = field.config?.find((el) => el.type === "help");
   const fieldProps = getFieldProps(field);
   const { className: cssClasses, ...otherProps } = fieldProps;
+
+  // Use state management if provided by wrapper
+  const hasState = field._stateOnChange !== undefined;
+  const value = field._stateValue;
+  const onChange = field._stateOnChange;
+
+  const handleYes = useCallback(() => {
+    if (onChange) {
+      onChange(true);
+    }
+  }, [onChange]);
+
+  const handleNo = useCallback(() => {
+    if (onChange) {
+      onChange(false);
+    }
+  }, [onChange]);
+
+  // Calculate active classes
+  const yesActiveClass = (hasState && value === true) ? " active" : "";
+  const noActiveClass = (hasState && value === false) ? " active" : "";
 
   return (
     <>
@@ -22,14 +44,22 @@ export function FieldYesNo({ field, onEditor = false }) {
           data-field-name={field.name}
           {...otherProps}
         >
-          <button type="button" className="yesno-button yes">
+          <button
+            type="button"
+            className={`yesno-button yes${yesActiveClass}`}
+            onClick={hasState ? handleYes : undefined}
+          >
             <RenderedText
               text={field.yesText?.text}
               mode={field.yesText?.mode}
               fallback="Sí"
             />
           </button>
-          <button type="button" className="yesno-button no">
+          <button
+            type="button"
+            className={`yesno-button no${noActiveClass}`}
+            onClick={hasState ? handleNo : undefined}
+          >
             <RenderedText
               text={field.noText?.text}
               mode={field.noText?.mode}

@@ -94,7 +94,37 @@ function App() {
       - Other field-specific properties
 
 - `onSubmit` (Function, optional): Form submission handler
-  - Receives form data object as parameter
+  - Receives form state object as parameter: `{ pageIndex: { fieldName: value } }`
+
+- `initialState` (Object, optional): Initial form state
+  - Structure: `{ pageIndex: { fieldName: value } }`
+  - Default: `{}`
+
+### StepperFormClient
+
+**Props:**
+
+- `config` (Object, required): Form configuration object
+- `initialPage` (Number, optional): Initial page index to display (default: 0)
+- `initialState` (Object, optional): Initial form state
+- `onSubmit` (Function, optional): Form submission handler
+- `children` (Function, required): Render prop function
+
+**Render Props:**
+
+- `FormContent`: Component to render the current page
+- `pages`: Array of page configurations
+- `config`: Complete form configuration
+- `goToPage(index)`: Navigate to specific page
+- `goToNextPage()`: Navigate to next page
+- `goToPreviousPage()`: Navigate to previous page
+- `currentPageIndex`: Current page index
+- `currentPage`: Current page configuration
+- `totalPages`: Total number of pages
+- `isFirstPage`: Boolean indicating if on first page
+- `isLastPage`: Boolean indicating if on last page
+- `handleSubmit`: Form submit handler
+- `getAllValues()`: Get complete form state
 
 **Example Config:**
 
@@ -134,7 +164,143 @@ function App() {
 - ✅ Supports all registered field types
 - ✅ Form submission handling
 - ✅ Multi-page forms
+- ✅ **State management with page-fieldname-value structure**
 - ✅ Lightweight and fast
+
+## State Management
+
+The form-client package includes built-in state management that organizes field values by page and field name.
+
+### State Structure
+
+```javascript
+{
+  pageIndex: {
+    fieldName: value,
+    ...
+  },
+  ...
+}
+```
+
+**Example:**
+```javascript
+{
+  0: { name: "John", age: 30 },
+  1: { email: "john@example.com", phone: "555-1234" }
+}
+```
+
+### Using State with FormClient
+
+```javascript
+import { FormClient } from "form-client";
+
+function App() {
+  const initialState = {
+    0: { name: "John Doe" },
+    1: { email: "john@example.com" }
+  };
+
+  const handleSubmit = (formState) => {
+    console.log("Form state:", formState);
+    // formState structure: { pageIndex: { fieldName: value } }
+  };
+
+  return (
+    <FormClient
+      config={config}
+      initialState={initialState}
+      onSubmit={handleSubmit}
+    />
+  );
+}
+```
+
+### Using State with StepperFormClient
+
+```javascript
+import { StepperFormClient } from "form-client";
+
+function App() {
+  return (
+    <StepperFormClient config={config} initialPage={0}>
+      {({ FormContent, getAllValues, handleSubmit }) => (
+        <form onSubmit={handleSubmit}>
+          <FormContent />
+          <button type="submit">Submit</button>
+          <pre>{JSON.stringify(getAllValues(), null, 2)}</pre>
+        </form>
+      )}
+    </StepperFormClient>
+  );
+}
+```
+
+### Creating Fields with State
+
+Use the `useFieldState` hook to create field components that manage their state:
+
+```javascript
+import { useFieldState } from "form-client";
+
+function MyCustomField({ field, pageIndex }) {
+  const [value, setValue] = useFieldState(pageIndex, field.name);
+
+  return (
+    <input
+      type="text"
+      name={field.name}
+      value={value || ""}
+      onChange={(e) => setValue(e.target.value)}
+    />
+  );
+}
+```
+
+### State Management Hooks
+
+#### `useFormState()`
+
+Access the complete form state context:
+
+```javascript
+import { useFormState } from "form-client";
+
+function MyComponent() {
+  const {
+    formState,           // Complete state object
+    setFieldValue,       // (pageIndex, fieldName, value) => void
+    getFieldValue,       // (pageIndex, fieldName) => value
+    getPageValues,       // (pageIndex) => { fieldName: value }
+    getAllValues,        // () => formState
+    resetFormState,      // (newState = {}) => void
+  } = useFormState();
+}
+```
+
+#### `useFieldState(pageIndex, fieldName)`
+
+Simplified hook for individual fields:
+
+```javascript
+import { useFieldState } from "form-client";
+
+function MyField({ field, pageIndex }) {
+  const [value, setValue] = useFieldState(pageIndex, field.name);
+
+  return (
+    <input
+      value={value || ""}
+      onChange={(e) => setValue(e.target.value)}
+    />
+  );
+}
+```
+
+### Example: Field Renderer with State
+
+See `src/FieldInputTextWithState.jsx` for a complete example of a field renderer using state management.
 
 ## Field Types
 

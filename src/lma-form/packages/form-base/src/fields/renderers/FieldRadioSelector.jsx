@@ -1,3 +1,4 @@
+import { useCallback } from "react";
 import { RenderedText } from "../../components/RenderedText";
 import { HelpIconRenderer } from "../../components/HelpIconRenderer";
 import { getFieldProps } from "../fieldUtils";
@@ -6,6 +7,17 @@ export function FieldRadioSelector({ field, onEditor = false }) {
   const items = field.items || [];
   const helpConfig = field.config?.find((el) => el.type === "help");
   const fieldProps = getFieldProps(field);
+
+  // Use state management if provided by wrapper
+  const hasState = field._stateOnChange !== undefined;
+  const value = field._stateValue;
+  const onChange = field._stateOnChange;
+
+  const handleChange = useCallback((e) => {
+    if (onChange) {
+      onChange(e.target.value);
+    }
+  }, [onChange]);
 
   return (
     <>
@@ -26,6 +38,7 @@ export function FieldRadioSelector({ field, onEditor = false }) {
                   id={`${field.name}-${index}`}
                   name={field.name}
                   value={item.value}
+                  {...(hasState ? { checked: value === item.value, onChange: handleChange } : {})}
                   {...fieldProps}
                 />
                 <label htmlFor={`${field.name}-${index}`}>

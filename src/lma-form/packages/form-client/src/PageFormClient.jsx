@@ -1,17 +1,34 @@
+import { useMemo } from "react";
 import { getFieldRenderer } from "form-base";
+import { useFieldState } from "./FormStateContext";
+
+/**
+ * FieldWithState - Wraps field renderers with state management
+ * Provides state management to any field renderer that has a `name` property.
+ */
+function FieldWithState({ Renderer, field, pageIndex, onEditor = false, ...props }) {
+  const shouldUseState = field.name && !onEditor && pageIndex !== undefined;
+
+  const hookPageIndex = shouldUseState ? pageIndex : 0;
+  const hookFieldName = shouldUseState ? field.name : '__no_state__';
+  const [value, setValue] = useFieldState(hookPageIndex, hookFieldName);
+
+  if (!shouldUseState) {
+    return <Renderer field={field} onEditor={onEditor} pageIndex={pageIndex} {...props} />;
+  }
+
+  const enhancedField = useMemo(() => ({
+    ...field,
+    _stateValue: value,
+    _stateOnChange: setValue,
+  }), [field, value, setValue]);
+
+  return <Renderer field={enhancedField} onEditor={onEditor} pageIndex={pageIndex} {...props} />;
+}
 
 /**
  * PageFormClient - Renders a single page from a form
- *
- * A container component that renders all fields for a specific page.
- * Uses the field registry from form-base to render individual fields.
- *
- * @param {Object} props
- * @param {Object} props.page - Page configuration with name and fields
- * @param {number} [props.pageIndex] - Optional index of the page for key generation
- *
- * @example
- * <PageFormClient page={pageConfig} pageIndex={0} />
+ * Uses the field registry from form-base to render individual fields with state management.
  */
 export function PageFormClient({ page, pageIndex }) {
   const pageClasses = `form-page${page.css_classes ? ` ${page.css_classes}` : ""}`;
@@ -21,13 +38,21 @@ export function PageFormClient({ page, pageIndex }) {
       <h2>{page.name}</h2>
       {page.fields?.map((field, fieldIndex) => {
         const Renderer = getFieldRenderer(field.type);
-        if (!Renderer) return null;
+        if (!Renderer) {
+          console.warn('[PageFormClient] No renderer found for field type:', field.type);
+          return null;
+        }
 
         const fieldClasses = `form-field field-${field.type}${field.name ? ` field-${field.name}` : ""}${field.css_classes ? ` ${field.css_classes}` : ""}`;
+        const key = field.name || `field-${fieldIndex}`;
 
         return (
-          <div key={fieldIndex} className={fieldClasses}>
-            <Renderer field={field} />
+          <div key={key} className={fieldClasses}>
+            <FieldWithState
+              Renderer={Renderer}
+              field={field}
+              pageIndex={pageIndex}
+            />
           </div>
         );
       })}
