@@ -315,8 +315,8 @@ class SimulationRequestSchema(BaseModel):
 
 class SimulationResponseSchema(BaseModel):
     simulation_id: str
-    time: t.Optional[datetime]
-    benefits: t.List[BenefitResult]
+    time: t.Optional[datetime] = None
+    benefits: t.List[BenefitResult] = Field(default_factory=list)
     parent_simulation_id: t.Optional[str] = None
     form: InputFormType
 
