@@ -68,7 +68,7 @@ const server = http.createServer((req, res) => {
   res.end(JSON.stringify({ error: "Method not allowed" }));
 });
 
-const PORT = 3000;
+const PORT = 3004;
 server.listen(PORT, () => {
   console.log(`Server running at http://localhost:${PORT}`);
   console.log("Endpoints:");
