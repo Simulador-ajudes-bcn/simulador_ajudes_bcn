@@ -1,7 +1,11 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./App";
-import { registerCustomFields, CustomHelpIconRenderer } from "lma-shared";
+import {
+  registerCustomFields,
+  CustomHelpIconRenderer,
+  getSimulationIdentifier,
+} from "lma-shared";
 import { registerHelpIconRenderer } from "form-base";
 import "./index.css";
 
@@ -9,9 +13,7 @@ import "./index.css";
 registerCustomFields();
 
 // Extract identifier from URL hash if it matches /#/simulacio/<identifier>
-const hash = window.location.hash;
-const simulacioMatch = hash.match(/^#\/simulacio\/([a-zA-Z0-9]+)$/);
-const identifier = (simulacioMatch) ? simulacioMatch[1] : null;
+const identifier = getSimulationIdentifier();
 
 // Register custom help icon renderer
 registerHelpIconRenderer(CustomHelpIconRenderer);

@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load static %}
+{% load static wagtailcore_tags %}
 
 {% block head %}
     <link href="{% static 'form/static/css/main.css' %}" rel="stylesheet" />
@@ -8,7 +8,12 @@
 {% endblock %}
 
 {% block content %}
-<div id="root" data-formbackendurl="{% url 'published-form' %}" data-i18nbackendurl="{% url 'translations' %}"></div>
+<div id="root"
+     data-formbackendurl="{% url 'published-form' %}"
+     data-i18nbackendurl="{% url 'translations' %}"
+     data-simulationcalculateurl="{% url 'calculate' %}"
+     data-simulationrsultsurl="{% pageurl results_page %}"
+></div>
 <script>window.CSRFTOKEN = '{{ csrf_token }}';</script>
 <noscript>You need to enable JavaScript to run this app.</noscript>
 {% endblock %}

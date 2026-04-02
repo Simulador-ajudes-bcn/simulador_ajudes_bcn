@@ -1,6 +1,7 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { StepperFormClient } from "form-client";
 import { AppProvider } from "form-base";
+import { getAppConfigFromDataset, useFormData, getCsrfToken, front2back } from "lma-shared";
 
 /**
  * Main App component for the form client
@@ -12,81 +13,67 @@ import { AppProvider } from "form-base";
  * @param {string} [props.simulationIdentifier] - Simulation identifier from URL hash
  */
 export function App({ initialFormState = {}, simulationIdentifier = null }) {
-  const [config, setConfig] = useState(null);
-  const [langs, setLangs] = useState(null);
   const [language] = useState("ca"); // setLanguage removed - language switching not yet implemented
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
-  const [loadedFormState, setLoadedFormState] = useState(null);
 
-  useEffect(() => {
-    // Read from dataset attributes on #root element first, fallback to env variables
-    const rootElement = document.getElementById("root");
-    const formBackendUrl =
-      rootElement?.dataset?.formbackendurl ||
-          import.meta.env.FORM_BACKEND_URL ||
-      "http://localhost:3000";
-    const i18nBackendUrl =
-      rootElement?.dataset?.i18nbackendurl ||
-      import.meta.env.I18N_BACKEND_URL ||
-      null;
-    const simulationLoadUrl =
-      rootElement?.dataset?.simulationloadurl ||
-      import.meta.env.SIMULATION_LOAD_URL ||
-      null;
+  // Read from dataset attributes on #root element first, fallback to env variables
+  const fallbacks = (window.lmaClientDebug) ? {
+    formBackendUrl: import.meta.env.FORM_BACKEND_URL || null,
+    i18nBackendUrl: import.meta.env.I18N_BACKEND_URL || null,
+    simulationLoadUrl: import.meta.env.SIMULATION_LOAD_URL || null,
+    simulationCalculateUrl: import.meta.env.SIMULATION_CALCULATE_URL || null,
+    simulationResultsUrl: import.meta.env.SIMULATION_RESULTS_URL || null
+  } : {};
+  const appConfig = getAppConfigFromDataset(fallbacks);
 
-    // Fetch form configuration and i18n data
-    const fetchData = async () => {
-      try {
-        // Fetch form configuration
-        const formResponse = await fetch(formBackendUrl);
-        if (!formResponse.ok) {
-          throw new Error("Failed to fetch form configuration");
-        }
-        const formData = await formResponse.json();
-        setConfig(formData);
+  // Use shared hook to fetch form data
+  const { config, langs, loadedFormState, loading, error } = useFormData({
+    formBackendUrl: appConfig.formBackendUrl,
+    i18nBackendUrl: appConfig.i18nBackendUrl,
+    simulationLoadUrl: appConfig.simulationLoadUrl,
+    simulationIdentifier,
+    initialFormState,
+  });
 
-        // Fetch i18n data if URL is configured
-        if (i18nBackendUrl) {
-          const i18nResponse = await fetch(i18nBackendUrl);
-          if (i18nResponse.ok) {
-            const i18nData = await i18nResponse.json();
-            setLangs(i18nData);
-          }
-        }
-
-        console.log(">>>", simulationIdentifier, simulationLoadUrl, !initialFormState, Object.keys(initialFormState).length === 0);
-        // Fetch simulation data if identifier exists and no initial form state provided
-        const shouldLoadSimulation =
-          simulationIdentifier &&
-          simulationLoadUrl &&
-          (!initialFormState || Object.keys(initialFormState).length === 0);
-
-        if (shouldLoadSimulation) {
-          const simulationUrl = `${simulationLoadUrl}/${simulationIdentifier}`;
-          console.log("loading simulation", simulationUrl)
-          const simulationResponse = await fetch(simulationUrl);
-          if (simulationResponse.ok) {
-            const simulationData = await simulationResponse.json();
-            setLoadedFormState(simulationData);
-          } else {
-            console.warn(`Failed to load simulation data from ${simulationUrl}`);
-          }
-        }
-      } catch (err) {
-        setError(err.message);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchData();
-  }, [simulationIdentifier]);
-
-  const handleSubmit = (formState) => {
+  const handleSubmit = async (formState) => {
     console.log("Form submitted with state:", formState);
     // formState structure: { pageIndex: { fieldName: value } }
     // Example: { 0: { name: "John", age: 30 }, 1: { email: "john@example.com" } }
+
+    // Send POST to simulation calculate URL if configured
+    if (appConfig.simulationCalculateUrl) {
+      try {
+        const data2back = front2back(formState);
+        const response = await fetch(appConfig.simulationCalculateUrl, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "X-CSRFToken": getCsrfToken(),
+          },
+          body: JSON.stringify(data2back),
+        });
+
+        if (response.ok) {
+          const data = await response.json();
+          const simulationId = data.simulation_id;
+
+          // Redirect to results URL with simulation ID
+          if (simulationId && appConfig.simulationResultsUrl) {
+            const resultsUrl = `${appConfig.simulationResultsUrl}/${simulationId}`;
+            window.location.href = resultsUrl;
+          } else {
+            console.warn("No simulation_id in response or simulationResultsUrl not configured");
+          }
+        } else {
+          console.error("Failed to submit form:", response.statusText);
+          alert("Error submitting form. Please try again.");
+        }
+      } catch (error) {
+        console.error("Error submitting form:", error);
+        alert("Error submitting form. Please try again.");
+      }
+    } else {
+      console.warn("simulationCalculateUrl not configured");
+    }
   };
 
   // Merge any provided initialFormState with loaded simulation data
@@ -167,17 +154,18 @@ export function App({ initialFormState = {}, simulationIdentifier = null }) {
                 >
                   Next
                 </button>
-                { (currentPageIndex + 1 === totalPages) &&
-                <button type="submit">
-                  Submit
-                </button>}
+                {currentPageIndex + 1 === totalPages && (
+                  <button type="submit">Submit</button>
+                )}
               </div>
 
               {/* Debug: Show current form state */}
-              <details style={{ marginTop: "20px" }}>
-                <summary>Form State (Debug)</summary>
-                <pre>{JSON.stringify(getAllValues(), null, 2)}</pre>
-              </details>
+              {window.lmaClientDebug !== null && window.lmaClientDebug && (
+                <details style={{ marginTop: "20px" }}>
+                  <summary>Form State (Debug)</summary>
+                  <pre>{JSON.stringify(getAllValues(), null, 2)}</pre>
+                </details>
+              )}
             </form>
           )}
         </StepperFormClient>

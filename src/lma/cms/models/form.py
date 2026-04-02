@@ -1,7 +1,8 @@
-from wagtail.models import Page
 from .settings import GlobalSettings
 from storage import storage
-
+from wagtail.models import Page, Locale
+from .results import ResultsPage
+from django.utils import translation
 
 
 class FormPage(Page):
@@ -29,6 +30,7 @@ class FormPage(Page):
         context = super().get_context(request, *args, **kwargs)
         if self.selected_form == "old_form":
             return context
+
         if "/#/simulacio/" in request.path:
             simulation_id = request.path[request.path.rfind("/") :].replace("/", "")
             simulation = storage.recover(simulation_id)
@@ -37,4 +39,14 @@ class FormPage(Page):
                 parent_simulation_id=simulation.parent_hashid,
                 form=simulation.simulation,
             ).json()
+
+        current_language = translation.get_language()
+        try:
+            current_locale = Locale.objects.get(language_code=current_language)
+        except Locale.DoesNotExist:
+            # Fallback to default locale
+            current_locale = Locale.get_default()
+        context["results_page"] = ResultsPage.objects.filter(
+            locale=current_locale
+        ).first()
         return context
