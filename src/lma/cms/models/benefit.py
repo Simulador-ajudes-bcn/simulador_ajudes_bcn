@@ -91,6 +91,7 @@ class BenefitPage(Page):
         blank=True,
         verbose_name="Més informació",
     )
+    process_url = models.URLField(default=None, null=True, blank=True, verbose_name="URL de tramitació")
 
     content_panels = Page.content_panels + [
         FieldPanel("tags"),
@@ -101,6 +102,7 @@ class BenefitPage(Page):
         FieldPanel("description"),
         FieldPanel("sheet"),
         FieldPanel("more_info"),
+        FieldPanel("process_url"),
     ]
 
     def get_context(self, request, *args, **kwargs):

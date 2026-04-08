@@ -26,6 +26,9 @@
         {% if benefit.conditions %}
         <div class="aid-field"><strong>Condicions:</strong> {{ benefit.conditions|default:"" }}</div>
         {% endif %}
+        {% if benefit.amount %}
+        <div class="aid-field"><strong>Quantitat:</strong> {{ benefit.amount|default:"" }}</div>
+        {% endif %}
     </div>
     <div class="aid-actions">
       <a href="{{ benefit.url|default:'' }}" class="btn btn-info">ℹ Més informació</a>

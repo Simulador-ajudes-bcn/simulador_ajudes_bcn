@@ -89,7 +89,7 @@ class Benefit(models.Model):
             tags=[tag.name for tag in self.page.tags.all()],
             description=self.page.intro,
             organization_manager=self.page.organization_manager and self.page.organization_manager.name,
-            process_url="",
+            process_url=self.page.process_url,
             **extra,
         )
 
