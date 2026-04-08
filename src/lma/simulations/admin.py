@@ -37,8 +37,10 @@ class BenefitsAdmin(admin.ModelAdmin):
         "conditions_en",
         "from_date",
         "to_date",
+        "type_defined",
+        "results_section"
     ]
-    readonly_fields = ["url_ca", "url_en", "url_es", "organization", "code"]
+    readonly_fields = ["url_ca", "url_en", "url_es", "organization", "code", "type_defined"]
     list_display = [
         "code",
         "get_data",
@@ -110,6 +112,16 @@ class BenefitsAdmin(admin.ModelAdmin):
         return "-" if page is None else SafeString(to_xml(A(page.url, href=page.url)))
 
     url_ca.short_description = "URL (CA)"
+
+    def type_defined(self, obj):
+        if obj is None or obj.page is None:
+            return "-"
+        return {
+            "persona": "Individual",
+            "unitat_de_convivencia": "Unitat de Convivencia"
+        }.get(obj.openfisca_definition["entity"], "Unknown")
+
+    type_defined.short_description = "Tipus programat"
 
     def get_url_for_language(self, benefit, lang):
         if benefit is None or benefit.page is None:

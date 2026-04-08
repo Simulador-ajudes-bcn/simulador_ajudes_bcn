@@ -1,11 +1,98 @@
 {% extends "base.html" %}
-{% load wagtailmarkdown cms %}
+{% load wagtailmarkdown cms static %}
 
 {% block container_class %}list-ayudas{% endblock %}
 
+{% block head %}
+<link rel="stylesheet" type="text/css" href="{% static 'css/results.css' %}">
+{% endblock %}
+
+
 {% block content %}
-<h1>Resultats</h1>
-{% if simulation_id %}
-<a href="/simulacio-dajudes-socials/#/simulacio/{{ simulation_id }}">Anar a la simulació</a> {# maybe recover the form page localized? as it happens on cms/templates/blocks/recover.html block #}
-{% endif %}
+
+<main class="container">
+
+  <div class="page-title">
+    <div class="page-title-icon">
+      <svg viewBox="0 0 24 24" fill="none">
+        <path d="M20 6L9 17l-5-5" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <h1>A partir de la informació que ens has facilitat, t'informem de les ajudes a què podries optar</h1>
+  </div>
+
+    {% for section, benefits in sections.collective_sections.items %}
+      <div class="section-block">
+        <div class="section-card">
+        <div class="section-header">
+          <div class="section-title-group">
+            <p>{% dict_key sections.collective_names section %}</p>
+          </div>
+        </div>
+        <div class="section-body">
+            {% for benefit in benefits %}
+            {% include 'cms/result_card.html' %}
+            {% endfor %}
+        </div>
+        </div>
+      </div>
+    {% endfor %}
+
+    {% for key, benefits in sections.individual_sections.items %}
+      <div class="section-block">
+        <div class="section-card">
+        <div class="section-header">
+          <div class="section-title-group">
+            <p>Ajudes individuals ({% dict_key sections.individual_names key %})</p>
+          </div>
+        </div>
+        <div class="section-body">
+            {% for benefit in benefits %}
+            {% include 'cms/result_card.html' %}
+            {% endfor %}
+        </div>
+        </div>
+      </div>
+    {% endfor %}
+
+
+  <!-- ── Com sol·licitar ───────────────────────────────────── -->
+  <div class="com-solicitar">
+    <div class="com-solicitar-inner">
+      <div class="com-solicitar-title">
+        <div class="com-solicitar-title-icon">
+          <!-- Info / question icon -->
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+        </div>
+        <h3>Com sol·licitar aquestes ajudes?</h3>
+      </div>
+      <div class="com-solicitar-body">
+        <p>Per tal de sol·licitar les ajudes que es mostren al resultat de la teva simulació és necessari que facis el tràmit corresponent. Aquí et portarà a la fitxa de l'ajuda amb tota la informació sobre com tramitar-la.</p>
+        <ul class="com-solicitar-bullets">
+          <li>
+            <span class="bullet-dot"></span>
+            Algunes ajudes tenen un termini de sol·licitud determinat i d'altres és possible demanar-les durant tot l'any.
+          </li>
+          <li>
+            <span class="bullet-dot"></span>
+            El resultat de la simulació té un <strong>caràcter orientatiu</strong> i no té cap caràcter vinculant per part de l'Ajuntament de Barcelona ni per cap mena d'Administracions Públiques.
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Identificador (inline) ────────────────────────────── -->
+  <div class="sim-id-row">
+    <div class="sim-id-block">
+      <span class="sim-id-label">Identificador simulació</span>
+      <span class="sim-id-code">{{ simulation_id }}</span>
+    </div>
+    <div class="sim-actions">
+        <a class="btn btn-ghost" href="/simulacio-dajudes-socials/#/simulacio/{{ simulation_id }}">✏ Modificar dades</a> {# maybe recover the form page localized? as it happens on cms/templates/blocks/recover.html block #}
+        <a href="{% url 'report_simulation' 'ca' simulation_id %}" class="btn btn-ghost">⬇ Descarregar</a>
+        <a href="#" class="btn btn-accent">↩ Nova simulació</a>
+    </div>
+  </div>
+</main>
 {% endblock %}

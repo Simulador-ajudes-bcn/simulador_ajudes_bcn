@@ -36,3 +36,7 @@ def entity_variables(entity_name):
         for name, variable in tax_benefit_system_data["variables"].items()
         if variable["entity"] == entity_name
     }
+
+
+def get_tax_benefit_system_data():
+    return tax_benefit_system_data

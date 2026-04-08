@@ -12,6 +12,15 @@ def xdebug(obj, *args):
     return obj
 
 
+@register.simple_tag
+def dict_key(dict_obj, key):
+    """
+    Obté la traducció d'una key
+    Uso: {% dict_key the_dict 'welcome' %}
+    """
+    return dict_obj.get(key, key)
+
+
 @register.simple_tag(takes_context=True)
 def trans(context, key):
     """

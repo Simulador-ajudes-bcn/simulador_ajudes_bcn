@@ -44,6 +44,64 @@ class BenefitResult(BaseModel):
     conditions: t.Optional[str] = Field(default=None)
     to_date: t.Optional[str] = Field(default=None)
     from_date: t.Optional[str] = Field(default=None)
+    tags: t.List[str] = Field(default_factory=list)
+    process_url: t.Optional[str] = Field(default=None)
+    section: str
+    description: t.Optional[str]
+    organization_manager: t.Optional[str]
+
+    def period(self):
+        now = datetime.now()
+
+        benefit_from = None
+        benefit_to = None
+
+        if self.from_date:
+            benefit_from = datetime.strptime(self.from_date, "%Y-%m-%d")
+
+        if self.to_date:
+            benefit_to = datetime.strptime(self.to_date, "%Y-%m-%d")
+
+        if benefit_from is None:
+            return "permanent"
+        elif benefit_from <= now <= benefit_to:
+            return "active"
+        elif now > benefit_to:
+            return "outOfPeriodNextUnknown"
+        elif now < benefit_from:
+            return "outOfPeriodNextKnown"
+        else:
+            return "outOfPeriodNextUnknown"
+
+
+class BenefitResultSections(BaseModel):
+    collective_sections: t.Dict[str, t.List[BenefitResult]] = Field(default_factory=dict)
+    individual_sections: t.Dict[str, t.List[BenefitResult]] = Field(default_factory=dict)
+
+    individual_names: t.Dict[str, str] = Field(default_factory=dict)
+    collective_names: t.Dict[str, str] = Field(default_factory=dict)
+
+    @staticmethod
+    def fill_from_list(benefit_results: t.List[BenefitResult]):
+        sections = BenefitResultSections()
+        for benefit in benefit_results:
+            if benefit is None:
+                continue
+            sections._add_benefit(benefit)
+        return sections
+
+    def _add_benefit(self, benefit: BenefitResult) -> None:
+        if benefit.section == "individual":
+            self._add_to_dict(benefit, self.individual_sections, benefit.target)
+        else:
+            self._add_to_dict(benefit, self.collective_sections, benefit.section)
+
+    def _add_to_dict(self, benefit:BenefitResult, dict_instance, key):
+        if key not in dict_instance:
+            dict_instance[key] = []
+
+        if not any(current.code == benefit.code for current in dict_instance[key]):
+            dict_instance[key].append(benefit)
 
 
 class PersonaSchema(BaseModel):
@@ -323,3 +381,14 @@ class SimulationResponseSchema(BaseModel):
 
 OpenfiscaInputDataSchema = None
 OpenfiscaResultSchema = None
+
+"""
+The next functions allow to import get_results_schema in any order when the app starts up, which works as a lazy import 
+and allows to access them after they got a value. 
+"""
+
+def get_results_schema():
+    return OpenfiscaResultSchema
+
+def get_input_data_schema():
+    return OpenfiscaInputDataSchema

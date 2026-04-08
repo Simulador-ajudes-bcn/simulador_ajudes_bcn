@@ -12,10 +12,10 @@ class ResultsPage(RoutablePageMixin, Page):
     max_count = 1
     _selected_form = None
 
-    def get_given_benefits(self, openfisca_result):
+    def get_given_benefit_sections(self, openfisca_result):
         # from simulations.views.simulations.BenefitsParserMixin we needed to do it like this to avoid circular imports
 
-        from simulations.schemas.schemas import OpenfiscaResultSchema
+        from simulations.schemas.schemas import OpenfiscaResultSchema, BenefitResultSections
         from simulations.models import Benefit
 
         parsed_result = OpenfiscaResultSchema(**openfisca_result)
@@ -26,34 +26,24 @@ class ResultsPage(RoutablePageMixin, Page):
             for benefit, is_given in benefits.items()
             if is_given
         ]
-        return [
-            benefit.dict(exclude_unset=True)
-            for benefit in benefits
-            if benefit is not None
-        ]
+        return BenefitResultSections.fill_from_list(benefits)
 
     @route(r"^simulation/(?P<simulation_id>[-\w]+)/$", name="simulation_results")
     def simulation_results(self, request, simulation_id):
-        from simulations.schemas.schemas import SimulationResponseSchema
-
-        # View with named parameter
-        context = self.get_context(request)
-        context["simulation_id"] = simulation_id
-
         simulation = storage.recover(simulation_id)
+
         if not simulation:
             raise Http404()
-        benefits = (
-            self.get_given_benefits(simulation.result)
+
+        benefit_sections = (
+            self.get_given_benefit_sections(simulation.result)
             if simulation.result is not None
             else []
         )
-        context["simulation"] = SimulationResponseSchema(
-            simulation_id=simulation_id,
-            time=simulation.updated_at,
-            benefits=benefits,
-            parent_simulation_id=simulation.parent_hashid,
-            form=simulation.simulation,
-        )
+
+        context = self.get_context(request)
+        context["simulation_id"] = simulation_id
+        context["parent_simulation_id"] = simulation.parent_hashid
+        context["sections"] = benefit_sections
 
         return render(request, self.template, context)
