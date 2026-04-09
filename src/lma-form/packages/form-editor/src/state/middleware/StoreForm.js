@@ -31,9 +31,13 @@ export const StoreFormMiddleware = (prevState, action) => {
   return (next) => (updatedState) => {
     const result = next(updatedState);
     if (
-      [ADD_PAGE, REMOVE_PAGE, UPDATE_CURRENT_PAGE, UPDATE_FIELDS, UPDATE_I18N_CONTEXT].includes(
-        action.type,
-      )
+      [
+        ADD_PAGE,
+        REMOVE_PAGE,
+        UPDATE_CURRENT_PAGE,
+        UPDATE_FIELDS,
+        UPDATE_I18N_CONTEXT,
+      ].includes(action.type)
     ) {
       // Clear existing timer
       if (debounceTimer) {

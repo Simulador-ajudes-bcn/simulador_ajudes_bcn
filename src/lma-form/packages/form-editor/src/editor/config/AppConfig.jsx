@@ -31,7 +31,7 @@ export function AppConfig() {
 
   const onChange = (e) => {
     setI18nContextInput(e.target.value);
-  }
+  };
 
   return (
     <div className="config-app">

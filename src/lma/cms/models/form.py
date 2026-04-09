@@ -31,14 +31,15 @@ class FormPage(Page):
         if self.selected_form == "old_form":
             return context
 
-        if "/#/simulacio/" in request.path:
-            simulation_id = request.path[request.path.rfind("/") :].replace("/", "")
-            simulation = storage.recover(simulation_id)
-            context["simulation"] = SimulationResponseSchema(
-                simulation_id=simulation_id,
-                parent_simulation_id=simulation.parent_hashid,
-                form=simulation.simulation,
-            ).json()
+        if "/simulacio-dajudes-socials/" in request.path:  # FIXME: Find a better way to know if it is loading a sim
+            context["simulation"] = True
+            # simulation_id = request.path[request.path.rfind("/") :].replace("/", "")
+            # simulation = storage.recover(simulation_id)
+            # context["simulation"] = SimulationResponseSchema(
+            #     simulation_id=simulation_id,
+            #     parent_simulation_id=simulation.parent_hashid,
+            #     form=simulation.simulation,
+            # ).json()
 
         current_language = translation.get_language()
         try:

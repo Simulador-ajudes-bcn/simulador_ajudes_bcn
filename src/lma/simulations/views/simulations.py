@@ -19,6 +19,8 @@ from simulations.parsers import parse
 from simulations.models import Benefit
 from django.utils.translation import override
 from django.conf import settings
+from django.urls import reverse
+from cms.models.results import ResultsPage
 
 
 FORM_FIELDS_EXCLUSION_DICT = dict(
@@ -94,6 +96,7 @@ class SimulationsView(BenefitsParserMixin, View):
                         form=request_data.form.dict(
                             exclude_unset=True, exclude=FORM_FIELDS_EXCLUSION_DICT
                         ),
+                        results_url=(hashid and request.build_absolute_uri(f"/resultat/simulation/{hashid}")) or None
                     ).dict()
                 )
         except json.decoder.JSONDecodeError as e:

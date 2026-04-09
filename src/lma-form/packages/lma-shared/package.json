@@ -9,7 +9,8 @@
   "dependencies": {
     "form-base": "workspace:*",
     "react": "^19.2.0",
-    "react-dom": "^19.2.0"
+    "react-dom": "^19.2.0",
+    "slugify": "^1.6.9"
   },
   "peerDependencies": {
     "react": "^19.2.0",

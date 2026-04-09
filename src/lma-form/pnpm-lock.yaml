@@ -93,6 +93,9 @@ importers:
       react-dom:
         specifier: ^19.2.0
         version: 19.2.0(react@19.2.0)
+      slugify:
+        specifier: ^1.6.9
+        version: 1.6.9
     devDependencies:
       "@vitejs/plugin-react":
         specifier: ^5.1.0
@@ -228,6 +231,9 @@ importers:
       react-dom:
         specifier: ^19.2.0
         version: 19.2.0(react@19.2.0)
+      slugify:
+        specifier: ^1.6.9
+        version: 1.6.9
 
 packages:
   "@babel/code-frame@7.27.1":
@@ -1696,6 +1702,13 @@ packages:
       }
     engines: { node: ">=8" }
 
+  slugify@1.6.9:
+    resolution:
+      {
+        integrity: sha512-vZ7rfeehZui7wQs438JXBckYLkIIdfHOXsaVEUMyS5fHo1483l1bMdo0EDSWYclY0yZKFOipDy4KHuKs6ssvdg==,
+      }
+    engines: { node: ">=8.0.0" }
+
   source-map-js@1.2.1:
     resolution:
       {
@@ -2658,6 +2671,8 @@ snapshots:
       shebang-regex: 3.0.0
 
   shebang-regex@3.0.0: {}
+
+  slugify@1.6.9: {}
 
   source-map-js@1.2.1: {}
 

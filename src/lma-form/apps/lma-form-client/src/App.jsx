@@ -54,10 +54,10 @@ export function App({ initialFormState = {}, simulationIdentifier = null }) {
           fieldName,
           value,
           oldValue,
+          formState,
         });
       }
 
-      console.log(formState)
       // Update i18nContext based on field changes
       if (fieldName === "sexe" && setI18nContextRef.current) {
         const currentContext = formState.i18nContext;
@@ -77,6 +77,7 @@ export function App({ initialFormState = {}, simulationIdentifier = null }) {
         to: event.toPageIndex,
       });
     }
+    window.scrollTo(0, 0);
     // Example: Prevent navigation if validation fails
     // if (!isValid) {
     //   event.preventDefault();
@@ -104,6 +105,11 @@ export function App({ initialFormState = {}, simulationIdentifier = null }) {
         if (response.ok) {
           const data = await response.json();
           const simulationId = data.simulation_id;
+
+          if (data.results_url) {
+            window.location.href = data.results_url;
+            return;
+          }
 
           // Redirect to results URL with simulation ID
           if (simulationId && appConfig.simulationResultsUrl) {

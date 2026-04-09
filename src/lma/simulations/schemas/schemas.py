@@ -381,6 +381,7 @@ class SimulationResponseSchema(BaseModel):
     benefits: t.List[BenefitResult] = Field(default_factory=list)
     parent_simulation_id: t.Optional[str] = None
     form: InputFormType
+    results_url: t.Optional[str]
 
 
 OpenfiscaInputDataSchema = None
