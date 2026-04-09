@@ -48,7 +48,7 @@ urlpatterns = [
     ),
     path(
         "survey-edit",  # Last survey or survey creation
-        staff_member_required(views.SurveyDetailsView.as_view()),
+        csrf_exempt(staff_member_required(views.SurveyDetailsView.as_view())), # TODO: Remove the csrf exc
         name="survey-details",
     ),
 ]

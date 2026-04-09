@@ -129,6 +129,7 @@ class SurveyPageSchema(BaseModel):
 
 class FormSchema(BaseModel):
     pages: t.List[SurveyPageSchema] = Field(default_factory=list)
+    i18nContext: t.List[str] = Field(default_factory=list)
 
 
 class SurveyAppConfigSchema(BaseModel):

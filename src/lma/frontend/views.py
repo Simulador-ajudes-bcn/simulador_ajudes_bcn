@@ -83,7 +83,7 @@ class SurveyDetailsView(View):
     def post(self, request, *args, **kwargs):
         form = FormSchema.parse_raw(request.body)
         survey = Survey.objects.create(form=form)
-        return JsonResponse({"url": reverse("form-client", args=(survey.pk,))})
+        return JsonResponse({"pk": survey.pk, "created_on": survey.created_on})
 
 
 class SurveysListView(View):
