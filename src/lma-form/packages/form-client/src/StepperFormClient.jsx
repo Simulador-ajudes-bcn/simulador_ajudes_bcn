@@ -10,29 +10,51 @@ function StepperFormClientContent({
   initialPage = 0,
   children,
   onSubmit,
+  onPageChange,
 }) {
   const pages = config?.pages || [];
   const [currentPageIndex, setCurrentPageIndex] = useState(initialPage);
-  const { getAllValues } = useFormState();
+  const { getAllValues, getI18nContext, setI18nContext } = useFormState();
 
   // Method to navigate to a specific page by index
   const goToPage = (pageIndex) => {
     if (pageIndex >= 0 && pageIndex < pages.length) {
-      setCurrentPageIndex(pageIndex);
+      // Create event-like object with preventDefault
+      const event = {
+        fromPageIndex: currentPageIndex,
+        toPageIndex: pageIndex,
+        defaultPrevented: false,
+        preventDefault: function () {
+          this.defaultPrevented = true;
+        },
+      };
+
+      // Call onPageChange hook if provided
+      if (onPageChange) {
+        onPageChange(event);
+      }
+
+      // Only change page if preventDefault was not called
+      if (!event.defaultPrevented) {
+        //console.log("[StepperFormClient] Changing page to:", pageIndex);
+        setCurrentPageIndex(pageIndex);
+      } else {
+        //console.log("[StepperFormClient] Page change prevented");
+      }
     }
   };
 
   // Method to go to the next page
   const goToNextPage = () => {
     if (currentPageIndex < pages.length - 1) {
-      setCurrentPageIndex(currentPageIndex + 1);
+      goToPage(currentPageIndex + 1);
     }
   };
 
   // Method to go to the previous page
   const goToPreviousPage = () => {
     if (currentPageIndex > 0) {
-      setCurrentPageIndex(currentPageIndex - 1);
+      goToPage(currentPageIndex - 1);
     }
   };
 
@@ -83,6 +105,8 @@ function StepperFormClientContent({
 
     // Form state access
     getAllValues,
+    getI18nContext,
+    setI18nContext,
   };
 
   return children ? children(renderProps) : null;
@@ -101,11 +125,21 @@ function StepperFormClientContent({
  * @param {number} [props.initialPage=0] - Initial page index to display
  * @param {Function} props.children - Render prop function that receives all form state and components
  * @param {Object} [props.initialState={}] - Initial form state { pageIndex: { fieldName: value } }
+ * @param {Array} [props.initialI18nContext=[]] - Initial i18n context array
  * @param {Function} [props.onSubmit] - Optional submit handler, receives form state
+ * @param {Function} [props.onFieldChange] - Optional hook called when field value changes: ({ pageIndex, fieldName, value, oldValue, formState }) => {}
+ * @param {Function} [props.onPageChange] - Optional hook called when page change is requested: (event) => { event.preventDefault() }
  *
  * @example
- * <StepperFormClient config={formConfig} initialPage={0} initialState={{ 0: { name: "John" } }}>
- *   {({ FormContent, pages, goToPage, goToNextPage, goToPreviousPage, currentPageIndex, totalPages, isFirstPage, isLastPage, handleSubmit, getAllValues }) => (
+ * <StepperFormClient
+ *   config={formConfig}
+ *   initialPage={0}
+ *   initialState={{ 0: { name: "John" } }}
+ *   initialI18nContext={["third", "masculine"]}
+ *   onFieldChange={({ pageIndex, fieldName, value, oldValue, formState }) => console.log('Field changed')}
+ *   onPageChange={(event) => { if (!isValid) event.preventDefault(); }}
+ * >
+ *   {({ FormContent, pages, goToPage, goToNextPage, goToPreviousPage, currentPageIndex, totalPages, isFirstPage, isLastPage, handleSubmit, getAllValues, getI18nContext, setI18nContext }) => (
  *     <form onSubmit={handleSubmit}>
  *       <div className="page-tabs">
  *         {pages.map((page, i) => (
@@ -125,14 +159,22 @@ export function StepperFormClient({
   initialPage = 0,
   children,
   initialState = {},
+  initialI18nContext = [],
   onSubmit,
+  onFieldChange,
+  onPageChange,
 }) {
   return (
-    <FormStateProvider initialState={initialState}>
+    <FormStateProvider
+      initialState={initialState}
+      initialI18nContext={initialI18nContext}
+      onFieldChange={onFieldChange}
+    >
       <StepperFormClientContent
         config={config}
         initialPage={initialPage}
         onSubmit={onSubmit}
+        onPageChange={onPageChange}
       >
         {children}
       </StepperFormClientContent>

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef, useCallback } from "react";
 import { StepperFormClient } from "form-client";
 import { AppProvider } from "form-base";
 import {
@@ -41,6 +41,47 @@ export function App({ initialFormState = {}, simulationIdentifier = null }) {
     simulationIdentifier,
     initialFormState,
   });
+
+  // Store setI18nContext ref so field change handler can access it
+  const setI18nContextRef = useRef(null);
+
+  // Hook: Called when a field value changes
+  const handleFieldChange = useCallback(
+    ({ pageIndex, fieldName, value, oldValue, formState }) => {
+      if (window.lmaClientDebug) {
+        console.log("Field changed:", {
+          pageIndex,
+          fieldName,
+          value,
+          oldValue,
+        });
+      }
+
+      console.log(formState)
+      // Update i18nContext based on field changes
+      if (fieldName === "sexe" && setI18nContextRef.current) {
+        const currentContext = formState.i18nContext;
+        const newContext = [...currentContext];
+        newContext[1] = value === "dona" ? "feminine" : "masculine";
+        setI18nContextRef.current(newContext);
+      }
+    },
+    [],
+  );
+
+  // Hook: Called when page change is requested
+  const handlePageChange = (event) => {
+    if (window.lmaClientDebug) {
+      console.log("Page change requested:", {
+        from: event.fromPageIndex,
+        to: event.toPageIndex,
+      });
+    }
+    // Example: Prevent navigation if validation fails
+    // if (!isValid) {
+    //   event.preventDefault();
+    // }
+  };
 
   const handleSubmit = async (formState) => {
     console.log("Form submitted with state:", formState);
@@ -102,88 +143,100 @@ export function App({ initialFormState = {}, simulationIdentifier = null }) {
     return <div>No form configuration available</div>;
   }
 
-  const i18nContext = config?.i18nContext || [];
-
   return (
-    <AppProvider langs={langs} language={language} i18nContext={i18nContext}>
-      <div className="app lma-form-client">
-        <StepperFormClient
-          config={config}
-          initialPage={0}
-          initialState={mergedInitialState}
-          onSubmit={handleSubmit}
-        >
-          {({
-            FormContent,
-            pages,
-            goToPage,
-            goToNextPage,
-            goToPreviousPage,
-            currentPageIndex,
-            totalPages,
-            isFirstPage,
-            isLastPage,
-            handleSubmit,
-            getAllValues,
-          }) => (
-            <form onSubmit={handleSubmit}>
-              {/* Page selector tabs - placed at the top */}
-              <div className="page-selector">
-                {pages.map((page, index) => (
+    <div className="app lma-form-client">
+      <StepperFormClient
+        config={config}
+        initialPage={0}
+        initialState={mergedInitialState}
+        initialI18nContext={config?.i18nContext || []}
+        onSubmit={handleSubmit}
+        onFieldChange={handleFieldChange}
+        onPageChange={handlePageChange}
+      >
+        {({
+          FormContent,
+          pages,
+          goToPage,
+          goToNextPage,
+          goToPreviousPage,
+          currentPageIndex,
+          totalPages,
+          isFirstPage,
+          isLastPage,
+          handleSubmit,
+          getAllValues,
+          getI18nContext,
+          setI18nContext,
+        }) => {
+          // Store setI18nContext in ref so handleFieldChange can access it
+          setI18nContextRef.current = setI18nContext;
+
+          return (
+            <AppProvider
+              langs={langs}
+              language={language}
+              i18nContext={getI18nContext()}
+            >
+              <form onSubmit={handleSubmit}>
+                {/* Page selector tabs - placed at the top */}
+                <div className="page-selector">
+                  {pages.map((page, index) => (
+                    <button
+                      key={index}
+                      type="button"
+                      onClick={() => goToPage(index)}
+                      disabled={currentPageIndex === index}
+                    >
+                      {page.name || `Page ${index + 1}`}
+                    </button>
+                  ))}
+                </div>
+
+                {/* The actual form content - placed in the middle */}
+                <FormContent />
+
+                {/* Navigation buttons - placed at the bottom */}
+                <div className="stepper-navigation">
                   <button
-                    key={index}
                     type="button"
-                    onClick={() => goToPage(index)}
-                    disabled={currentPageIndex === index}
+                    onClick={goToPreviousPage}
+                    disabled={isFirstPage}
                   >
-                    {page.name || `Page ${index + 1}`}
+                    Tornar
                   </button>
-                ))}
-              </div>
 
-              {/* The actual form content - placed in the middle */}
-              <FormContent />
+                  <span className="page-indicator">
+                    Page {currentPageIndex + 1} of {totalPages}
+                  </span>
 
-              {/* Navigation buttons - placed at the bottom */}
-              <div className="stepper-navigation">
-                <button
-                  type="button"
-                  onClick={goToPreviousPage}
-                  disabled={isFirstPage}
-                >
-                  Tornar
-                </button>
+                  {currentPageIndex + 1 !== totalPages && (
+                    <button
+                      type="button"
+                      onClick={goToNextPage}
+                      disabled={isLastPage}
+                    >
+                      Validar
+                    </button>
+                  )}
 
-                <span className="page-indicator">
-                  Page {currentPageIndex + 1} of {totalPages}
-                </span>
+                  {currentPageIndex + 1 === totalPages && (
+                    <button type="submit">Enviar</button>
+                  )}
+                </div>
 
-                {currentPageIndex + 1 !== totalPages && (
-                  <button
-                    type="button"
-                    onClick={goToNextPage}
-                    disabled={isLastPage}
-                  >
-                    Validar
-                  </button>
+                {/* Debug: Show current form state */}
+                {window.lmaClientDebug !== null && window.lmaClientDebug && (
+                  <details style={{ marginTop: "20px" }}>
+                    <summary>Form State (Debug)</summary>
+                    <pre>{JSON.stringify(getAllValues(), null, 2)}</pre>
+                  </details>
                 )}
-
-                {currentPageIndex + 1 === totalPages && (
-                  <button type="submit">Enviar</button>
-                )}
-              </div>
-
-              {/* Debug: Show current form state */}
-              {window.lmaClientDebug !== null && window.lmaClientDebug && (
-                <details style={{ marginTop: "20px" }}>
-                  <summary>Form State (Debug)</summary>
-                  <pre>{JSON.stringify(getAllValues(), null, 2)}</pre>
-                </details>
-              )}
-            </form>
-          )}
-        </StepperFormClient>
-      </div>
-    </AppProvider>
+              </form>
+            </AppProvider>
+          );
+        }}
+      </StepperFormClient>
+    </div>
   );
 }

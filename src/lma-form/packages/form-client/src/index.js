@@ -1,5 +1,6 @@
 // Main components
-export { FormClient, StepperFormClient } from "./FormClients";
+export { FormClient } from "./FormClients";
+export { StepperFormClient } from "./StepperFormClient";
 export { PageFormClient } from "./PageFormClient";
 
 // State management

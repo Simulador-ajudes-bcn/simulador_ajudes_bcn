@@ -55,7 +55,6 @@ export function useFormData({
           const simulationResponse = await fetch(simulationUrl);
           if (simulationResponse.ok) {
             const simulationData = await simulationResponse.json();
-            console.log("Loaded simulation data", simulationData);
             const parsedSimulationData = back2front(simulationData);
             setLoadedFormState(parsedSimulationData);
           } else {
