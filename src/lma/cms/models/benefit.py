@@ -91,7 +91,9 @@ class BenefitPage(Page):
         blank=True,
         verbose_name="Més informació",
     )
-    process_url = models.URLField(default=None, null=True, blank=True, verbose_name="URL de tramitació")
+    process_url = models.URLField(
+        default=None, null=True, blank=True, verbose_name="URL de tramitació"
+    )
 
     content_panels = Page.content_panels + [
         FieldPanel("tags"),

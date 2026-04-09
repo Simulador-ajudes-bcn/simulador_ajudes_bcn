@@ -15,7 +15,10 @@ class ResultsPage(RoutablePageMixin, Page):
     def get_given_benefit_sections(self, openfisca_result):
         # from simulations.views.simulations.BenefitsParserMixin we needed to do it like this to avoid circular imports
 
-        from simulations.schemas.schemas import OpenfiscaResultSchema, BenefitResultSections
+        from simulations.schemas.schemas import (
+            OpenfiscaResultSchema,
+            BenefitResultSections,
+        )
         from simulations.models import Benefit
 
         parsed_result = OpenfiscaResultSchema(**openfisca_result)

@@ -75,8 +75,12 @@ class BenefitResult(BaseModel):
 
 
 class BenefitResultSections(BaseModel):
-    collective_sections: t.Dict[str, t.List[BenefitResult]] = Field(default_factory=dict)
-    individual_sections: t.Dict[str, t.List[BenefitResult]] = Field(default_factory=dict)
+    collective_sections: t.Dict[str, t.List[BenefitResult]] = Field(
+        default_factory=dict
+    )
+    individual_sections: t.Dict[str, t.List[BenefitResult]] = Field(
+        default_factory=dict
+    )
 
     individual_names: t.Dict[str, str] = Field(default_factory=dict)
     collective_names: t.Dict[str, str] = Field(default_factory=dict)
@@ -96,7 +100,7 @@ class BenefitResultSections(BaseModel):
         else:
             self._add_to_dict(benefit, self.collective_sections, benefit.section)
 
-    def _add_to_dict(self, benefit:BenefitResult, dict_instance, key):
+    def _add_to_dict(self, benefit: BenefitResult, dict_instance, key):
         if key not in dict_instance:
             dict_instance[key] = []
 
@@ -387,8 +391,10 @@ The next functions allow to import get_results_schema in any order when the app 
 and allows to access them after they got a value. 
 """
 
+
 def get_results_schema():
     return OpenfiscaResultSchema
+
 
 def get_input_data_schema():
     return OpenfiscaInputDataSchema

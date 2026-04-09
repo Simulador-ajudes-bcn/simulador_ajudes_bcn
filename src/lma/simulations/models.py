@@ -56,7 +56,7 @@ class Benefit(models.Model):
         choices=ResultsSection.choices,
         verbose_name="Secció de resultats",
         help_text="Les ajudes es programen per individu o per unitat de convivència. Les ajudes programades per UC no podràn ser assignades individualment.",
-        default=ResultsSection.programmed
+        default=ResultsSection.programmed,
     )
 
     def get_results_section(self):
@@ -64,7 +64,7 @@ class Benefit(models.Model):
             definition = self.openfisca_definition
             section = {
                 "persona": ResultsSection.individual,
-                "unitat_de_convivencia": ResultsSection.family
+                "unitat_de_convivencia": ResultsSection.family,
             }[definition["entity"]]
         else:
             section = self.results_section
@@ -88,7 +88,8 @@ class Benefit(models.Model):
             section=self.get_results_section(),
             tags=[tag.name for tag in self.page.tags.all()],
             description=self.page.intro,
-            organization_manager=self.page.organization_manager and self.page.organization_manager.name,
+            organization_manager=self.page.organization_manager
+            and self.page.organization_manager.name,
             process_url=self.page.process_url,
             **extra,
         )
@@ -101,7 +102,7 @@ class Benefit(models.Model):
     @classmethod
     def get_benefit_result(cls, code, target):
         try:
-            benefit = Benefit.objects.select_related('page').get(code=code)
+            benefit = Benefit.objects.select_related("page").get(code=code)
             if not benefit.enabled:
                 return None
             return benefit.to_result(target)
@@ -113,7 +114,7 @@ class Benefit(models.Model):
                 url=code,
                 conditions=code,
                 target=target,
-                section="unknown"
+                section="unknown",
             )
 
     def __str__(self):

@@ -38,9 +38,16 @@ class BenefitsAdmin(admin.ModelAdmin):
         "from_date",
         "to_date",
         "type_defined",
-        "results_section"
+        "results_section",
     ]
-    readonly_fields = ["url_ca", "url_en", "url_es", "organization", "code", "type_defined"]
+    readonly_fields = [
+        "url_ca",
+        "url_en",
+        "url_es",
+        "organization",
+        "code",
+        "type_defined",
+    ]
     list_display = [
         "code",
         "get_data",
@@ -118,7 +125,7 @@ class BenefitsAdmin(admin.ModelAdmin):
             return "-"
         return {
             "persona": "Individual",
-            "unitat_de_convivencia": "Unitat de Convivencia"
+            "unitat_de_convivencia": "Unitat de Convivencia",
         }.get(obj.openfisca_definition["entity"], "Unknown")
 
     type_defined.short_description = "Tipus programat"

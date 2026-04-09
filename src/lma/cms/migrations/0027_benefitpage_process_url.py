@@ -4,15 +4,16 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('cms', '0026_resultspage_alter_globalsettings_selected_form'),
+        ("cms", "0026_resultspage_alter_globalsettings_selected_form"),
     ]
 
     operations = [
         migrations.AddField(
-            model_name='benefitpage',
-            name='process_url',
-            field=models.URLField(blank=True, default=None, null=True, verbose_name='URL de tramitació'),
+            model_name="benefitpage",
+            name="process_url",
+            field=models.URLField(
+                blank=True, default=None, null=True, verbose_name="URL de tramitació"
+            ),
         ),
     ]
