@@ -30,7 +30,7 @@ export function ClientView({ config, langs, language = "ca" }) {
                     onClick={() => goToPage(index)}
                     disabled={currentPageIndex === index}
                   >
-                    {page.name || `Page ${index + 1}`}
+                    {page.name || `Pàgina ${index + 1}`}
                   </button>
                 ))}
               </div>
@@ -43,11 +43,11 @@ export function ClientView({ config, langs, language = "ca" }) {
                   onClick={goToPreviousPage}
                   disabled={isFirstPage}
                 >
-                  Previous
+                  Anterior
                 </button>
 
                 <span className="page-indicator">
-                  Page {currentPageIndex + 1} of {totalPages}
+                  Pàgina {currentPageIndex + 1} of {totalPages}
                 </span>
 
                 <button
@@ -55,7 +55,7 @@ export function ClientView({ config, langs, language = "ca" }) {
                   onClick={goToNextPage}
                   disabled={isLastPage}
                 >
-                  Next
+                  Validar
                 </button>
               </div>
             </>

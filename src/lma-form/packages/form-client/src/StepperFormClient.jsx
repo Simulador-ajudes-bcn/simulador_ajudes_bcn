@@ -5,7 +5,12 @@ import { FormStateProvider, useFormState } from "./FormStateContext";
 /**
  * StepperFormClientContent - Internal component that uses form state
  */
-function StepperFormClientContent({ config, initialPage = 0, children, onSubmit }) {
+function StepperFormClientContent({
+  config,
+  initialPage = 0,
+  children,
+  onSubmit,
+}) {
   const pages = config?.pages || [];
   const [currentPageIndex, setCurrentPageIndex] = useState(initialPage);
   const { getAllValues } = useFormState();
@@ -45,9 +50,10 @@ function StepperFormClientContent({ config, initialPage = 0, children, onSubmit 
 
   // Render current form page
   // FormContent is a stable component that doesn't recreate on every render
-  const FormContent = () => currentPage ? (
-    <PageFormClient page={currentPage} pageIndex={currentPageIndex} />
-  ) : null;
+  const FormContent = () =>
+    currentPage ? (
+      <PageFormClient page={currentPage} pageIndex={currentPageIndex} />
+    ) : null;
 
   // All state, methods, and components to pass to children
   const renderProps = {
@@ -114,7 +120,13 @@ function StepperFormClientContent({ config, initialPage = 0, children, onSubmit 
  *   )}
  * </StepperFormClient>
  */
-export function StepperFormClient({ config, initialPage = 0, children, initialState = {}, onSubmit }) {
+export function StepperFormClient({
+  config,
+  initialPage = 0,
+  children,
+  initialState = {},
+  onSubmit,
+}) {
   return (
     <FormStateProvider initialState={initialState}>
       <StepperFormClientContent

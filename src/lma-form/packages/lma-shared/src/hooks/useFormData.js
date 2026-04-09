@@ -59,7 +59,9 @@ export function useFormData({
             const parsedSimulationData = back2front(simulationData);
             setLoadedFormState(parsedSimulationData);
           } else {
-            console.warn(`Failed to load simulation data from ${simulationUrl}`);
+            console.warn(
+              `Failed to load simulation data from ${simulationUrl}`,
+            );
           }
         }
       } catch (err) {

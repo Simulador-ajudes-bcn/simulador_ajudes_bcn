@@ -50,12 +50,14 @@ export function FieldInputNumber({ field, onEditor = false }) {
           type="number"
           placeholder="Camp de número"
           name={field.name}
-          {...(hasState ? {
-            value: localValue,
-            onChange: handleChange,
-            onBlur: handleBlur,
-            onKeyDown: handleKeyDown
-          } : {})}
+          {...(hasState
+            ? {
+                value: localValue,
+                onChange: handleChange,
+                onBlur: handleBlur,
+                onKeyDown: handleKeyDown,
+              }
+            : {})}
           {...fieldProps}
         />
       </div>

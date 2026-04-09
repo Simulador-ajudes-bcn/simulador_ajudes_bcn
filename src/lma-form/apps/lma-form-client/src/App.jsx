@@ -1,7 +1,12 @@
 import { useState } from "react";
 import { StepperFormClient } from "form-client";
 import { AppProvider } from "form-base";
-import { getAppConfigFromDataset, useFormData, getCsrfToken, front2back } from "lma-shared";
+import {
+  getAppConfigFromDataset,
+  useFormData,
+  getCsrfToken,
+  front2back,
+} from "lma-shared";
 
 /**
  * Main App component for the form client
@@ -16,13 +21,16 @@ export function App({ initialFormState = {}, simulationIdentifier = null }) {
   const [language] = useState("ca"); // setLanguage removed - language switching not yet implemented
 
   // Read from dataset attributes on #root element first, fallback to env variables
-  const fallbacks = (window.lmaClientDebug) ? {
-    formBackendUrl: import.meta.env.FORM_BACKEND_URL || null,
-    i18nBackendUrl: import.meta.env.I18N_BACKEND_URL || null,
-    simulationLoadUrl: import.meta.env.SIMULATION_LOAD_URL || null,
-    simulationCalculateUrl: import.meta.env.SIMULATION_CALCULATE_URL || null,
-    simulationResultsUrl: import.meta.env.SIMULATION_RESULTS_URL || null
-  } : {};
+  const fallbacks = window.lmaClientDebug
+    ? {
+        formBackendUrl: import.meta.env.FORM_BACKEND_URL || null,
+        i18nBackendUrl: import.meta.env.I18N_BACKEND_URL || null,
+        simulationLoadUrl: import.meta.env.SIMULATION_LOAD_URL || null,
+        simulationCalculateUrl:
+          import.meta.env.SIMULATION_CALCULATE_URL || null,
+        simulationResultsUrl: import.meta.env.SIMULATION_RESULTS_URL || null,
+      }
+    : {};
   const appConfig = getAppConfigFromDataset(fallbacks);
 
   // Use shared hook to fetch form data
@@ -61,7 +69,9 @@ export function App({ initialFormState = {}, simulationIdentifier = null }) {
             const resultsUrl = `${appConfig.simulationResultsUrl}/${simulationId}`;
             window.location.href = resultsUrl;
           } else {
-            console.warn("No simulation_id in response or simulationResultsUrl not configured");
+            console.warn(
+              "No simulation_id in response or simulationResultsUrl not configured",
+            );
           }
         } else {
           console.error("Failed to submit form:", response.statusText);

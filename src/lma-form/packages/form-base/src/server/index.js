@@ -14,7 +14,7 @@ export class FormServer {
       "http://localhost:3000";
     this.i18nBackendUrl =
       appConfig.i18nBackendUrl || import.meta.env.I18N_BACKEND_URL || null;
-    console.log(this.formBackendUrl, this.i18nBackendUrl)
+    console.log(this.formBackendUrl, this.i18nBackendUrl);
   }
 
   async getConfig() {

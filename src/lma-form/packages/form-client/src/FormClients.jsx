@@ -39,7 +39,12 @@ export function FormClient({ config, onSubmit, initialState = {} }) {
  * StepperFormClient - Renders a form with step-by-step page navigation
  * A headless form renderer that manages navigation state and provides render props.
  */
-function StepperFormClientContent({ config, initialPage = 0, children, onSubmit }) {
+function StepperFormClientContent({
+  config,
+  initialPage = 0,
+  children,
+  onSubmit,
+}) {
   const pages = config?.pages || [];
   const [currentPageIndex, setCurrentPageIndex] = useState(initialPage);
   const { getAllValues } = useFormState();
@@ -69,9 +74,13 @@ function StepperFormClientContent({ config, initialPage = 0, children, onSubmit 
     }
   };
 
-  const FormContent = () => pages[currentPageIndex] ? (
-    <PageFormClient page={pages[currentPageIndex]} pageIndex={currentPageIndex} />
-  ) : null;
+  const FormContent = () =>
+    pages[currentPageIndex] ? (
+      <PageFormClient
+        page={pages[currentPageIndex]}
+        pageIndex={currentPageIndex}
+      />
+    ) : null;
 
   return children?.({
     FormContent,
@@ -90,7 +99,13 @@ function StepperFormClientContent({ config, initialPage = 0, children, onSubmit 
   });
 }
 
-export function StepperFormClient({ config, initialPage = 0, children, initialState = {}, onSubmit }) {
+export function StepperFormClient({
+  config,
+  initialPage = 0,
+  children,
+  initialState = {},
+  onSubmit,
+}) {
   return (
     <FormStateProvider initialState={initialState}>
       <StepperFormClientContent

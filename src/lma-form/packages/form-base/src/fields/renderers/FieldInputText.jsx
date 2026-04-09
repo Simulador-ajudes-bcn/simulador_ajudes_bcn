@@ -50,12 +50,14 @@ export function FieldInputText({ field, onEditor = false }) {
           type="text"
           placeholder="Camp de text"
           name={field.name}
-          {...(hasState ? {
-            value: localValue,
-            onChange: handleChange,
-            onBlur: handleBlur,
-            onKeyDown: handleKeyDown
-          } : {})}
+          {...(hasState
+            ? {
+                value: localValue,
+                onChange: handleChange,
+                onBlur: handleBlur,
+                onKeyDown: handleKeyDown,
+              }
+            : {})}
           {...fieldProps}
         />
       </div>

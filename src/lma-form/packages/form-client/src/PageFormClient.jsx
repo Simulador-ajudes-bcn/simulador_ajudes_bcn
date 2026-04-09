@@ -6,24 +6,47 @@ import { useFieldState } from "./FormStateContext";
  * FieldWithState - Wraps field renderers with state management
  * Provides state management to any field renderer that has a `name` property.
  */
-function FieldWithState({ Renderer, field, pageIndex, onEditor = false, ...props }) {
+function FieldWithState({
+  Renderer,
+  field,
+  pageIndex,
+  onEditor = false,
+  ...props
+}) {
   const shouldUseState = field.name && !onEditor && pageIndex !== undefined;
 
   const hookPageIndex = shouldUseState ? pageIndex : 0;
-  const hookFieldName = shouldUseState ? field.name : '__no_state__';
+  const hookFieldName = shouldUseState ? field.name : "__no_state__";
   const [value, setValue] = useFieldState(hookPageIndex, hookFieldName);
 
   if (!shouldUseState) {
-    return <Renderer field={field} onEditor={onEditor} pageIndex={pageIndex} {...props} />;
+    return (
+      <Renderer
+        field={field}
+        onEditor={onEditor}
+        pageIndex={pageIndex}
+        {...props}
+      />
+    );
   }
 
-  const enhancedField = useMemo(() => ({
-    ...field,
-    _stateValue: value,
-    _stateOnChange: setValue,
-  }), [field, value, setValue]);
+  const enhancedField = useMemo(
+    () => ({
+      ...field,
+      _stateValue: value,
+      _stateOnChange: setValue,
+    }),
+    [field, value, setValue],
+  );
 
-  return <Renderer field={enhancedField} onEditor={onEditor} pageIndex={pageIndex} {...props} />;
+  return (
+    <Renderer
+      field={enhancedField}
+      onEditor={onEditor}
+      pageIndex={pageIndex}
+      {...props}
+    />
+  );
 }
 
 /**
@@ -38,7 +61,10 @@ export function PageFormClient({ page, pageIndex }) {
       {page.fields?.map((field, fieldIndex) => {
         const Renderer = getFieldRenderer(field.type);
         if (!Renderer) {
-          console.warn('[PageFormClient] No renderer found for field type:', field.type);
+          console.warn(
+            "[PageFormClient] No renderer found for field type:",
+            field.type,
+          );
           return null;
         }
 

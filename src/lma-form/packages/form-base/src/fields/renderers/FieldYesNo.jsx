@@ -26,8 +26,8 @@ export function FieldYesNo({ field, onEditor = false }) {
   }, [onChange]);
 
   // Calculate active classes
-  const yesActiveClass = (hasState && value === true) ? " active" : "";
-  const noActiveClass = (hasState && value === false) ? " active" : "";
+  const yesActiveClass = hasState && value === true ? " active" : "";
+  const noActiveClass = hasState && value === false ? " active" : "";
 
   return (
     <>

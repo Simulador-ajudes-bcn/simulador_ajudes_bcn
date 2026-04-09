@@ -13,11 +13,14 @@ export function FieldSelect({ field, onEditor = false }) {
   const value = field._stateValue ?? "";
   const onChange = field._stateOnChange;
 
-  const handleChange = useCallback((e) => {
-    if (onChange) {
-      onChange(e.target.value);
-    }
-  }, [onChange]);
+  const handleChange = useCallback(
+    (e) => {
+      if (onChange) {
+        onChange(e.target.value);
+      }
+    },
+    [onChange],
+  );
 
   return (
     <>

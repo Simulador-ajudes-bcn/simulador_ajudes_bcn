@@ -3,7 +3,9 @@
  * @param {string} pattern - RegEx pattern to match (default: simulacio pattern)
  * @returns {string|null} - Extracted identifier or null
  */
-export function extractIdentifierFromHash(pattern = /^#\/simulacio\/([a-zA-Z0-9]+)$/) {
+export function extractIdentifierFromHash(
+  pattern = /^#\/simulacio\/([a-zA-Z0-9]+)$/,
+) {
   const hash = window.location.hash;
   const match = hash.match(pattern);
   return match ? match[1] : null;

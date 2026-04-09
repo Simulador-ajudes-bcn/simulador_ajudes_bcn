@@ -48,7 +48,7 @@ export function FormStateProvider({ children, initialState = {} }) {
     (pageIndex, fieldName) => {
       return formState[pageIndex]?.[fieldName];
     },
-    [formState]
+    [formState],
   );
 
   /**
@@ -60,7 +60,7 @@ export function FormStateProvider({ children, initialState = {} }) {
     (pageIndex) => {
       return formState[pageIndex] || {};
     },
-    [formState]
+    [formState],
   );
 
   /**
@@ -129,7 +129,7 @@ export function useFieldState(pageIndex, fieldName) {
     (newValue) => {
       setFieldValue(pageIndex, fieldName, newValue);
     },
-    [setFieldValue, pageIndex, fieldName]
+    [setFieldValue, pageIndex, fieldName],
   );
 
   return [value, setValue];

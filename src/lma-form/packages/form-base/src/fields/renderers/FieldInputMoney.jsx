@@ -51,12 +51,14 @@ export function FieldInputMoney({ field, onEditor = false }) {
           placeholder="Quantitat en euros"
           step="0.01"
           name={field.name}
-          {...(hasState ? {
-            value: localValue,
-            onChange: handleChange,
-            onBlur: handleBlur,
-            onKeyDown: handleKeyDown
-          } : {})}
+          {...(hasState
+            ? {
+                value: localValue,
+                onChange: handleChange,
+                onBlur: handleBlur,
+                onKeyDown: handleKeyDown,
+              }
+            : {})}
           {...fieldProps}
         />
       </div>

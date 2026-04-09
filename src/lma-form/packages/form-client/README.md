@@ -184,6 +184,7 @@ The form-client package includes built-in state management that organizes field 
 ```
 
 **Example:**
+
 ```javascript
 {
   0: { name: "John", age: 30 },
@@ -199,7 +200,7 @@ import { FormClient } from "form-client";
 function App() {
   const initialState = {
     0: { name: "John Doe" },
-    1: { email: "john@example.com" }
+    1: { email: "john@example.com" },
   };
 
   const handleSubmit = (formState) => {
@@ -269,12 +270,12 @@ import { useFormState } from "form-client";
 
 function MyComponent() {
   const {
-    formState,           // Complete state object
-    setFieldValue,       // (pageIndex, fieldName, value) => void
-    getFieldValue,       // (pageIndex, fieldName) => value
-    getPageValues,       // (pageIndex) => { fieldName: value }
-    getAllValues,        // () => formState
-    resetFormState,      // (newState = {}) => void
+    formState, // Complete state object
+    setFieldValue, // (pageIndex, fieldName, value) => void
+    getFieldValue, // (pageIndex, fieldName) => value
+    getPageValues, // (pageIndex) => { fieldName: value }
+    getAllValues, // () => formState
+    resetFormState, // (newState = {}) => void
   } = useFormState();
 }
 ```
@@ -290,10 +291,7 @@ function MyField({ field, pageIndex }) {
   const [value, setValue] = useFieldState(pageIndex, field.name);
 
   return (
-    <input
-      value={value || ""}
-      onChange={(e) => setValue(e.target.value)}
-    />
+    <input value={value || ""} onChange={(e) => setValue(e.target.value)} />
   );
 }
 ```

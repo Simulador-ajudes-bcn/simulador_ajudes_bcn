@@ -13,11 +13,14 @@ export function FieldRadioSelector({ field, onEditor = false }) {
   const value = field._stateValue;
   const onChange = field._stateOnChange;
 
-  const handleChange = useCallback((e) => {
-    if (onChange) {
-      onChange(e.target.value);
-    }
-  }, [onChange]);
+  const handleChange = useCallback(
+    (e) => {
+      if (onChange) {
+        onChange(e.target.value);
+      }
+    },
+    [onChange],
+  );
 
   return (
     <>
@@ -38,7 +41,9 @@ export function FieldRadioSelector({ field, onEditor = false }) {
                   id={`${field.name}-${index}`}
                   name={field.name}
                   value={item.value}
-                  {...(hasState ? { checked: value === item.value, onChange: handleChange } : {})}
+                  {...(hasState
+                    ? { checked: value === item.value, onChange: handleChange }
+                    : {})}
                   {...fieldProps}
                 />
                 <label htmlFor={`${field.name}-${index}`}>
