@@ -102,8 +102,10 @@ export function App({ initialFormState = {}, simulationIdentifier = null }) {
     return <div>No form configuration available</div>;
   }
 
+  const i18nContext = config?.i18nContext || [];
+
   return (
-    <AppProvider langs={langs} language={language}>
+    <AppProvider langs={langs} language={language} i18nContext={i18nContext}>
       <div className="app lma-form-client">
         <StepperFormClient
           config={config}

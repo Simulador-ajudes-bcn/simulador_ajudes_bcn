@@ -6,8 +6,10 @@ import { AppProvider } from "form-base";
  * and renders the form in preview mode
  */
 export function ClientView({ config, langs, language = "ca" }) {
+  const i18nContext = config?.i18nContext || [];
+
   return (
-    <AppProvider langs={langs} language={language}>
+    <AppProvider langs={langs} language={language} i18nContext={i18nContext}>
       <div className="client-view-wrapper lma-form-client">
         <StepperFormClient config={config} initialPage={0}>
           {({

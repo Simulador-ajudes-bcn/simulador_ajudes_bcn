@@ -75,6 +75,7 @@ function FormEditorInternal({ initialConfig, appConfig, onFormUpdate }) {
       langs={state?.app?.langs}
       language={state?.app?.language}
       cache={state?.app?.cache}
+      i18nContext={state?.form?.i18nContext}
     >
       <div className="form-editor-container">
         <div className="view-panel">

@@ -4,6 +4,7 @@ import {
   UPDATE_CURRENT_PAGE,
   UPDATE_FIELDS,
   SET_SAVING,
+  UPDATE_I18N_CONTEXT,
 } from "../messages";
 import { FormServer as Server } from "form-base";
 
@@ -30,7 +31,7 @@ export const StoreFormMiddleware = (prevState, action) => {
   return (next) => (updatedState) => {
     const result = next(updatedState);
     if (
-      [ADD_PAGE, REMOVE_PAGE, UPDATE_CURRENT_PAGE, UPDATE_FIELDS].includes(
+      [ADD_PAGE, REMOVE_PAGE, UPDATE_CURRENT_PAGE, UPDATE_FIELDS, UPDATE_I18N_CONTEXT].includes(
         action.type,
       )
     ) {

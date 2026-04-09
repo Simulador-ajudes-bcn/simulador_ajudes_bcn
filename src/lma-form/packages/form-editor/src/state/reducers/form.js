@@ -6,6 +6,7 @@ import {
   UPDATE_FIELDS,
   UPDATE_TMP_FIELDS,
   UPDATE_CURRENT_PAGE,
+  UPDATE_I18N_CONTEXT,
 } from "../messages";
 
 export function formReducer(form, action) {
@@ -20,6 +21,9 @@ export function formReducer(form, action) {
 
     case UPDATE_APP:
       return { ...form, app: action.payload.app };
+
+    case UPDATE_I18N_CONTEXT:
+      return { ...form, i18nContext: action.payload.i18nContext };
 
     default:
       return form;

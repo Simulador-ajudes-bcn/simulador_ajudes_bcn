@@ -14,6 +14,9 @@ export const UPDATE_FIELDS = "UPDATE_FIELDS";
 // App
 export const UPDATE_APP = "UPDATE_APP";
 
+// i18n Context
+export const UPDATE_I18N_CONTEXT = "UPDATE_I18N_CONTEXT";
+
 // Navigation
 export const ACTIVATE_APP = "ACTIVATE_APP";
 export const ACTIVATE_PAGE = "ACTIVATE_PAGE";
