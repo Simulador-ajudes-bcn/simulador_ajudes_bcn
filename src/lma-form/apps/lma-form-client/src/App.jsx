@@ -95,7 +95,6 @@ export function App({ initialFormState = {}, simulationIdentifier = null }) {
   return (
     <AppProvider langs={langs} language={language}>
       <div className="app lma-form-client">
-        <h1>Form Client</h1>
         <StepperFormClient
           config={config}
           initialPage={0}
@@ -140,22 +139,25 @@ export function App({ initialFormState = {}, simulationIdentifier = null }) {
                   onClick={goToPreviousPage}
                   disabled={isFirstPage}
                 >
-                  Previous
+                  Tornar
                 </button>
 
                 <span className="page-indicator">
                   Page {currentPageIndex + 1} of {totalPages}
                 </span>
 
-                <button
-                  type="button"
-                  onClick={goToNextPage}
-                  disabled={isLastPage}
-                >
-                  Next
-                </button>
+                {currentPageIndex + 1 !== totalPages && (
+                  <button
+                    type="button"
+                    onClick={goToNextPage}
+                    disabled={isLastPage}
+                  >
+                    Validar
+                  </button>
+                )}
+
                 {currentPageIndex + 1 === totalPages && (
-                  <button type="submit">Submit</button>
+                  <button type="submit">Enviar</button>
                 )}
               </div>
 

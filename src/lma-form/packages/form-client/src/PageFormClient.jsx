@@ -35,7 +35,6 @@ export function PageFormClient({ page, pageIndex }) {
 
   return (
     <div className={pageClasses}>
-      <h2>{page.name}</h2>
       {page.fields?.map((field, fieldIndex) => {
         const Renderer = getFieldRenderer(field.type);
         if (!Renderer) {
