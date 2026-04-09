@@ -12,6 +12,16 @@
 
 <main class="container">
 
+  {% if sections.without_benefits %}
+    <div class="page-title">
+    <div class="page-title-icon error">
+      <svg viewBox="0 0 24 24" fill="none">
+      <path d="M6 6L18 18M18 6L6 18" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <h1>No opta a cap ajuda</h1>
+  </div>
+  {% else %}
   <div class="page-title">
     <div class="page-title-icon">
       <svg viewBox="0 0 24 24" fill="none">
@@ -56,31 +66,34 @@
     {% endfor %}
 
 
-  <!-- ── Com sol·licitar ───────────────────────────────────── -->
-  <div class="com-solicitar">
-    <div class="com-solicitar-inner">
-      <div class="com-solicitar-title">
-        <div class="com-solicitar-title-icon">
-          <!-- Info / question icon -->
-          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+    <!-- ── Com sol·licitar ───────────────────────────────────── -->
+    <div class="com-solicitar">
+      <div class="com-solicitar-inner">
+        <div class="com-solicitar-title">
+          <div class="com-solicitar-title-icon">
+            <!-- Info / question icon -->
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+          </div>
+          <h3>Com sol·licitar aquestes ajudes?</h3>
         </div>
-        <h3>Com sol·licitar aquestes ajudes?</h3>
-      </div>
-      <div class="com-solicitar-body">
-        <p>Per tal de sol·licitar les ajudes que es mostren al resultat de la teva simulació és necessari que facis el tràmit corresponent. Aquí et portarà a la fitxa de l'ajuda amb tota la informació sobre com tramitar-la.</p>
-        <ul class="com-solicitar-bullets">
-          <li>
-            <span class="bullet-dot"></span>
-            Algunes ajudes tenen un termini de sol·licitud determinat i d'altres és possible demanar-les durant tot l'any.
-          </li>
-          <li>
-            <span class="bullet-dot"></span>
-            El resultat de la simulació té un <strong>caràcter orientatiu</strong> i no té cap caràcter vinculant per part de l'Ajuntament de Barcelona ni per cap mena d'Administracions Públiques.
-          </li>
-        </ul>
+        <div class="com-solicitar-body">
+          <p>Per tal de sol·licitar les ajudes que es mostren al resultat de la teva simulació és necessari que facis el tràmit corresponent. Aquí et portarà a la fitxa de l'ajuda amb tota la informació sobre com tramitar-la.</p>
+          <ul class="com-solicitar-bullets">
+            <li>
+              <span class="bullet-dot"></span>
+              Algunes ajudes tenen un termini de sol·licitud determinat i d'altres és possible demanar-les durant tot l'any.
+            </li>
+            <li>
+              <span class="bullet-dot"></span>
+              El resultat de la simulació té un <strong>caràcter orientatiu</strong> i no té cap caràcter vinculant per part de l'Ajuntament de Barcelona ni per cap mena d'Administracions Públiques.
+            </li>
+          </ul>
+        </div>
       </div>
     </div>
-  </div>
+
+  {% endif %}
+
 
   <!-- ── Identificador (inline) ────────────────────────────── -->
   <div class="sim-id-row">

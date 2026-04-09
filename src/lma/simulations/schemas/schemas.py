@@ -107,6 +107,10 @@ class BenefitResultSections(BaseModel):
         if not any(current.code == benefit.code for current in dict_instance[key]):
             dict_instance[key].append(benefit)
 
+    @property
+    def without_benefits(self):
+        return len(list(self.collective_sections.values())) + len(list(self.individual_sections.values())) == 0
+
 
 class PersonaSchema(BaseModel):
     id: t.Optional[str] = Field(default=None)

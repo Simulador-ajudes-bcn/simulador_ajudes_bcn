@@ -43,6 +43,9 @@
       box-shadow: 0 4px 12px rgba(59,184,120,0.28);
       margin-top: 2px;
     }
+    .page-title-icon.error {
+      background: var(--red);
+    }
     .page-title-icon svg { width: 20px; height: 20px; }
     .page-title h1 {
       font-size: 1.15rem;
