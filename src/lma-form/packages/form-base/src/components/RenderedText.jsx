@@ -9,12 +9,35 @@ export function RenderedText({ text, mode, fallback = "" }) {
     return text || fallback;
   }
 
-  // If mode is I18N, look up the text in langs
+  // If mode is I18N, look up the text in langs with context fallback
   if (mode === I18N && appContext?.langs && appContext?.language) {
-    const langData = appContext.langs[text];
-    if (langData && langData[appContext.language]) {
-      return langData[appContext.language];
+    const i18nContext = appContext.i18nContext || [];
+    const language = appContext.language;
+
+    // Build fallback key chain
+    const keysToTry = [];
+
+    if (i18nContext.length > 0) {
+      // First: key_context1_context2_context3 (all contexts joined)
+      keysToTry.push(`${text}_${i18nContext.join("_")}`);
+
+      // Then: key_context1, key_context2, key_context3 (each individual context)
+      i18nContext.forEach((ctx) => {
+        keysToTry.push(`${text}_${ctx}`);
+      });
     }
+
+    // Last: just the key
+    keysToTry.push(text);
+
+    // Try each key in order until we find a translation
+    for (const key of keysToTry) {
+      const langData = appContext.langs[key];
+      if (langData && langData[language]) {
+        return langData[language];
+      }
+    }
+
     // Fallback to text key if not found
     return text || fallback;
   }
