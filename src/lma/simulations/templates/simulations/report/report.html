@@ -42,6 +42,43 @@
         text-align: center;
     }
 
+    div.intro, div.footer {
+        text-align: left;
+    }
+
+    div.footer {
+        border: 1px solid #e897bd;
+        margin-top: 2rem;
+        page-break-inside: avoid;
+    }
+
+    div.intro {
+        page-break-after: always;
+
+        strong {
+            font-weight: 900;
+            /*
+            -webkit-text-stroke: 0.5px currentColor;
+            text-shadow: 0.5px 0 0 currentColor, 0 0.5px 0 currentColor;
+            */
+        }
+    }
+
+    div.intro div.summary, div.footer {
+        background-color: #f0f3f7;
+        text-align: left;
+        padding: 1rem;
+
+        li {
+            line-height: 2rem;
+        }
+    }
+
+    div.intro div.summary div.global {
+        margin-top: 2rem;
+        text-align: left;
+    }
+
     .content {
         padding: 15px 30px;
     }
@@ -149,6 +186,16 @@
         <span>{{ benefits_title }}</span>
     </h1>
 {% endif %}
+
+<div class="intro">
+    <p>
+        La simulació s’ha calculat en funció de les dades que has introduït. Aquest és un resum de les teves dades:
+    </p>
+    <div>
+    {% include "simulations/report/intro.html" %}
+    </div>
+</div>
+
 {% if benefits_text %}<p>{{ benefits_text }}</p> {% endif %}
 {% for table in benefit_tables %}
 {% include "simulations/report/table.html" with table=table %}
@@ -159,5 +206,19 @@
 {% for table in simulation_tables %}
 {% include "simulations/report/table.html" with table=table %}
 {% endfor %}
+
+<div class="footer">
+    <p>
+        Per tal de sol·licitar les ajudes que es mostren al resultat de la teva simulació pots clicar el botó “Tramitació” de cadascuna. En cas que l’ajuda no es pugui tramitar telemàticament pots clicar el botó “Més informació” per conèixer com tramitar-la.
+    </p>
+    <p>
+        Tingues en compte que:
+    </p>
+    <ul>
+        <li>El resultat de la simulació és merament orientatiu i no té caràcter vinculant per a l’Ajuntament de Barcelona ni per a la resta d’Administracions Públiques.</li>
+        <li>Algunes ajudes tenen un termini de sol·licitud determinat i no és possible demanar-les durant tot l’any.</li>
+    </ul>
+</div>
+
 </body>
 </html>
