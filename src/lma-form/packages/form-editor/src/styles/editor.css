@@ -619,15 +619,33 @@ button {
   gap: var(--spacing-lg);
 
   h3 {
-    margin: 0 0 var(--spacing-sm) 0;
+    margin: 0 0 var(--spacing-md) 0;
     display: flex;
     align-items: center;
     gap: 0.4rem;
+    color: var(--color-text-primary);
+    font-weight: 600;
+    font-size: 1rem;
 
     svg {
       width: 18px;
       height: 18px;
       stroke: var(--color-text-primary);
+    }
+  }
+
+  h4 {
+    margin: var(--spacing-lg) 0 var(--spacing-sm) 0;
+    font-size: 0.85rem;
+    color: var(--color-text-primary);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    padding-bottom: var(--spacing-xs);
+    border-bottom: 1px solid var(--color-border-primary);
+
+    &:first-child {
+      margin-top: 0;
     }
   }
 
@@ -650,17 +668,25 @@ button {
   }
 
   input,
-  select {
+  select,
+  textarea {
     padding: var(--spacing-sm);
     border: 1px solid var(--color-border-primary);
     border-radius: var(--radius-md);
     font-size: 0.9rem;
     font-family: inherit;
+    background: var(--color-bg-secondary);
+    transition: all var(--transition-fast);
 
     &:focus {
       outline: none;
       border-color: var(--color-bg-accent-dark);
       box-shadow: 0 0 0 3px var(--color-focus);
+    }
+
+    &::placeholder {
+      color: var(--color-text-secondary);
+      opacity: 0.6;
     }
   }
 }
@@ -975,8 +1001,9 @@ button {
   h4 {
     margin: 0;
     font-size: 0.9rem;
-    color: var(--color-text-secondary);
+    color: var(--color-text-primary);
     font-weight: 600;
+    letter-spacing: 0.02em;
   }
 }
 
@@ -991,6 +1018,12 @@ button {
   border-radius: var(--radius-md);
   background: var(--color-bg-secondary);
   overflow: hidden;
+  transition: all var(--transition-fast);
+
+  &:hover {
+    border-color: var(--color-border-accent);
+    box-shadow: var(--shadow-secondary);
+  }
 
   summary {
     display: flex;
@@ -1001,6 +1034,7 @@ button {
     background: var(--color-bg-tertiary);
     list-style: none;
     user-select: none;
+    transition: background var(--transition-fast);
 
     &::-webkit-details-marker {
       display: none;
@@ -1017,13 +1051,89 @@ button {
     font-weight: 500;
     color: var(--color-text-primary);
   }
+
+  .select-option-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+
+    svg {
+      width: 16px;
+      height: 16px;
+      stroke: var(--color-text-secondary);
+    }
+  }
 }
 
 .select-option-content {
   padding: var(--spacing-md);
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-sm);
+  gap: var(--spacing-md);
+  background: var(--color-bg-secondary);
+
+  /* Headings inside option content */
+  h4 {
+    margin: var(--spacing-md) 0 var(--spacing-xs) 0;
+    font-size: 0.85rem;
+    color: var(--color-text-primary);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+
+    &:first-child {
+      margin-top: 0;
+    }
+  }
+
+  /* Labels inside option content */
+  label {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+    font-weight: 500;
+    font-size: 0.9rem;
+    color: var(--color-text-secondary);
+
+    div {
+      display: flex;
+      flex-direction: row;
+
+      > *:first-child {
+        flex: 1;
+      }
+    }
+  }
+
+  /* Inputs and selects inside option content */
+  input,
+  select,
+  textarea {
+    padding: var(--spacing-sm);
+    border: 1px solid var(--color-border-primary);
+    border-radius: var(--radius-md);
+    font-size: 0.9rem;
+    font-family: inherit;
+    background: var(--color-bg-tertiary);
+    transition: all var(--transition-fast);
+
+    &:focus {
+      outline: none;
+      border-color: var(--color-bg-accent-dark);
+      box-shadow: 0 0 0 3px var(--color-focus);
+      background: var(--color-bg-secondary);
+    }
+
+    &::placeholder {
+      color: var(--color-text-secondary);
+      opacity: 0.6;
+    }
+  }
+
+  /* Input pairs inside option content */
+  .input-pairs {
+    margin-top: var(--spacing-sm);
+  }
 }
 
 /* ============================================

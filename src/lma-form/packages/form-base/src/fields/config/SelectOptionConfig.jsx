@@ -2,6 +2,7 @@ import { RAW } from "../../constants";
 import { Text } from "../../components/Text";
 import { SimpleText } from "../../components/SimpleText";
 import { InputPairs } from "../../components/InputPairs";
+import { ConditionsEditor } from "../../config";
 
 export function SelectOptionConfig({ option, onChange }) {
   const label = option.label || { text: "", mode: RAW };
@@ -35,6 +36,13 @@ export function SelectOptionConfig({ option, onChange }) {
     });
   };
 
+  const handleConditionsChange = (newConditions) => {
+    onChange({
+      ...option,
+      conditions: newConditions,
+    });
+  };
+
   return (
     <div>
       <SimpleText
@@ -50,6 +58,11 @@ export function SelectOptionConfig({ option, onChange }) {
         handleTextChange={handleLabelChange}
         mode={label.mode}
         onModeChange={handleModeChange}
+      />
+      <h4>Condicions de visibilitat</h4>
+      <ConditionsEditor
+        conditions={option.conditions || []}
+        onChange={handleConditionsChange}
       />
       <h4>Configuració de paràmetres</h4>
       <InputPairs

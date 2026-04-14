@@ -11,6 +11,7 @@ function FieldWithState({
   Renderer,
   field,
   pageIndex,
+  pageState,
   onEditor = false,
   ...props
 }) {
@@ -36,8 +37,9 @@ function FieldWithState({
       ...field,
       _stateValue: value,
       _stateOnChange: setValue,
+      _pageState: pageState,
     }),
-    [field, value, setValue],
+    [field, value, setValue, pageState],
   );
 
   return (
@@ -104,6 +106,7 @@ export function PageFormClient({ page, pageIndex }) {
               Renderer={Renderer}
               field={field}
               pageIndex={pageIndex}
+              pageState={pageState}
             />
           </div>
         );

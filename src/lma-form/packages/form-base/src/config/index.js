@@ -8,3 +8,4 @@ export {
 export { ConfigContainer } from "./ConfigContainer";
 export { HelpIcon } from "./elements/HelpIcon";
 export { ConfigElementIcon } from "./ConfigElementIcon";
+export { ConditionsEditor } from "./elements/Conditions";

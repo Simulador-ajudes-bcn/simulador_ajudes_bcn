@@ -9,6 +9,7 @@ import { SelectOptionConfig } from "./SelectOptionConfig";
 function RadioOption({ option, index, onRemove, onUpdate }) {
   const label = option.label?.text || option.value || "Opció";
   const [isExpanded, setIsExpanded] = useState(false);
+  const hasConditions = option.conditions && option.conditions.length > 0;
 
   return (
     <details
@@ -18,16 +19,19 @@ function RadioOption({ option, index, onRemove, onUpdate }) {
     >
       <summary>
         <span className="select-option-label">{label}</span>
-        <button
-          className="select-option-remove"
-          onClick={(e) => {
-            e.preventDefault();
-            onRemove(index);
-          }}
-          aria-label="Eliminar opció"
-        >
-          <Icon name="trash" />
-        </button>
+        <div className="select-option-actions">
+          {hasConditions && <Icon name="condition" />}
+          <button
+            className="select-option-remove"
+            onClick={(e) => {
+              e.preventDefault();
+              onRemove(index);
+            }}
+            aria-label="Eliminar opció"
+          >
+            <Icon name="trash" />
+          </button>
+        </div>
       </summary>
       <div className="select-option-content">
         <SelectOptionConfig

@@ -1,7 +1,8 @@
-import { useCallback } from "react";
+import { useCallback, useMemo } from "react";
 import { RenderedText } from "../../components/RenderedText";
 import { HelpIconRenderer } from "../../components/HelpIconRenderer";
 import { getFieldProps } from "../fieldUtils";
+import { evaluateOptionConditions } from "../../utils/evaluateConditions";
 
 export function FieldRadioSelector({ field, onEditor = false }) {
   const items = field.items || [];
@@ -12,6 +13,20 @@ export function FieldRadioSelector({ field, onEditor = false }) {
   const hasState = field._stateOnChange !== undefined;
   const value = field._stateValue;
   const onChange = field._stateOnChange;
+  const pageState = field._pageState || {};
+
+  // Filter items based on conditions
+  const visibleItems = useMemo(() => {
+    // In editor mode, show all items
+    if (onEditor) {
+      return items;
+    }
+
+    // Filter items based on their conditions
+    return items.filter((item) => {
+      return evaluateOptionConditions(item.conditions, pageState);
+    });
+  }, [items, pageState, onEditor]);
 
   const handleChange = useCallback(
     (e) => {
@@ -34,7 +49,7 @@ export function FieldRadioSelector({ field, onEditor = false }) {
             />
           </legend>
           <div className="radio-selector-options">
-            {items.map((item, index) => (
+            {visibleItems.map((item, index) => (
               <div key={index} className="radio-option">
                 <input
                   type="radio"
