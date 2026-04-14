@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Icon } from "../components/Icon";
 import { HelpIcon } from "./elements/HelpIcon";
 import { Required } from "./elements/Required";
+import { Conditions } from "./elements/Conditions";
 
 /**
  * El chooser és un diccionari que conté els següents valors, en una llista, per una key:
@@ -12,6 +13,7 @@ import { Required } from "./elements/Required";
 export const configElementChoosers = {
   help: ["help", "Ajuda", HelpIcon],
   required: ["magnet", "Obligatori", Required],
+  conditions: ["condition", "Condicions", Conditions],
 };
 
 function getConfigElementButton(name, onClickFunc, index) {

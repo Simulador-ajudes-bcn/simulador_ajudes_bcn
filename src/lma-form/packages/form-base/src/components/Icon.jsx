@@ -15,6 +15,7 @@ import Magnet from "../icons/magnet.svg?raw";
 import X from "../icons/x.svg?raw";
 import Euro from "../icons/euro.svg?raw";
 import CircleCheck from "../icons/circle-check.svg?raw";
+import Condition from "../icons/condition.svg?raw";
 
 // Some icons are from https://lucide.dev/ project
 
@@ -40,6 +41,7 @@ const iconRegistry = {
   magnet: Magnet,
   x: X,
   euro: Euro,
+  condition: Condition
 };
 
 /**
