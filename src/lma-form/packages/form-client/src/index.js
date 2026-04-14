@@ -1,5 +1,5 @@
 // Main components
-export { FormClient } from "./FormClients";
+export { FormClient } from "./FormClient";
 export { StepperFormClient } from "./StepperFormClient";
 export { PageFormClient } from "./PageFormClient";
 
