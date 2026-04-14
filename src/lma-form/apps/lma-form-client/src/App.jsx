@@ -137,6 +137,14 @@ export function App({ initialFormState = {}, simulationIdentifier = null }) {
   // Priority: initialFormState > loadedFormState
   const mergedInitialState = { ...loadedFormState, ...initialFormState };
 
+  // Set default value for is_the_person_in_front_of_the_computer on page 1 if not provided
+  if (!mergedInitialState[1]) {
+    mergedInitialState[1] = {};
+  }
+  if (mergedInitialState[1].is_the_person_in_front_of_the_computer === undefined) {
+    mergedInitialState[1].is_the_person_in_front_of_the_computer = true;
+  }
+
   if (loading) {
     return <div>Loading form...</div>;
   }

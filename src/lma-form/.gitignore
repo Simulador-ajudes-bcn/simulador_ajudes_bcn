@@ -11,8 +11,5 @@ dist/
 # Dependency
 **/node_modules/*
 
-# Data storage
-server_storage.json
-
 # Emacs
 **.~**
