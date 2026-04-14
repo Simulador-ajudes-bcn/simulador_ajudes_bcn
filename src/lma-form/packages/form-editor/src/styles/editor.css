@@ -841,6 +841,37 @@ button {
   }
 }
 
+/* ============================================
+   Conditions Component
+   ============================================ */
+.conditions-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.condition-row {
+  display: flex;
+  flex-direction: row;
+  gap: var(--spacing-sm);
+  align-items: center;
+
+  input[type="text"] {
+    flex: 1;
+    min-width: 0;
+  }
+
+  select {
+    flex: 0 0 auto;
+    min-width: 120px;
+  }
+
+  button {
+    flex: 0 0 auto;
+    padding: var(--spacing-sm);
+  }
+}
+
 /* Config Element Chooser */
 .config-element-chooser {
   display: flex;

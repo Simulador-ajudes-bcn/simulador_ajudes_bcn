@@ -10,5 +10,11 @@ export {
   useFieldState,
 } from "./FormStateContext";
 
+// Conditions evaluation
+export {
+  evaluateSingleCondition,
+  evaluateFieldConditions,
+} from "./evaluateConditions";
+
 // Re-export from form-base for convenience
 export { getFieldComponent, getFieldDefinition } from "form-base";

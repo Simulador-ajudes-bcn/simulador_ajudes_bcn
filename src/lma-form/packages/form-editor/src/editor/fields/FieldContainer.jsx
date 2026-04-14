@@ -70,17 +70,40 @@ export function FieldContainer({
         >
           <div>{header}</div>
           <div className="buttons">
-            {config.map((element, idx) => {
-              const [iconName] = configElementChoosers[element.type] || [];
-              return iconName ? (
-                <ConfigElementIcon
-                  key={idx}
-                  type={element.type}
-                  props={element.props}
-                  iconName={iconName}
-                />
-              ) : null;
-            })}
+            {(() => {
+              // Separate conditions from other config elements
+              const conditionElements = config.filter(
+                (el) => el.type === "conditions"
+              );
+              const otherElements = config.filter(
+                (el) => el.type !== "conditions"
+              );
+
+              return (
+                <>
+                  {/* Render other config elements individually */}
+                  {otherElements.map((element, idx) => {
+                    const [iconName] = configElementChoosers[element.type] || [];
+                    return iconName ? (
+                      <ConfigElementIcon
+                        key={idx}
+                        type={element.type}
+                        props={element.props}
+                        iconName={iconName}
+                      />
+                    ) : null;
+                  })}
+                  {/* Render all conditions as a single icon with combined tooltip */}
+                  {conditionElements.length > 0 && (
+                    <ConfigElementIcon
+                      type="conditions"
+                      props={{ conditionLists: conditionElements.map((el) => el.props) }}
+                      iconName={configElementChoosers.conditions?.[0] || "condition"}
+                    />
+                  )}
+                </>
+              );
+            })()}
             <button onClick={onRemove} aria-label={"Remove field"}>
               <Icon name={"trash"} />
             </button>

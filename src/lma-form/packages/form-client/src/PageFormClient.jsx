@@ -1,6 +1,7 @@
-import { useMemo } from "react";
+import { useMemo, useEffect } from "react";
 import { getFieldRenderer } from "form-base";
-import { useFieldState } from "./FormStateContext";
+import { useFieldState, useFormState } from "./FormStateContext";
+import { evaluateFieldConditions } from "./evaluateConditions";
 
 /**
  * FieldWithState - Wraps field renderers with state management
@@ -55,6 +56,24 @@ function FieldWithState({
  */
 export function PageFormClient({ page, pageIndex }) {
   const pageClasses = `form-page${page.css_classes ? ` ${page.css_classes}` : ""}`;
+  const { getPageValues, setFieldValue } = useFormState();
+  const pageState = getPageValues(pageIndex);
+
+  // Clear values for hidden fields
+  useEffect(() => {
+    page.fields?.forEach((field) => {
+      // Only process fields with names (fields that can have state)
+      if (!field.name) return;
+
+      const shouldShow = evaluateFieldConditions(field.config, pageState);
+      const currentValue = pageState[field.name];
+
+      // If field should not show but has a value, clear it
+      if (!shouldShow && currentValue !== undefined) {
+        setFieldValue(pageIndex, field.name, undefined);
+      }
+    });
+  }, [page.fields, pageIndex, pageState, setFieldValue]);
 
   return (
     <div className={pageClasses}>
@@ -65,6 +84,14 @@ export function PageFormClient({ page, pageIndex }) {
             "[PageFormClient] No renderer found for field type:",
             field.type,
           );
+          return null;
+        }
+
+        // Evaluate field conditions
+        const shouldShow = evaluateFieldConditions(field.config, pageState);
+
+        // Don't render if conditions are not met
+        if (!shouldShow) {
           return null;
         }
 

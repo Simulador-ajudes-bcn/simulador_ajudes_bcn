@@ -86,6 +86,44 @@ function Tooltip({ content, children }) {
 }
 
 /**
+ * Formats a single condition as a string
+ * @param {Object} condition - Condition object with variable, operator, and value
+ * @returns {string} Formatted condition string
+ */
+function formatCondition(condition) {
+  const { variable, operator, value } = condition;
+
+  // For operators that don't need a value
+  if (operator === "true") {
+    return `${variable} is TRUE`;
+  }
+  if (operator === "false") {
+    return `${variable} is FALSE`;
+  }
+  if (operator === "empty") {
+    return `${variable} is Empty`;
+  }
+  if (operator === "not-empty") {
+    return `${variable} is not Empty`;
+  }
+
+  return `${variable} ${operator} ${value}`;
+}
+
+/**
+ * Formats conditions formula as a string
+ * @param {Array} conditions - Array of condition objects
+ * @returns {string} Formatted formula string
+ */
+function formatConditionsFormula(conditions) {
+  if (!conditions || conditions.length === 0) {
+    return "";
+  }
+
+  return conditions.map(formatCondition).join(" AND ");
+}
+
+/**
  * ConfigElementIcon - Displays an icon for a config element with appropriate behavior
  * @param {string} type - The type of config element (e.g., 'help', 'required')
  * @param {Object} props - The props for the config element
@@ -117,6 +155,35 @@ export function ConfigElementIcon({ type, props, iconName }) {
           </div>
         }
       >
+        <Icon name={iconName} />
+      </Tooltip>
+    );
+  }
+
+  if (type === "conditions") {
+    const { conditionLists } = props || {};
+    const hasConditions = conditionLists && conditionLists.length > 0;
+
+    if (!hasConditions) {
+      return <Icon name={iconName} />;
+    }
+
+    // Format each condition list and join with OR
+    const formula = conditionLists
+      .map((listProps) => {
+        const conditions = listProps?.conditions || [];
+        if (conditions.length === 0) return null;
+        return `(${formatConditionsFormula(conditions)})`;
+      })
+      .filter(Boolean)
+      .join(" OR ");
+
+    if (!formula) {
+      return <Icon name={iconName} />;
+    }
+
+    return (
+      <Tooltip content={<div>{formula}</div>}>
         <Icon name={iconName} />
       </Tooltip>
     );

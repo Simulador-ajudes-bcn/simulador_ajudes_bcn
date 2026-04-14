@@ -47,6 +47,10 @@ export function Conditions({ conditions = [], onChange }) {
               <option value="<=">&lt;=</option>
               <option value=">">&gt;</option>
               <option value=">=">&gt;=</option>
+              <option value="true">Is TRUE</option>
+              <option value="false">Is FALSE</option>
+              <option value="not-empty">Is not Empty</option>
+              <option value="empty">Is Empty</option>
             </select>
             <input
               type="text"
