@@ -124,19 +124,19 @@ function StepperFormClientContent({
  * @param {Object} props.config - Form configuration with pages and fields
  * @param {number} [props.initialPage=0] - Initial page index to display
  * @param {Function} props.children - Render prop function that receives all form state and components
- * @param {Object} [props.initialState={}] - Initial form state { pageIndex: { fieldName: value } }
+ * @param {Object} [props.initialState={}] - Initial form state { pageName: { fieldName: value } }
  * @param {Array} [props.initialI18nContext=[]] - Initial i18n context array
  * @param {Function} [props.onSubmit] - Optional submit handler, receives form state
- * @param {Function} [props.onFieldChange] - Optional hook called when field value changes: ({ pageIndex, fieldName, value, oldValue, formState }) => {}
+ * @param {Function} [props.onFieldChange] - Optional hook called when field value changes: ({ pageName, fieldName, value, oldValue, formState }) => {}
  * @param {Function} [props.onPageChange] - Optional hook called when page change is requested: (event) => { event.preventDefault() }
  *
  * @example
  * <StepperFormClient
  *   config={formConfig}
  *   initialPage={0}
- *   initialState={{ 0: { name: "John" } }}
+ *   initialState={{ "page-1": { name: "John" } }}
  *   initialI18nContext={["third", "masculine"]}
- *   onFieldChange={({ pageIndex, fieldName, value, oldValue, formState }) => console.log('Field changed')}
+ *   onFieldChange={({ pageName, fieldName, value, oldValue, formState }) => console.log('Field changed')}
  *   onPageChange={(event) => { if (!isValid) event.preventDefault(); }}
  * >
  *   {({ FormContent, pages, goToPage, goToNextPage, goToPreviousPage, currentPageIndex, totalPages, isFirstPage, isLastPage, handleSubmit, getAllValues, getI18nContext, setI18nContext }) => (

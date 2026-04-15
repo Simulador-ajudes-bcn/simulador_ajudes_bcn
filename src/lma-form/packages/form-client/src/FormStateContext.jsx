@@ -4,7 +4,7 @@ import { createContext, useContext, useState, useCallback } from "react";
  * FormStateContext - Context for managing form state across pages and fields
  *
  * State structure: {
- *   pages: { pageIndex: { fieldName: value } },
+ *   pages: { pageName: { fieldName: value } },
  *   i18nContext: []
  * }
  */
@@ -20,7 +20,7 @@ const FormStateContext = createContext(null);
  * @param {Function} [props.onFieldChange] - Callback when field value changes
  *
  * @example
- * <FormStateProvider initialState={{ 0: { name: "John" } }} initialI18nContext={["third"]} onFieldChange={({ pageIndex, fieldName, value, oldValue }) => console.log('Field changed')}>
+ * <FormStateProvider initialState={{ "page-1": { name: "John" } }} initialI18nContext={["third"]} onFieldChange={({ pageName, fieldName, value, oldValue }) => console.log('Field changed')}>
  *   <FormClient config={config} />
  * </FormStateProvider>
  */
@@ -37,18 +37,18 @@ export function FormStateProvider({
 
   /**
    * Set value for a specific field on a specific page
-   * @param {number} pageIndex - Page index
+   * @param {string} pageName - Page name (slug)
    * @param {string} fieldName - Field name
    * @param {any} value - Field value
    */
   const setFieldValue = useCallback(
-    (pageIndex, fieldName, value) => {
+    (pageName, fieldName, value) => {
       // Get old value before updating
-      const oldValue = formState.pages[pageIndex]?.[fieldName];
+      const oldValue = formState.pages[pageName]?.[fieldName];
 
       // Call onFieldChange hook if provided (outside of setState to avoid double calls)
       if (onFieldChange) {
-        onFieldChange({ pageIndex, fieldName, value, oldValue, formState });
+        onFieldChange({ pageName, fieldName, value, oldValue, formState });
       }
 
       // Update state
@@ -56,8 +56,8 @@ export function FormStateProvider({
         ...prev,
         pages: {
           ...prev.pages,
-          [pageIndex]: {
-            ...(prev.pages[pageIndex] || {}),
+          [pageName]: {
+            ...(prev.pages[pageName] || {}),
             [fieldName]: value,
           },
         },
@@ -68,25 +68,25 @@ export function FormStateProvider({
 
   /**
    * Get value for a specific field on a specific page
-   * @param {number} pageIndex - Page index
+   * @param {string} pageName - Page name (slug)
    * @param {string} fieldName - Field name
    * @returns {any} Field value
    */
   const getFieldValue = useCallback(
-    (pageIndex, fieldName) => {
-      return formState.pages[pageIndex]?.[fieldName];
+    (pageName, fieldName) => {
+      return formState.pages[pageName]?.[fieldName];
     },
     [formState],
   );
 
   /**
    * Get all values for a specific page
-   * @param {number} pageIndex - Page index
+   * @param {string} pageName - Page name (slug)
    * @returns {Object} All field values for the page
    */
   const getPageValues = useCallback(
-    (pageIndex) => {
-      return formState.pages[pageIndex] || {};
+    (pageName) => {
+      return formState.pages[pageName] || {};
     },
     [formState],
   );
@@ -162,26 +162,26 @@ export function useFormState() {
 
 /**
  * Hook for field components to manage their state
- * @param {number} pageIndex - Page index
+ * @param {string} pageName - Page name (slug)
  * @param {string} fieldName - Field name
  * @returns {[any, Function]} Tuple of [value, setValue]
  *
  * @example
- * function MyField({ field, pageIndex }) {
- *   const [value, setValue] = useFieldState(pageIndex, field.name);
+ * function MyField({ field, pageName }) {
+ *   const [value, setValue] = useFieldState(pageName, field.name);
  *   return <input value={value || ""} onChange={(e) => setValue(e.target.value)} />;
  * }
  */
-export function useFieldState(pageIndex, fieldName) {
+export function useFieldState(pageName, fieldName) {
   const { getFieldValue, setFieldValue } = useFormState();
 
-  const value = getFieldValue(pageIndex, fieldName);
+  const value = getFieldValue(pageName, fieldName);
 
   const setValue = useCallback(
     (newValue) => {
-      setFieldValue(pageIndex, fieldName, newValue);
+      setFieldValue(pageName, fieldName, newValue);
     },
-    [setFieldValue, pageIndex, fieldName],
+    [setFieldValue, pageName, fieldName],
   );
 
   return [value, setValue];

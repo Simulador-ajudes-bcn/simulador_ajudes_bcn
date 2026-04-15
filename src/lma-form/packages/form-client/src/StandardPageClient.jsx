@@ -10,23 +10,23 @@ import { evaluateFieldConditions } from "./evaluateConditions";
 function FieldWithState({
   Renderer,
   field,
-  pageIndex,
+  pageName,
   pageState,
   onEditor = false,
   ...props
 }) {
-  const shouldUseState = field.name && !onEditor && pageIndex !== undefined;
+  const shouldUseState = field.name && !onEditor && pageName !== undefined;
 
-  const hookPageIndex = shouldUseState ? pageIndex : 0;
+  const hookPageName = shouldUseState ? pageName : "__no_page__";
   const hookFieldName = shouldUseState ? field.name : "__no_state__";
-  const [value, setValue] = useFieldState(hookPageIndex, hookFieldName);
+  const [value, setValue] = useFieldState(hookPageName, hookFieldName);
 
   if (!shouldUseState) {
     return (
       <Renderer
         field={field}
         onEditor={onEditor}
-        pageIndex={pageIndex}
+        pageName={pageName}
         {...props}
       />
     );
@@ -46,7 +46,7 @@ function FieldWithState({
     <Renderer
       field={enhancedField}
       onEditor={onEditor}
-      pageIndex={pageIndex}
+      pageName={pageName}
       {...props}
     />
   );
@@ -57,9 +57,11 @@ function FieldWithState({
  * Renders all fields in a page with state management and conditional logic.
  */
 export function StandardPageClient({ page, pageIndex }) {
+  // Support legacy pages and get page name
+  const pageName = page.name || `page-${pageIndex}`;
   const pageClasses = `form-page${page.css_classes ? ` ${page.css_classes}` : ""}`;
   const { getPageValues, setFieldValue } = useFormState();
-  const pageState = getPageValues(pageIndex);
+  const pageState = getPageValues(pageName);
 
   // Clear values for hidden fields
   useEffect(() => {
@@ -72,10 +74,10 @@ export function StandardPageClient({ page, pageIndex }) {
 
       // If field should not show but has a value, clear it
       if (!shouldShow && currentValue !== undefined) {
-        setFieldValue(pageIndex, field.name, undefined);
+        setFieldValue(pageName, field.name, undefined);
       }
     });
-  }, [page.fields, pageIndex, pageState, setFieldValue]);
+  }, [page.fields, pageName, pageState, setFieldValue]);
 
   return (
     <div className={pageClasses}>
@@ -105,7 +107,7 @@ export function StandardPageClient({ page, pageIndex }) {
             <FieldWithState
               Renderer={Renderer}
               field={field}
-              pageIndex={pageIndex}
+              pageName={pageName}
               pageState={pageState}
             />
           </div>

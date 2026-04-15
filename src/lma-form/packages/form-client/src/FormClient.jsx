@@ -36,13 +36,13 @@ function FormClientContent({ config, onSubmit }) {
  * @param {Object} props
  * @param {Object} props.config - Form configuration with pages and fields
  * @param {Function} [props.onSubmit] - Optional submit handler, receives form state
- * @param {Object} [props.initialState={}] - Initial form state { pageIndex: { fieldName: value } }
+ * @param {Object} [props.initialState={}] - Initial form state { pageName: { fieldName: value } }
  *
  * @example
  * <FormClient
  *   config={formConfig}
  *   onSubmit={(formState) => console.log(formState)}
- *   initialState={{ 0: { name: "John" } }}
+ *   initialState={{ "page-1": { name: "John" } }}
  * />
  */
 export function FormClient({ config, onSubmit, initialState = {} }) {
