@@ -6,10 +6,11 @@ import { StandardPageClient, validateRequiredFields, useFormState } from "form-c
  *
  * This page shows a list of people based on unitat-familiar.num_persones
  * and allows editing each person individually.
+ * By default, it starts in form mode for the first person.
  *
  * Modes:
- * - List mode: Shows list of all people (always validates)
  * - Form mode: Shows form for specific person (validates like normal form)
+ * - List mode: Shows list of all people (always validates)
  */
 export function PeoplePageClient({ page, pageIndex }) {
   const { getAllValues, getCurrentPageValues, setCurrentFieldValue, setFieldValue } = useFormState();
@@ -17,17 +18,17 @@ export function PeoplePageClient({ page, pageIndex }) {
   // Get current page values
   const currentPageValues = getCurrentPageValues();
 
-  // Initialize local state from form state (or defaults)
-  const [mode, setMode] = useState(currentPageValues._mode || "list");
-  const [currentPersonIndex, setCurrentPersonIndex] = useState(currentPageValues._currentPersonIndex ?? null);
+  // Initialize local state from form state (or defaults to form mode for first person)
+  const [mode, setMode] = useState(currentPageValues._mode || "form");
+  const [currentPersonIndex, setCurrentPersonIndex] = useState(currentPageValues._currentPersonIndex ?? 0);
 
   // Get all values to access num_persones from unitat-familiar page
   const allValues = getAllValues();
 
   // Sync local state with form state when it changes
   useEffect(() => {
-    const formMode = currentPageValues._mode || "list";
-    const formPersonIndex = currentPageValues._currentPersonIndex ?? null;
+    const formMode = currentPageValues._mode || "form";
+    const formPersonIndex = currentPageValues._currentPersonIndex ?? 0;
 
     console.log("[PeoplePageClient] useEffect - formMode:", formMode, "localMode:", mode, "formPersonIndex:", formPersonIndex, "localPersonIndex:", currentPersonIndex);
 
@@ -57,6 +58,18 @@ export function PeoplePageClient({ page, pageIndex }) {
       console.log("[PeoplePageClient] Initialized with", numPersones, "people from unitat-familiar.num_persones");
     }
   }, [currentPageValues._people, allValues, setCurrentFieldValue]);
+
+  // Initialize mode and currentPersonIndex to start in form mode for first person
+  useEffect(() => {
+    if (currentPageValues._mode === undefined) {
+      setCurrentFieldValue("_mode", "form");
+      console.log("[PeoplePageClient] Set initial mode to 'form'");
+    }
+    if (currentPageValues._currentPersonIndex === undefined) {
+      setCurrentFieldValue("_currentPersonIndex", 0);
+      console.log("[PeoplePageClient] Set initial person index to 0");
+    }
+  }, [currentPageValues._mode, currentPageValues._currentPersonIndex, setCurrentFieldValue]);
 
   // Get people data
   const people = currentPageValues._people || [];
@@ -187,11 +200,6 @@ export function PeoplePageClient({ page, pageIndex }) {
   console.log("[PeoplePageClient] Rendering FORM mode for person:", currentPersonIndex);
   return (
     <div className="people-page-wrapper form-mode">
-      <div className="people-page-header">
-        <h2>Persona {currentPersonIndex + 1}</h2>
-        <p className="form-mode-hint">Omple les dades i prem "Validar" per guardar</p>
-      </div>
-
       {/* Render fields using the standard behavior */}
       <StandardPageClient page={page} pageIndex={pageIndex} />
     </div>

@@ -987,6 +987,25 @@ body {
   font-style: italic;
 }
 
+.back-to-list-button {
+  background: none;
+  border: none;
+  color: var(--lmac-color-secondary);
+  font-size: 0.95rem;
+  cursor: pointer;
+  padding: 0.5rem 0;
+  margin-bottom: 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: color 0.2s ease;
+}
+
+.back-to-list-button:hover {
+  color: var(--lmac-color-primary);
+  text-decoration: underline;
+}
+
 .people-page-wrapper.form-mode .people-page-header {
   text-align: center;
 }
