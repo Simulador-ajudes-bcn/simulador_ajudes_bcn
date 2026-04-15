@@ -2952,7 +2952,7 @@
         },
         {
           "name": "valor_de_patrimoni",
-          "type": "radio-selector",
+          "type": "patrimony_values",
           "items": [],
           "label": {
             "mode": 1,
@@ -3798,7 +3798,7 @@
         },
         {
           "name": "titular_contracte_de_lloguer_id",
-          "type": "radio-selector",
+          "type": "nominals",
           "items": [
             {
               "label": {
@@ -3894,7 +3894,7 @@
         },
         {
           "name": "titular_habitatge_id",
-          "type": "radio-selector",
+          "type": "nominals",
           "items": [
             {
               "label": {
@@ -3974,7 +3974,7 @@
         },
         {
           "name": "titular_hipoteca_id",
-          "type": "radio-selector",
+          "type": "nominals",
           "items": [
             {
               "label": {
@@ -4396,7 +4396,7 @@
           "type": "yesno",
           "label": {
             "mode": 1,
-            "text": "tinc_alguna_propietat_a_part_habitatge_habitual_i_disposo_dusdefruit"
+            "text": "tinc_alguna_propietat_a_part_habitatge_habitual_i_disposo_dusdefruit_multiple"
           },
           "config": [
             {
@@ -4439,7 +4439,7 @@
           "type": "yesno",
           "label": {
             "mode": 1,
-            "text": "ha_rebut_oferta_per_accedir_a_habitatge_i_lha_rebutjada"
+            "text": "ha_rebut_oferta_per_accedir_a_habitatge_i_lha_rebutjada_multiple"
           },
           "config": [
             {
@@ -4542,7 +4542,7 @@
         },
         {
           "name": "titular_contracte_de_llum",
-          "type": "radio-selector",
+          "type": "nominals",
           "items": [
             {
               "label": {
@@ -4576,7 +4576,7 @@
         },
         {
           "name": "titular_contracte_daigua",
-          "type": "radio-selector",
+          "type": "nominals",
           "items": [
             {
               "label": {
@@ -4610,7 +4610,7 @@
         },
         {
           "name": "titular_contracte_de_gas",
-          "type": "radio-selector",
+          "type": "nominals",
           "items": [
             {
               "label": {
