@@ -67,8 +67,6 @@ export function StandardPageClient({ page, pageIndex }) {
   const pageState = getCurrentPageValues();
   const errors = getCurrentErrors();
 
-  console.log("[StandardPageClient] Rendering page, errors:", errors, "pageState:", pageState);
-
   // Clear values for hidden fields
   useEffect(() => {
     page.fields?.forEach((field) => {

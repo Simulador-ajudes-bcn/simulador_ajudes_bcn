@@ -242,21 +242,16 @@ export function FormStateProvider({
    * @param {Array} errors - Array of error objects { name, message }
    */
   const setCurrentErrors = useCallback((errors) => {
-    console.log("[FormStateContext] setCurrentErrors called with:", errors);
-    setFormState((prev) => {
-      const newState = {
-        ...prev,
-        pages: {
-          ...prev.pages,
-          _current: {
-            ...(prev.pages._current || {}),
-            _errors: errors,
-          },
+    setFormState((prev) => ({
+      ...prev,
+      pages: {
+        ...prev.pages,
+        _current: {
+          ...(prev.pages._current || {}),
+          _errors: errors,
         },
-      };
-      console.log("[FormStateContext] New state after setCurrentErrors:", newState.pages._current);
-      return newState;
-    });
+      },
+    }));
   }, []);
 
   /**

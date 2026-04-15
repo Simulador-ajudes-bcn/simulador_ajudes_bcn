@@ -830,3 +830,195 @@ body {
   border-color: #d32f2f;
   outline-color: #d32f2f;
 }
+
+/* ============================================
+   PEOPLE PAGE - LIST AND FORM MODES
+   ============================================ */
+
+/* People page wrapper */
+.people-page-wrapper {
+  width: 100%;
+}
+
+.people-page-wrapper.list-mode .people-page-header {
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.people-page-wrapper.list-mode .people-page-header h2 {
+  color: var(--lmac-color-primary);
+  margin-bottom: 0.5rem;
+}
+
+.people-page-wrapper.list-mode .people-page-header p {
+  color: var(--lmac-color-black);
+  font-size: 1.1rem;
+}
+
+/* People list grid */
+.people-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+/* Person card */
+.person-card {
+  background: white;
+  border: 2px solid var(--lmac-color-gray);
+  border-radius: 8px;
+  padding: 1.5rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.person-card:hover {
+  border-color: var(--lmac-color-primary);
+  box-shadow: 0 4px 8px rgba(213, 2, 131, 0.15);
+  transform: translateY(-2px);
+}
+
+/* Person card header */
+.person-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid var(--lmac-color-gray);
+}
+
+.person-card-header h3 {
+  margin: 0;
+  color: var(--lmac-color-primary);
+  font-size: 1.25rem;
+}
+
+.person-status {
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 0.25rem 0.75rem;
+  border-radius: 12px;
+}
+
+.person-status.completed {
+  background: #4caf50;
+  color: white;
+}
+
+.person-status.pending {
+  background: var(--lmac-color-gray);
+  color: var(--lmac-color-black);
+}
+
+/* Person card body */
+.person-card-body {
+  margin-bottom: 1rem;
+  min-height: 80px;
+}
+
+.person-summary p {
+  margin: 0.5rem 0;
+  font-size: 0.95rem;
+  color: var(--lmac-color-black);
+}
+
+.person-summary strong {
+  color: var(--lmac-color-secondary);
+}
+
+.person-empty {
+  color: #999;
+  font-style: italic;
+  margin: 0;
+}
+
+/* Person card footer */
+.person-card-footer {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.person-edit-button {
+  background: var(--lmac-color-primary);
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 4px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  font-size: 0.95rem;
+}
+
+.person-edit-button:hover {
+  background: var(--lmac-color-primary-dark);
+}
+
+/* Form mode */
+.people-page-wrapper.form-mode .people-page-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid var(--lmac-color-gray);
+}
+
+.people-page-wrapper.form-mode .people-page-header h2 {
+  margin: 0;
+  color: var(--lmac-color-primary);
+}
+
+.back-to-list-button {
+  background: var(--lmac-color-secondary);
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  font-size: 0.95rem;
+}
+
+.back-to-list-button:hover {
+  background: var(--lmac-color-secondary-dark);
+}
+
+.people-page-footer {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 2px solid var(--lmac-color-gray);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.save-person-button {
+  background: var(--lmac-color-primary);
+  color: white;
+  border: none;
+  padding: 0.75rem 2rem;
+  border-radius: 4px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  font-size: 1rem;
+}
+
+.save-person-button:hover {
+  background: var(--lmac-color-primary-dark);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .people-list {
+    grid-template-columns: 1fr;
+  }
+
+  .people-page-wrapper.form-mode .people-page-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

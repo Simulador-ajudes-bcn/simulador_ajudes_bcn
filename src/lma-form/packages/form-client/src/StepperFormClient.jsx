@@ -60,11 +60,9 @@ function StepperFormClientContent({
       if (!validationResult.isValid) {
         event.preventDefault();
         // Store errors in _current state
-        console.log("[StepperFormClient] Validation failed, setting errors:", validationResult.errors);
         setCurrentErrors(validationResult.errors);
       } else {
         // Clear any previous errors
-        console.log("[StepperFormClient] Validation passed, clearing errors");
         clearCurrentErrors();
       }
 
