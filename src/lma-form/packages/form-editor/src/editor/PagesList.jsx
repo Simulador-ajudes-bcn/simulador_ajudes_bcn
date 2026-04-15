@@ -9,9 +9,11 @@ import { Icon } from "form-base";
  */
 function PageTab({ page, activate, isActive }) {
   const className = isActive ? "active" : "";
+  // Support legacy pages that only have 'name' field
+  const displayName = page.verbose_name || page.name || "";
   return (
     <li className={className} onClick={activate}>
-      {page.name}
+      {displayName}
     </li>
   );
 }

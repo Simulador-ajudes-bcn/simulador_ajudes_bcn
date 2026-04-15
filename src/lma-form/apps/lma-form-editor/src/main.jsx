@@ -1,10 +1,15 @@
 import { createRoot } from "react-dom/client";
 import { FormEditor } from "form-editor";
-import { registerCustomFields, getAppConfigFromDataset } from "lma-shared";
+import {
+  registerCustomFields,
+  registerCustomPages,
+  getAppConfigFromDataset,
+} from "lma-shared";
 import "form-editor/styles";
 
-// Register custom fields before rendering
+// Register custom fields and pages before rendering
 registerCustomFields();
+registerCustomPages();
 
 /**
  * Standalone application entry point

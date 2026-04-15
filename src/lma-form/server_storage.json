@@ -1,7 +1,7 @@
 {
   "pages": [
     {
-      "name": "Unitat familiar",
+      "name": "unitat-familiar",
       "type": "common",
       "fields": [
         {
@@ -46,11 +46,12 @@
         }
       ],
       "css_classes": "unitat-familiar",
-      "customPairs": []
+      "customPairs": [],
+      "verbose_name": "Unitat familiar"
     },
     {
-      "name": "Persona",
-      "type": "common",
+      "name": "persones",
+      "type": "people",
       "fields": [
         {
           "text": {
@@ -180,7 +181,11 @@
               },
               "value": "parella",
               "conditions": [
-                {"variable": "edat", "operator": ">=", "value": "18"}
+                {
+                  "variable": "edat",
+                  "operator": ">=",
+                  "value": "18"
+                }
               ]
             },
             {
@@ -218,7 +223,11 @@
               },
               "value": "pare",
               "conditions": [
-                {"variable": "edat", "operator": ">=", "value": "18"}
+                {
+                  "variable": "edat",
+                  "operator": ">=",
+                  "value": "18"
+                }
               ]
             },
             {
@@ -228,7 +237,11 @@
               },
               "value": "avi",
               "conditions": [
-                {"variable": "edat", "operator": ">=", "value": "18"}
+                {
+                  "variable": "edat",
+                  "operator": ">=",
+                  "value": "18"
+                }
               ]
             },
             {
@@ -238,7 +251,11 @@
               },
               "value": "sogre",
               "conditions": [
-                {"variable": "edat", "operator": ">=", "value": "18"}
+                {
+                  "variable": "edat",
+                  "operator": ">=",
+                  "value": "18"
+                }
               ]
             },
             {
@@ -255,7 +272,11 @@
               },
               "value": "cunyat",
               "conditions": [
-                {"variable": "edat", "operator": ">=", "value": "18"}
+                {
+                  "variable": "edat",
+                  "operator": ">=",
+                  "value": "18"
+                }
               ]
             },
             {
@@ -265,7 +286,11 @@
               },
               "value": "gendre",
               "conditions": [
-                {"variable": "edat", "operator": ">=", "value": "18"}
+                {
+                  "variable": "edat",
+                  "operator": ">=",
+                  "value": "18"
+                }
               ]
             },
             {
@@ -680,7 +705,11 @@
               "type": "conditions",
               "props": {
                 "conditions": [
-                  {"variable": "municipi_empadronament", "operator": "==", "value": "barcelona"}
+                  {
+                    "variable": "municipi_empadronament",
+                    "operator": "==",
+                    "value": "barcelona"
+                  }
                 ]
               }
             },
@@ -688,7 +717,11 @@
               "type": "conditions",
               "props": {
                 "conditions": [
-                  {"variable": "municipi_empadronament", "operator": "==", "value": "altres"}
+                  {
+                    "variable": "municipi_empadronament",
+                    "operator": "==",
+                    "value": "altres"
+                  }
                 ]
               }
             }
@@ -722,7 +755,11 @@
               "type": "conditions",
               "props": {
                 "conditions": [
-                  {"variable": "municipi_empadronament", "operator": "==", "value": "barcelona"}
+                  {
+                    "variable": "municipi_empadronament",
+                    "operator": "==",
+                    "value": "barcelona"
+                  }
                 ]
               }
             }
@@ -756,7 +793,11 @@
               "type": "conditions",
               "props": {
                 "conditions": [
-                  {"variable": "municipi_empadronament", "operator": "==", "value": "barcelona"}
+                  {
+                    "variable": "municipi_empadronament",
+                    "operator": "==",
+                    "value": "barcelona"
+                  }
                 ]
               }
             },
@@ -764,7 +805,11 @@
               "type": "conditions",
               "props": {
                 "conditions": [
-                  {"variable": "municipi_empadronament", "operator": "==", "value": "altres"}
+                  {
+                    "variable": "municipi_empadronament",
+                    "operator": "==",
+                    "value": "altres"
+                  }
                 ]
               }
             }
@@ -855,7 +900,11 @@
               },
               "value": "treball_compte_propi",
               "conditions": [
-                {"variable": "situacio_laboral_init", "operator": "==", "value": "estic_treballant"}
+                {
+                  "variable": "situacio_laboral_init",
+                  "operator": "==",
+                  "value": "estic_treballant"
+                }
               ]
             },
             {
@@ -865,7 +914,11 @@
               },
               "value": "treball_compte_daltri_jornada_complerta",
               "conditions": [
-                {"variable": "situacio_laboral_init", "operator": "==", "value": "estic_treballant"}
+                {
+                  "variable": "situacio_laboral_init",
+                  "operator": "==",
+                  "value": "estic_treballant"
+                }
               ]
             },
             {
@@ -875,7 +928,11 @@
               },
               "value": "treball_compte_daltri_jornada_parcial",
               "conditions": [
-                {"variable": "situacio_laboral_init", "operator": "==", "value": "estic_treballant"}
+                {
+                  "variable": "situacio_laboral_init",
+                  "operator": "==",
+                  "value": "estic_treballant"
+                }
               ]
             },
             {
@@ -885,7 +942,11 @@
               },
               "value": "jubilacio_contributiva",
               "conditions": [
-                {"variable": "situacio_laboral_init", "operator": "==", "value": "pensio_jubilacio"}
+                {
+                  "variable": "situacio_laboral_init",
+                  "operator": "==",
+                  "value": "pensio_jubilacio"
+                }
               ]
             },
             {
@@ -895,7 +956,11 @@
               },
               "value": "jubilacio_no_contributiva",
               "conditions": [
-                {"variable": "situacio_laboral_init", "operator": "==", "value": "pensio_jubilacio"}
+                {
+                  "variable": "situacio_laboral_init",
+                  "operator": "==",
+                  "value": "pensio_jubilacio"
+                }
               ]
             },
             {
@@ -905,7 +970,11 @@
               },
               "value": "pensio_viudetat",
               "conditions": [
-                {"variable": "situacio_laboral_init", "operator": "==", "value": "altres_pensions"}
+                {
+                  "variable": "situacio_laboral_init",
+                  "operator": "==",
+                  "value": "altres_pensions"
+                }
               ]
             },
             {
@@ -915,7 +984,11 @@
               },
               "value": "pensio_orfandat",
               "conditions": [
-                {"variable": "situacio_laboral_init", "operator": "==", "value": "altres_pensions"}
+                {
+                  "variable": "situacio_laboral_init",
+                  "operator": "==",
+                  "value": "altres_pensions"
+                }
               ]
             },
             {
@@ -925,7 +998,11 @@
               },
               "value": "incapacitat_permanent_invalidesa",
               "conditions": [
-                {"variable": "situacio_laboral_init", "operator": "==", "value": "altres_pensions"}
+                {
+                  "variable": "situacio_laboral_init",
+                  "operator": "==",
+                  "value": "altres_pensions"
+                }
               ]
             },
             {
@@ -935,7 +1012,11 @@
               },
               "value": "pensio_no_contributiva_invalidesa",
               "conditions": [
-                {"variable": "situacio_laboral_init", "operator": "==", "value": "altres_pensions"}
+                {
+                  "variable": "situacio_laboral_init",
+                  "operator": "==",
+                  "value": "altres_pensions"
+                }
               ]
             },
             {
@@ -945,7 +1026,11 @@
               },
               "value": "sovi",
               "conditions": [
-                {"variable": "situacio_laboral_init", "operator": "==", "value": "altres_pensions"}
+                {
+                  "variable": "situacio_laboral_init",
+                  "operator": "==",
+                  "value": "altres_pensions"
+                }
               ]
             }
           ],
@@ -973,7 +1058,11 @@
               "type": "conditions",
               "props": {
                 "conditions": [
-                  {"variable": "situacio_laboral_init", "operator": "==", "value": "estic_treballant"}
+                  {
+                    "variable": "situacio_laboral_init",
+                    "operator": "==",
+                    "value": "estic_treballant"
+                  }
                 ]
               }
             },
@@ -981,7 +1070,11 @@
               "type": "conditions",
               "props": {
                 "conditions": [
-                  {"variable": "situacio_laboral_init", "operator": "==", "value": "pensio_jubilacio"}
+                  {
+                    "variable": "situacio_laboral_init",
+                    "operator": "==",
+                    "value": "pensio_jubilacio"
+                  }
                 ]
               }
             },
@@ -989,7 +1082,11 @@
               "type": "conditions",
               "props": {
                 "conditions": [
-                  {"variable": "situacio_laboral_init", "operator": "==", "value": "altres_pensions"}
+                  {
+                    "variable": "situacio_laboral_init",
+                    "operator": "==",
+                    "value": "altres_pensions"
+                  }
                 ]
               }
             }
@@ -1109,7 +1206,11 @@
               "type": "conditions",
               "props": {
                 "conditions": [
-                  {"variable": "inscrit_com_a_demandant_docupacio", "operator": "not-empty", "value": ""}
+                  {
+                    "variable": "inscrit_com_a_demandant_docupacio",
+                    "operator": "not-empty",
+                    "value": ""
+                  }
                 ]
               }
             }
@@ -1177,10 +1278,26 @@
               "type": "conditions",
               "props": {
                 "conditions": [
-                  {"variable": "relacio_parentiu", "operator": "not-empty", "value": ""},
-                  {"variable": "relacio_parentiu", "operator": "!=", "value": "cap"},
-                  {"variable": "tipus_document_identitat", "operator": "==", "value": "DNI"},
-                  {"variable": "situacio_laboral_init", "operator": "==", "value": "aturat"}
+                  {
+                    "variable": "relacio_parentiu",
+                    "operator": "not-empty",
+                    "value": ""
+                  },
+                  {
+                    "variable": "relacio_parentiu",
+                    "operator": "!=",
+                    "value": "cap"
+                  },
+                  {
+                    "variable": "tipus_document_identitat",
+                    "operator": "==",
+                    "value": "DNI"
+                  },
+                  {
+                    "variable": "situacio_laboral_init",
+                    "operator": "==",
+                    "value": "aturat"
+                  }
                 ]
               }
             },
@@ -1188,10 +1305,26 @@
               "type": "conditions",
               "props": {
                 "conditions": [
-                  {"variable": "relacio_parentiu", "operator": "not-empty", "value": ""},
-                  {"variable": "relacio_parentiu", "operator": "!=", "value": "cap"},
-                  {"variable": "tipus_document_identitat", "operator": "==", "value": "DNI"},
-                  {"variable": "situacio_laboral", "operator": "==", "value": "treball_compte_daltri_jornada_parcial"}
+                  {
+                    "variable": "relacio_parentiu",
+                    "operator": "not-empty",
+                    "value": ""
+                  },
+                  {
+                    "variable": "relacio_parentiu",
+                    "operator": "!=",
+                    "value": "cap"
+                  },
+                  {
+                    "variable": "tipus_document_identitat",
+                    "operator": "==",
+                    "value": "DNI"
+                  },
+                  {
+                    "variable": "situacio_laboral",
+                    "operator": "==",
+                    "value": "treball_compte_daltri_jornada_parcial"
+                  }
                 ]
               }
             },
@@ -1199,10 +1332,26 @@
               "type": "conditions",
               "props": {
                 "conditions": [
-                  {"variable": "relacio_parentiu", "operator": "not-empty", "value": ""},
-                  {"variable": "relacio_parentiu", "operator": "!=", "value": "cap"},
-                  {"variable": "tipus_document_identitat", "operator": "==", "value": "NIE"},
-                  {"variable": "situacio_laboral_init", "operator": "==", "value": "aturat"}
+                  {
+                    "variable": "relacio_parentiu",
+                    "operator": "not-empty",
+                    "value": ""
+                  },
+                  {
+                    "variable": "relacio_parentiu",
+                    "operator": "!=",
+                    "value": "cap"
+                  },
+                  {
+                    "variable": "tipus_document_identitat",
+                    "operator": "==",
+                    "value": "NIE"
+                  },
+                  {
+                    "variable": "situacio_laboral_init",
+                    "operator": "==",
+                    "value": "aturat"
+                  }
                 ]
               }
             },
@@ -1210,10 +1359,26 @@
               "type": "conditions",
               "props": {
                 "conditions": [
-                  {"variable": "relacio_parentiu", "operator": "not-empty", "value": ""},
-                  {"variable": "relacio_parentiu", "operator": "!=", "value": "cap"},
-                  {"variable": "tipus_document_identitat", "operator": "==", "value": "NIE"},
-                  {"variable": "situacio_laboral", "operator": "==", "value": "treball_compte_daltri_jornada_parcial"}
+                  {
+                    "variable": "relacio_parentiu",
+                    "operator": "not-empty",
+                    "value": ""
+                  },
+                  {
+                    "variable": "relacio_parentiu",
+                    "operator": "!=",
+                    "value": "cap"
+                  },
+                  {
+                    "variable": "tipus_document_identitat",
+                    "operator": "==",
+                    "value": "NIE"
+                  },
+                  {
+                    "variable": "situacio_laboral",
+                    "operator": "==",
+                    "value": "treball_compte_daltri_jornada_parcial"
+                  }
                 ]
               }
             },
@@ -1221,9 +1386,21 @@
               "type": "conditions",
               "props": {
                 "conditions": [
-                  {"variable": "is_the_person_in_front_of_the_computer", "operator": "true", "value": ""},
-                  {"variable": "tipus_document_identitat", "operator": "==", "value": "DNI"},
-                  {"variable": "situacio_laboral_init", "operator": "==", "value": "aturat"}
+                  {
+                    "variable": "is_the_person_in_front_of_the_computer",
+                    "operator": "true",
+                    "value": ""
+                  },
+                  {
+                    "variable": "tipus_document_identitat",
+                    "operator": "==",
+                    "value": "DNI"
+                  },
+                  {
+                    "variable": "situacio_laboral_init",
+                    "operator": "==",
+                    "value": "aturat"
+                  }
                 ]
               }
             },
@@ -1231,9 +1408,21 @@
               "type": "conditions",
               "props": {
                 "conditions": [
-                  {"variable": "is_the_person_in_front_of_the_computer", "operator": "true", "value": ""},
-                  {"variable": "tipus_document_identitat", "operator": "==", "value": "DNI"},
-                  {"variable": "situacio_laboral", "operator": "==", "value": "treball_compte_daltri_jornada_parcial"}
+                  {
+                    "variable": "is_the_person_in_front_of_the_computer",
+                    "operator": "true",
+                    "value": ""
+                  },
+                  {
+                    "variable": "tipus_document_identitat",
+                    "operator": "==",
+                    "value": "DNI"
+                  },
+                  {
+                    "variable": "situacio_laboral",
+                    "operator": "==",
+                    "value": "treball_compte_daltri_jornada_parcial"
+                  }
                 ]
               }
             },
@@ -1241,9 +1430,21 @@
               "type": "conditions",
               "props": {
                 "conditions": [
-                  {"variable": "is_the_person_in_front_of_the_computer", "operator": "true", "value": ""},
-                  {"variable": "tipus_document_identitat", "operator": "==", "value": "NIE"},
-                  {"variable": "situacio_laboral_init", "operator": "==", "value": "aturat"}
+                  {
+                    "variable": "is_the_person_in_front_of_the_computer",
+                    "operator": "true",
+                    "value": ""
+                  },
+                  {
+                    "variable": "tipus_document_identitat",
+                    "operator": "==",
+                    "value": "NIE"
+                  },
+                  {
+                    "variable": "situacio_laboral_init",
+                    "operator": "==",
+                    "value": "aturat"
+                  }
                 ]
               }
             },
@@ -1251,9 +1452,21 @@
               "type": "conditions",
               "props": {
                 "conditions": [
-                  {"variable": "is_the_person_in_front_of_the_computer", "operator": "true", "value": ""},
-                  {"variable": "tipus_document_identitat", "operator": "==", "value": "NIE"},
-                  {"variable": "situacio_laboral", "operator": "==", "value": "treball_compte_daltri_jornada_parcial"}
+                  {
+                    "variable": "is_the_person_in_front_of_the_computer",
+                    "operator": "true",
+                    "value": ""
+                  },
+                  {
+                    "variable": "tipus_document_identitat",
+                    "operator": "==",
+                    "value": "NIE"
+                  },
+                  {
+                    "variable": "situacio_laboral",
+                    "operator": "==",
+                    "value": "treball_compte_daltri_jornada_parcial"
+                  }
                 ]
               }
             }
@@ -1278,7 +1491,11 @@
               "type": "conditions",
               "props": {
                 "conditions": [
-                  {"variable": "ha_treballat_a_l_estranger_6_mesos", "operator": "not-empty", "value": ""}
+                  {
+                    "variable": "ha_treballat_a_l_estranger_6_mesos",
+                    "operator": "not-empty",
+                    "value": ""
+                  }
                 ]
               }
             }
@@ -2664,10 +2881,19 @@
         }
       ],
       "css_classes": null,
-      "customPairs": []
+      "customPairs": [],
+      "verbose_name": "Persones"
     },
     {
-      "name": "Residence",
+      "name": "familia",
+      "type": "family",
+      "fields": [],
+      "css_classes": null,
+      "customPairs": [],
+      "verbose_name": "Familia"
+    },
+    {
+      "name": "residencia",
       "type": "common",
       "fields": [
         {
@@ -2834,7 +3060,11 @@
               "type": "conditions",
               "props": {
                 "conditions": [
-                  {"variable": "relacio_habitatge", "operator": "==", "value": "cessio"}
+                  {
+                    "variable": "relacio_habitatge",
+                    "operator": "==",
+                    "value": "cessio"
+                  }
                 ]
               }
             },
@@ -2842,7 +3072,11 @@
               "type": "conditions",
               "props": {
                 "conditions": [
-                  {"variable": "relacio_habitatge", "operator": "==", "value": "llogater"}
+                  {
+                    "variable": "relacio_habitatge",
+                    "operator": "==",
+                    "value": "llogater"
+                  }
                 ]
               }
             },
@@ -2850,7 +3084,11 @@
               "type": "conditions",
               "props": {
                 "conditions": [
-                  {"variable": "relacio_habitatge", "operator": "==", "value": "cessio_habitacio"}
+                  {
+                    "variable": "relacio_habitatge",
+                    "operator": "==",
+                    "value": "cessio_habitacio"
+                  }
                 ]
               }
             },
@@ -2858,7 +3096,11 @@
               "type": "conditions",
               "props": {
                 "conditions": [
-                  {"variable": "relacio_habitatge", "operator": "==", "value": "lloguer_habitacio"}
+                  {
+                    "variable": "relacio_habitatge",
+                    "operator": "==",
+                    "value": "lloguer_habitacio"
+                  }
                 ]
               }
             }
@@ -2883,8 +3125,16 @@
               "type": "conditions",
               "props": {
                 "conditions": [
-                  {"variable": "relacio_habitatge", "operator": "==", "value": "cessio"},
-                  {"variable": "existeix_deute_en_el_pagament_del_lloguer", "operator": "true", "value": ""}
+                  {
+                    "variable": "relacio_habitatge",
+                    "operator": "==",
+                    "value": "cessio"
+                  },
+                  {
+                    "variable": "existeix_deute_en_el_pagament_del_lloguer",
+                    "operator": "true",
+                    "value": ""
+                  }
                 ]
               }
             },
@@ -2892,8 +3142,16 @@
               "type": "conditions",
               "props": {
                 "conditions": [
-                  {"variable": "relacio_habitatge", "operator": "==", "value": "llogater"},
-                  {"variable": "existeix_deute_en_el_pagament_del_lloguer", "operator": "true", "value": ""}
+                  {
+                    "variable": "relacio_habitatge",
+                    "operator": "==",
+                    "value": "llogater"
+                  },
+                  {
+                    "variable": "existeix_deute_en_el_pagament_del_lloguer",
+                    "operator": "true",
+                    "value": ""
+                  }
                 ]
               }
             },
@@ -2901,8 +3159,16 @@
               "type": "conditions",
               "props": {
                 "conditions": [
-                  {"variable": "relacio_habitatge", "operator": "==", "value": "cessio_habitacio"},
-                  {"variable": "existeix_deute_en_el_pagament_del_lloguer", "operator": "true", "value": ""}
+                  {
+                    "variable": "relacio_habitatge",
+                    "operator": "==",
+                    "value": "cessio_habitacio"
+                  },
+                  {
+                    "variable": "existeix_deute_en_el_pagament_del_lloguer",
+                    "operator": "true",
+                    "value": ""
+                  }
                 ]
               }
             },
@@ -2910,8 +3176,16 @@
               "type": "conditions",
               "props": {
                 "conditions": [
-                  {"variable": "relacio_habitatge", "operator": "==", "value": "lloguer_habitacio"},
-                  {"variable": "existeix_deute_en_el_pagament_del_lloguer", "operator": "true", "value": ""}
+                  {
+                    "variable": "relacio_habitatge",
+                    "operator": "==",
+                    "value": "lloguer_habitacio"
+                  },
+                  {
+                    "variable": "existeix_deute_en_el_pagament_del_lloguer",
+                    "operator": "true",
+                    "value": ""
+                  }
                 ]
               }
             }
@@ -2936,8 +3210,16 @@
               "type": "conditions",
               "props": {
                 "conditions": [
-                  {"variable": "relacio_habitatge", "operator": "==", "value": "cessio"},
-                  {"variable": "existeix_deute_en_el_pagament_del_lloguer", "operator": "true", "value": ""}
+                  {
+                    "variable": "relacio_habitatge",
+                    "operator": "==",
+                    "value": "cessio"
+                  },
+                  {
+                    "variable": "existeix_deute_en_el_pagament_del_lloguer",
+                    "operator": "true",
+                    "value": ""
+                  }
                 ]
               }
             },
@@ -2945,8 +3227,16 @@
               "type": "conditions",
               "props": {
                 "conditions": [
-                  {"variable": "relacio_habitatge", "operator": "==", "value": "llogater"},
-                  {"variable": "existeix_deute_en_el_pagament_del_lloguer", "operator": "true", "value": ""}
+                  {
+                    "variable": "relacio_habitatge",
+                    "operator": "==",
+                    "value": "llogater"
+                  },
+                  {
+                    "variable": "existeix_deute_en_el_pagament_del_lloguer",
+                    "operator": "true",
+                    "value": ""
+                  }
                 ]
               }
             },
@@ -2954,8 +3244,16 @@
               "type": "conditions",
               "props": {
                 "conditions": [
-                  {"variable": "relacio_habitatge", "operator": "==", "value": "cessio_habitacio"},
-                  {"variable": "existeix_deute_en_el_pagament_del_lloguer", "operator": "true", "value": ""}
+                  {
+                    "variable": "relacio_habitatge",
+                    "operator": "==",
+                    "value": "cessio_habitacio"
+                  },
+                  {
+                    "variable": "existeix_deute_en_el_pagament_del_lloguer",
+                    "operator": "true",
+                    "value": ""
+                  }
                 ]
               }
             },
@@ -2963,8 +3261,16 @@
               "type": "conditions",
               "props": {
                 "conditions": [
-                  {"variable": "relacio_habitatge", "operator": "==", "value": "lloguer_habitacio"},
-                  {"variable": "existeix_deute_en_el_pagament_del_lloguer", "operator": "true", "value": ""}
+                  {
+                    "variable": "relacio_habitatge",
+                    "operator": "==",
+                    "value": "lloguer_habitacio"
+                  },
+                  {
+                    "variable": "existeix_deute_en_el_pagament_del_lloguer",
+                    "operator": "true",
+                    "value": ""
+                  }
                 ]
               }
             }
@@ -2998,8 +3304,16 @@
               "type": "conditions",
               "props": {
                 "conditions": [
-                  {"variable": "relacio_habitatge", "operator": "==", "value": "cessio"},
-                  {"variable": "existeix_deute_en_el_pagament_del_lloguer", "operator": "true", "value": ""}
+                  {
+                    "variable": "relacio_habitatge",
+                    "operator": "==",
+                    "value": "cessio"
+                  },
+                  {
+                    "variable": "existeix_deute_en_el_pagament_del_lloguer",
+                    "operator": "true",
+                    "value": ""
+                  }
                 ]
               }
             },
@@ -3007,8 +3321,16 @@
               "type": "conditions",
               "props": {
                 "conditions": [
-                  {"variable": "relacio_habitatge", "operator": "==", "value": "llogater"},
-                  {"variable": "existeix_deute_en_el_pagament_del_lloguer", "operator": "true", "value": ""}
+                  {
+                    "variable": "relacio_habitatge",
+                    "operator": "==",
+                    "value": "llogater"
+                  },
+                  {
+                    "variable": "existeix_deute_en_el_pagament_del_lloguer",
+                    "operator": "true",
+                    "value": ""
+                  }
                 ]
               }
             },
@@ -3016,8 +3338,16 @@
               "type": "conditions",
               "props": {
                 "conditions": [
-                  {"variable": "relacio_habitatge", "operator": "==", "value": "cessio_habitacio"},
-                  {"variable": "existeix_deute_en_el_pagament_del_lloguer", "operator": "true", "value": ""}
+                  {
+                    "variable": "relacio_habitatge",
+                    "operator": "==",
+                    "value": "cessio_habitacio"
+                  },
+                  {
+                    "variable": "existeix_deute_en_el_pagament_del_lloguer",
+                    "operator": "true",
+                    "value": ""
+                  }
                 ]
               }
             },
@@ -3025,8 +3355,16 @@
               "type": "conditions",
               "props": {
                 "conditions": [
-                  {"variable": "relacio_habitatge", "operator": "==", "value": "lloguer_habitacio"},
-                  {"variable": "existeix_deute_en_el_pagament_del_lloguer", "operator": "true", "value": ""}
+                  {
+                    "variable": "relacio_habitatge",
+                    "operator": "==",
+                    "value": "lloguer_habitacio"
+                  },
+                  {
+                    "variable": "existeix_deute_en_el_pagament_del_lloguer",
+                    "operator": "true",
+                    "value": ""
+                  }
                 ]
               }
             }
@@ -3051,7 +3389,11 @@
               "type": "conditions",
               "props": {
                 "conditions": [
-                  {"variable": "relacio_habitatge", "operator": "==", "value": "propietari_hipoteca"}
+                  {
+                    "variable": "relacio_habitatge",
+                    "operator": "==",
+                    "value": "propietari_hipoteca"
+                  }
                 ]
               }
             }
@@ -3076,8 +3418,16 @@
               "type": "conditions",
               "props": {
                 "conditions": [
-                  {"variable": "relacio_habitatge", "operator": "==", "value": "propietari_hipoteca"},
-                  {"variable": "existeix_deute_en_el_pagament_de_la_hipoteca", "operator": "true", "value": ""}
+                  {
+                    "variable": "relacio_habitatge",
+                    "operator": "==",
+                    "value": "propietari_hipoteca"
+                  },
+                  {
+                    "variable": "existeix_deute_en_el_pagament_de_la_hipoteca",
+                    "operator": "true",
+                    "value": ""
+                  }
                 ]
               }
             }
@@ -3102,7 +3452,11 @@
               "type": "conditions",
               "props": {
                 "conditions": [
-                  {"variable": "relacio_habitatge", "operator": "==", "value": "cessio"}
+                  {
+                    "variable": "relacio_habitatge",
+                    "operator": "==",
+                    "value": "cessio"
+                  }
                 ]
               }
             },
@@ -3110,7 +3464,11 @@
               "type": "conditions",
               "props": {
                 "conditions": [
-                  {"variable": "relacio_habitatge", "operator": "==", "value": "llogater"}
+                  {
+                    "variable": "relacio_habitatge",
+                    "operator": "==",
+                    "value": "llogater"
+                  }
                 ]
               }
             },
@@ -3118,7 +3476,11 @@
               "type": "conditions",
               "props": {
                 "conditions": [
-                  {"variable": "relacio_habitatge", "operator": "==", "value": "cessio_habitacio"}
+                  {
+                    "variable": "relacio_habitatge",
+                    "operator": "==",
+                    "value": "cessio_habitacio"
+                  }
                 ]
               }
             },
@@ -3126,7 +3488,11 @@
               "type": "conditions",
               "props": {
                 "conditions": [
-                  {"variable": "relacio_habitatge", "operator": "==", "value": "lloguer_habitacio"}
+                  {
+                    "variable": "relacio_habitatge",
+                    "operator": "==",
+                    "value": "lloguer_habitacio"
+                  }
                 ]
               }
             },
@@ -3134,7 +3500,11 @@
               "type": "conditions",
               "props": {
                 "conditions": [
-                  {"variable": "relacio_habitatge", "operator": "==", "value": "no_en_te"}
+                  {
+                    "variable": "relacio_habitatge",
+                    "operator": "==",
+                    "value": "no_en_te"
+                  }
                 ]
               }
             },
@@ -3142,7 +3512,11 @@
               "type": "conditions",
               "props": {
                 "conditions": [
-                  {"variable": "relacio_habitatge", "operator": "==", "value": "altres"}
+                  {
+                    "variable": "relacio_habitatge",
+                    "operator": "==",
+                    "value": "altres"
+                  }
                 ]
               }
             }
@@ -3167,8 +3541,16 @@
               "type": "conditions",
               "props": {
                 "conditions": [
-                  {"variable": "relacio_habitatge", "operator": "==", "value": "no_en_te"},
-                  {"variable": "ha_perdut_lhabitatge_en_els_ultims_2_anys", "operator": "true", "value": ""}
+                  {
+                    "variable": "relacio_habitatge",
+                    "operator": "==",
+                    "value": "no_en_te"
+                  },
+                  {
+                    "variable": "ha_perdut_lhabitatge_en_els_ultims_2_anys",
+                    "operator": "true",
+                    "value": ""
+                  }
                 ]
               }
             }
@@ -3193,7 +3575,11 @@
               "type": "conditions",
               "props": {
                 "conditions": [
-                  {"variable": "relacio_habitatge", "operator": "==", "value": "cessio"}
+                  {
+                    "variable": "relacio_habitatge",
+                    "operator": "==",
+                    "value": "cessio"
+                  }
                 ]
               }
             },
@@ -3201,7 +3587,11 @@
               "type": "conditions",
               "props": {
                 "conditions": [
-                  {"variable": "relacio_habitatge", "operator": "==", "value": "llogater"}
+                  {
+                    "variable": "relacio_habitatge",
+                    "operator": "==",
+                    "value": "llogater"
+                  }
                 ]
               }
             },
@@ -3209,7 +3599,11 @@
               "type": "conditions",
               "props": {
                 "conditions": [
-                  {"variable": "relacio_habitatge", "operator": "==", "value": "cessio_habitacio"}
+                  {
+                    "variable": "relacio_habitatge",
+                    "operator": "==",
+                    "value": "cessio_habitacio"
+                  }
                 ]
               }
             },
@@ -3217,7 +3611,11 @@
               "type": "conditions",
               "props": {
                 "conditions": [
-                  {"variable": "relacio_habitatge", "operator": "==", "value": "lloguer_habitacio"}
+                  {
+                    "variable": "relacio_habitatge",
+                    "operator": "==",
+                    "value": "lloguer_habitacio"
+                  }
                 ]
               }
             },
@@ -3225,7 +3623,11 @@
               "type": "conditions",
               "props": {
                 "conditions": [
-                  {"variable": "relacio_habitatge", "operator": "==", "value": "propietari"}
+                  {
+                    "variable": "relacio_habitatge",
+                    "operator": "==",
+                    "value": "propietari"
+                  }
                 ]
               }
             },
@@ -3233,7 +3635,11 @@
               "type": "conditions",
               "props": {
                 "conditions": [
-                  {"variable": "relacio_habitatge", "operator": "==", "value": "propietari_hipoteca"}
+                  {
+                    "variable": "relacio_habitatge",
+                    "operator": "==",
+                    "value": "propietari_hipoteca"
+                  }
                 ]
               }
             },
@@ -3241,7 +3647,11 @@
               "type": "conditions",
               "props": {
                 "conditions": [
-                  {"variable": "proper_contracte_de_lloguer", "operator": "true", "value": ""}
+                  {
+                    "variable": "proper_contracte_de_lloguer",
+                    "operator": "true",
+                    "value": ""
+                  }
                 ]
               }
             }
@@ -3266,7 +3676,11 @@
               "type": "conditions",
               "props": {
                 "conditions": [
-                  {"variable": "relacio_habitatge", "operator": "==", "value": "cessio"}
+                  {
+                    "variable": "relacio_habitatge",
+                    "operator": "==",
+                    "value": "cessio"
+                  }
                 ]
               }
             },
@@ -3274,7 +3688,11 @@
               "type": "conditions",
               "props": {
                 "conditions": [
-                  {"variable": "relacio_habitatge", "operator": "==", "value": "llogater"}
+                  {
+                    "variable": "relacio_habitatge",
+                    "operator": "==",
+                    "value": "llogater"
+                  }
                 ]
               }
             },
@@ -3282,7 +3700,11 @@
               "type": "conditions",
               "props": {
                 "conditions": [
-                  {"variable": "relacio_habitatge", "operator": "==", "value": "cessio_habitacio"}
+                  {
+                    "variable": "relacio_habitatge",
+                    "operator": "==",
+                    "value": "cessio_habitacio"
+                  }
                 ]
               }
             },
@@ -3290,7 +3712,11 @@
               "type": "conditions",
               "props": {
                 "conditions": [
-                  {"variable": "relacio_habitatge", "operator": "==", "value": "lloguer_habitacio"}
+                  {
+                    "variable": "relacio_habitatge",
+                    "operator": "==",
+                    "value": "lloguer_habitacio"
+                  }
                 ]
               }
             },
@@ -3298,7 +3724,11 @@
               "type": "conditions",
               "props": {
                 "conditions": [
-                  {"variable": "proper_contracte_de_lloguer", "operator": "true", "value": ""}
+                  {
+                    "variable": "proper_contracte_de_lloguer",
+                    "operator": "true",
+                    "value": ""
+                  }
                 ]
               }
             }
@@ -3323,7 +3753,11 @@
               "type": "conditions",
               "props": {
                 "conditions": [
-                  {"variable": "relacio_habitatge", "operator": "==", "value": "propietari_hipoteca"}
+                  {
+                    "variable": "relacio_habitatge",
+                    "operator": "==",
+                    "value": "propietari_hipoteca"
+                  }
                 ]
               }
             }
@@ -3366,7 +3800,11 @@
               "type": "conditions",
               "props": {
                 "conditions": [
-                  {"variable": "relacio_habitatge", "operator": "==", "value": "cessio"}
+                  {
+                    "variable": "relacio_habitatge",
+                    "operator": "==",
+                    "value": "cessio"
+                  }
                 ]
               }
             },
@@ -3374,7 +3812,11 @@
               "type": "conditions",
               "props": {
                 "conditions": [
-                  {"variable": "relacio_habitatge", "operator": "==", "value": "llogater"}
+                  {
+                    "variable": "relacio_habitatge",
+                    "operator": "==",
+                    "value": "llogater"
+                  }
                 ]
               }
             },
@@ -3382,7 +3824,11 @@
               "type": "conditions",
               "props": {
                 "conditions": [
-                  {"variable": "relacio_habitatge", "operator": "==", "value": "cessio_habitacio"}
+                  {
+                    "variable": "relacio_habitatge",
+                    "operator": "==",
+                    "value": "cessio_habitacio"
+                  }
                 ]
               }
             },
@@ -3390,7 +3836,11 @@
               "type": "conditions",
               "props": {
                 "conditions": [
-                  {"variable": "relacio_habitatge", "operator": "==", "value": "lloguer_habitacio"}
+                  {
+                    "variable": "relacio_habitatge",
+                    "operator": "==",
+                    "value": "lloguer_habitacio"
+                  }
                 ]
               }
             },
@@ -3398,7 +3848,11 @@
               "type": "conditions",
               "props": {
                 "conditions": [
-                  {"variable": "proper_contracte_de_lloguer", "operator": "true", "value": ""}
+                  {
+                    "variable": "proper_contracte_de_lloguer",
+                    "operator": "true",
+                    "value": ""
+                  }
                 ]
               }
             }
@@ -3433,7 +3887,11 @@
               "type": "conditions",
               "props": {
                 "conditions": [
-                  {"variable": "relacio_habitatge", "operator": "==", "value": "propietari"}
+                  {
+                    "variable": "relacio_habitatge",
+                    "operator": "==",
+                    "value": "propietari"
+                  }
                 ]
               }
             }
@@ -3518,7 +3976,11 @@
               "type": "conditions",
               "props": {
                 "conditions": [
-                  {"variable": "relacio_habitatge", "operator": "==", "value": "propietari_hipoteca"}
+                  {
+                    "variable": "relacio_habitatge",
+                    "operator": "==",
+                    "value": "propietari_hipoteca"
+                  }
                 ]
               }
             }
@@ -3626,7 +4088,11 @@
               "type": "conditions",
               "props": {
                 "conditions": [
-                  {"variable": "relacio_habitatge", "operator": "==", "value": "cessio"}
+                  {
+                    "variable": "relacio_habitatge",
+                    "operator": "==",
+                    "value": "cessio"
+                  }
                 ]
               }
             },
@@ -3634,7 +4100,11 @@
               "type": "conditions",
               "props": {
                 "conditions": [
-                  {"variable": "relacio_habitatge", "operator": "==", "value": "llogater"}
+                  {
+                    "variable": "relacio_habitatge",
+                    "operator": "==",
+                    "value": "llogater"
+                  }
                 ]
               }
             },
@@ -3642,7 +4112,11 @@
               "type": "conditions",
               "props": {
                 "conditions": [
-                  {"variable": "relacio_habitatge", "operator": "==", "value": "cessio_habitacio"}
+                  {
+                    "variable": "relacio_habitatge",
+                    "operator": "==",
+                    "value": "cessio_habitacio"
+                  }
                 ]
               }
             },
@@ -3650,7 +4124,11 @@
               "type": "conditions",
               "props": {
                 "conditions": [
-                  {"variable": "relacio_habitatge", "operator": "==", "value": "lloguer_habitacio"}
+                  {
+                    "variable": "relacio_habitatge",
+                    "operator": "==",
+                    "value": "lloguer_habitacio"
+                  }
                 ]
               }
             }
@@ -3684,8 +4162,16 @@
               "type": "conditions",
               "props": {
                 "conditions": [
-                  {"variable": "relacio_habitatge", "operator": "==", "value": "cessio"},
-                  {"variable": "existeix_deute_en_el_pagament_del_lloguer", "operator": "true", "value": ""}
+                  {
+                    "variable": "relacio_habitatge",
+                    "operator": "==",
+                    "value": "cessio"
+                  },
+                  {
+                    "variable": "existeix_deute_en_el_pagament_del_lloguer",
+                    "operator": "true",
+                    "value": ""
+                  }
                 ]
               }
             },
@@ -3693,8 +4179,16 @@
               "type": "conditions",
               "props": {
                 "conditions": [
-                  {"variable": "relacio_habitatge", "operator": "==", "value": "llogater"},
-                  {"variable": "existeix_deute_en_el_pagament_del_lloguer", "operator": "true", "value": ""}
+                  {
+                    "variable": "relacio_habitatge",
+                    "operator": "==",
+                    "value": "llogater"
+                  },
+                  {
+                    "variable": "existeix_deute_en_el_pagament_del_lloguer",
+                    "operator": "true",
+                    "value": ""
+                  }
                 ]
               }
             },
@@ -3702,8 +4196,16 @@
               "type": "conditions",
               "props": {
                 "conditions": [
-                  {"variable": "relacio_habitatge", "operator": "==", "value": "cessio_habitacio"},
-                  {"variable": "existeix_deute_en_el_pagament_del_lloguer", "operator": "true", "value": ""}
+                  {
+                    "variable": "relacio_habitatge",
+                    "operator": "==",
+                    "value": "cessio_habitacio"
+                  },
+                  {
+                    "variable": "existeix_deute_en_el_pagament_del_lloguer",
+                    "operator": "true",
+                    "value": ""
+                  }
                 ]
               }
             },
@@ -3711,8 +4213,16 @@
               "type": "conditions",
               "props": {
                 "conditions": [
-                  {"variable": "relacio_habitatge", "operator": "==", "value": "lloguer_habitacio"},
-                  {"variable": "existeix_deute_en_el_pagament_del_lloguer", "operator": "true", "value": ""}
+                  {
+                    "variable": "relacio_habitatge",
+                    "operator": "==",
+                    "value": "lloguer_habitacio"
+                  },
+                  {
+                    "variable": "existeix_deute_en_el_pagament_del_lloguer",
+                    "operator": "true",
+                    "value": ""
+                  }
                 ]
               }
             }
@@ -3737,7 +4247,11 @@
               "type": "conditions",
               "props": {
                 "conditions": [
-                  {"variable": "existeix_deute_en_el_pagament_de_la_hipoteca", "operator": "true", "value": ""}
+                  {
+                    "variable": "existeix_deute_en_el_pagament_de_la_hipoteca",
+                    "operator": "true",
+                    "value": ""
+                  }
                 ]
               }
             }
@@ -3762,7 +4276,11 @@
               "type": "conditions",
               "props": {
                 "conditions": [
-                  {"variable": "relacio_habitatge", "operator": "==", "value": "cessio"}
+                  {
+                    "variable": "relacio_habitatge",
+                    "operator": "==",
+                    "value": "cessio"
+                  }
                 ]
               }
             },
@@ -3770,7 +4288,11 @@
               "type": "conditions",
               "props": {
                 "conditions": [
-                  {"variable": "relacio_habitatge", "operator": "==", "value": "llogater"}
+                  {
+                    "variable": "relacio_habitatge",
+                    "operator": "==",
+                    "value": "llogater"
+                  }
                 ]
               }
             },
@@ -3778,7 +4300,11 @@
               "type": "conditions",
               "props": {
                 "conditions": [
-                  {"variable": "relacio_habitatge", "operator": "==", "value": "cessio_habitacio"}
+                  {
+                    "variable": "relacio_habitatge",
+                    "operator": "==",
+                    "value": "cessio_habitacio"
+                  }
                 ]
               }
             },
@@ -3786,7 +4312,11 @@
               "type": "conditions",
               "props": {
                 "conditions": [
-                  {"variable": "relacio_habitatge", "operator": "==", "value": "lloguer_habitacio"}
+                  {
+                    "variable": "relacio_habitatge",
+                    "operator": "==",
+                    "value": "lloguer_habitacio"
+                  }
                 ]
               }
             },
@@ -3794,7 +4324,11 @@
               "type": "conditions",
               "props": {
                 "conditions": [
-                  {"variable": "relacio_habitatge", "operator": "==", "value": "propietari"}
+                  {
+                    "variable": "relacio_habitatge",
+                    "operator": "==",
+                    "value": "propietari"
+                  }
                 ]
               }
             },
@@ -3802,7 +4336,11 @@
               "type": "conditions",
               "props": {
                 "conditions": [
-                  {"variable": "relacio_habitatge", "operator": "==", "value": "propietari_hipoteca"}
+                  {
+                    "variable": "relacio_habitatge",
+                    "operator": "==",
+                    "value": "propietari_hipoteca"
+                  }
                 ]
               }
             },
@@ -3810,7 +4348,11 @@
               "type": "conditions",
               "props": {
                 "conditions": [
-                  {"variable": "proper_contracte_de_lloguer", "operator": "true", "value": ""}
+                  {
+                    "variable": "proper_contracte_de_lloguer",
+                    "operator": "true",
+                    "value": ""
+                  }
                 ]
               }
             }
@@ -4070,7 +4612,8 @@
         }
       ],
       "css_classes": null,
-      "customPairs": []
+      "customPairs": [],
+      "verbose_name": "Residència"
     }
   ],
   "i18nContext": [

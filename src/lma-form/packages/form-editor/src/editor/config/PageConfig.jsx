@@ -11,7 +11,9 @@ export function PageConfig({ page }) {
   const { removeCurrentPage, updateCurrentPageName, updateCurrentPage } =
     usePages();
   const [isEditing, setIsEditing] = useState(false);
-  const [editName, setEditName] = useState(page?.name || "");
+  const [editVerboseName, setEditVerboseName] = useState(
+    page?.verbose_name || page?.name || "",
+  );
 
   if (!page) return <></>;
 
@@ -21,14 +23,18 @@ export function PageConfig({ page }) {
   // Get the config component for the current page type
   const PageConfigComponent = getPageConfig(currentPageType);
 
+  // Support legacy pages that only have 'name' field
+  const verboseName = page.verbose_name || page.name || "";
+  const slugName = page.name || "";
+
   const handleEditClick = () => {
-    setEditName(page.name);
+    setEditVerboseName(verboseName);
     setIsEditing(true);
   };
 
   const handleSave = () => {
-    if (editName.trim()) {
-      updateCurrentPageName(editName.trim());
+    if (editVerboseName.trim()) {
+      updateCurrentPageName(editVerboseName.trim());
     }
     setIsEditing(false);
   };
@@ -37,7 +43,7 @@ export function PageConfig({ page }) {
     if (e.key === "Enter") {
       handleSave();
     } else if (e.key === "Escape") {
-      setEditName(page.name);
+      setEditVerboseName(verboseName);
       setIsEditing(false);
     }
   };
@@ -53,14 +59,14 @@ export function PageConfig({ page }) {
           {isEditing ? (
             <input
               type="text"
-              value={editName}
-              onChange={(e) => setEditName(e.target.value)}
+              value={editVerboseName}
+              onChange={(e) => setEditVerboseName(e.target.value)}
               onBlur={handleSave}
               onKeyDown={handleKeyDown}
               autoFocus
             />
           ) : (
-            <h2>{page.name}</h2>
+            <h2>{verboseName}</h2>
           )}
           <button onClick={handleEditClick}>
             <Icon name="pencil" />
@@ -71,6 +77,10 @@ export function PageConfig({ page }) {
         </button>
       </div>
       <div className="config-page-content">
+        <label>
+          Nom (slug)
+          <input type="text" value={slugName} readOnly disabled />
+        </label>
         <label>
           Tipus de pàgina
           <select value={currentPageType} onChange={handleTypeChange}>
