@@ -24,6 +24,7 @@ function StepperFormClientContent({
     getCurrentPageValues,
     setCurrentErrors,
     clearCurrentErrors,
+    setCurrentFieldValue,
   } = useFormState();
 
   // Initialize _current from current page when page changes
@@ -64,6 +65,33 @@ function StepperFormClientContent({
       } else {
         // Clear any previous errors
         clearCurrentErrors();
+
+        // Check if validation result includes a special action (e.g., save person and return to list)
+        if (validationResult.savePersonAndReturnToList) {
+          console.log("[StepperFormClient] Handling savePersonAndReturnToList action");
+
+          // Save person data to _people array
+          const updatedPeople = [...(validationResult.people || [])];
+          updatedPeople[validationResult.personIndex] = {
+            index: validationResult.personIndex,
+            data: validationResult.personData,
+          };
+
+          // Update state: save people, switch to list mode, clear form fields
+          setCurrentFieldValue("_people", updatedPeople);
+          setCurrentFieldValue("_mode", "list");
+          setCurrentFieldValue("_currentPersonIndex", null);
+
+          // Clear all form fields (except internal fields)
+          Object.keys(validationResult.personData).forEach((key) => {
+            setCurrentFieldValue(key, undefined);
+          });
+
+          // Prevent navigation - stay on the same page
+          event.preventDefault();
+          console.log("[StepperFormClient] Person saved, returned to list mode");
+          return;
+        }
       }
 
       // Call onPageChange hook if provided

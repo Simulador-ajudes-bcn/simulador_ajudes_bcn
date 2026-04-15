@@ -840,21 +840,6 @@ body {
   width: 100%;
 }
 
-.people-page-wrapper.list-mode .people-page-header {
-  margin-bottom: 2rem;
-  text-align: center;
-}
-
-.people-page-wrapper.list-mode .people-page-header h2 {
-  color: var(--lmac-color-primary);
-  margin-bottom: 0.5rem;
-}
-
-.people-page-wrapper.list-mode .people-page-header p {
-  color: var(--lmac-color-black);
-  font-size: 1.1rem;
-}
-
 /* People list grid */
 .people-list {
   display: grid;
@@ -937,7 +922,8 @@ body {
 /* Person card footer */
 .person-card-footer {
   display: flex;
-  justify-content: flex-end;
+  justify-content: space-between;
+  align-items: center;
 }
 
 .person-edit-button {
@@ -956,59 +942,34 @@ body {
   background: var(--lmac-color-primary-dark);
 }
 
-/* Form mode */
-.people-page-wrapper.form-mode .people-page-header {
+.person-card-footer .person-remove-button {
+  background-color: transparent;
+  background: transparent;
+  border: none;
+  padding: 0.5rem;
+  cursor: pointer;
   display: flex;
   align-items: center;
-  gap: 1rem;
+  justify-content: center;
+  color: var(--lmac-color-darkest-gray);
+}
+
+.person-remove-button svg {
+  width: 20px;
+  height: 20px;
+  stroke: #999;
+}
+
+/* Form mode */
+.people-page-wrapper.form-mode .people-page-header {
   margin-bottom: 2rem;
   padding-bottom: 1rem;
   border-bottom: 2px solid var(--lmac-color-gray);
 }
 
 .people-page-wrapper.form-mode .people-page-header h2 {
-  margin: 0;
+  margin: 0 0 0.5rem 0;
   color: var(--lmac-color-primary);
-}
-
-.back-to-list-button {
-  background: var(--lmac-color-secondary);
-  color: white;
-  border: none;
-  padding: 0.5rem 1rem;
-  border-radius: 4px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.3s ease;
-  font-size: 0.95rem;
-}
-
-.back-to-list-button:hover {
-  background: var(--lmac-color-secondary-dark);
-}
-
-.people-page-footer {
-  margin-top: 2rem;
-  padding-top: 1.5rem;
-  border-top: 2px solid var(--lmac-color-gray);
-  display: flex;
-  justify-content: flex-end;
-}
-
-.save-person-button {
-  background: var(--lmac-color-primary);
-  color: white;
-  border: none;
-  padding: 0.75rem 2rem;
-  border-radius: 4px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.3s ease;
-  font-size: 1rem;
-}
-
-.save-person-button:hover {
-  background: var(--lmac-color-primary-dark);
 }
 
 /* Responsive design */
@@ -1016,9 +977,16 @@ body {
   .people-list {
     grid-template-columns: 1fr;
   }
+}
 
-  .people-page-wrapper.form-mode .people-page-header {
-    flex-direction: column;
-    align-items: flex-start;
-  }
+/* Form mode hint */
+.form-mode-hint {
+  color: var(--lmac-color-secondary);
+  font-size: 0.95rem;
+  margin: 0;
+  font-style: italic;
+}
+
+.people-page-wrapper.form-mode .people-page-header {
+  text-align: center;
 }
