@@ -416,24 +416,23 @@ body {
 
   /* Money input with currency symbol */
   .money-input-container {
-    position: relative;
-    display: inline-block;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.5rem;
     width: 100%;
     max-width: 480px;
   }
 
   .money-input-container input {
-    padding-right: 3rem;
+    flex: 1;
+    min-width: 0;
   }
 
   .money-input-currency {
-    position: absolute;
-    right: 1.2rem;
-    top: 50%;
-    transform: translateY(-50%);
     font-size: 1.83rem;
     color: var(--lmac-color-darkest-gray);
-    pointer-events: none;
+    flex-shrink: 0;
   }
 
   /* ============================================

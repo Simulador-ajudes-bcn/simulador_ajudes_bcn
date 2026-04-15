@@ -402,6 +402,16 @@ button {
     background: var(--color-bg-tertiary);
     box-sizing: border-box;
   }
+
+  .money-input-container {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+
+    span {
+      margin-left: .5rem;
+    }
+  }
 }
 
 /* Radio Selector Field */
