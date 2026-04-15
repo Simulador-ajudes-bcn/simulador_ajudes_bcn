@@ -44,7 +44,9 @@
           "config": [
             {
               "type": "required",
-              "props": {}
+              "props": {
+                "message": ""
+              }
             }
           ],
           "css_classes": null
@@ -2894,11 +2896,27 @@
       "type": "family",
       "fields": [
         {
-          "type": "title",
+          "type": "yesno",
           "config": [],
-          "text": {
-            "text": "familia",
-            "mode": 0
+          "label": {
+            "text": "te_carnet_familia_numerosa",
+            "mode": 1
+          }
+        },
+        {
+          "type": "yesno",
+          "config": [],
+          "label": {
+            "text": "te_carnet_monoparental",
+            "mode": 1
+          }
+        },
+        {
+          "type": "yesno",
+          "config": [],
+          "label": {
+            "text": "embarac",
+            "mode": 1
           }
         }
       ],

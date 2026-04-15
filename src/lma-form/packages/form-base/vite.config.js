@@ -6,7 +6,7 @@ export default defineConfig({
   plugins: [react()],
   build: {
     lib: {
-      entry: resolve(__dirname, "src/index.jsx"),
+      entry: resolve(__dirname, "src/index.js"),
       name: "FormRenderer",
       fileName: (format) => `form-base.${format}.js`,
       formats: ["es", "cjs"],

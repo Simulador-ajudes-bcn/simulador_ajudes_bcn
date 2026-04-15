@@ -414,6 +414,28 @@ body {
     padding-right: 3.5rem;
   }
 
+  /* Money input with currency symbol */
+  .money-input-container {
+    position: relative;
+    display: inline-block;
+    width: 100%;
+    max-width: 480px;
+  }
+
+  .money-input-container input {
+    padding-right: 3rem;
+  }
+
+  .money-input-currency {
+    position: absolute;
+    right: 1.2rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.83rem;
+    color: var(--lmac-color-darkest-gray);
+    pointer-events: none;
+  }
+
   /* ============================================
    YES/NO BUTTONS
    ============================================ */
