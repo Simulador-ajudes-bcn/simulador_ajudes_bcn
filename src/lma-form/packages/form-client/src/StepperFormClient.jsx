@@ -22,6 +22,8 @@ function StepperFormClientContent({
     initializeCurrentFromPage,
     transferCurrentToPage,
     getCurrentPageValues,
+    setCurrentErrors,
+    clearCurrentErrors,
   } = useFormState();
 
   // Initialize _current from current page when page changes
@@ -57,6 +59,13 @@ function StepperFormClientContent({
       // Prevent navigation if validation fails
       if (!validationResult.isValid) {
         event.preventDefault();
+        // Store errors in _current state
+        console.log("[StepperFormClient] Validation failed, setting errors:", validationResult.errors);
+        setCurrentErrors(validationResult.errors);
+      } else {
+        // Clear any previous errors
+        console.log("[StepperFormClient] Validation passed, clearing errors");
+        clearCurrentErrors();
       }
 
       // Call onPageChange hook if provided
@@ -104,6 +113,9 @@ function StepperFormClientContent({
     const validationResult = validatePage(currentPage, currentState);
 
     if (!validationResult.isValid) {
+      // Store errors in _current state
+      setCurrentErrors(validationResult.errors);
+
       // Create event to notify validation failure
       const event = {
         fromPageIndex: currentPageIndex,
@@ -120,6 +132,9 @@ function StepperFormClientContent({
       }
       return; // Don't submit if validation fails
     }
+
+    // Clear any previous errors
+    clearCurrentErrors();
 
     // Transfer _current to page name before submitting
     const currentPageName = currentPage?.name || `page-${currentPageIndex}`;

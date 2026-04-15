@@ -797,3 +797,36 @@ body {
     }
   }
 }
+
+/* ============================================
+   VALIDATION ERRORS
+   ============================================ */
+
+/* Field with validation error */
+.form-field.validation-error {
+  border-left: 3px solid #d32f2f;
+  padding-left: 1rem;
+}
+
+/* Error message styling */
+.field-error-message {
+  color: #d32f2f;
+  font-size: 0.875rem;
+  margin-top: 0.25rem;
+  font-weight: 500;
+}
+
+/* Highlight input fields with errors */
+.form-field.validation-error input,
+.form-field.validation-error select,
+.form-field.validation-error textarea {
+  border-color: #d32f2f;
+}
+
+/* Focus state for fields with errors */
+.form-field.validation-error input:focus,
+.form-field.validation-error select:focus,
+.form-field.validation-error textarea:focus {
+  border-color: #d32f2f;
+  outline-color: #d32f2f;
+}

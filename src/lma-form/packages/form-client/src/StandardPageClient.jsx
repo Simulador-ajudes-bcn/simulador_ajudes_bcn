@@ -63,8 +63,11 @@ export function StandardPageClient({ page, pageIndex }) {
   // Support legacy pages and get page name
   const pageName = page.name || `page-${pageIndex}`;
   const pageClasses = `form-page${page.css_classes ? ` ${page.css_classes}` : ""}`;
-  const { getCurrentPageValues, setCurrentFieldValue } = useFormState();
+  const { getCurrentPageValues, setCurrentFieldValue, getCurrentErrors } = useFormState();
   const pageState = getCurrentPageValues();
+  const errors = getCurrentErrors();
+
+  console.log("[StandardPageClient] Rendering page, errors:", errors, "pageState:", pageState);
 
   // Clear values for hidden fields
   useEffect(() => {
@@ -102,7 +105,11 @@ export function StandardPageClient({ page, pageIndex }) {
           return null;
         }
 
-        const fieldClasses = `form-field field-${field.type}${field.name ? ` field-${field.name}` : ""}${field.css_classes ? ` ${field.css_classes}` : ""}`;
+        // Check if this field has a validation error
+        const fieldError = field.name ? errors.find(err => err.name === field.name) : null;
+        const hasError = !!fieldError;
+
+        const fieldClasses = `form-field field-${field.type}${field.name ? ` field-${field.name}` : ""}${field.css_classes ? ` ${field.css_classes}` : ""}${hasError ? " validation-error" : ""}`;
         const key = field.name || `field-${fieldIndex}`;
 
         return (
@@ -113,6 +120,9 @@ export function StandardPageClient({ page, pageIndex }) {
               pageName={pageName}
               pageState={pageState}
             />
+            {hasError && (
+              <div className="field-error-message">{fieldError.message}</div>
+            )}
           </div>
         );
       })}

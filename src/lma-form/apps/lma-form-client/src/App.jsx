@@ -82,10 +82,7 @@ export function App({ initialFormState = {}, simulationIdentifier = null }) {
     // Handle validation errors
     if (event.validationResult && !event.validationResult.isValid) {
       console.error("Page validation failed:", event.validationResult.errors);
-      // You can show validation errors to the user here
-      alert(
-        `Please fix the following errors:\n${event.validationResult.errors.join("\n")}`,
-      );
+      // Errors are now displayed inline on the fields with validation_error class
       return; // Don't scroll if validation failed
     }
 

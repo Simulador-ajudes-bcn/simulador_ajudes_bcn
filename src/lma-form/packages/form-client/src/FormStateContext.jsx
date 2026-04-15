@@ -5,8 +5,11 @@ import { createContext, useContext, useState, useCallback } from "react";
  *
  * State structure: {
  *   pages: {
- *     _current: { fieldName: value },  // Current page being edited
- *     pageName: { fieldName: value }   // Committed page data
+ *     _current: {
+ *       fieldName: value,
+ *       _errors: [{ name: "fieldName", message: "error message" }]
+ *     },
+ *     pageName: { fieldName: value }
  *   },
  *   i18nContext: []
  * }
@@ -178,13 +181,15 @@ export function FormStateProvider({
   const transferCurrentToPage = useCallback((pageName) => {
     setFormState((prev) => {
       const currentData = prev.pages._current || {};
+      // Remove _errors before transferring (errors are only for _current)
+      const { _errors, ...dataWithoutErrors } = currentData;
       return {
         ...prev,
         pages: {
           ...prev.pages,
           [pageName]: {
             ...(prev.pages[pageName] || {}),
-            ...currentData,
+            ...dataWithoutErrors,
           },
           _current: {}, // Clear _current after transfer
         },
@@ -232,6 +237,53 @@ export function FormStateProvider({
     });
   }, []);
 
+  /**
+   * Set validation errors for the current page
+   * @param {Array} errors - Array of error objects { name, message }
+   */
+  const setCurrentErrors = useCallback((errors) => {
+    console.log("[FormStateContext] setCurrentErrors called with:", errors);
+    setFormState((prev) => {
+      const newState = {
+        ...prev,
+        pages: {
+          ...prev.pages,
+          _current: {
+            ...(prev.pages._current || {}),
+            _errors: errors,
+          },
+        },
+      };
+      console.log("[FormStateContext] New state after setCurrentErrors:", newState.pages._current);
+      return newState;
+    });
+  }, []);
+
+  /**
+   * Clear validation errors from _current
+   */
+  const clearCurrentErrors = useCallback(() => {
+    setFormState((prev) => {
+      const currentData = prev.pages._current || {};
+      const { _errors, ...dataWithoutErrors } = currentData;
+      return {
+        ...prev,
+        pages: {
+          ...prev.pages,
+          _current: dataWithoutErrors,
+        },
+      };
+    });
+  }, []);
+
+  /**
+   * Get validation errors for the current page
+   * @returns {Array} Array of error objects { name, message }
+   */
+  const getCurrentErrors = useCallback(() => {
+    return formState.pages._current?._errors || [];
+  }, [formState]);
+
   const value = {
     formState,
     setFieldValue,
@@ -248,6 +300,10 @@ export function FormStateProvider({
     transferCurrentToPage,
     initializeCurrentFromPage,
     clearCurrent,
+    // Error management
+    setCurrentErrors,
+    clearCurrentErrors,
+    getCurrentErrors,
   };
 
   return (

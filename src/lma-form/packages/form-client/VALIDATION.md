@@ -16,11 +16,28 @@ The form client now supports automatic validation of pages before navigation and
 
 ### State Management with `_current`
 
-When editing a page, all field values are stored in `state.pages._current`. When navigating to another page or submitting, the following happens:
+When editing a page, all field values are stored in `state.pages._current`. The state structure looks like:
+
+```javascript
+{
+  pages: {
+    _current: {
+      fieldName: value,
+      _errors: [{ name: "fieldName", message: "error message" }]
+    },
+    0: { fieldName: value },  // Page 0 committed data
+    1: { fieldName: value }   // Page 1 committed data
+  }
+}
+```
+
+When navigating to another page or submitting, the following happens:
 
 1. **Validation**: The current page is validated using `validatePage(page, currentState)`
-2. **Transfer**: If validation passes, `_current` is transferred to the page index (e.g., `state.pages[0]`)
-3. **Navigation**: The page index changes and the new page's data is loaded into `_current`
+2. **Error Storage**: If validation fails, errors are stored in `state.pages._current._errors`
+3. **Error Display**: Fields with errors get the `validation_error` CSS class and show error messages
+4. **Transfer**: If validation passes, `_current` (excluding `_errors`) is transferred to the page index (e.g., `state.pages[0]`)
+5. **Navigation**: The page index changes and the new page's data is loaded into `_current`
 
 ### Default Validation
 
@@ -30,7 +47,20 @@ By default, all pages use `validateRequiredFields()` which:
 2. Checks if each field has a "Required" config element
 3. Evaluates field conditions to determine visibility
 4. Only validates fields that are currently visible
-5. Returns validation errors with custom messages if configured
+5. Returns validation errors as objects: `{ name: "fieldName", message: "Custom message" }`
+
+### Error Display
+
+When validation fails:
+
+1. **Errors are stored** in `state.pages._current._errors` as an array of `{ name, message }` objects
+2. **Fields get marked** with the `validation-error` CSS class automatically
+3. **Error messages display** below each field with errors
+4. **Visual indicators** include:
+   - Red left border on the field container
+   - Red border on the input element
+   - Error message in red text below the field
+5. **Errors clear** automatically when validation succeeds on next navigation attempt
 
 ## Using Required Fields
 
@@ -220,15 +250,24 @@ The validation system automatically respects field conditions. If a field is hid
 
 ## Error Handling
 
-### In the Application
+### Automatic Error Display
 
-The `onPageChange` callback receives validation results:
+Errors are automatically displayed inline on the fields. No additional code is needed - when validation fails:
+
+1. Fields with errors receive the `validation-error` class
+2. Error messages appear below each field
+3. Navigation is blocked until errors are fixed
+
+### In the Application (Optional)
+
+The `onPageChange` callback receives validation results if you need custom handling:
 
 ```javascript
 const handlePageChange = (event) => {
   if (event.validationResult && !event.validationResult.isValid) {
     console.error("Validation errors:", event.validationResult.errors);
-    alert(`Please fix:\n${event.validationResult.errors.join("\n")}`);
+    // Errors are already displayed inline - no need to show alert
+    // event.validationResult.errors = [{ name: "email", message: "..." }]
   }
 };
 
@@ -238,6 +277,33 @@ const handlePageChange = (event) => {
 >
   {/* ... */}
 </StepperFormClient>
+```
+
+### Customizing Error Styles
+
+Override the default error styles in your CSS:
+
+```css
+/* Field with validation error */
+.form-field.validation-error {
+  border-left: 3px solid #d32f2f;
+  padding-left: 1rem;
+}
+
+/* Error message styling */
+.field-error-message {
+  color: #d32f2f;
+  font-size: 0.875rem;
+  margin-top: 0.25rem;
+  font-weight: 500;
+}
+
+/* Highlight input fields with errors */
+.form-field.validation-error input,
+.form-field.validation-error select,
+.form-field.validation-error textarea {
+  border-color: #d32f2f;
+}
 ```
 
 ## API Reference
@@ -250,7 +316,7 @@ Main validation function that delegates to custom validators or defaults to `val
 - `page` (Object): Page configuration
 - `currentState` (Object): Current state from `_current`
 
-**Returns:** `{ isValid: boolean, errors: string[] }`
+**Returns:** `{ isValid: boolean, errors: Array<{ name: string, message: string }> }`
 
 ### `validateRequiredFields(page, currentState)`
 
@@ -260,7 +326,26 @@ Default validation that checks all required fields respecting conditional visibi
 - `page` (Object): Page configuration
 - `currentState` (Object): Current state from `_current`
 
-**Returns:** `{ isValid: boolean, errors: string[] }`
+**Returns:** `{ isValid: boolean, errors: Array<{ name: string, message: string }> }`
+
+### FormStateContext Methods
+
+#### `setCurrentErrors(errors)`
+
+Store validation errors in `_current._errors`.
+
+**Parameters:**
+- `errors` (Array): Array of error objects `[{ name, message }]`
+
+#### `getCurrentErrors()`
+
+Get validation errors from `_current._errors`.
+
+**Returns:** Array of error objects `[{ name, message }]`
+
+#### `clearCurrentErrors()`
+
+Clear all validation errors from `_current`.
 
 ## Migration Guide
 

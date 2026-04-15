@@ -44,12 +44,13 @@ function isFieldEmpty(value) {
  *
  * @param {Object} page - Page configuration with fields
  * @param {Object} currentState - Current page state from _current
- * @returns {Object} Validation result { isValid: boolean, errors: Array }
+ * @returns {Object} Validation result { isValid: boolean, errors: Array<{name, message}> }
  *
  * @example
  * const result = validateRequiredFields(page, currentState);
  * if (!result.isValid) {
  *   console.error("Validation failed:", result.errors);
+ *   // errors = [{ name: "email", message: "Email is required" }]
  * }
  */
 export function validateRequiredFields(page, currentState) {
@@ -85,7 +86,10 @@ export function validateRequiredFields(page, currentState) {
       // Get custom validation message if provided
       const message =
         requiredConfig.props?.message || `El camp "${field.name}" és obligatori`;
-      errors.push(message);
+      errors.push({
+        name: field.name,
+        message: message,
+      });
     }
   });
 
