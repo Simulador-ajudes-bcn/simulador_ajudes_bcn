@@ -4,7 +4,10 @@ import { createContext, useContext, useState, useCallback } from "react";
  * FormStateContext - Context for managing form state across pages and fields
  *
  * State structure: {
- *   pages: { pageName: { fieldName: value } },
+ *   pages: {
+ *     _current: { fieldName: value },  // Current page being edited
+ *     pageName: { fieldName: value }   // Committed page data
+ *   },
  *   i18nContext: []
  * }
  */
@@ -119,6 +122,106 @@ export function FormStateProvider({
   }, []);
 
   /**
+   * Set value for a field in _current (the current page being edited)
+   * @param {string} fieldName - Field name
+   * @param {any} value - Field value
+   */
+  const setCurrentFieldValue = useCallback(
+    (fieldName, value) => {
+      // Get old value before updating
+      const oldValue = formState.pages._current?.[fieldName];
+
+      // Call onFieldChange hook if provided
+      if (onFieldChange) {
+        onFieldChange({ pageName: "_current", fieldName, value, oldValue, formState });
+      }
+
+      // Update _current state
+      setFormState((prev) => ({
+        ...prev,
+        pages: {
+          ...prev.pages,
+          _current: {
+            ...(prev.pages._current || {}),
+            [fieldName]: value,
+          },
+        },
+      }));
+    },
+    [onFieldChange, formState],
+  );
+
+  /**
+   * Get value for a field from _current
+   * @param {string} fieldName - Field name
+   * @returns {any} Field value
+   */
+  const getCurrentFieldValue = useCallback(
+    (fieldName) => {
+      return formState.pages._current?.[fieldName];
+    },
+    [formState],
+  );
+
+  /**
+   * Get all values from _current
+   * @returns {Object} All field values in _current
+   */
+  const getCurrentPageValues = useCallback(() => {
+    return formState.pages._current || {};
+  }, [formState]);
+
+  /**
+   * Transfer _current data to a named page
+   * @param {string} pageName - Target page name
+   */
+  const transferCurrentToPage = useCallback((pageName) => {
+    setFormState((prev) => {
+      const currentData = prev.pages._current || {};
+      return {
+        ...prev,
+        pages: {
+          ...prev.pages,
+          [pageName]: {
+            ...(prev.pages[pageName] || {}),
+            ...currentData,
+          },
+          _current: {}, // Clear _current after transfer
+        },
+      };
+    });
+  }, []);
+
+  /**
+   * Initialize _current from a page's data
+   * @param {string} pageName - Source page name
+   */
+  const initializeCurrentFromPage = useCallback((pageName) => {
+    setFormState((prev) => ({
+      ...prev,
+      pages: {
+        ...prev.pages,
+        _current: {
+          ...(prev.pages[pageName] || {}),
+        },
+      },
+    }));
+  }, []);
+
+  /**
+   * Clear _current state
+   */
+  const clearCurrent = useCallback(() => {
+    setFormState((prev) => ({
+      ...prev,
+      pages: {
+        ...prev.pages,
+        _current: {},
+      },
+    }));
+  }, []);
+
+  /**
    * Reset form state to initial or empty state
    * @param {Object} [newState={}] - New state to set
    */
@@ -138,6 +241,13 @@ export function FormStateProvider({
     getI18nContext,
     setI18nContext,
     resetFormState,
+    // _current state management
+    setCurrentFieldValue,
+    getCurrentFieldValue,
+    getCurrentPageValues,
+    transferCurrentToPage,
+    initializeCurrentFromPage,
+    clearCurrent,
   };
 
   return (

@@ -6,6 +6,7 @@ import { evaluateFieldConditions } from "./evaluateConditions";
 /**
  * FieldWithState - Wraps field renderers with state management
  * Provides state management to any field renderer that has a `name` property.
+ * Uses _current for state management instead of pageName.
  */
 function FieldWithState({
   Renderer,
@@ -15,11 +16,8 @@ function FieldWithState({
   onEditor = false,
   ...props
 }) {
-  const shouldUseState = field.name && !onEditor && pageName !== undefined;
-
-  const hookPageName = shouldUseState ? pageName : "__no_page__";
-  const hookFieldName = shouldUseState ? field.name : "__no_state__";
-  const [value, setValue] = useFieldState(hookPageName, hookFieldName);
+  const { getCurrentFieldValue, setCurrentFieldValue } = useFormState();
+  const shouldUseState = field.name && !onEditor;
 
   if (!shouldUseState) {
     return (
@@ -31,6 +29,10 @@ function FieldWithState({
       />
     );
   }
+
+  // Get value from _current instead of pageName
+  const value = getCurrentFieldValue(field.name);
+  const setValue = (newValue) => setCurrentFieldValue(field.name, newValue);
 
   const enhancedField = useMemo(
     () => ({
@@ -55,13 +57,14 @@ function FieldWithState({
 /**
  * StandardPageClient - Default page renderer for standard pages
  * Renders all fields in a page with state management and conditional logic.
+ * Uses _current for page state instead of pageName.
  */
 export function StandardPageClient({ page, pageIndex }) {
   // Support legacy pages and get page name
   const pageName = page.name || `page-${pageIndex}`;
   const pageClasses = `form-page${page.css_classes ? ` ${page.css_classes}` : ""}`;
-  const { getPageValues, setFieldValue } = useFormState();
-  const pageState = getPageValues(pageName);
+  const { getCurrentPageValues, setCurrentFieldValue } = useFormState();
+  const pageState = getCurrentPageValues();
 
   // Clear values for hidden fields
   useEffect(() => {
@@ -74,10 +77,10 @@ export function StandardPageClient({ page, pageIndex }) {
 
       // If field should not show but has a value, clear it
       if (!shouldShow && currentValue !== undefined) {
-        setFieldValue(pageName, field.name, undefined);
+        setCurrentFieldValue(field.name, undefined);
       }
     });
-  }, [page.fields, pageName, pageState, setFieldValue]);
+  }, [page.fields, pageState, setCurrentFieldValue]);
 
   return (
     <div className={pageClasses}>

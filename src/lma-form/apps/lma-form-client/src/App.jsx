@@ -75,13 +75,21 @@ export function App({ initialFormState = {}, simulationIdentifier = null }) {
       console.log("Page change requested:", {
         from: event.fromPageIndex,
         to: event.toPageIndex,
+        validationResult: event.validationResult,
       });
     }
+
+    // Handle validation errors
+    if (event.validationResult && !event.validationResult.isValid) {
+      console.error("Page validation failed:", event.validationResult.errors);
+      // You can show validation errors to the user here
+      alert(
+        `Please fix the following errors:\n${event.validationResult.errors.join("\n")}`,
+      );
+      return; // Don't scroll if validation failed
+    }
+
     window.scrollTo(0, 0);
-    // Example: Prevent navigation if validation fails
-    // if (!isValid) {
-    //   event.preventDefault();
-    // }
   };
 
   const handleSubmit = async (formState) => {

@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { PageFormClient } from "./PageFormClient";
 import { FormStateProvider, useFormState } from "./FormStateContext";
+import { validatePage } from "./validatePage";
 
 /**
  * StepperFormClientContent - Internal component that uses form state
@@ -14,20 +15,49 @@ function StepperFormClientContent({
 }) {
   const pages = config?.pages || [];
   const [currentPageIndex, setCurrentPageIndex] = useState(initialPage);
-  const { getAllValues, getI18nContext, setI18nContext } = useFormState();
+  const {
+    getAllValues,
+    getI18nContext,
+    setI18nContext,
+    initializeCurrentFromPage,
+    transferCurrentToPage,
+    getCurrentPageValues,
+  } = useFormState();
+
+  // Initialize _current from current page when page changes
+  useEffect(() => {
+    const currentPage = pages[currentPageIndex];
+    if (currentPage) {
+      const pageName = currentPage.name || `page-${currentPageIndex}`;
+      initializeCurrentFromPage(pageName);
+    }
+  }, [currentPageIndex, pages, initializeCurrentFromPage]);
 
   // Method to navigate to a specific page by index
   const goToPage = (pageIndex) => {
     if (pageIndex >= 0 && pageIndex < pages.length) {
+      const fromPage = pages[currentPageIndex];
+      const fromPageName = fromPage?.name || `page-${currentPageIndex}`;
+
+      // Validate the current page before allowing navigation
+      const currentState = getCurrentPageValues();
+      const validationResult = validatePage(fromPage, currentState);
+
       // Create event-like object with preventDefault
       const event = {
         fromPageIndex: currentPageIndex,
         toPageIndex: pageIndex,
         defaultPrevented: false,
+        validationResult,
         preventDefault: function () {
           this.defaultPrevented = true;
         },
       };
+
+      // Prevent navigation if validation fails
+      if (!validationResult.isValid) {
+        event.preventDefault();
+      }
 
       // Call onPageChange hook if provided
       if (onPageChange) {
@@ -36,6 +66,9 @@ function StepperFormClientContent({
 
       // Only change page if preventDefault was not called
       if (!event.defaultPrevented) {
+        // Transfer _current to the page name before navigating
+        transferCurrentToPage(fromPageName);
+
         //console.log("[StepperFormClient] Changing page to:", pageIndex);
         setCurrentPageIndex(pageIndex);
       } else {
@@ -64,7 +97,36 @@ function StepperFormClientContent({
 
   const handleSubmit = (e) => {
     e.preventDefault();
+
+    // Validate current page before submission
+    const currentPage = pages[currentPageIndex];
+    const currentState = getCurrentPageValues();
+    const validationResult = validatePage(currentPage, currentState);
+
+    if (!validationResult.isValid) {
+      // Create event to notify validation failure
+      const event = {
+        fromPageIndex: currentPageIndex,
+        toPageIndex: currentPageIndex,
+        defaultPrevented: true,
+        validationResult,
+        preventDefault: function () {
+          this.defaultPrevented = true;
+        },
+      };
+
+      if (onPageChange) {
+        onPageChange(event);
+      }
+      return; // Don't submit if validation fails
+    }
+
+    // Transfer _current to page name before submitting
+    const currentPageName = currentPage?.name || `page-${currentPageIndex}`;
+    transferCurrentToPage(currentPageName);
+
     if (onSubmit) {
+      // Get all values after transfer
       const formState = getAllValues();
       onSubmit(formState);
     }

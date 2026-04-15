@@ -17,5 +17,8 @@ export {
   evaluateFieldConditions,
 } from "./evaluateConditions";
 
+// Page validation
+export { validatePage } from "./validatePage";
+
 // Re-export from form-base for convenience
 export { getFieldComponent, getFieldDefinition } from "form-base";
