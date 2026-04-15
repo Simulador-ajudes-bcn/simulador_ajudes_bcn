@@ -9,7 +9,7 @@ export const createNewPage = (pages) => {
   const newPage = {
     name: `Nova pàgina ${pages.length + 1}`,
     fields: [],
-    type: "common",
+    type: "standard",
   };
 
   return {

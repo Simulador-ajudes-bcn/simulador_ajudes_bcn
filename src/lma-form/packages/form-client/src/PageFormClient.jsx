@@ -1,116 +1,19 @@
-import { useMemo, useEffect } from "react";
-import { getFieldRenderer } from "form-base";
-import { useFieldState, useFormState } from "./FormStateContext";
-import { evaluateFieldConditions } from "./evaluateConditions";
-
-/**
- * FieldWithState - Wraps field renderers with state management
- * Provides state management to any field renderer that has a `name` property.
- */
-function FieldWithState({
-  Renderer,
-  field,
-  pageIndex,
-  pageState,
-  onEditor = false,
-  ...props
-}) {
-  const shouldUseState = field.name && !onEditor && pageIndex !== undefined;
-
-  const hookPageIndex = shouldUseState ? pageIndex : 0;
-  const hookFieldName = shouldUseState ? field.name : "__no_state__";
-  const [value, setValue] = useFieldState(hookPageIndex, hookFieldName);
-
-  if (!shouldUseState) {
-    return (
-      <Renderer
-        field={field}
-        onEditor={onEditor}
-        pageIndex={pageIndex}
-        {...props}
-      />
-    );
-  }
-
-  const enhancedField = useMemo(
-    () => ({
-      ...field,
-      _stateValue: value,
-      _stateOnChange: setValue,
-      _pageState: pageState,
-    }),
-    [field, value, setValue, pageState],
-  );
-
-  return (
-    <Renderer
-      field={enhancedField}
-      onEditor={onEditor}
-      pageIndex={pageIndex}
-      {...props}
-    />
-  );
-}
+import { getPageRenderer } from "form-base";
+import { StandardPageClient } from "./StandardPageClient";
 
 /**
  * PageFormClient - Renders a single page from a form
- * Uses the field registry from form-base to render individual fields with state management.
+ * Uses the page registry from form-base to determine which renderer to use.
+ * Falls back to StandardPageClient if no custom renderer is registered.
  */
 export function PageFormClient({ page, pageIndex }) {
-  const pageClasses = `form-page${page.css_classes ? ` ${page.css_classes}` : ""}`;
-  const { getPageValues, setFieldValue } = useFormState();
-  const pageState = getPageValues(pageIndex);
+  const pageType = page.type || "standard";
 
-  // Clear values for hidden fields
-  useEffect(() => {
-    page.fields?.forEach((field) => {
-      // Only process fields with names (fields that can have state)
-      if (!field.name) return;
+  // Get the custom renderer for this page type
+  const CustomRenderer = getPageRenderer(pageType);
 
-      const shouldShow = evaluateFieldConditions(field.config, pageState);
-      const currentValue = pageState[field.name];
+  // Use custom renderer if available, otherwise use StandardPageClient
+  const PageRenderer = CustomRenderer || StandardPageClient;
 
-      // If field should not show but has a value, clear it
-      if (!shouldShow && currentValue !== undefined) {
-        setFieldValue(pageIndex, field.name, undefined);
-      }
-    });
-  }, [page.fields, pageIndex, pageState, setFieldValue]);
-
-  return (
-    <div className={pageClasses}>
-      {page.fields?.map((field, fieldIndex) => {
-        const Renderer = getFieldRenderer(field.type);
-        if (!Renderer) {
-          console.warn(
-            "[PageFormClient] No renderer found for field type:",
-            field.type,
-          );
-          return null;
-        }
-
-        // Evaluate field conditions
-        const shouldShow = evaluateFieldConditions(field.config, pageState);
-
-        // Don't render if conditions are not met
-        if (!shouldShow) {
-          return null;
-        }
-
-        const fieldClasses = `form-field field-${field.type}${field.name ? ` field-${field.name}` : ""}${field.css_classes ? ` ${field.css_classes}` : ""}`;
-        const key = field.name || `field-${fieldIndex}`;
-
-        return (
-          <div key={key} className={fieldClasses}>
-            <FieldWithState
-              Renderer={Renderer}
-              field={field}
-              pageIndex={pageIndex}
-              pageState={pageState}
-            />
-          </div>
-        );
-      })}
-    </div>
-  );
+  return <PageRenderer page={page} pageIndex={pageIndex} />;
 }

@@ -1,6 +1,11 @@
 import { useState } from "react";
 import { usePages } from "../hooks/pages";
-import { Icon, InputPairs } from "form-base";
+import {
+  Icon,
+  getPageTypes,
+  getPageConfig,
+  StandardPageConfig,
+} from "form-base";
 
 export function PageConfig({ page }) {
   const { removeCurrentPage, updateCurrentPageName, updateCurrentPage } =
@@ -9,6 +14,12 @@ export function PageConfig({ page }) {
   const [editName, setEditName] = useState(page?.name || "");
 
   if (!page) return <></>;
+
+  const pageTypes = getPageTypes();
+  const currentPageType = page.type || "standard";
+
+  // Get the config component for the current page type
+  const PageConfigComponent = getPageConfig(currentPageType);
 
   const handleEditClick = () => {
     setEditName(page.name);
@@ -31,12 +42,8 @@ export function PageConfig({ page }) {
     }
   };
 
-  const handleCssClassesChange = (e) => {
-    updateCurrentPage({ css_classes: e.target.value });
-  };
-
-  const handlePairsChange = (newPairs) => {
-    updateCurrentPage({ customPairs: newPairs });
+  const handleTypeChange = (e) => {
+    updateCurrentPage({ type: e.target.value });
   };
 
   return (
@@ -65,20 +72,26 @@ export function PageConfig({ page }) {
       </div>
       <div className="config-page-content">
         <label>
-          Classes CSS
-          <input
-            type="text"
-            value={page.css_classes || ""}
-            onChange={handleCssClassesChange}
-            placeholder="Classes CSS separades per espais"
-          />
+          Tipus de pàgina
+          <select value={currentPageType} onChange={handleTypeChange}>
+            {pageTypes.map((pageType) => (
+              <option key={pageType.type} value={pageType.type}>
+                {pageType.label}
+              </option>
+            ))}
+          </select>
         </label>
-        <h4>Configuració de paràmetres</h4>
-        <InputPairs
-          label="Parells personalitzats"
-          value={page.customPairs || []}
-          onChange={handlePairsChange}
-        />
+        {PageConfigComponent ? (
+          <PageConfigComponent
+            page={page}
+            updateCurrentPage={updateCurrentPage}
+          />
+        ) : (
+          <StandardPageConfig
+            page={page}
+            updateCurrentPage={updateCurrentPage}
+          />
+        )}
       </div>
     </>
   );

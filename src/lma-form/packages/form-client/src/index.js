@@ -2,6 +2,7 @@
 export { FormClient } from "./FormClient";
 export { StepperFormClient } from "./StepperFormClient";
 export { PageFormClient } from "./PageFormClient";
+export { StandardPageClient } from "./StandardPageClient";
 
 // State management
 export {
