@@ -29,6 +29,7 @@ export function App({ initialFormState = {}, simulationIdentifier = null }) {
         simulationCalculateUrl:
           import.meta.env.SIMULATION_CALCULATE_URL || null,
         simulationResultsUrl: import.meta.env.SIMULATION_RESULTS_URL || null,
+        formPatrimonyValuesUrl: import.meta.env.FORM_PATRIMONY_VALUES_URL || null,
       }
     : {};
   const appConfig = getAppConfigFromDataset(fallbacks);
@@ -196,6 +197,7 @@ export function App({ initialFormState = {}, simulationIdentifier = null }) {
               langs={langs}
               language={language}
               i18nContext={getI18nContext()}
+              appConfig={appConfig}
             >
               <form onSubmit={handleSubmit}>
                 {/* Page selector tabs - placed at the top */}

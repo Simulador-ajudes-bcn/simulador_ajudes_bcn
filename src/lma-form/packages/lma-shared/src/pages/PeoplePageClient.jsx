@@ -212,7 +212,7 @@ export function PeoplePageClient({ page, pageIndex }) {
  * - In form mode: validates required fields, then saves person data
  */
 PeoplePageClient.validate = (currentState, page) => {
-  const mode = currentState._mode || "list";
+  const mode = currentState._mode || "form";
 
   // List mode always validates and allows navigation
   if (mode === "list") {

@@ -415,7 +415,9 @@ button {
 }
 
 /* Radio Selector Field */
-.field.radio-selector {
+.field.radio-selector,
+.field.nominals,
+.field.patrimony_values {
   fieldset {
     border: none;
     padding: 0;
@@ -649,6 +651,8 @@ button {
 .config-field-input-money,
 .config-field-select,
 .config-field-radio-selector,
+.config-field-nominals,
+.config-field-patrimony-values,
 .config-field-yesno {
   display: flex;
   flex-direction: column;
