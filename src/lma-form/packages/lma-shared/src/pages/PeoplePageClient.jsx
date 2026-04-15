@@ -1,4 +1,4 @@
-import { StandardPageClient } from "form-client";
+import { StandardPageClient, validateRequiredFields } from "form-client";
 
 /**
  * PeoplePageClient - Custom page renderer for people-related forms
@@ -28,3 +28,11 @@ export function PeoplePageClient({ page, pageIndex }) {
     </div>
   );
 }
+
+/**
+ * Validation function for PeoplePageClient
+ * Validates all required fields, respecting conditional visibility
+ */
+PeoplePageClient.validate = (currentState, page) => {
+  return validateRequiredFields(page, currentState);
+};

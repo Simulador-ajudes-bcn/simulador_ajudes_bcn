@@ -1,4 +1,5 @@
 import { getPageRenderer } from "form-base";
+import { validateRequiredFields } from "./validateRequiredFields";
 
 /**
  * Validate a page's current state
@@ -29,9 +30,6 @@ export function validatePage(page, currentState) {
     };
   }
 
-  // If no validate function exists, the page is valid by default
-  return {
-    isValid: true,
-    errors: [],
-  };
+  // If no custom validate function exists, use default required field validation
+  return validateRequiredFields(page, currentState);
 }

@@ -41,7 +41,12 @@
             "text": " ",
             "mode": 0
           },
-          "config": [],
+          "config": [
+            {
+              "type": "required",
+              "props": {}
+            }
+          ],
           "css_classes": null
         }
       ],

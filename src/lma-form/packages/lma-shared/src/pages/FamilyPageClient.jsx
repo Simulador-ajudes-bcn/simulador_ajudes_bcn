@@ -1,4 +1,4 @@
-import { StandardPageClient } from "form-client";
+import { StandardPageClient, validateRequiredFields } from "form-client";
 
 /**
  * FamilyPageClient - Custom page renderer for family-related forms
@@ -28,3 +28,11 @@ export function FamilyPageClient({ page, pageIndex }) {
     </div>
   );
 }
+
+/**
+ * Validation function for FamilyPageClient
+ * Validates all required fields, respecting conditional visibility
+ */
+FamilyPageClient.validate = (currentState, page) => {
+  return validateRequiredFields(page, currentState);
+};

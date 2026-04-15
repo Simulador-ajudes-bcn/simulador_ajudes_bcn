@@ -20,29 +20,31 @@ export function ExampleValidatedPage({ page, pageIndex }) {
  * Validation function for this page type
  * This static function is called before allowing navigation away from the page
  *
+ * NOTE: If you don't define a validate function, the default behavior is to
+ * validate all fields marked with the "Required" config element, respecting
+ * their conditional visibility.
+ *
  * @param {Object} currentState - The current page state from _current
  * @param {Object} page - The page configuration object
  * @returns {Object} Validation result { isValid: boolean, errors: Array }
  *
  * @example
- * // Example 1: Require a field to be filled
+ * // Example 1: Use the default required field validation
+ * import { validateRequiredFields } from "form-client";
+ *
  * ExampleValidatedPage.validate = (currentState, page) => {
- *   if (!currentState.email) {
- *     return {
- *       isValid: false,
- *       errors: ["Email is required"]
- *     };
- *   }
- *   return { isValid: true, errors: [] };
+ *   return validateRequiredFields(page, currentState);
  * };
  *
  * @example
- * // Example 2: Multiple field validations
+ * // Example 2: Custom validation logic
  * ExampleValidatedPage.validate = (currentState, page) => {
  *   const errors = [];
  *
- *   if (!currentState.name) {
- *     errors.push("Name is required");
+ *   if (!currentState.email) {
+ *     errors.push("Email is required");
+ *   } else if (!currentState.email.includes("@")) {
+ *     errors.push("Email must be valid");
  *   }
  *
  *   if (!currentState.age || currentState.age < 18) {
@@ -54,22 +56,31 @@ export function ExampleValidatedPage({ page, pageIndex }) {
  *     errors
  *   };
  * };
+ *
+ * @example
+ * // Example 3: Combine default validation with custom rules
+ * import { validateRequiredFields } from "form-client";
+ *
+ * ExampleValidatedPage.validate = (currentState, page) => {
+ *   // First, validate required fields
+ *   const requiredValidation = validateRequiredFields(page, currentState);
+ *
+ *   // Then add custom validation
+ *   const errors = [...requiredValidation.errors];
+ *
+ *   if (currentState.email && !currentState.email.includes("@")) {
+ *     errors.push("Email must be valid");
+ *   }
+ *
+ *   if (currentState.password && currentState.password.length < 8) {
+ *     errors.push("Password must be at least 8 characters");
+ *   }
+ *
+ *   return {
+ *     isValid: errors.length === 0,
+ *     errors,
+ *   };
+ * };
  */
-ExampleValidatedPage.validate = (currentState, page) => {
-  const errors = [];
-
-  // Example validation: check if required fields are filled
-  // You would customize this based on your page's requirements
-  const requiredFields = page.requiredFields || [];
-
-  requiredFields.forEach((fieldName) => {
-    if (!currentState[fieldName]) {
-      errors.push(`${fieldName} is required`);
-    }
-  });
-
-  return {
-    isValid: errors.length === 0,
-    errors,
-  };
-};
+// This page doesn't define a validate function, so it will use the default
+// validateRequiredFields() behavior automatically
