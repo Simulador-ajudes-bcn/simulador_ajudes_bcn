@@ -249,17 +249,11 @@ body {
     cursor: default;
   }
 
-  .page-selector:has(button:nth-child(1):disabled) button:nth-child(1) {
+  .page-selector button.completed {
     background: var(--lmac-color-primary);
   }
 
-  .page-selector:has(button:nth-child(2):disabled) button:nth-child(-n + 2) {
-    background: var(--lmac-color-primary);
-  }
-
-  .page-selector:has(button:nth-child(3):disabled) button {
-    background: var(--lmac-color-primary);
-  }
+  /* Progress styling is now handled dynamically in the React component */
 
   /* ============================================
    PAGE NAVIGATION (Circles)

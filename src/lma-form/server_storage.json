@@ -5,7 +5,7 @@
       "type": "common",
       "fields": [
         {
-          "name": null,
+          "name": "is_professional",
           "type": "yesno",
           "label": {
             "mode": 1,
@@ -35,7 +35,7 @@
           "css_classes": "full-row"
         },
         {
-          "name": null,
+          "name": "num_persones",
           "type": "input-number",
           "label": {
             "text": " ",
@@ -2887,7 +2887,16 @@
     {
       "name": "familia",
       "type": "family",
-      "fields": [],
+      "fields": [
+        {
+          "type": "title",
+          "config": [],
+          "text": {
+            "text": "familia",
+            "mode": 0
+          }
+        }
+      ],
       "css_classes": null,
       "customPairs": [],
       "verbose_name": "Familia"
@@ -2904,7 +2913,7 @@
           "type": "title",
           "level": "h2",
           "config": [],
-          "css_classes": null,
+          "css_classes": "full-row",
           "customPairs": []
         },
         {

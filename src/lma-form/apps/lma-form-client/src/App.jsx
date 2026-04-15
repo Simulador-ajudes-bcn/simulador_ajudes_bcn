@@ -203,16 +203,23 @@ export function App({ initialFormState = {}, simulationIdentifier = null }) {
               <form onSubmit={handleSubmit}>
                 {/* Page selector tabs - placed at the top */}
                 <div className="page-selector">
-                  {pages.map((page, index) => (
-                    <button
-                      key={index}
-                      type="button"
-                      onClick={() => goToPage(index)}
-                      disabled={currentPageIndex === index}
-                    >
-                      {page.name || `Page ${index + 1}`}
-                    </button>
-                  ))}
+                  {pages.map((page, index) => {
+                    // Determine if this button should show as completed/active
+                    const isCompleted = index <= currentPageIndex;
+                    const isCurrent = index === currentPageIndex;
+
+                    return (
+                      <button
+                        key={index}
+                        type="button"
+                        onClick={() => goToPage(index)}
+                        disabled={isCurrent}
+                        className={isCompleted ? "completed" : ""}
+                      >
+                        {page.name || `Page ${index + 1}`}
+                      </button>
+                    );
+                  })}
                 </div>
 
                 {/* The actual form content - placed in the middle */}
