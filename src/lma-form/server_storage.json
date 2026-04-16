@@ -1630,7 +1630,7 @@
                 "conditions": [
                   {
                     "variable": "ha_treballat_a_l_estranger_6_mesos",
-                    "operator": "not-empty",
+                    "operator": "true",
                     "value": ""
                   }
                 ]
@@ -1646,7 +1646,20 @@
           },
           "type": "title",
           "level": "h3",
-          "config": [],
+          "config": [
+            {
+              "type": "conditions",
+              "props": {
+                "conditions": [
+                  {
+                    "variable": "edat",
+                    "operator": ">=",
+                    "value": "16"
+                  }
+                ]
+              }
+            }
+          ],
           "css_classes": null,
           "customPairs": []
         },
@@ -1780,6 +1793,18 @@
               "type": "required",
               "props": {
                 "messageMode": null
+              }
+            },
+            {
+              "type": "conditions",
+              "props": {
+                "conditions": [
+                  {
+                    "variable": "edat",
+                    "operator": ">=",
+                    "value": "16"
+                  }
+                ]
               }
             }
           ],
@@ -2936,7 +2961,25 @@
           },
           "type": "title",
           "level": "h3",
-          "config": [],
+          "config": [
+            {
+              "type": "conditions",
+              "props": {
+                "conditions": [
+                  {
+                    "variable": "edat",
+                    "operator": ">=",
+                    "value": "18"
+                  },
+                  {
+                    "variable": "municipi_empadronament",
+                    "operator": "==",
+                    "value": "barcelona"
+                  }
+                ]
+              }
+            }
+          ],
           "css_classes": null,
           "customPairs": []
         },
@@ -3011,6 +3054,23 @@
               "props": {
                 "messageMode": null
               }
+            },
+            {
+              "type": "conditions",
+              "props": {
+                "conditions": [
+                  {
+                    "variable": "edat",
+                    "operator": ">=",
+                    "value": "18"
+                  },
+                  {
+                    "variable": "municipi_empadronament",
+                    "operator": "==",
+                    "value": "barcelona"
+                  }
+                ]
+              }
             }
           ],
           "css_classes": null,
@@ -3044,7 +3104,8 @@
           "label": {
             "text": "te_carnet_familia_numerosa",
             "mode": 1
-          }
+          },
+          "name": "te_carnet_familia_numerosa"
         },
         {
           "type": "yesno",
@@ -3065,7 +3126,8 @@
           "label": {
             "text": "te_carnet_monoparental",
             "mode": 1
-          }
+          },
+          "name": "te_carnet_monoparental"
         },
         {
           "type": "yesno",

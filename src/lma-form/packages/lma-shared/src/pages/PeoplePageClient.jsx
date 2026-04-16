@@ -230,9 +230,6 @@ export function PeoplePageClient({ page, pageIndex }) {
   // ========================================
   return (
     <div className="people-page-wrapper form-mode">
-      <div className="form-mode-header">
-        <h3>Editant persona {currentPersonIndex !== null ? currentPersonIndex + 1 : ""}</h3>
-      </div>
       <StandardPageClient page={page} pageIndex={pageIndex} />
     </div>
   );

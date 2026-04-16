@@ -28,22 +28,124 @@ function createForPerson(person_name, other_uids) {
 }
 
 export function front2back(formData) {
-  const personId =
-    (formData["1"].nom ?? false)
-      ? createForPerson(formData["1"].nom, [])
+  // 1. Parse persones from _people array to object with person IDs
+  const people = formData?.persones?._people || [];
+  const personIds = [];
+  const personesObj = {};
+
+  people.forEach((person) => {
+    const personData = person.data || {};
+    const personId = personData.nom
+      ? createForPerson(personData.nom, personIds)
       : createRandom();
+
+    personIds.push(personId);
+
+    // Convert edat to number if it's a string
+    const personDataCopy = { ...personData };
+    if (personDataCopy.edat) {
+      personDataCopy.edat = parseInt(personDataCopy.edat, 10);
+    }
+
+    // Convert ingressos fields to numbers
+    if (personDataCopy.ingressos_bruts) {
+      personDataCopy.ingressos_bruts = parseFloat(personDataCopy.ingressos_bruts);
+    }
+    if (personDataCopy.ingressos_bruts_ultims_dos_mesos) {
+      personDataCopy.ingressos_bruts_ultims_dos_mesos = parseFloat(personDataCopy.ingressos_bruts_ultims_dos_mesos);
+    }
+    if (personDataCopy.ingressos_bruts_ultims_sis_mesos) {
+      personDataCopy.ingressos_bruts_ultims_sis_mesos = parseFloat(personDataCopy.ingressos_bruts_ultims_sis_mesos);
+    }
+
+    personesObj[personId] = {
+      ...personDataCopy,
+      id: personId
+    };
+  });
+
+  // 2. Parse familia data to create families array
+  const familiaData = formData?.familia || {};
+  const custodies = {};
+
+  // Parse guardia_custodia fields
+  Object.keys(familiaData).forEach(key => {
+    const match = key.match(/^guardia_custodia_(\d+)_([12])$/);
+    if (match) {
+      const personIndex = parseInt(match[1], 10);
+      const guardianNumber = match[2]; // "1" or "2"
+      const value = familiaData[key];
+
+      // Get the person ID for this index
+      if (personIndex < personIds.length) {
+        const childId = personIds[personIndex];
+
+        if (!custodies[childId]) {
+          custodies[childId] = {};
+        }
+
+        // Map value: "person_X" -> personIds[X], or keep as-is for special values
+        let mappedValue = value;
+        const personMatch = value?.match(/^person_(\d+)$/);
+        if (personMatch) {
+          const guardianIndex = parseInt(personMatch[1], 10);
+          if (guardianIndex < personIds.length) {
+            mappedValue = personIds[guardianIndex];
+          }
+        }
+
+        custodies[childId][guardianNumber === "1" ? "primer" : "segon"] = mappedValue;
+      }
+    }
+  });
+
+  const families = Object.keys(custodies).length > 0 ? [{
+    custodies,
+    te_carnet_monoparental: familiaData.can_be_monoparental || false,
+    te_carnet_familia_numerosa: familiaData.can_be_nombrosa || false
+  }] : [];
+
+  // 3. Parse residencia data
+  const residenciaData = formData?.residencia || {};
+  const residenciaDataCopy = { ...residenciaData };
+
+  // Remove frontend-specific fields
+  delete residenciaDataCopy._fetched;
+
+  // Add is_pregnant from familia.embarac
+  residenciaDataCopy.is_pregnant = familiaData.embarac || false;
+
+  // Map titular fields: "person_X" -> personIds[X], keep special values as-is
+  ['titular_contracte_de_llum', 'titular_contracte_de_gas', 'titular_contracte_daigua'].forEach(field => {
+    if (residenciaDataCopy[field]) {
+      const value = residenciaDataCopy[field];
+      const personMatch = value.match(/^person_(\d+)$/);
+      if (personMatch) {
+        const index = parseInt(personMatch[1], 10);
+        if (index < personIds.length) {
+          residenciaDataCopy[field] = personIds[index];
+        }
+      }
+      // Keep special values like "no-llum", "no-gas", "no-aigua" as-is
+    }
+  });
+
+  // Convert numeric fields from strings to numbers
+  if (residenciaDataCopy.import_del_lloguer) {
+    residenciaDataCopy.import_del_lloguer = parseFloat(residenciaDataCopy.import_del_lloguer);
+  }
+  if (residenciaDataCopy.import_deute_en_el_pagament_del_lloguer) {
+    residenciaDataCopy.import_deute_en_el_pagament_del_lloguer = parseFloat(residenciaDataCopy.import_deute_en_el_pagament_del_lloguer);
+  }
+  if (residenciaDataCopy.ingressos_bruts_persones_no_unitat_familiar) {
+    residenciaDataCopy.ingressos_bruts_persones_no_unitat_familiar = parseFloat(residenciaDataCopy.ingressos_bruts_persones_no_unitat_familiar);
+  }
 
   return {
     form: {
-      persones: {
-        [personId]: {
-          ...formData["1"],
-          id: personId,
-          is_the_person_in_front_of_the_computer: true,
-        },
-      },
-      families: [],
-      residencia: { ...formData["2"], valor_de_patrimoni: 8 }, // FIXME: Remove this valor de patrimoni
+      persones: personesObj,
+      families,
+      residencia: residenciaDataCopy
     },
     language: "ca",
     parent_simulation_id: null,
@@ -58,29 +160,126 @@ export function back2front(backendData) {
   const form = backendData.form;
   const frontData = {};
 
-  // Extract person data from persones object
+  // 1. Convert persones object to _people array
   if (form.persones) {
     const personIds = Object.keys(form.persones);
-    if (personIds.length > 0) {
-      const firstPersonId = personIds[0];
-      const personData = { ...form.persones[firstPersonId] };
+    const peopleArray = personIds.map((personId, index) => {
+      const personData = { ...form.persones[personId] };
 
-      // Remove backend-specific fields that aren't part of the form
+      // Remove backend-specific fields
       delete personData.id;
-      delete personData.is_the_person_in_front_of_the_computer;
 
-      frontData["1"] = personData;
+      // Convert numeric fields to strings where needed for form inputs
+      if (personData.edat !== undefined) {
+        personData.edat = String(personData.edat);
+      }
+      if (personData.ingressos_bruts !== undefined) {
+        personData.ingressos_bruts = String(personData.ingressos_bruts);
+      }
+      if (personData.ingressos_bruts_ultims_dos_mesos !== undefined) {
+        personData.ingressos_bruts_ultims_dos_mesos = String(personData.ingressos_bruts_ultims_dos_mesos);
+      }
+      if (personData.ingressos_bruts_ultims_sis_mesos !== undefined) {
+        personData.ingressos_bruts_ultims_sis_mesos = String(personData.ingressos_bruts_ultims_sis_mesos);
+      }
+
+      return {
+        index,
+        data: personData
+      };
+    });
+
+    frontData.persones = {
+      _people: peopleArray,
+      _mode: "list",
+      _currentPersonIndex: null
+    };
+
+    // Also set unitat-familiar
+    frontData["unitat-familiar"] = {
+      num_persones: peopleArray.length
+    };
+
+    // 2. Convert families to familia page data
+    const familiaData = {};
+
+    if (form.families && form.families.length > 0) {
+      const family = form.families[0];
+
+      familiaData.can_be_monoparental = family.te_carnet_monoparental || false;
+      familiaData.can_be_nombrosa = family.te_carnet_familia_numerosa || false;
+
+      // Convert custodies back to guardia_custodia_X_Y format
+      if (family.custodies) {
+        Object.keys(family.custodies).forEach(childId => {
+          const custody = family.custodies[childId];
+
+          // Find the index of this child in personIds
+          const childIndex = personIds.indexOf(childId);
+
+          if (childIndex !== -1) {
+            // Map guardian IDs back to "person_X" format
+            const mapGuardian = (guardianId) => {
+              const guardianIndex = personIds.indexOf(guardianId);
+              if (guardianIndex !== -1) {
+                return `person_${guardianIndex}`;
+              }
+              // Return as-is for special values like "ningu_mes", "no_conviu"
+              return guardianId;
+            };
+
+            if (custody.primer) {
+              familiaData[`guardia_custodia_${childIndex}_1`] = mapGuardian(custody.primer);
+            }
+            if (custody.segon) {
+              familiaData[`guardia_custodia_${childIndex}_2`] = mapGuardian(custody.segon);
+            }
+          }
+        });
+      }
     }
+
+    // Get embarac from residencia.is_pregnant
+    familiaData.embarac = form.residencia?.is_pregnant || false;
+
+    frontData.familia = familiaData;
   }
 
-  // Extract residencia data
+  // 3. Convert residencia data
   if (form.residencia) {
     const residenciaData = { ...form.residencia };
 
-    // Remove backend-specific fields
-    delete residenciaData.valor_de_patrimoni;
+    // Remove is_pregnant (moved to familia.embarac)
+    delete residenciaData.is_pregnant;
 
-    frontData["2"] = residenciaData;
+    // Map titular fields: person IDs -> "person_X"
+    if (form.persones) {
+      const personIds = Object.keys(form.persones);
+
+      ['titular_contracte_de_llum', 'titular_contracte_de_gas', 'titular_contracte_daigua'].forEach(field => {
+        if (residenciaData[field]) {
+          const value = residenciaData[field];
+          const index = personIds.indexOf(value);
+          if (index !== -1) {
+            residenciaData[field] = `person_${index}`;
+          }
+          // Keep special values like "no-llum", "no-gas", "no-aigua" as-is
+        }
+      });
+    }
+
+    // Convert numeric fields to strings where needed
+    if (residenciaData.import_del_lloguer !== undefined) {
+      residenciaData.import_del_lloguer = String(residenciaData.import_del_lloguer);
+    }
+    if (residenciaData.import_deute_en_el_pagament_del_lloguer !== undefined) {
+      residenciaData.import_deute_en_el_pagament_del_lloguer = String(residenciaData.import_deute_en_el_pagament_del_lloguer);
+    }
+    if (residenciaData.ingressos_bruts_persones_no_unitat_familiar !== undefined) {
+      residenciaData.ingressos_bruts_persones_no_unitat_familiar = String(residenciaData.ingressos_bruts_persones_no_unitat_familiar);
+    }
+
+    frontData.residencia = residenciaData;
   }
 
   return frontData;
