@@ -32,7 +32,7 @@
                                     {% if settings.cms.GlobalSettings..selected_form == 'old_form' %}
                                     onclick="event.preventDefault(); window.location.href = `simulacio-dajudes-socials/#/simulacio/${document.getElementById('simulation_id').value}`;"
                                     {% else %}
-                                    onclick="event.preventDefault(); window.location.href = `{% pageurl results_page %}simulation/${document.getElementById('simulation_id').value}`;"
+                                    onclick="event.preventDefault(); window.location.href = `{{ results_page_url }}simulation/${document.getElementById('simulation_id').value}`;"
                                     {% endif %}
                                     tabindex="0">
                                 <span class="MuiButton-label">

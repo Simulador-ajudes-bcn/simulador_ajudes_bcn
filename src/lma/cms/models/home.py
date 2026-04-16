@@ -48,9 +48,9 @@ class RecoverSimulationBlock(blocks.StructBlock):
         except Locale.DoesNotExist:
             # Fallback to default locale
             current_locale = Locale.get_default()
-        context["results_page"] = ResultsPage.objects.filter(
+        context["results_page_url"] = ResultsPage.objects.filter(
             locale=current_locale
-        ).first()
+        ).first().url
         return context
 
 
