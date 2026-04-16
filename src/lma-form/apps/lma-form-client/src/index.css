@@ -204,20 +204,9 @@ body {
     gap: 4px;
     align-items: center;
     background: var(--lmac-color-gray);
-    padding: 3rem 2rem 1.5rem;
+    padding: 1.5rem 2rem;
     position: relative;
     margin-bottom: 0;
-  }
-
-  .page-selector::before {
-    content: "El vostre progrés";
-    position: absolute;
-    top: 0.8rem;
-    left: 50%;
-    transform: translateX(-50%);
-    font-size: 1.2rem;
-    color: var(--lmac-color-darkest-gray);
-    white-space: nowrap;
   }
 
   .page-selector button {
@@ -1029,4 +1018,33 @@ body {
 
 .people-page-wrapper.form-mode .people-page-header {
   text-align: center;
+}
+
+/* ============================================
+   LOADING SPINNER
+   ============================================ */
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 50vh;
+  width: 100%;
+}
+
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 4px solid var(--lmac-color-gray);
+  border-top-color: var(--lmac-color-primary);
+  border-radius: 50%;
+  animation: spinner-rotation 0.8s linear infinite;
+}
+
+@keyframes spinner-rotation {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }
