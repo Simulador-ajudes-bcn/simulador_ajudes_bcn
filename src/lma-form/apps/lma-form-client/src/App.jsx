@@ -29,7 +29,7 @@ export function App({ initialFormState = {}, simulationIdentifier = null }) {
         simulationCalculateUrl:
           import.meta.env.SIMULATION_CALCULATE_URL || null,
         simulationResultsUrl: import.meta.env.SIMULATION_RESULTS_URL || null,
-        formPatrimonyValuesUrl: import.meta.env.FORM_PATRIMONY_VALUES_URL || null,
+        formWealthValuesUrl: import.meta.env.FORM_WEALTH_VALUES_URL || null,
       }
     : {};
   const appConfig = getAppConfigFromDataset(fallbacks);

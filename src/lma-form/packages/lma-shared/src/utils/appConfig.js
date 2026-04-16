@@ -29,6 +29,10 @@ export function getAppConfigFromDataset(fallbacks = {}) {
       rootElement?.dataset?.simulationrsultsurl ||
       fallbacks.simulationLoadUrl ||
       undefined,
+    formWealthValuesUrl:
+      rootElement?.dataset.formpatrimonyvaluesurl ||
+      fallbacks.formWealthValuesUrl ||
+      undefined
   };
 }
 

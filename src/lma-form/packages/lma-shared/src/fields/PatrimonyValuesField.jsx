@@ -1,24 +1,19 @@
-import { useCallback, useMemo, useState, useEffect } from "react";
-import { RenderedText, HelpIconRenderer, getFieldProps, evaluateOptionConditions, useAppContext } from "form-base";
+import { useCallback, useEffect } from "react";
+import { RenderedText, HelpIconRenderer, getFieldProps, useAppContext } from "form-base";
 import { useFormState } from "form-client";
 
 /**
  * PatrimonyValuesField - Radio selector for patrimony values
- * In client mode, fetches values from API and appends them to configured items
+ * Fetches values from API once and stores them in form state
  */
 export function PatrimonyValuesField({ field, onEditor = false }) {
-  const items = field.items || [];
   const helpConfig = field.config?.find((el) => el.type === "help");
   const fieldProps = getFieldProps(field);
 
-  // Use state management if provided by wrapper
   const hasState = field._stateOnChange !== undefined;
   const value = field._stateValue;
   const onChange = field._stateOnChange;
-  const pageState = field._pageState || {};
 
-  // Access app config and form state (only in client mode)
-  const [fetchedValues, setFetchedValues] = useState([]);
   let appContext = null;
   let formState = null;
 
@@ -31,27 +26,29 @@ export function PatrimonyValuesField({ field, onEditor = false }) {
     }
   }
 
-  // Fetch patrimony values from API
+  // Get fetched values from form state
+  const currentPageValues = formState?.getCurrentPageValues() || {};
+  const fetchedValues = currentPageValues._fetched?.[field.name] || [];
+
+  // Fetch once if we don't have values yet
   useEffect(() => {
-    if (onEditor || !appContext?.appConfig?.formPatrimonyValuesUrl) {
-      return;
-    }
+    if (onEditor) return;
+    if (fetchedValues.length > 0) return;
+    if (!appContext?.appConfig?.formWealthValuesUrl) return;
+    if (!formState?.setCurrentFieldValue) return;
 
-    const allValues = formState?.getAllValues() || {};
-    const personesPage = allValues["persones"];
-    const numPeople = personesPage?._people?.length || 0;
+    const allValues = formState.getAllValues() || {};
+    const numPeople = allValues["persones"]?._people?.length || 0;
 
-    if (numPeople === 0) {
-      return;
-    }
+    if (numPeople === 0) return;
 
-    const url = `${appContext.appConfig.formPatrimonyValuesUrl}/${numPeople}`;
+    const baseUrl = appContext.appConfig.formWealthValuesUrl;
+    const url = baseUrl.endsWith('/') ? `${baseUrl}${numPeople}` : `${baseUrl}/${numPeople}`;
 
     fetch(url)
       .then((response) => response.json())
       .then((data) => {
         if (data.values && Array.isArray(data.values)) {
-          // Transform API response to our item format
           const transformed = data.values.map((wealthValue) => ({
             value: wealthValue.id,
             label: {
@@ -59,31 +56,20 @@ export function PatrimonyValuesField({ field, onEditor = false }) {
               mode: "raw",
             },
           }));
-          setFetchedValues(transformed);
+
+          // Store in form state at _current._fetched[fieldname]
+          const existingFetched = currentPageValues._fetched || {};
+          formState.setCurrentFieldValue("_fetched", {
+            ...existingFetched,
+            [field.name]: transformed
+          });
         }
       })
       .catch((error) => {
-        console.error("[PatrimonyValuesField] Error fetching patrimony values:", error);
+        console.error("[PatrimonyValuesField] Error fetching values:", error);
       });
-  }, [onEditor, appContext, formState]);
-
-  // Combine fetched values with configured items
-  const allItems = useMemo(() => {
-    return [...fetchedValues, ...items];
-  }, [fetchedValues, items]);
-
-  // Filter items based on conditions
-  const visibleItems = useMemo(() => {
-    // In editor mode, show all configured items
-    if (onEditor) {
-      return items;
-    }
-
-    // Filter combined items based on their conditions
-    return allItems.filter((item) => {
-      return evaluateOptionConditions(item.conditions, pageState);
-    });
-  }, [allItems, items, pageState, onEditor]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [fetchedValues.length]);
 
   const handleChange = useCallback(
     (e) => {
@@ -106,16 +92,15 @@ export function PatrimonyValuesField({ field, onEditor = false }) {
             />
           </legend>
           <div className="radio-selector-options">
-            {visibleItems.map((item, index) => (
+            {fetchedValues.map((item, index) => (
               <div key={index} className="radio-option">
                 <input
                   type="radio"
                   id={`${field.name}-${index}`}
                   name={field.name}
                   value={item.value}
-                  {...(hasState
-                    ? { checked: value === item.value, onChange: handleChange }
-                    : {})}
+                  checked={hasState && value && value.toString() === item.value.toString()}
+                  onChange={hasState ? handleChange : undefined}
                   {...fieldProps}
                 />
                 <label htmlFor={`${field.name}-${index}`}>
