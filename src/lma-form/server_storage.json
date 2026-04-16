@@ -2975,6 +2975,50 @@
                   }
                 ]
               }
+            },
+            {
+              "type": "conditions",
+              "props": {
+                "conditions": [
+                  {
+                    "variable": "edat",
+                    "operator": ">=",
+                    "value": "2"
+                  },
+                  {
+                    "variable": "estudis_propers",
+                    "operator": "empty",
+                    "value": ""
+                  },
+                  {
+                    "variable": "grau_discapacitat",
+                    "operator": "<",
+                    "value": "33"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "conditions",
+              "props": {
+                "conditions": [
+                  {
+                    "variable": "edat",
+                    "operator": ">=",
+                    "value": "2"
+                  },
+                  {
+                    "variable": "estudis_propers",
+                    "operator": "empty",
+                    "value": ""
+                  },
+                  {
+                    "variable": "te_algun_grau_de_discapacitat_reconegut",
+                    "operator": "false",
+                    "value": ""
+                  }
+                ]
+              }
             }
           ],
           "css_classes": null,
@@ -4654,7 +4698,7 @@
           },
           "label": {
             "mode": 1,
-            "text": "relacio_de_parentiu_amb_el_propietari"
+            "text": "relacio_de_parentiu_amb_el_propietari_multiple"
           },
           "config": [
             {
