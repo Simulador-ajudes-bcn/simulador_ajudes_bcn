@@ -116,7 +116,14 @@ export function front2back(formData) {
   residenciaDataCopy.is_pregnant = familiaData.embarac || false;
 
   // Map titular fields: "person_X" -> personIds[X], keep special values as-is
-  ['titular_contracte_de_llum', 'titular_contracte_de_gas', 'titular_contracte_daigua'].forEach(field => {
+  [
+    'titular_contracte_de_llum',
+    'titular_contracte_de_gas',
+    'titular_contracte_daigua',
+    'titular_contracte_de_lloguer_id',
+    'titular_habitatge_id',
+    'titular_hipoteca_id'
+  ].forEach(field => {
     if (residenciaDataCopy[field]) {
       const value = residenciaDataCopy[field];
       const personMatch = value.match(/^person_(\d+)$/);
@@ -126,7 +133,7 @@ export function front2back(formData) {
           residenciaDataCopy[field] = personIds[index];
         }
       }
-      // Keep special values like "no-llum", "no-gas", "no-aigua" as-is
+      // Keep special values like "no-llum", "no-gas", "no-aigua", "no-conviu" as-is
     }
   });
 
@@ -163,7 +170,21 @@ export function back2front(backendData) {
   // 1. Convert persones object to _people array
   if (form.persones) {
     const personIds = Object.keys(form.persones);
-    const peopleArray = personIds.map((personId, index) => {
+
+    // Sort personIds so that the person with "is_the_person_in_front_of_the_computer" comes first
+    const sortedPersonIds = personIds.sort((aId, bId) => {
+      const aPerson = form.persones[aId];
+      const bPerson = form.persones[bId];
+
+      const aIsInFront = aPerson.is_the_person_in_front_of_the_computer === true;
+      const bIsInFront = bPerson.is_the_person_in_front_of_the_computer === true;
+
+      if (aIsInFront && !bIsInFront) return -1;
+      if (!aIsInFront && bIsInFront) return 1;
+      return 0;
+    });
+
+    const peopleArray = sortedPersonIds.map((personId, index) => {
       const personData = { ...form.persones[personId] };
 
       // Remove backend-specific fields
@@ -214,13 +235,13 @@ export function back2front(backendData) {
         Object.keys(family.custodies).forEach(childId => {
           const custody = family.custodies[childId];
 
-          // Find the index of this child in personIds
-          const childIndex = personIds.indexOf(childId);
+          // Find the index of this child in sortedPersonIds
+          const childIndex = sortedPersonIds.indexOf(childId);
 
           if (childIndex !== -1) {
             // Map guardian IDs back to "person_X" format
             const mapGuardian = (guardianId) => {
-              const guardianIndex = personIds.indexOf(guardianId);
+              const guardianIndex = sortedPersonIds.indexOf(guardianId);
               if (guardianIndex !== -1) {
                 return `person_${guardianIndex}`;
               }
@@ -256,14 +277,34 @@ export function back2front(backendData) {
     if (form.persones) {
       const personIds = Object.keys(form.persones);
 
-      ['titular_contracte_de_llum', 'titular_contracte_de_gas', 'titular_contracte_daigua'].forEach(field => {
+      // Sort personIds so that the person with "is_the_person_in_front_of_the_computer" comes first
+      const sortedPersonIds = personIds.sort((aId, bId) => {
+        const aPerson = form.persones[aId];
+        const bPerson = form.persones[bId];
+
+        const aIsInFront = aPerson.is_the_person_in_front_of_the_computer === true;
+        const bIsInFront = bPerson.is_the_person_in_front_of_the_computer === true;
+
+        if (aIsInFront && !bIsInFront) return -1;
+        if (!aIsInFront && bIsInFront) return 1;
+        return 0;
+      });
+
+      [
+        'titular_contracte_de_llum',
+        'titular_contracte_de_gas',
+        'titular_contracte_daigua',
+        'titular_contracte_de_lloguer_id',
+        'titular_habitatge_id',
+        'titular_hipoteca_id'
+      ].forEach(field => {
         if (residenciaData[field]) {
           const value = residenciaData[field];
-          const index = personIds.indexOf(value);
+          const index = sortedPersonIds.indexOf(value);
           if (index !== -1) {
             residenciaData[field] = `person_${index}`;
           }
-          // Keep special values like "no-llum", "no-gas", "no-aigua" as-is
+          // Keep special values like "no-llum", "no-gas", "no-aigua", "no-conviu" as-is
         }
       });
     }

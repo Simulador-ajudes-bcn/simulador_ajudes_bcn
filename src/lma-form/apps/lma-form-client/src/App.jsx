@@ -31,8 +31,8 @@ export function App({ initialFormState = {}, simulationIdentifier = null }) {
       }
     : {};
   const appConfig = getAppConfigFromDataset(fallbacks);
-  const [language] = useState(appConfig.language); // setLanguage removed - language switching not yet implemented
-
+  const [language] = useState(appConfig.language); // This is right as it comes from the appConfig loaded in previous line
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   // Use shared hook to fetch form data
   const { config, langs, loadedFormState, loading, error } = useFormData({
@@ -101,6 +101,11 @@ export function App({ initialFormState = {}, simulationIdentifier = null }) {
 
     // Send POST to simulation calculate URL if configured
     if (appConfig.simulationCalculateUrl) {
+      console.log("Setting isSubmitting to true");
+      setIsSubmitting(true);
+
+      // Force a small delay to ensure React can process the state update
+      await new Promise(resolve => setTimeout(resolve, 50));
       try {
         const data2back = front2back(formState);
         const response = await fetch(appConfig.simulationCalculateUrl, {
@@ -129,14 +134,17 @@ export function App({ initialFormState = {}, simulationIdentifier = null }) {
             console.warn(
               "No simulation_id in response or simulationResultsUrl not configured",
             );
+            setIsSubmitting(false);
           }
         } else {
           console.error("Failed to submit form:", response.statusText);
           alert("Error submitting form. Please try again.");
+          setIsSubmitting(false);
         }
       } catch (error) {
         console.error("Error submitting form:", error);
         alert("Error submitting form. Please try again.");
+        setIsSubmitting(false);
       }
     } else {
       console.warn("simulationCalculateUrl not configured");
@@ -146,6 +154,15 @@ export function App({ initialFormState = {}, simulationIdentifier = null }) {
   // Merge any provided initialFormState with loaded simulation data
   // Priority: initialFormState > loadedFormState
   const mergedInitialState = { ...loadedFormState, ...initialFormState };
+
+  if (isSubmitting) {
+    console.log("Showing submitting spinner");
+    return (
+      <div className="loading-container">
+        <div className="spinner"></div>
+      </div>
+    );
+  }
 
   if (loading) {
     return (

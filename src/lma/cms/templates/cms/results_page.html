@@ -36,7 +36,10 @@
         <div class="section-card">
         <div class="section-header">
           <div class="section-title-group">
-            <p>{% dict_key sections.collective_names section %}</p>
+            <p>
+            {% dict_key sections.collective_names section as section_name %}
+            {% dict_key translations section_name %}
+            </p>
           </div>
         </div>
         <div class="section-body">
@@ -103,7 +106,7 @@
     </div>
     <div class="sim-actions">
         <a class="btn btn-ghost" href="/simulacio-dajudes-socials/#/simulacio/{{ simulation_id }}">{% dict_key translations "modificar_dades" %}</a> {# maybe recover the form page localized? as it happens on cms/templates/blocks/recover.html block #}
-        <a href="{% url 'report_simulation' 'ca' simulation_id %}" class="btn btn-ghost">{% dict_key translations "descarregar" %}</a>
+        <a href="{% url 'report_simulation' 'ca' simulation_id %}" class="btn btn-ghost">{% dict_key translations "imprimir" %}</a>
         <a href="#" class="btn btn-accent">{% dict_key translations "nova_simulacio" %}</a>
     </div>
   </div>
