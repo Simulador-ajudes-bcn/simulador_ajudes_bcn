@@ -139,7 +139,6 @@ export function FieldInputMoney({ field, onEditor = false }) {
         <div className="money-input-container">
           <input
             type="text"
-            placeholder="0,00"
             name={field.name}
             {...(hasState
               ? {

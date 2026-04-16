@@ -48,7 +48,6 @@ export function FieldInputNumber({ field, onEditor = false }) {
         </label>
         <input
           type="number"
-          placeholder="Camp de número"
           name={field.name}
           {...(hasState
             ? {

@@ -7,6 +7,10 @@
         {
           "name": "is_professional",
           "type": "yesno",
+          "yesText": {
+            "text": "si",
+            "mode": 1
+          },
           "label": {
             "mode": 1,
             "text": "admin_professional"
@@ -470,6 +474,10 @@
         {
           "name": "membre_de_familia_reagrupada",
           "type": "yesno",
+          "yesText": {
+            "text": "si",
+            "mode": 1
+          },
           "label": {
             "mode": 1,
             "text": "membre_de_familia_reagrupada"
@@ -555,6 +563,10 @@
         {
           "name": "es_una_persona_divorciada",
           "type": "yesno",
+          "yesText": {
+            "text": "si",
+            "mode": 1
+          },
           "label": {
             "mode": 1,
             "text": "es_una_persona_divorciada"
@@ -1247,6 +1259,10 @@
         {
           "name": "esta_o_ha_estat_en_erto",
           "type": "yesno",
+          "yesText": {
+            "text": "si",
+            "mode": 1
+          },
           "label": {
             "mode": 1,
             "text": "es_troba_en_erto"
@@ -1276,6 +1292,10 @@
         {
           "name": "inscrit_com_a_demandant_docupacio",
           "type": "yesno",
+          "yesText": {
+            "text": "si",
+            "mode": 1
+          },
           "label": {
             "mode": 1,
             "text": "inscrit_com_a_demandant_docupacio"
@@ -1341,6 +1361,10 @@
         {
           "name": "inscrit_com_a_demandant_docupacio_mes_de_12_mesos",
           "type": "yesno",
+          "yesText": {
+            "text": "si",
+            "mode": 1
+          },
           "label": {
             "mode": 1,
             "text": "inscrit_com_a_demandant_docupacio_mes_de_12_mesos"
@@ -1370,6 +1394,10 @@
         {
           "name": "en_els_ultims_12_mesos_ha_fet_baixa_voluntaria_de_la_feina",
           "type": "yesno",
+          "yesText": {
+            "text": "si",
+            "mode": 1
+          },
           "label": {
             "mode": 1,
             "text": "en_els_ultims_12_mesos_ha_fet_baixa_voluntaria_de_la_feina"
@@ -1404,6 +1432,10 @@
         {
           "name": "ha_treballat_a_l_estranger_6_mesos",
           "type": "yesno",
+          "yesText": {
+            "text": "si",
+            "mode": 1
+          },
           "label": {
             "mode": 1,
             "text": "ha_treballat_a_l_estranger_6_mesos"
@@ -1626,6 +1658,10 @@
         {
           "name": "ha_treballat_a_l_estranger_6_mesos_i_ha_retornat_en_els_ultims_12_mesos",
           "type": "yesno",
+          "yesText": {
+            "text": "si",
+            "mode": 1
+          },
           "label": {
             "mode": 1,
             "text": "ha_treballat_a_l_estranger_6_mesos_i_ha_retornat_en_els_ultims_12_mesos"
@@ -1679,6 +1715,10 @@
         {
           "name": "ha_fet_irpf",
           "type": "yesno",
+          "yesText": {
+            "text": "si",
+            "mode": 1
+          },
           "label": {
             "mode": 1,
             "text": "haFetIrpf"
@@ -1708,6 +1748,10 @@
         {
           "name": "te_certificat_irpf",
           "type": "yesno",
+          "yesText": {
+            "text": "si",
+            "mode": 1
+          },
           "label": {
             "mode": 1,
             "text": "teCertificatIrpf"
@@ -1826,6 +1870,10 @@
         {
           "name": "gaudeix_de_prestacio_contributiva_o_subsidi_desocupacio",
           "type": "yesno",
+          "yesText": {
+            "text": "si",
+            "mode": 1
+          },
           "label": {
             "mode": 1,
             "text": "gaudeix_de_prestacio_contributiva_o_subsidi_desocupacio"
@@ -1891,6 +1939,10 @@
         {
           "name": "esgotat_prestacio_contributiva",
           "type": "yesno",
+          "yesText": {
+            "text": "si",
+            "mode": 1
+          },
           "label": {
             "mode": 1,
             "text": "esgotat_prestacio_contributiva"
@@ -1988,6 +2040,10 @@
         {
           "name": "percep_prestacio_menys_de_salari_minim",
           "type": "yesno",
+          "yesText": {
+            "text": "si",
+            "mode": 1
+          },
           "label": {
             "mode": 1,
             "text": "percep_prestacio_menys_de_salari_minim"
@@ -2049,6 +2105,10 @@
         {
           "name": "percep_prestacions_incompatibles_amb_la_feina",
           "type": "yesno",
+          "yesText": {
+            "text": "si",
+            "mode": 1
+          },
           "label": {
             "mode": 1,
             "text": "percep_prestacions_incompatibles_amb_la_feina"
@@ -2105,6 +2165,10 @@
         {
           "name": "percep_ajut_serveis_socials_municipals",
           "type": "yesno",
+          "yesText": {
+            "text": "si",
+            "mode": 1
+          },
           "label": {
             "mode": 1,
             "text": "percep_ajut_serveis_socials_municipals"
@@ -2167,6 +2231,10 @@
         {
           "name": "prove_de_centre_tutelat",
           "type": "yesno",
+          "yesText": {
+            "text": "si",
+            "mode": 1
+          },
           "label": {
             "mode": 1,
             "text": "prove_de_centre_tutelat"
@@ -2254,6 +2322,10 @@
         {
           "name": "alta_ss_12_mesos",
           "type": "yesno",
+          "yesText": {
+            "text": "si",
+            "mode": 1
+          },
           "label": {
             "mode": 1,
             "text": "alta_ss_12_mesos"
@@ -2288,6 +2360,10 @@
         {
           "name": "te_algun_grau_de_discapacitat_reconegut",
           "type": "yesno",
+          "yesText": {
+            "text": "si",
+            "mode": 1
+          },
           "label": {
             "mode": 1,
             "text": "te_algun_grau_de_discapacitat_reconegut"
@@ -2343,6 +2419,10 @@
         {
           "name": "mobilitat_reduida",
           "type": "yesno",
+          "yesText": {
+            "text": "si",
+            "mode": 1
+          },
           "label": {
             "mode": 1,
             "text": "mobilitat_reduida"
@@ -2381,6 +2461,10 @@
         {
           "name": "te_algun_grau_de_dependencia_reconegut",
           "type": "yesno",
+          "yesText": {
+            "text": "si",
+            "mode": 1
+          },
           "label": {
             "mode": 1,
             "text": "te_algun_grau_de_dependencia_reconegut"
@@ -2467,6 +2551,10 @@
         {
           "name": "victima_violencia_de_genere",
           "type": "yesno",
+          "yesText": {
+            "text": "si",
+            "mode": 1
+          },
           "label": {
             "mode": 1,
             "text": "victima_violencia_de_genere"
@@ -2510,6 +2598,10 @@
         {
           "name": "victima_violencia_domestica",
           "type": "yesno",
+          "yesText": {
+            "text": "si",
+            "mode": 1
+          },
           "label": {
             "mode": 1,
             "text": "victima_violencia_domestica"
@@ -2553,6 +2645,10 @@
         {
           "name": "es_escolaritzat_entre_P3_i_4rt_ESO",
           "type": "yesno",
+          "yesText": {
+            "text": "si",
+            "mode": 1
+          },
           "label": {
             "mode": 1,
             "text": "es_escolaritzat_entre_P3_i_4rt_ESO"
@@ -2587,6 +2683,10 @@
         {
           "name": "es_orfe_dels_dos_progenitors",
           "type": "yesno",
+          "yesText": {
+            "text": "si",
+            "mode": 1
+          },
           "label": {
             "mode": 1,
             "text": "es_orfe_dels_dos_progenitors"
@@ -2631,6 +2731,10 @@
         {
           "name": "beneficiari_de_prestacio_residencial",
           "type": "yesno",
+          "yesText": {
+            "text": "si",
+            "mode": 1
+          },
           "label": {
             "mode": 1,
             "text": "beneficiari_de_prestacio_residencial"
@@ -3100,6 +3204,10 @@
       "fields": [
         {
           "type": "yesno",
+          "yesText": {
+            "text": "si",
+            "mode": 1
+          },
           "config": [
             {
               "type": "conditions",
@@ -3122,6 +3230,10 @@
         },
         {
           "type": "yesno",
+          "yesText": {
+            "text": "si",
+            "mode": 1
+          },
           "config": [
             {
               "type": "conditions",
@@ -3144,6 +3256,10 @@
         },
         {
           "type": "yesno",
+          "yesText": {
+            "text": "si",
+            "mode": 1
+          },
           "config": [],
           "label": {
             "text": "embarac",
@@ -3309,6 +3425,10 @@
         {
           "name": "existeix_deute_en_el_pagament_del_lloguer",
           "type": "yesno",
+          "yesText": {
+            "text": "si",
+            "mode": 1
+          },
           "label": {
             "mode": 1,
             "text": "existeix_deute_en_el_pagament_del_lloguer"
@@ -3374,6 +3494,10 @@
         {
           "name": "ha_rebut_una_notificacio_de_desnonament",
           "type": "yesno",
+          "yesText": {
+            "text": "si",
+            "mode": 1
+          },
           "label": {
             "mode": 1,
             "text": "ha_rebut_una_notificacio_de_desnonament"
@@ -3544,6 +3668,10 @@
         {
           "name": "ates_pel_servei_de_mediacio_de_barcelona",
           "type": "yesno",
+          "yesText": {
+            "text": "si",
+            "mode": 1
+          },
           "label": {
             "mode": 1,
             "text": "ates_pel_servei_de_mediacio_de_barcelona"
@@ -3638,6 +3766,10 @@
         {
           "name": "existeix_deute_en_el_pagament_de_la_hipoteca",
           "type": "yesno",
+          "yesText": {
+            "text": "si",
+            "mode": 1
+          },
           "label": {
             "mode": 1,
             "text": "existeix_deute_en_el_pagament_de_la_hipoteca"
@@ -3701,6 +3833,10 @@
         {
           "name": "ha_perdut_lhabitatge_en_els_ultims_2_anys",
           "type": "yesno",
+          "yesText": {
+            "text": "si",
+            "mode": 1
+          },
           "label": {
             "mode": 1,
             "text": "ha_perdut_lhabitatge_en_els_ultims_2_anys"
@@ -3790,6 +3926,10 @@
         {
           "name": "proper_contracte_de_lloguer",
           "type": "yesno",
+          "yesText": {
+            "text": "si",
+            "mode": 1
+          },
           "label": {
             "mode": 1,
             "text": "proper_contracte_de_lloguer"
@@ -4439,6 +4579,10 @@
         {
           "name": "ha_pagat_almenys_3_quotes_del_lloguer",
           "type": "yesno",
+          "yesText": {
+            "text": "si",
+            "mode": 1
+          },
           "label": {
             "mode": 1,
             "text": "ha_pagat_almenys_3_quotes_del_lloguer"
@@ -4504,6 +4648,10 @@
         {
           "name": "relacio_de_parentiu_amb_el_propietari",
           "type": "yesno",
+          "yesText": {
+            "text": "si",
+            "mode": 1
+          },
           "label": {
             "mode": 1,
             "text": "relacio_de_parentiu_amb_el_propietari"
@@ -4598,6 +4746,10 @@
         {
           "name": "ha_pagat_12_mesos_daquesta_hipoteca",
           "type": "yesno",
+          "yesText": {
+            "text": "si",
+            "mode": 1
+          },
           "label": {
             "mode": 1,
             "text": "ha_pagat_12_mesos_daquesta_hipoteca"
@@ -4627,6 +4779,10 @@
         {
           "name": "tinc_alguna_propietat_a_part_habitatge_habitual",
           "type": "yesno",
+          "yesText": {
+            "text": "si",
+            "mode": 1
+          },
           "label": {
             "mode": 1,
             "text": "tinc_alguna_propietat_a_part_habitatge_habitual_multiple"
@@ -4728,6 +4884,10 @@
         {
           "name": "tinc_alguna_propietat_a_part_habitatge_habitual_i_disposo_dusdefruit",
           "type": "yesno",
+          "yesText": {
+            "text": "si",
+            "mode": 1
+          },
           "label": {
             "mode": 1,
             "text": "tinc_alguna_propietat_a_part_habitatge_habitual_i_disposo_dusdefruit_multiple"
@@ -4766,6 +4926,10 @@
         {
           "name": "es_ocupant_dun_habitatge_gestionat_per_lagencia_de_lhabitatge",
           "type": "yesno",
+          "yesText": {
+            "text": "si",
+            "mode": 1
+          },
           "label": {
             "mode": 1,
             "text": "es_ocupant_dun_habitatge_gestionat_per_lagencia_de_lhabitatge"
@@ -4863,6 +5027,10 @@
         {
           "name": "ha_rebut_oferta_per_accedir_a_habitatge_i_lha_rebutjada",
           "type": "yesno",
+          "yesText": {
+            "text": "si",
+            "mode": 1
+          },
           "label": {
             "mode": 1,
             "text": "ha_rebut_oferta_per_accedir_a_habitatge_i_lha_rebutjada_multiple"
@@ -4948,6 +5116,10 @@
         {
           "name": "persones_no_unitat_familiar",
           "type": "yesno",
+          "yesText": {
+            "text": "si",
+            "mode": 1
+          },
           "label": {
             "mode": 1,
             "text": "persones_no_unitat_familiar"
@@ -5054,6 +5226,10 @@
         {
           "name": "know_ingressos_bruts_persones_no_unitat_familiar",
           "type": "yesno",
+          "yesText": {
+            "text": "si",
+            "mode": 1
+          },
           "label": {
             "mode": 1,
             "text": "know_ingressos_bruts_persones_no_unitat_familiar"
@@ -5112,6 +5288,10 @@
         {
           "name": "discapacitat_persones_no_unitat_familiar",
           "type": "yesno",
+          "yesText": {
+            "text": "si",
+            "mode": 1
+          },
           "label": {
             "mode": 1,
             "text": "discapacitat_persones_no_unitat_familiar"

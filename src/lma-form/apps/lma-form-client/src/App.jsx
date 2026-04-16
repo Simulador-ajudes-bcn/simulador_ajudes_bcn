@@ -1,6 +1,6 @@
 import { useState, useRef, useCallback } from "react";
 import { StepperFormClient } from "form-client";
-import { AppProvider } from "form-base";
+import { AppProvider, RenderedText, I18N } from "form-base";
 import {
   getAppConfigFromDataset,
   useFormData,
@@ -18,8 +18,6 @@ import {
  * @param {string} [props.simulationIdentifier] - Simulation identifier from URL hash
  */
 export function App({ initialFormState = {}, simulationIdentifier = null }) {
-  const [language] = useState("ca"); // setLanguage removed - language switching not yet implemented
-
   // Read from dataset attributes on #root element first, fallback to env variables
   const fallbacks = window.lmaClientDebug
     ? {
@@ -33,6 +31,8 @@ export function App({ initialFormState = {}, simulationIdentifier = null }) {
       }
     : {};
   const appConfig = getAppConfigFromDataset(fallbacks);
+  const [language] = useState(appConfig.language); // setLanguage removed - language switching not yet implemented
+
 
   // Use shared hook to fetch form data
   const { config, langs, loadedFormState, loading, error } = useFormData({
@@ -207,7 +207,11 @@ export function App({ initialFormState = {}, simulationIdentifier = null }) {
                         disabled={isCurrent}
                         className={isCompleted ? "completed" : ""}
                       >
-                        {page.name || `Page ${index + 1}`}
+                        {page.name || (
+                          <>
+                            <RenderedText text="pagina" mode={I18N} /> {index + 1}
+                          </>
+                        )}
                       </button>
                     );
                   })}
@@ -223,11 +227,12 @@ export function App({ initialFormState = {}, simulationIdentifier = null }) {
                     onClick={goToPreviousPage}
                     disabled={isFirstPage}
                   >
-                    Tornar
+                    <RenderedText text="tornar" mode={I18N} />
                   </button>
 
                   <span className="page-indicator">
-                    Page {currentPageIndex + 1} of {totalPages}
+                    <RenderedText text="pagina" mode={I18N} /> {currentPageIndex + 1}{" "}
+                    <RenderedText text="de" mode={I18N} /> {totalPages}
                   </span>
 
                   {currentPageIndex + 1 !== totalPages && (
@@ -236,19 +241,23 @@ export function App({ initialFormState = {}, simulationIdentifier = null }) {
                       onClick={goToNextPage}
                       disabled={isLastPage}
                     >
-                      Validar
+                      <RenderedText text="validar" mode={I18N} />
                     </button>
                   )}
 
                   {currentPageIndex + 1 === totalPages && (
-                    <button type="submit">Enviar</button>
+                    <button type="submit">
+                      <RenderedText text="enviar" mode={I18N} />
+                    </button>
                   )}
                 </div>
 
                 {/* Debug: Show current form state */}
                 {window.lmaClientDebug !== null && window.lmaClientDebug && (
                   <details style={{ marginTop: "20px" }}>
-                    <summary>Form State (Debug)</summary>
+                    <summary>
+                      <RenderedText text="form_state_debug" mode={I18N} />
+                    </summary>
                     <pre>{JSON.stringify(getAllValues(), null, 2)}</pre>
                   </details>
                 )}

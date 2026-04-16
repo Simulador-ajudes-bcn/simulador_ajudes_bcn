@@ -31,8 +31,11 @@ class FormPage(Page):
         if self.selected_form == "old_form":
             return context
 
+        current_language = translation.get_language()
+
         if "/simulacio-dajudes-socials/" in request.path:  # FIXME: Find a better way to know if it is loading a sim
             context["simulation"] = True
+            context["current_lang"] = current_language[:2]
             # simulation_id = request.path[request.path.rfind("/") :].replace("/", "")
             # simulation = storage.recover(simulation_id)
             # context["simulation"] = SimulationResponseSchema(
@@ -41,7 +44,6 @@ class FormPage(Page):
             #     form=simulation.simulation,
             # ).json()
 
-        current_language = translation.get_language()
         try:
             current_locale = Locale.objects.get(language_code=current_language)
         except Locale.DoesNotExist:

@@ -48,7 +48,6 @@ export function FieldInputText({ field, onEditor = false }) {
         </label>
         <input
           type="text"
-          placeholder="Camp de text"
           name={field.name}
           {...(hasState
             ? {

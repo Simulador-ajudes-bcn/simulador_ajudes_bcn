@@ -32,7 +32,8 @@ export function getAppConfigFromDataset(fallbacks = {}) {
     formWealthValuesUrl:
       rootElement?.dataset.formpatrimonyvaluesurl ||
       fallbacks.formWealthValuesUrl ||
-      undefined
+      undefined,
+    language: rootElement?.dataset.language || "ca"
   };
 }
 

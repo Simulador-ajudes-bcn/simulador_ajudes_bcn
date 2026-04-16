@@ -13,7 +13,8 @@
      data-i18nbackendurl="{% url 'translations' %}"
      data-simulationcalculateurl="{% url 'calculate' %}"
      data-simulationrsultsurl="{% pageurl results_page %}"
-     data-formpatrimonyvaluesurl="/frontend/wealth/ca/"
+     data-formpatrimonyvaluesurl="/frontend/wealth/{{ current_lang }}/"
+     data-language="{{ current_lang }}"
      {% if simulation %}data-simulationloadurl="/lesmevesajudes/simulation"{% endif %} {# FIXME: Change this #}
 ></div>
 <script>window.CSRFTOKEN = '{{ csrf_token }}';</script>
