@@ -46,17 +46,29 @@ export function PeoplePageClient({ page, pageIndex }) {
     }
   }, [currentPageValues._mode, currentPageValues._currentPersonIndex, mode, currentPersonIndex]);
 
-  // Initialize people array from unitat-familiar.num_persones
+  // Initialize people array - load from saved state or create new from num_persones
   useEffect(() => {
     if (!currentPageValues._people) {
-      const numPersones = allValues["unitat-familiar"]?.num_persones || 1;
-      const initialPeople = Array.from({ length: numPersones }, (_, index) => ({
-        index,
-        data: {}
-      }));
-      setCurrentFieldValue("_people", initialPeople);
+      // Get the page name from the page config
+      const pageName = page.name || `page-${pageIndex}`;
+
+      // Check if there's already saved data in the persones page state
+      const savedPeopleData = allValues[pageName]?._people;
+
+      if (savedPeopleData && Array.isArray(savedPeopleData)) {
+        // Load existing people data from saved state
+        setCurrentFieldValue("_people", savedPeopleData);
+      } else {
+        // No saved data, initialize new people array from num_persones
+        const numPersones = allValues["unitat-familiar"]?.num_persones || 1;
+        const initialPeople = Array.from({ length: numPersones }, (_, index) => ({
+          index,
+          data: {}
+        }));
+        setCurrentFieldValue("_people", initialPeople);
+      }
     }
-  }, [currentPageValues._people, allValues, setCurrentFieldValue]);
+  }, [currentPageValues._people, allValues, setCurrentFieldValue, page.name, pageIndex]);
 
   // Initialize mode to list on first render
   useEffect(() => {
