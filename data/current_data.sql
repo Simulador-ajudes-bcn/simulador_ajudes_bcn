@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict qkd35yFZch8mHyV4lcQZriCx1gcXGOxUw48CjAv7PAOajgfKga9cKN1yl57r1gY
+\restrict nJxhgbhuMKHhrYbb2Fb0RV5xZ5OylOPBn5JTqDiJb9j9MTADDbu2UvAoPcwevL0
 
 -- Dumped from database version 15.4
 -- Dumped by pg_dump version 15.15
@@ -2358,7 +2358,7 @@ COPY lesmevesajudes.cms_formpage (page_ptr_id) FROM stdin;
 --
 
 COPY lesmevesajudes.cms_globalsettings (id, footer_links, selected_form) FROM stdin;
-1	[{"id": "b4280e96-c17c-4ed0-9530-8c6d84efa3d5", "type": "link", "value": {"url": "https://www.bcn.cat/cgi-bin/queixesIRIS?id=1063", "text": "Contacte", "url_en": "", "url_es": "", "text_en": "", "text_es": ""}}, {"id": "b922c936-1956-4a3a-9673-acec0015b8c5", "type": "link", "value": {"url": "https://www.barcelona.cat/ca/avis-legal", "text": "Avís legal", "url_en": "", "url_es": "", "text_en": "", "text_es": ""}}]	new_dynamic_form
+1	[{"id": "b4280e96-c17c-4ed0-9530-8c6d84efa3d5", "type": "link", "value": {"url": "https://www.bcn.cat/cgi-bin/queixesIRIS?id=1063", "text": "Contacte", "url_en": "", "url_es": "", "text_en": "", "text_es": ""}}, {"id": "b922c936-1956-4a3a-9673-acec0015b8c5", "type": "link", "value": {"url": "https://www.barcelona.cat/ca/avis-legal", "text": "Avís legal", "url_en": "", "url_es": "", "text_en": "", "text_es": ""}}]	old_form
 \.
 
 
@@ -5801,6 +5801,7 @@ COPY lesmevesajudes.wagtailcore_modellogentry (id, label, action, data, "timesta
 72	global settings	wagtail.edit	{}	2026-04-16 09:55:27.586298+02	t	f	1	37	5	f49c855b-0870-4237-86ae-418f4d80d277	\N
 73	global settings	wagtail.edit	{}	2026-04-16 20:21:07.685557+02	t	f	1	37	5	3ba393a2-5cbe-485b-b56a-47bd767f2f9e	\N
 74	global settings	wagtail.edit	{}	2026-04-16 20:56:20.145447+02	t	f	1	37	5	2db144c1-a742-4f2c-851a-9aceb66b2770	\N
+75	global settings	wagtail.edit	{}	2026-04-16 22:20:24.349759+02	t	f	1	37	5	6c3f0ae1-c3ab-4497-9d6b-1175d356e32d	\N
 \.
 
 
@@ -9509,7 +9510,7 @@ SELECT pg_catalog.setval('lesmevesajudes.wagtailcore_locale_id_seq', 1, true);
 -- Name: wagtailcore_modellogentry_id_seq; Type: SEQUENCE SET; Schema: lesmevesajudes; Owner: -
 --
 
-SELECT pg_catalog.setval('lesmevesajudes.wagtailcore_modellogentry_id_seq', 74, true);
+SELECT pg_catalog.setval('lesmevesajudes.wagtailcore_modellogentry_id_seq', 75, true);
 
 
 --
@@ -12241,5 +12242,5 @@ ALTER TABLE ONLY lesmevesajudes.wagtailusers_userprofile
 -- PostgreSQL database dump complete
 --
 
-\unrestrict qkd35yFZch8mHyV4lcQZriCx1gcXGOxUw48CjAv7PAOajgfKga9cKN1yl57r1gY
+\unrestrict nJxhgbhuMKHhrYbb2Fb0RV5xZ5OylOPBn5JTqDiJb9j9MTADDbu2UvAoPcwevL0
 
