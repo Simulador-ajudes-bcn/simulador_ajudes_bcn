@@ -3073,7 +3073,8 @@
           "label": {
             "text": "embarac",
             "mode": 1
-          }
+          },
+          "name": "embarac"
         }
       ],
       "css_classes": null,
@@ -4451,7 +4452,7 @@
           "type": "yesno",
           "label": {
             "mode": 1,
-            "text": "tinc_alguna_propietat_a_part_habitatge_habitual"
+            "text": "tinc_alguna_propietat_a_part_habitatge_habitual_multiple"
           },
           "config": [
             {
