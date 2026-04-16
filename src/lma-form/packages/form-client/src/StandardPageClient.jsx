@@ -58,8 +58,13 @@ function FieldWithState({
  * StandardPageClient - Default page renderer for standard pages
  * Renders all fields in a page with state management and conditional logic.
  * Uses _current for page state instead of pageName.
+ *
+ * @param {Object} page - Page configuration
+ * @param {number} pageIndex - Index of the page
+ * @param {React.ReactNode} previous_children - Children to render before the fields
+ * @param {React.ReactNode} after_children - Children to render after the fields
  */
-export function StandardPageClient({ page, pageIndex }) {
+export function StandardPageClient({ page, pageIndex, previous_children, after_children }) {
   // Support legacy pages and get page name
   const pageName = page.name || `page-${pageIndex}`;
   const pageClasses = `form-page${page.css_classes ? ` ${page.css_classes}` : ""}`;
@@ -85,6 +90,8 @@ export function StandardPageClient({ page, pageIndex }) {
 
   return (
     <div className={pageClasses}>
+      {previous_children}
+
       {page.fields?.map((field, fieldIndex) => {
         const Renderer = getFieldRenderer(field.type);
         if (!Renderer) {
@@ -124,6 +131,8 @@ export function StandardPageClient({ page, pageIndex }) {
           </div>
         );
       })}
+
+      {after_children}
     </div>
   );
 }
