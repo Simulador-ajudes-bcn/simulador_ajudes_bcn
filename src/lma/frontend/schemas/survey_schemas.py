@@ -28,15 +28,31 @@ class SurveyConfigHelpSchema(BaseModel):
     props: HelpConfigPropsSchema
 
 
+class ConditionSchema(BaseModel):
+    variable: str
+    operator: str
+    value: str
+
+
+class ConditionsConfigPropsSchema(BaseModel):
+    conditions: t.List[ConditionSchema] = Field(default_factory=list)
+
+
 class SurveyConfigConditionalDisplaySchema(BaseModel):
     type: t.Literal["conditional-display"]
     props: t.Dict[str, t.Any] = Field(default_factory=dict)
+
+
+class SurveyConfigConditionsSchema(BaseModel):
+    type: t.Literal["conditions"]
+    props: ConditionsConfigPropsSchema = Field(default_factory=ConditionsConfigPropsSchema)
 
 
 SurveyConfigSchema = t.Union[
     SurveyConfigRequiredSchema,
     SurveyConfigHelpSchema,
     SurveyConfigConditionalDisplaySchema,
+    SurveyConfigConditionsSchema,
 ]
 
 
@@ -72,6 +88,7 @@ class SurveyYesNoFieldSchema(SurveyFieldBaseSchema):
 class SurveySelectItemSchema(BaseModel):
     value: str
     label: TextWithModeSchema
+    conditions: t.Optional[t.List[ConditionSchema]] = Field(default_factory=list)
 
 
 class SurveySelectFieldSchema(SurveyFieldBaseSchema):
@@ -84,6 +101,22 @@ class SurveySelectFieldSchema(SurveyFieldBaseSchema):
 
 class SurveyRadioSelectorFieldSchema(SurveyFieldBaseSchema):
     type: t.Literal["radio-selector"]
+    name: t.Optional[str] = None
+    label: t.Optional[TextWithModeSchema] = None
+    items: t.List[SurveySelectItemSchema] = Field(default_factory=list)
+    customPairs: t.Optional[t.List[t.List[str]]] = Field(default_factory=list)
+
+
+class SurveyPatrimonyValuesFieldSchema(SurveyFieldBaseSchema):
+    type: t.Literal["patrimony_values"]
+    name: t.Optional[str] = None
+    label: t.Optional[TextWithModeSchema] = None
+    items: t.List[SurveySelectItemSchema] = Field(default_factory=list)
+    customPairs: t.Optional[t.List[t.List[str]]] = Field(default_factory=list)
+
+
+class SurveyNominalsFieldSchema(SurveyFieldBaseSchema):
+    type: t.Literal["nominals"]
     name: t.Optional[str] = None
     label: t.Optional[TextWithModeSchema] = None
     items: t.List[SurveySelectItemSchema] = Field(default_factory=list)
@@ -113,6 +146,8 @@ SurveyFieldSchema = t.Union[
     SurveyYesNoFieldSchema,
     SurveySelectFieldSchema,
     SurveyRadioSelectorFieldSchema,
+    SurveyPatrimonyValuesFieldSchema,
+    SurveyNominalsFieldSchema,
     SurveyTitleFieldSchema,
     SurveySeparatorFieldSchema,
     SurveyTextFieldSchema,
@@ -125,6 +160,7 @@ class SurveyPageSchema(BaseModel):
     type: str
     customPairs: t.Optional[t.List[t.List[str]]] = Field(default_factory=list)
     css_classes: t.Optional[str] = None
+    verbose_name: t.Optional[str] = None
 
 
 class FormSchema(BaseModel):
