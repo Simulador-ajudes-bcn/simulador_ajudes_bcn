@@ -70,12 +70,22 @@ export function PeoplePageClient({ page, pageIndex }) {
     }
   }, [currentPageValues._people, allValues, setCurrentFieldValue, page.name, pageIndex]);
 
-  // Initialize mode to list on first render
+  // Initialize mode based on whether any person has data
   useEffect(() => {
-    if (currentPageValues._mode === undefined) {
-      setCurrentFieldValue("_mode", "list");
+    if (currentPageValues._mode === undefined && currentPageValues._people) {
+      // Check if any person has data
+      const anyPersonHasData = currentPageValues._people.some(person => person.data?.nom);
+
+      if (anyPersonHasData) {
+        // At least one person has data, show list mode
+        setCurrentFieldValue("_mode", "list");
+      } else {
+        // No person has data, show form mode for first person
+        setCurrentFieldValue("_mode", "form");
+        setCurrentFieldValue("_currentPersonIndex", 0);
+      }
     }
-  }, [currentPageValues._mode, setCurrentFieldValue]);
+  }, [currentPageValues._mode, currentPageValues._people, setCurrentFieldValue]);
 
   const people = currentPageValues._people || [];
 
@@ -262,6 +272,11 @@ PeoplePageClient.validate = (currentState, page) => {
         personData[key] = currentState[key];
       }
     });
+
+    // For the first person, automatically set is_the_person_in_front_of_the_computer to true
+    if (currentPersonIndex === 0) {
+      personData.is_the_person_in_front_of_the_computer = true;
+    }
 
     // Save person data into _people array
     const updatedPeople = [...people];
