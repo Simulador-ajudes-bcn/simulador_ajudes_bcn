@@ -24,7 +24,7 @@ import { StandardPageClient, validateRequiredFields, useFormState } from "form-c
  * - People data is stored in '_people' array in the page state
  */
 export function PeoplePageClient({ page, pageIndex }) {
-  const { getAllValues, getCurrentPageValues, setCurrentFieldValue, setFieldValue } = useFormState();
+  const { getAllValues, getCurrentPageValues, setCurrentFieldValue, setFieldValue, getI18nContext, setI18nContext } = useFormState();
 
   const currentPageValues = getCurrentPageValues();
   const allValues = getAllValues();
@@ -103,7 +103,19 @@ export function PeoplePageClient({ page, pageIndex }) {
       setCurrentFieldValue("is_the_person_in_front_of_the_computer", true);
     } else {
       setCurrentFieldValue("is_the_person_in_front_of_the_computer", false);
+
+      // Copy codi_postal_empadronament from person 0 if it exists and not already set
+      const person0Data = people[0]?.data || {};
+      if (person0Data.codi_postal_empadronament && !personData.codi_postal_empadronament) {
+        setCurrentFieldValue("codi_postal_empadronament", person0Data.codi_postal_empadronament);
+      }
     }
+
+    // Update i18nContext[2] based on person index
+    const currentI18nContext = getI18nContext();
+    const newI18nContext = [...currentI18nContext];
+    newI18nContext[2] = personIndex === 0 ? "second" : "third";
+    setI18nContext(newI18nContext);
 
     // Switch to form mode
     setCurrentFieldValue("_mode", "form");

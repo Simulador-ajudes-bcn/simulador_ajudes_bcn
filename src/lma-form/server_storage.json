@@ -4199,6 +4199,23 @@
               "props": {
                 "messageMode": null
               }
+            },
+            {
+              "type": "conditions",
+              "props": {
+                "conditions": [
+                  {
+                    "variable": "relacio_habitatge",
+                    "operator": "==",
+                    "value": "propietari"
+                  },
+                  {
+                    "variable": "titular_habitatge_id",
+                    "operator": "!=",
+                    "value": "no-conviu"
+                  }
+                ]
+              }
             }
           ],
           "css_classes": null,
@@ -4288,6 +4305,74 @@
               "props": {
                 "messageMode": null
               }
+            },
+            {
+              "type": "conditions",
+              "props": {
+                "conditions": [
+                  {
+                    "variable": "relacio_habitatge",
+                    "operator": "==",
+                    "value": "cessio"
+                  },
+                  {
+                    "variable": "titular_contracte_de_lloguer_id",
+                    "operator": "!=",
+                    "value": "no-conviu"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "conditions",
+              "props": {
+                "conditions": [
+                  {
+                    "variable": "relacio_habitatge",
+                    "operator": "==",
+                    "value": "llogater"
+                  },
+                  {
+                    "variable": "titular_contracte_de_lloguer_id",
+                    "operator": "!=",
+                    "value": "no-conviu"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "conditions",
+              "props": {
+                "conditions": [
+                  {
+                    "variable": "relacio_habitatge",
+                    "operator": "==",
+                    "value": "cessio_habitacio"
+                  },
+                  {
+                    "variable": "titular_contracte_de_lloguer_id",
+                    "operator": "!=",
+                    "value": "no-conviu"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "conditions",
+              "props": {
+                "conditions": [
+                  {
+                    "variable": "relacio_habitatge",
+                    "operator": "==",
+                    "value": "lloguer_habitacio"
+                  },
+                  {
+                    "variable": "titular_contracte_de_lloguer_id",
+                    "operator": "!=",
+                    "value": "no-conviu"
+                  }
+                ]
+              }
             }
           ],
           "css_classes": null,
@@ -4328,6 +4413,23 @@
               "type": "required",
               "props": {
                 "messageMode": null
+              }
+            },
+            {
+              "type": "conditions",
+              "props": {
+                "conditions": [
+                  {
+                    "variable": "relacio_habitatge",
+                    "operator": "==",
+                    "value": "propietari_hipoteca"
+                  },
+                  {
+                    "variable": "titular_hipoteca_id",
+                    "operator": "!=",
+                    "value": "no-conviu"
+                  }
+                ]
               }
             }
           ],
@@ -4645,6 +4747,18 @@
                 "bodyMode": 1,
                 "titleMode": 1
               }
+            },
+            {
+              "type": "conditions",
+              "props": {
+                "conditions": [
+                  {
+                    "variable": "tinc_alguna_propietat_a_part_habitatge_habitual",
+                    "operator": "true",
+                    "value": ""
+                  }
+                ]
+              }
             }
           ],
           "css_classes": null
@@ -4661,6 +4775,86 @@
               "type": "required",
               "props": {
                 "messageMode": null
+              }
+            },
+            {
+              "type": "conditions",
+              "props": {
+                "conditions": [
+                  {
+                    "variable": "relacio_habitatge",
+                    "operator": "==",
+                    "value": "cessio"
+                  },
+                  {
+                    "variable": "existeix_deute_en_el_pagament_del_lloguer",
+                    "operator": "true",
+                    "value": ""
+                  }
+                ]
+              }
+            },
+            {
+              "type": "conditions",
+              "props": {
+                "conditions": [
+                  {
+                    "variable": "relacio_habitatge",
+                    "operator": "==",
+                    "value": "llogater"
+                  },
+                  {
+                    "variable": "existeix_deute_en_el_pagament_del_lloguer",
+                    "operator": "true",
+                    "value": ""
+                  }
+                ]
+              }
+            },
+            {
+              "type": "conditions",
+              "props": {
+                "conditions": [
+                  {
+                    "variable": "relacio_habitatge",
+                    "operator": "==",
+                    "value": "cessio_habitacio"
+                  },
+                  {
+                    "variable": "existeix_deute_en_el_pagament_del_lloguer",
+                    "operator": "true",
+                    "value": ""
+                  }
+                ]
+              }
+            },
+            {
+              "type": "conditions",
+              "props": {
+                "conditions": [
+                  {
+                    "variable": "relacio_habitatge",
+                    "operator": "==",
+                    "value": "lloguer_habitacio"
+                  },
+                  {
+                    "variable": "existeix_deute_en_el_pagament_del_lloguer",
+                    "operator": "true",
+                    "value": ""
+                  }
+                ]
+              }
+            },
+            {
+              "type": "conditions",
+              "props": {
+                "conditions": [
+                  {
+                    "variable": "proper_contracte_de_lloguer",
+                    "operator": "true",
+                    "value": ""
+                  }
+                ]
               }
             }
           ],
@@ -4679,6 +4873,74 @@
               "props": {
                 "messageMode": null
               }
+            },
+            {
+              "type": "conditions",
+              "props": {
+                "conditions": [
+                  {
+                    "variable": "relacio_habitatge",
+                    "operator": "==",
+                    "value": "cessio"
+                  },
+                  {
+                    "variable": "existeix_deute_en_el_pagament_del_lloguer",
+                    "operator": "true",
+                    "value": ""
+                  }
+                ]
+              }
+            },
+            {
+              "type": "conditions",
+              "props": {
+                "conditions": [
+                  {
+                    "variable": "relacio_habitatge",
+                    "operator": "==",
+                    "value": "llogater"
+                  },
+                  {
+                    "variable": "existeix_deute_en_el_pagament_del_lloguer",
+                    "operator": "true",
+                    "value": ""
+                  }
+                ]
+              }
+            },
+            {
+              "type": "conditions",
+              "props": {
+                "conditions": [
+                  {
+                    "variable": "relacio_habitatge",
+                    "operator": "==",
+                    "value": "cessio_habitacio"
+                  },
+                  {
+                    "variable": "existeix_deute_en_el_pagament_del_lloguer",
+                    "operator": "true",
+                    "value": ""
+                  }
+                ]
+              }
+            },
+            {
+              "type": "conditions",
+              "props": {
+                "conditions": [
+                  {
+                    "variable": "relacio_habitatge",
+                    "operator": "==",
+                    "value": "lloguer_habitacio"
+                  },
+                  {
+                    "variable": "existeix_deute_en_el_pagament_del_lloguer",
+                    "operator": "true",
+                    "value": ""
+                  }
+                ]
+              }
             }
           ],
           "css_classes": null
@@ -4696,6 +4958,66 @@
               "props": {
                 "messageMode": null
               }
+            },
+            {
+              "type": "conditions",
+              "props": {
+                "conditions": [
+                  {
+                    "variable": "relacio_habitatge",
+                    "operator": "==",
+                    "value": "cessio_habitacio"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "conditions",
+              "props": {
+                "conditions": [
+                  {
+                    "variable": "relacio_habitatge",
+                    "operator": "==",
+                    "value": "lloguer_habitacio"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "conditions",
+              "props": {
+                "conditions": [
+                  {
+                    "variable": "relacio_habitatge",
+                    "operator": "==",
+                    "value": "llogater"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "conditions",
+              "props": {
+                "conditions": [
+                  {
+                    "variable": "relacio_habitatge",
+                    "operator": "==",
+                    "value": "propietari_hipoteca"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "conditions",
+              "props": {
+                "conditions": [
+                  {
+                    "variable": "relacio_habitatge",
+                    "operator": "==",
+                    "value": "cessio"
+                  }
+                ]
+              }
             }
           ],
           "css_classes": null
@@ -4707,7 +5029,26 @@
             "mode": 1,
             "text": "number_persones_no_unitat_familiar"
           },
-          "config": [],
+          "config": [
+            {
+              "type": "required",
+              "props": {
+                "messageMode": null
+              }
+            },
+            {
+              "type": "conditions",
+              "props": {
+                "conditions": [
+                  {
+                    "variable": "persones_no_unitat_familiar",
+                    "operator": "true",
+                    "value": ""
+                  }
+                ]
+              }
+            }
+          ],
           "css_classes": null
         },
         {
@@ -4722,6 +5063,18 @@
               "type": "required",
               "props": {
                 "messageMode": null
+              }
+            },
+            {
+              "type": "conditions",
+              "props": {
+                "conditions": [
+                  {
+                    "variable": "persones_no_unitat_familiar",
+                    "operator": "true",
+                    "value": ""
+                  }
+                ]
               }
             }
           ],
@@ -4740,6 +5093,18 @@
               "props": {
                 "messageMode": null
               }
+            },
+            {
+              "type": "conditions",
+              "props": {
+                "conditions": [
+                  {
+                    "variable": "know_ingressos_bruts_persones_no_unitat_familiar",
+                    "operator": "true",
+                    "value": ""
+                  }
+                ]
+              }
             }
           ],
           "css_classes": null
@@ -4757,6 +5122,18 @@
               "props": {
                 "messageMode": null
               }
+            },
+            {
+              "type": "conditions",
+              "props": {
+                "conditions": [
+                  {
+                    "variable": "persones_no_unitat_familiar",
+                    "operator": "true",
+                    "value": ""
+                  }
+                ]
+              }
             }
           ],
           "css_classes": null
@@ -4768,7 +5145,80 @@
           },
           "type": "title",
           "level": "h3",
-          "config": [],
+          "config": [
+            {
+              "type": "conditions",
+              "props": {
+                "conditions": [
+                  {
+                    "variable": "relacio_habitatge",
+                    "operator": "==",
+                    "value": "cessio"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "conditions",
+              "props": {
+                "conditions": [
+                  {
+                    "variable": "relacio_habitatge",
+                    "operator": "==",
+                    "value": "llogater"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "conditions",
+              "props": {
+                "conditions": [
+                  {
+                    "variable": "relacio_habitatge",
+                    "operator": "==",
+                    "value": "cessio_habitacio"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "conditions",
+              "props": {
+                "conditions": [
+                  {
+                    "variable": "relacio_habitatge",
+                    "operator": "==",
+                    "value": "lloguer_habitacio"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "conditions",
+              "props": {
+                "conditions": [
+                  {
+                    "variable": "relacio_habitatge",
+                    "operator": "==",
+                    "value": "propietari"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "conditions",
+              "props": {
+                "conditions": [
+                  {
+                    "variable": "relacio_habitatge",
+                    "operator": "==",
+                    "value": "propietari_hipoteca"
+                  }
+                ]
+              }
+            }
+          ],
           "css_classes": null,
           "customPairs": []
         },
@@ -4800,6 +5250,78 @@
               "type": "required",
               "props": {
                 "messageMode": null
+              }
+            },
+            {
+              "type": "conditions",
+              "props": {
+                "conditions": [
+                  {
+                    "variable": "relacio_habitatge",
+                    "operator": "==",
+                    "value": "cessio"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "conditions",
+              "props": {
+                "conditions": [
+                  {
+                    "variable": "relacio_habitatge",
+                    "operator": "==",
+                    "value": "llogater"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "conditions",
+              "props": {
+                "conditions": [
+                  {
+                    "variable": "relacio_habitatge",
+                    "operator": "==",
+                    "value": "cessio_habitacio"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "conditions",
+              "props": {
+                "conditions": [
+                  {
+                    "variable": "relacio_habitatge",
+                    "operator": "==",
+                    "value": "lloguer_habitacio"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "conditions",
+              "props": {
+                "conditions": [
+                  {
+                    "variable": "relacio_habitatge",
+                    "operator": "==",
+                    "value": "propietari"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "conditions",
+              "props": {
+                "conditions": [
+                  {
+                    "variable": "relacio_habitatge",
+                    "operator": "==",
+                    "value": "propietari_hipoteca"
+                  }
+                ]
               }
             }
           ],
@@ -4835,6 +5357,78 @@
               "props": {
                 "messageMode": null
               }
+            },
+            {
+              "type": "conditions",
+              "props": {
+                "conditions": [
+                  {
+                    "variable": "relacio_habitatge",
+                    "operator": "==",
+                    "value": "cessio"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "conditions",
+              "props": {
+                "conditions": [
+                  {
+                    "variable": "relacio_habitatge",
+                    "operator": "==",
+                    "value": "llogater"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "conditions",
+              "props": {
+                "conditions": [
+                  {
+                    "variable": "relacio_habitatge",
+                    "operator": "==",
+                    "value": "cessio_habitacio"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "conditions",
+              "props": {
+                "conditions": [
+                  {
+                    "variable": "relacio_habitatge",
+                    "operator": "==",
+                    "value": "lloguer_habitacio"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "conditions",
+              "props": {
+                "conditions": [
+                  {
+                    "variable": "relacio_habitatge",
+                    "operator": "==",
+                    "value": "propietari"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "conditions",
+              "props": {
+                "conditions": [
+                  {
+                    "variable": "relacio_habitatge",
+                    "operator": "==",
+                    "value": "propietari_hipoteca"
+                  }
+                ]
+              }
             }
           ],
           "css_classes": null,
@@ -4868,6 +5462,78 @@
               "type": "required",
               "props": {
                 "messageMode": null
+              }
+            },
+            {
+              "type": "conditions",
+              "props": {
+                "conditions": [
+                  {
+                    "variable": "relacio_habitatge",
+                    "operator": "==",
+                    "value": "cessio"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "conditions",
+              "props": {
+                "conditions": [
+                  {
+                    "variable": "relacio_habitatge",
+                    "operator": "==",
+                    "value": "llogater"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "conditions",
+              "props": {
+                "conditions": [
+                  {
+                    "variable": "relacio_habitatge",
+                    "operator": "==",
+                    "value": "cessio_habitacio"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "conditions",
+              "props": {
+                "conditions": [
+                  {
+                    "variable": "relacio_habitatge",
+                    "operator": "==",
+                    "value": "lloguer_habitacio"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "conditions",
+              "props": {
+                "conditions": [
+                  {
+                    "variable": "relacio_habitatge",
+                    "operator": "==",
+                    "value": "propietari"
+                  }
+                ]
+              }
+            },
+            {
+              "type": "conditions",
+              "props": {
+                "conditions": [
+                  {
+                    "variable": "relacio_habitatge",
+                    "operator": "==",
+                    "value": "propietari_hipoteca"
+                  }
+                ]
               }
             }
           ],
