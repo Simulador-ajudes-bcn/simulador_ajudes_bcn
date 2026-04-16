@@ -750,6 +750,11 @@ class ReportSimulationView(PdfView):
                 "static/report/logo_lma.png"
             )
 
+            with override(kwargs["lang"]):
+                extra_translations = dict(
+                    wealth_text=get_wealth_value(simulation.simulation["residencia"]["valor_de_patrimoni"], None),
+                )
+
             return dict(
                 benefit_tables=benefit_tables,
                 simulation_tables=simulation_tables,
@@ -763,6 +768,7 @@ class ReportSimulationView(PdfView):
                 benefits_logo=resultats_logo,
                 benefits_title=benefits_title,
                 benefits_text=benefits_text,
+                **extra_translations
             )
         except Http404 as e:
             raise e
