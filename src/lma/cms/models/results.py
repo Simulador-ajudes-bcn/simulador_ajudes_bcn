@@ -3,6 +3,8 @@ from wagtail.models import Page
 from wagtail.contrib.routable_page.models import RoutablePageMixin, route
 from django.http import Http404
 from storage import storage
+from django.utils import translation
+from frontend.models import Translations
 
 
 class ResultsPage(RoutablePageMixin, Page):
@@ -48,5 +50,9 @@ class ResultsPage(RoutablePageMixin, Page):
         context["simulation_id"] = simulation_id
         context["parent_simulation_id"] = simulation.parent_hashid
         context["sections"] = benefit_sections
-
+        current_language = translation.get_language()
+        context["translations"] = {
+            t.identifier: t.text if current_language == "ca" else (t.i18n and t.i18n.get(f"text_{current_language}") or "")
+            for t in Translations.objects.all()
+        }
         return render(request, self.template, context)
