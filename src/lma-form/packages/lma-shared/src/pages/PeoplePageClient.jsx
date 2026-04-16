@@ -2,112 +2,94 @@ import { useState, useEffect } from "react";
 import { StandardPageClient, validateRequiredFields, useFormState } from "form-client";
 
 /**
- * PeoplePageClient - Custom page renderer for people-related forms
+ * PeoplePageClient - Dynamic page with two modes for managing family unit members
  *
- * This page shows a list of people based on unitat-familiar.num_persones
- * and allows editing each person individually.
- * By default, it starts in form mode for the first person.
+ * MODES:
+ * ------
+ * 1. LIST MODE (default):
+ *    - Shows cards for all people in the family unit
+ *    - Displays which people have data and which are pending
+ *    - Allows adding/removing people
+ *    - VALIDATION: Only allows proceeding to next page when ALL people have data (have a 'nom' value)
  *
- * Modes:
- * - Form mode: Shows form for specific person (validates like normal form)
- * - List mode: Shows list of all people (always validates)
+ * 2. FORM MODE:
+ *    - Shows form fields for editing a specific person
+ *    - Validates required fields before saving
+ *    - Returns to list mode after successful validation
+ *
+ * DATA REQUIREMENTS:
+ * -----------------
+ * - A person is considered to have data when they have a value in the 'nom' (name) field
+ * - Number of people is determined by 'unitat-familiar.num_persones' from the form state
+ * - People data is stored in '_people' array in the page state
  */
 export function PeoplePageClient({ page, pageIndex }) {
   const { getAllValues, getCurrentPageValues, setCurrentFieldValue, setFieldValue } = useFormState();
 
-  // Get current page values
   const currentPageValues = getCurrentPageValues();
-
-  // Initialize local state from form state (or defaults to form mode for first person)
-  const [mode, setMode] = useState(currentPageValues._mode || "form");
-  const [currentPersonIndex, setCurrentPersonIndex] = useState(currentPageValues._currentPersonIndex ?? 0);
-
-  // Get all values to access num_persones from unitat-familiar page
   const allValues = getAllValues();
 
-  // Sync local state with form state when it changes
-  useEffect(() => {
-    const formMode = currentPageValues._mode || "form";
-    const formPersonIndex = currentPageValues._currentPersonIndex ?? 0;
+  // Local state for mode and current person being edited
+  const [mode, setMode] = useState(currentPageValues._mode || "list");
+  const [currentPersonIndex, setCurrentPersonIndex] = useState(currentPageValues._currentPersonIndex ?? null);
 
-    console.log("[PeoplePageClient] useEffect - formMode:", formMode, "localMode:", mode, "formPersonIndex:", formPersonIndex, "localPersonIndex:", currentPersonIndex);
+  // Sync local state with form state changes
+  useEffect(() => {
+    const formMode = currentPageValues._mode || "list";
+    const formPersonIndex = currentPageValues._currentPersonIndex ?? null;
 
     if (formMode !== mode) {
-      console.log("[PeoplePageClient] Syncing mode from form state:", formMode);
       setMode(formMode);
     }
     if (formPersonIndex !== currentPersonIndex) {
-      console.log("[PeoplePageClient] Syncing person index from form state:", formPersonIndex);
       setCurrentPersonIndex(formPersonIndex);
     }
   }, [currentPageValues._mode, currentPageValues._currentPersonIndex, mode, currentPersonIndex]);
 
-  // Initialize people data structure based on num_persones from unitat-familiar page
+  // Initialize people array from unitat-familiar.num_persones
   useEffect(() => {
     if (!currentPageValues._people) {
-      // Get num_persones from unitat-familiar page, default to 1
       const numPersones = allValues["unitat-familiar"]?.num_persones || 1;
-
-      // Initialize people array with that many empty people
       const initialPeople = Array.from({ length: numPersones }, (_, index) => ({
         index,
         data: {}
       }));
-
       setCurrentFieldValue("_people", initialPeople);
-      console.log("[PeoplePageClient] Initialized with", numPersones, "people from unitat-familiar.num_persones");
     }
   }, [currentPageValues._people, allValues, setCurrentFieldValue]);
 
-  // Initialize mode and currentPersonIndex to start in form mode for first person
+  // Initialize mode to list on first render
   useEffect(() => {
     if (currentPageValues._mode === undefined) {
-      setCurrentFieldValue("_mode", "form");
-      console.log("[PeoplePageClient] Set initial mode to 'form'");
+      setCurrentFieldValue("_mode", "list");
     }
-    if (currentPageValues._currentPersonIndex === undefined) {
-      setCurrentFieldValue("_currentPersonIndex", 0);
-      console.log("[PeoplePageClient] Set initial person index to 0");
-    }
-  }, [currentPageValues._mode, currentPageValues._currentPersonIndex, setCurrentFieldValue]);
+  }, [currentPageValues._mode, setCurrentFieldValue]);
 
-  // Get people data
   const people = currentPageValues._people || [];
 
-  console.log("[PeoplePageClient] Rendering - mode:", mode, "currentPersonIndex:", currentPersonIndex, "currentPageValues:", currentPageValues);
-
-  // Handle selecting a person to edit
+  // Switch to form mode and load person data for editing
   const handleSelectPerson = (personIndex) => {
-    console.log("[PeoplePageClient] Selecting person:", personIndex);
-
-    // Store mode in state FIRST so validation can access it
-    setCurrentFieldValue("_mode", "form");
-    setCurrentFieldValue("_currentPersonIndex", personIndex);
-
-    // Load person's data into current state (excluding _people and _mode)
+    // Load person's existing data into form fields
     const personData = people[personIndex]?.data || {};
-    console.log("[PeoplePageClient] Loading person data:", personData);
     Object.keys(personData).forEach((key) => {
       setCurrentFieldValue(key, personData[key]);
     });
 
-    // Update local state
+    // Switch to form mode
+    setCurrentFieldValue("_mode", "form");
+    setCurrentFieldValue("_currentPersonIndex", personIndex);
     setMode("form");
     setCurrentPersonIndex(personIndex);
-
-    console.log("[PeoplePageClient] Mode set to form, person index:", personIndex);
   };
 
-  // Handle adding a new person
+  // Add a new person to the family unit
   const handleAddPerson = () => {
     const newPeople = [...people, { index: people.length, data: {} }];
     setCurrentFieldValue("_people", newPeople);
-    // Update num_persones in unitat-familiar page
     setFieldValue("unitat-familiar", "num_persones", newPeople.length);
-    console.log("[PeoplePageClient] Added person, total:", newPeople.length);
   };
 
-  // Handle removing a person
+  // Remove a person from the family unit
   const handleRemovePerson = (personIndex) => {
     if (people.length <= 1) {
       alert("Ha d'haver com a mínim una persona");
@@ -119,14 +101,18 @@ export function PeoplePageClient({ page, pageIndex }) {
       .map((person, idx) => ({ index: idx, data: person.data }));
 
     setCurrentFieldValue("_people", updatedPeople);
-    // Update num_persones in unitat-familiar page
     setFieldValue("unitat-familiar", "num_persones", updatedPeople.length);
-    console.log("[PeoplePageClient] Removed person, total:", updatedPeople.length);
   };
 
-  // Render list mode
+  // Check if a person has data (name is required)
+  const personHasData = (person) => {
+    return Boolean(person.data?.nom);
+  };
+
+  // ========================================
+  // LIST MODE - Show all people as cards
+  // ========================================
   if (mode === "list") {
-    console.log("[PeoplePageClient] Rendering LIST mode with", people.length, "people");
     return (
       <div className="people-page-wrapper list-mode">
         <div className="people-page-header">
@@ -143,8 +129,8 @@ export function PeoplePageClient({ page, pageIndex }) {
 
         <div className="people-list">
           {people.map((person, index) => {
+            const hasData = personHasData(person);
             const personData = person.data || {};
-            const hasData = personData.nom || personData.edat;
 
             return (
               <div key={index} className="person-card">
@@ -153,16 +139,18 @@ export function PeoplePageClient({ page, pageIndex }) {
                   {hasData && <span className="person-status completed">✓</span>}
                   {!hasData && <span className="person-status pending">Pendent</span>}
                 </div>
+
                 <div className="person-card-body">
                   {hasData ? (
                     <div className="person-summary">
-                      {personData.nom && <p><strong>Nom:</strong> {personData.nom}</p>}
+                      <p><strong>Nom:</strong> {personData.nom}</p>
                       {personData.edat && <p><strong>Edat:</strong> {personData.edat}</p>}
                     </div>
                   ) : (
                     <p className="person-empty">No hi ha dades</p>
                   )}
                 </div>
+
                 <div className="person-card-footer">
                   {people.length > 1 && (
                     <button
@@ -196,11 +184,14 @@ export function PeoplePageClient({ page, pageIndex }) {
     );
   }
 
-  // Render form mode
-  console.log("[PeoplePageClient] Rendering FORM mode for person:", currentPersonIndex);
+  // ========================================
+  // FORM MODE - Edit specific person
+  // ========================================
   return (
     <div className="people-page-wrapper form-mode">
-      {/* Render fields using the standard behavior */}
+      <div className="form-mode-header">
+        <h3>Editant persona {currentPersonIndex !== null ? currentPersonIndex + 1 : ""}</h3>
+      </div>
       <StandardPageClient page={page} pageIndex={pageIndex} />
     </div>
   );
@@ -208,30 +199,40 @@ export function PeoplePageClient({ page, pageIndex }) {
 
 /**
  * Validation function for PeoplePageClient
- * - In list mode: always valid (can proceed to next page)
- * - In form mode: validates required fields, then saves person data
+ * Only validates data correctness, doesn't control navigation
+ *
+ * LIST MODE:
+ * - Always valid (no fields to validate in list view)
+ *
+ * FORM MODE:
+ * - Validates required fields for the current person
+ * - If valid: saves data to _people array
+ * - If invalid: shows field errors
  */
 PeoplePageClient.validate = (currentState, page) => {
-  const mode = currentState._mode || "form";
+  const mode = currentState._mode || "list";
+  const people = currentState._people || [];
 
-  // List mode always validates and allows navigation
+  // ========================================
+  // LIST MODE VALIDATION
+  // ========================================
   if (mode === "list") {
+    // No fields to validate in list mode, always valid
     return {
       isValid: true,
       errors: [],
     };
   }
 
-  // Form mode: validate required fields
+  // ========================================
+  // FORM MODE VALIDATION
+  // ========================================
   const validationResult = validateRequiredFields(page, currentState);
+  const currentPersonIndex = currentState._currentPersonIndex;
 
-  // If validation passes, we need to save the person and return to list
-  // We signal this with a special action that the navigation handler will execute
+  // If validation passes: save person data to _people array
   if (validationResult.isValid) {
-    const currentPersonIndex = currentState._currentPersonIndex;
-    const people = currentState._people || [];
-
-    // Collect person data (exclude internal fields)
+    // Collect person data (exclude internal fields starting with _)
     const personData = {};
     Object.keys(currentState).forEach((key) => {
       if (!key.startsWith("_")) {
@@ -239,17 +240,101 @@ PeoplePageClient.validate = (currentState, page) => {
       }
     });
 
-    // Return validation result with save action
+    // Save person data into _people array
+    const updatedPeople = [...people];
+    updatedPeople[currentPersonIndex] = {
+      index: currentPersonIndex,
+      data: personData,
+    };
+
+    // Prepare state changes to apply
+    const stateChanges = {
+      _people: updatedPeople,
+    };
+
+    // Data is valid, save it
     return {
       isValid: true,
       errors: [],
-      savePersonAndReturnToList: true,
-      personIndex: currentPersonIndex,
-      personData: personData,
-      people: people,
+      applyStateChanges: stateChanges,
     };
   }
 
-  // Validation failed
-  return validationResult;
+  // Validation failed: show errors
+  return {
+    isValid: false,
+    errors: validationResult.errors,
+  };
+};
+
+/**
+ * Navigation control function for PeoplePageClient
+ * Determines if the page can proceed to the next page
+ *
+ * LIST MODE:
+ * - Checks if ALL people have data (have a 'nom' value)
+ * - Returns true only when all people are complete
+ *
+ * FORM MODE:
+ * - Always returns false and switches to list mode
+ * - User must be in list mode to proceed to next page
+ */
+PeoplePageClient.canIContinue = (currentState) => {
+  const mode = currentState._mode || "list";
+  const people = currentState._people || [];
+
+  // ========================================
+  // FORM MODE - Switch to list mode
+  // ========================================
+  if (mode === "form") {
+    const currentPersonIndex = currentState._currentPersonIndex;
+
+    // Collect person data to clear from state
+    const personData = {};
+    Object.keys(currentState).forEach((key) => {
+      if (!key.startsWith("_")) {
+        personData[key] = currentState[key];
+      }
+    });
+
+    // Prepare state changes: switch to list mode and clear form fields
+    const stateChanges = {
+      _mode: "list",
+      _currentPersonIndex: null,
+    };
+
+    // Clear all form fields
+    Object.keys(personData).forEach((key) => {
+      stateChanges[key] = undefined;
+    });
+
+    // Return false (can't continue) and apply state changes
+    return {
+      canContinue: false,
+      applyStateChanges: stateChanges,
+    };
+  }
+
+  // ========================================
+  // LIST MODE - Check if all people have data
+  // ========================================
+  const incompletePeople = [];
+  people.forEach((person, index) => {
+    if (!person.data?.nom) {
+      incompletePeople.push(index + 1);
+    }
+  });
+
+  // If any person is incomplete, prevent navigation
+  if (incompletePeople.length > 0) {
+    return {
+      canContinue: false,
+      error: `Cal completar les dades de ${incompletePeople.length === 1 ? "la persona" : "les persones"} ${incompletePeople.join(", ")}`,
+    };
+  }
+
+  // All people have data, allow navigation
+  return {
+    canContinue: true,
+  };
 };

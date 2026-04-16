@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { PageFormClient } from "./PageFormClient";
 import { FormStateProvider, useFormState } from "./FormStateContext";
 import { validatePage } from "./validatePage";
+import { checkCanContinue } from "./checkCanContinue";
 
 /**
  * StepperFormClientContent - Internal component that uses form state
@@ -57,6 +58,13 @@ function StepperFormClientContent({
         },
       };
 
+      // Apply any state changes requested by the validator
+      if (validationResult.applyStateChanges) {
+        Object.keys(validationResult.applyStateChanges).forEach((key) => {
+          setCurrentFieldValue(key, validationResult.applyStateChanges[key]);
+        });
+      }
+
       // Prevent navigation if validation fails
       if (!validationResult.isValid) {
         event.preventDefault();
@@ -66,31 +74,27 @@ function StepperFormClientContent({
         // Clear any previous errors
         clearCurrentErrors();
 
-        // Check if validation result includes a special action (e.g., save person and return to list)
-        if (validationResult.savePersonAndReturnToList) {
-          console.log("[StepperFormClient] Handling savePersonAndReturnToList action");
+        // After validation passes, check if page allows navigation
+        const updatedState = getCurrentPageValues();
+        const canContinueResult = checkCanContinue(fromPage, updatedState);
 
-          // Save person data to _people array
-          const updatedPeople = [...(validationResult.people || [])];
-          updatedPeople[validationResult.personIndex] = {
-            index: validationResult.personIndex,
-            data: validationResult.personData,
-          };
-
-          // Update state: save people, switch to list mode, clear form fields
-          setCurrentFieldValue("_people", updatedPeople);
-          setCurrentFieldValue("_mode", "list");
-          setCurrentFieldValue("_currentPersonIndex", null);
-
-          // Clear all form fields (except internal fields)
-          Object.keys(validationResult.personData).forEach((key) => {
-            setCurrentFieldValue(key, undefined);
+        // Apply any state changes requested by canIContinue
+        if (canContinueResult.applyStateChanges) {
+          Object.keys(canContinueResult.applyStateChanges).forEach((key) => {
+            setCurrentFieldValue(key, canContinueResult.applyStateChanges[key]);
           });
+        }
 
-          // Prevent navigation - stay on the same page
+        // Prevent navigation if page says we can't continue
+        if (!canContinueResult.canContinue) {
           event.preventDefault();
-          console.log("[StepperFormClient] Person saved, returned to list mode");
-          return;
+          // Store error if provided
+          if (canContinueResult.error) {
+            setCurrentErrors([{
+              field: "_page",
+              message: canContinueResult.error
+            }]);
+          }
         }
       }
 
@@ -138,6 +142,13 @@ function StepperFormClientContent({
     const currentState = getCurrentPageValues();
     const validationResult = validatePage(currentPage, currentState);
 
+    // Apply any state changes requested by the validator
+    if (validationResult.applyStateChanges) {
+      Object.keys(validationResult.applyStateChanges).forEach((key) => {
+        setCurrentFieldValue(key, validationResult.applyStateChanges[key]);
+      });
+    }
+
     if (!validationResult.isValid) {
       // Store errors in _current state
       setCurrentErrors(validationResult.errors);
@@ -161,6 +172,50 @@ function StepperFormClientContent({
 
     // Clear any previous errors
     clearCurrentErrors();
+
+    // After validation passes, check if page allows submission
+    const updatedState = getCurrentPageValues();
+    const canContinueResult = checkCanContinue(currentPage, updatedState);
+
+    // Apply any state changes requested by canIContinue
+    if (canContinueResult.applyStateChanges) {
+      Object.keys(canContinueResult.applyStateChanges).forEach((key) => {
+        setCurrentFieldValue(key, canContinueResult.applyStateChanges[key]);
+      });
+    }
+
+    // Prevent submission if page says we can't continue
+    if (!canContinueResult.canContinue) {
+      // Store error if provided
+      if (canContinueResult.error) {
+        setCurrentErrors([{
+          field: "_page",
+          message: canContinueResult.error
+        }]);
+      }
+
+      // Create event to notify submission prevented
+      const event = {
+        fromPageIndex: currentPageIndex,
+        toPageIndex: currentPageIndex,
+        defaultPrevented: true,
+        validationResult: {
+          isValid: true,
+          errors: canContinueResult.error ? [{
+            field: "_page",
+            message: canContinueResult.error
+          }] : []
+        },
+        preventDefault: function () {
+          this.defaultPrevented = true;
+        },
+      };
+
+      if (onPageChange) {
+        onPageChange(event);
+      }
+      return; // Don't submit if page can't continue
+    }
 
     // Transfer _current to page name before submitting
     const currentPageName = currentPage?.name || `page-${currentPageIndex}`;

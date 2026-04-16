@@ -23,10 +23,11 @@ export function validatePage(page, currentState) {
   if (PageRenderer && typeof PageRenderer.validate === "function") {
     const validationResult = PageRenderer.validate(currentState, page);
 
-    // Ensure the result has the expected structure
+    // Return full validation result including applyStateChanges
     return {
       isValid: validationResult.isValid !== false,
       errors: validationResult.errors || [],
+      applyStateChanges: validationResult.applyStateChanges,
     };
   }
 

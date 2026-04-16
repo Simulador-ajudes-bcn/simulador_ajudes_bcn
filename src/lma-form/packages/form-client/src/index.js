@@ -20,6 +20,7 @@ export {
 // Page validation
 export { validatePage } from "./validatePage";
 export { validateRequiredFields } from "./validateRequiredFields";
+export { checkCanContinue } from "./checkCanContinue";
 
 // Re-export from form-base for convenience
 export { getFieldComponent, getFieldDefinition } from "form-base";
