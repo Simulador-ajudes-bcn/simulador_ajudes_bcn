@@ -144,7 +144,11 @@ export function App({ initialFormState = {}, simulationIdentifier = null }) {
   const mergedInitialState = { ...loadedFormState, ...initialFormState };
 
   if (loading) {
-    return <div>Loading form...</div>;
+    return (
+      <div className="loading-container">
+        <div className="spinner"></div>
+      </div>
+    );
   }
 
   if (error) {
