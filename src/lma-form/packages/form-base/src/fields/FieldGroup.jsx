@@ -6,6 +6,7 @@ import {
   FIELD_TYPES,
 } from "./fieldRegistry";
 import { getFieldProps } from "./fieldUtils";
+import { evaluateFieldConditions } from "../utils/evaluateConditions";
 
 // Group-specific type chooser that uses group exchange function
 // Automatically uses only fields that are allowed in groups (from registry)
@@ -38,6 +39,7 @@ export function renderGroupFieldComponent({
   index,
   groupIndex,
   onExchangeField,
+  pageState,
 }) {
   // Special case: chooser field
   if (field.type === FIELD_TYPES.CHOOSER) {
@@ -56,7 +58,13 @@ export function renderGroupFieldComponent({
     return <div>Unknown field type: {field.type}</div>;
   }
 
-  return <Renderer field={field} onEditor={true} />;
+  // Pass pageState down to child field
+  const enhancedField = {
+    ...field,
+    _pageState: pageState,
+  };
+
+  return <Renderer field={enhancedField} onEditor={true} />;
 }
 
 /**
@@ -103,6 +111,9 @@ export function FieldGroup({
   const fieldProps = getFieldProps(field);
   const { className: cssClasses, ...otherProps } = fieldProps;
 
+  // Get pageState from the field (passed down from parent)
+  const pageState = field._pageState || {};
+
   // Simple render without editor features
   if (!FieldContainer || !DropArea) {
     return (
@@ -112,9 +123,23 @@ export function FieldGroup({
       >
         {groupFields.map((currentField, index) => {
           const Renderer = getFieldRenderer(currentField.type);
-          return Renderer ? (
-            <Renderer key={index} field={currentField} />
-          ) : null;
+          if (!Renderer) return null;
+
+          // Evaluate field conditions
+          const shouldShow = evaluateFieldConditions(currentField.config, pageState);
+
+          // Don't render if conditions are not met
+          if (!shouldShow) {
+            return null;
+          }
+
+          // Pass pageState down to child field
+          const enhancedField = {
+            ...currentField,
+            _pageState: pageState,
+          };
+
+          return <Renderer key={index} field={enhancedField} />;
         })}
       </div>
     );
@@ -147,6 +172,7 @@ export function FieldGroup({
               index,
               groupIndex: fieldIndex,
               onExchangeField,
+              pageState,
             })}
           </FieldContainer>
           <DropArea

@@ -921,7 +921,20 @@
           },
           "type": "title",
           "level": "h3",
-          "config": [],
+          "config": [
+            {
+              "type": "conditions",
+              "props": {
+                "conditions": [
+                  {
+                    "variable": "edat",
+                    "operator": ">=",
+                    "value": "16"
+                  }
+                ]
+              }
+            }
+          ],
           "css_classes": null,
           "customPairs": []
         },

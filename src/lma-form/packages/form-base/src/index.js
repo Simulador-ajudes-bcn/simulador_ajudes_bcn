@@ -8,4 +8,5 @@ export { AppProvider, useAppContext } from "./context/AppContext";
 export {
   evaluateSingleCondition,
   evaluateOptionConditions,
+  evaluateFieldConditions,
 } from "./utils/evaluateConditions";
