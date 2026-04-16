@@ -91,8 +91,9 @@ export function PeoplePageClient({ page, pageIndex }) {
 
   // Remove a person from the family unit
   const handleRemovePerson = (personIndex) => {
-    if (people.length <= 1) {
-      alert("Ha d'haver com a mínim una persona");
+    // First person (index 0) can never be removed
+    if (personIndex === 0) {
+      alert("La primera persona no es pot eliminar");
       return;
     }
 
@@ -152,7 +153,7 @@ export function PeoplePageClient({ page, pageIndex }) {
                 </div>
 
                 <div className="person-card-footer">
-                  {people.length > 1 && (
+                  {index !== 0 && (
                     <button
                       type="button"
                       onClick={() => handleRemovePerson(index)}
@@ -287,8 +288,6 @@ PeoplePageClient.canIContinue = (currentState) => {
   // FORM MODE - Switch to list mode
   // ========================================
   if (mode === "form") {
-    const currentPersonIndex = currentState._currentPersonIndex;
-
     // Collect person data to clear from state
     const personData = {};
     Object.keys(currentState).forEach((key) => {
