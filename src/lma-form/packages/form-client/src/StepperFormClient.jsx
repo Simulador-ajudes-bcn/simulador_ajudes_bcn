@@ -217,13 +217,26 @@ function StepperFormClientContent({
       return; // Don't submit if page can't continue
     }
 
-    // Transfer _current to page name before submitting
-    const currentPageName = currentPage?.name || `page-${currentPageIndex}`;
-    transferCurrentToPage(currentPageName);
-
     if (onSubmit) {
-      // Get all values after transfer
-      const formState = getAllValues();
+      // Get final current state (after any validation/canContinue state changes)
+      const finalCurrentState = getCurrentPageValues();
+      const currentPageName = currentPage?.name || `page-${currentPageIndex}`;
+
+      // Get all values and manually merge current page data
+      // This is necessary because transferCurrentToPage is async and won't complete before onSubmit
+      const allValues = getAllValues();
+      const { _errors, ...currentDataWithoutErrors } = finalCurrentState;
+      const formState = {
+        ...allValues,
+        [currentPageName]: {
+          ...(allValues[currentPageName] || {}),
+          ...currentDataWithoutErrors,
+        },
+      };
+
+      // Transfer _current to page name to clean up state (async, happens after submit)
+      transferCurrentToPage(currentPageName);
+
       onSubmit(formState);
     }
   };
