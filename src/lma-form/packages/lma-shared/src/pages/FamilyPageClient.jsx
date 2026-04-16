@@ -1,5 +1,6 @@
+import { useEffect } from "react";
 import { StandardPageClient, validateRequiredFields, useFormState } from "form-client";
-import { I18N, RAW } from "form-base";
+import { I18N, RAW, useAppContext } from "form-base";
 
 /**
  * FamilyPageClient - Custom page renderer for family-related forms
@@ -9,12 +10,18 @@ import { I18N, RAW } from "form-base";
  * Dynamically adds guardian/custody fields for minors (age < 18).
  */
 export function FamilyPageClient({ page, pageIndex }) {
-  const { getAllValues, getCurrentPageValues } = useFormState();
+  const { getAllValues, getCurrentPageValues, setCurrentFieldValue } = useFormState();
   const allValues = getAllValues();
   const currentPageValues = getCurrentPageValues();
+  const appContext = useAppContext();
 
   // Get people data from the persones page
   const people = allValues["persones"]?._people || [];
+
+  // Get translation for guardian label
+  const language = appContext?.language || "ca";
+  const guardianLabelKey = "qui_te_la_guardia_i_custodia";
+  const guardianLabelTranslated = appContext?.langs?.[guardianLabelKey]?.[language] || guardianLabelKey;
 
   // Create guardian/custody fields for all minors (age < 18)
   const guardianFields = [];
@@ -54,8 +61,8 @@ export function FamilyPageClient({ page, pageIndex }) {
         type: "radio-selector",
         name: `guardia_custodia_${personIndex}_1`,
         label: {
-          text: `qui_te_la_guardia_i_custodia ${personName} (1)`,
-          mode: I18N
+          text: `${guardianLabelTranslated} ${personName} (1)`,
+          mode: RAW
         },
         items: guardian1Options
       });
@@ -82,13 +89,27 @@ export function FamilyPageClient({ page, pageIndex }) {
         type: "radio-selector",
         name: `guardia_custodia_${personIndex}_2`,
         label: {
-          text: `qui_te_la_guardia_i_custodia ${personName} (2)`,
-          mode: I18N
+          text: `${guardianLabelTranslated} ${personName} (2)`,
+          mode: RAW
         },
         items: guardian2Options
       });
     }
   });
+
+  // Calculate can_be_monoparental and can_be_nombrosa
+  useEffect(() => {
+    // can_be_monoparental: true if any guardian_2 field has "ningu_mes" selected
+    const hasNinguMes = people.some((_person, personIndex) => {
+      const guardian2Value = currentPageValues[`guardia_custodia_${personIndex}_2`];
+      return guardian2Value === "ningu_mes";
+    });
+    setCurrentFieldValue("can_be_monoparental", hasNinguMes);
+
+    // can_be_nombrosa: true if there are more than 3 people in the family
+    const isNombrosa = people.length > 3;
+    setCurrentFieldValue("can_be_nombrosa", isNombrosa);
+  }, [people, currentPageValues, setCurrentFieldValue]);
 
   // Create modified page with guardian fields prepended (at the beginning)
   const pageWithGuardians = guardianFields.length > 0 ? {

@@ -3071,7 +3071,20 @@
       "fields": [
         {
           "type": "yesno",
-          "config": [],
+          "config": [
+            {
+              "type": "conditions",
+              "props": {
+                "conditions": [
+                  {
+                    "variable": "can_be_nombrosa",
+                    "operator": "true",
+                    "value": ""
+                  }
+                ]
+              }
+            }
+          ],
           "label": {
             "text": "te_carnet_familia_numerosa",
             "mode": 1
@@ -3079,7 +3092,20 @@
         },
         {
           "type": "yesno",
-          "config": [],
+          "config": [
+            {
+              "type": "conditions",
+              "props": {
+                "conditions": [
+                  {
+                    "variable": "can_be_monoparental",
+                    "operator": "true",
+                    "value": ""
+                  }
+                ]
+              }
+            }
+          ],
           "label": {
             "text": "te_carnet_monoparental",
             "mode": 1
