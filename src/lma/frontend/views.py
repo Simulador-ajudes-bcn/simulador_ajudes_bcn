@@ -4,7 +4,7 @@ from frontend.models import Translations, WealthValue, Survey
 from django.utils.translation import override
 from lesmevesajudes.generic_views import ExportView
 from .schemas import WealthValueSchema, WealthValuesSchema, FormSchema
-from django.urls import reverse
+from django.db import connection
 
 
 class TranslationsView(ListView):
@@ -60,10 +60,20 @@ class GetPublishedFormView(View):
     """
 
     def get(self, request, *args, **kwargs):
-        instance = (
-            Survey.objects.filter(published=True).first() or Survey.objects.first()
-        )
-        return JsonResponse(data=instance.form.dict())
+        with connection.cursor() as cursor:
+            cursor.execute("""
+                SELECT COALESCE(
+                    (SELECT form FROM lesmevesajudes.frontend_survey 
+                     WHERE published = true 
+                     ORDER BY version DESC 
+                     LIMIT 1),
+                    (SELECT form FROM lesmevesajudes.frontend_survey 
+                     ORDER BY version DESC 
+                     LIMIT 1)
+                ) as form
+            """)
+            row = cursor.fetchone()
+            return HttpResponse(row[0], content_type='application/json')
 
 
 class SurveyDetailsView(View):
