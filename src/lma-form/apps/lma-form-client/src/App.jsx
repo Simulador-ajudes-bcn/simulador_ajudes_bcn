@@ -50,6 +50,7 @@ export function App({ initialFormState = {}, simulationIdentifier = null }) {
   const handleFieldChange = useCallback(
     ({ pageIndex, fieldName, value, oldValue, formState }) => {
       if (window.lmaClientDebug) {
+        /*
         console.log("Field changed:", {
           pageIndex,
           fieldName,
@@ -57,6 +58,7 @@ export function App({ initialFormState = {}, simulationIdentifier = null }) {
           oldValue,
           formState,
         });
+        */
       }
 
       // Update i18nContext based on field changes
@@ -73,11 +75,13 @@ export function App({ initialFormState = {}, simulationIdentifier = null }) {
   // Hook: Called when page change is requested
   const handlePageChange = (event) => {
     if (window.lmaClientDebug) {
+      /*
       console.log("Page change requested:", {
         from: event.fromPageIndex,
         to: event.toPageIndex,
         validationResult: event.validationResult,
       });
+      */
     }
 
     // Handle validation errors

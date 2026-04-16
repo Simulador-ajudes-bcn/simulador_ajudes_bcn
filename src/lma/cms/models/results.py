@@ -52,7 +52,7 @@ class ResultsPage(RoutablePageMixin, Page):
         context["sections"] = benefit_sections
         current_language = translation.get_language()
         context["translations"] = {
-            t.identifier: t.text if current_language == "ca" else (t.i18n and t.i18n.get(f"text_{current_language}") or "")
+            t.identifier: (t.text or t.identifier) if current_language == "ca" else (t.i18n and t.i18n.get(f"text_{current_language}") or t.identifier)
             for t in Translations.objects.all()
         }
         return render(request, self.template, context)

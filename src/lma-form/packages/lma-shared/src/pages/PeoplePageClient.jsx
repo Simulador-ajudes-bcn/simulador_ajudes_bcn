@@ -114,8 +114,9 @@ export function PeoplePageClient({ page, pageIndex }) {
     // Update i18nContext[2] based on person index
     const currentI18nContext = getI18nContext();
     const newI18nContext = [...currentI18nContext];
-    newI18nContext[2] = personIndex === 0 ? "second" : "third";
+    newI18nContext[0] = personIndex === 0 ? "second" : "third";
     setI18nContext(newI18nContext);
+    console.log("context >>> ", newI18nContext)
 
     // Switch to form mode
     setCurrentFieldValue("_mode", "form");

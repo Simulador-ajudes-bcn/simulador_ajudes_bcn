@@ -1,12 +1,13 @@
+{% load cms %}
 <div class="aid-card" data-code="{{ benefit.code }}">
     <div class="aid-card-header">
       <div class="aid-name">{{ benefit.title }}</div>
         {% if benefit.period == "active" %}
-        <span class="aid-status oberta">Convocatòria Oberta</span>
+        <span class="aid-status oberta">{% dict_key translations "convocatoria_oberta" %}</span>
         {% elif benefit.period == "permanent" %}
-        <span class="aid-status continua">Convocatòria Permanent</span>
+        <span class="aid-status continua">{% dict_key translations "convocatoria_permanent" %}</span>
         {% else %}
-        <span class="aid-status tancada">Convocatòria finalitzada</span>
+        <span class="aid-status tancada">{% dict_key translations "convocatoria_finalitzada" %}</span>
         {% endif %}
     </div>
     {% if benefit.tags %}
@@ -18,20 +19,20 @@
     {% endif %}
     <div class="aid-fields">
         {% if benefit.description %}
-        <div class="aid-field"><strong>Descripció:</strong> {{ benefit.description|default:"" }}</div>
+        <div class="aid-field"><strong>{% dict_key translations "descripcio" %}</strong> {{ benefit.description|default:"" }}</div>
         {% endif %}
         {% if benefit.organization_manager %}
-        <div class="aid-field"><strong>Organisme gestor:</strong> {{ benefit.organization_manager|default:"" }}</div>
+        <div class="aid-field"><strong>{% dict_key translations "organisme_gestor" %}</strong> {{ benefit.organization_manager|default:"" }}</div>
         {% endif %}
         {% if benefit.conditions %}
-        <div class="aid-field"><strong>Condicions:</strong> {{ benefit.conditions|default:"" }}</div>
+        <div class="aid-field"><strong>{% dict_key translations "condicions" %}</strong> {{ benefit.conditions|default:"" }}</div>
         {% endif %}
         {% if benefit.amount %}
-        <div class="aid-field"><strong>Quantitat:</strong> {{ benefit.amount|default:"" }}</div>
+        <div class="aid-field"><strong>{% dict_key translations "quantitat" %}</strong> {{ benefit.amount|default:"" }}</div>
         {% endif %}
     </div>
     <div class="aid-actions">
-      <a href="{{ benefit.url|default:'' }}" class="btn btn-info">ℹ Més informació</a>
-      <a href="{{ benefit.process_url|default:'' }}" class="btn btn-secondary">↗ Tramitació</a>
+      <a href="{{ benefit.url|default:'' }}" class="btn btn-info">{% dict_key translations "mes_informacio" %}</a>
+      <a href="{{ benefit.process_url|default:'' }}" class="btn btn-secondary">{% dict_key translations "tramitacio" %}</a>
     </div>
 </div>
