@@ -133,10 +133,20 @@ export function PeoplePageClient({ page, pageIndex }) {
             const hasData = personHasData(person);
             const personData = person.data || {};
 
+            // Build title: show name if available, otherwise "Persona N"
+            let title;
+            if (personData.nom) {
+              // First person: add (Vosté) to their name
+              title = index === 0 ? `${personData.nom} (Vosté)` : personData.nom;
+            } else {
+              // No name: show "Persona N"
+              title = `Persona ${index + 1}`;
+            }
+
             return (
               <div key={index} className="person-card">
                 <div className="person-card-header">
-                  <h3>Persona {index + 1}</h3>
+                  <h3>{title}</h3>
                   {hasData && <span className="person-status completed">✓</span>}
                   {!hasData && <span className="person-status pending">Pendent</span>}
                 </div>
