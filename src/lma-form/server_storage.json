@@ -882,50 +882,6 @@
               "props": {
                 "conditions": [
                   {
-                    "variable": "relacio_parentiu",
-                    "operator": "not-empty",
-                    "value": ""
-                  },
-                  {
-                    "variable": "relacio_parentiu",
-                    "operator": "!=",
-                    "value": "cap"
-                  },
-                  {
-                    "variable": "municipi_empadronament",
-                    "operator": "==",
-                    "value": "barcelona"
-                  }
-                ]
-              }
-            },
-            {
-              "type": "conditions",
-              "props": {
-                "conditions": [
-                  {
-                    "variable": "relacio_parentiu",
-                    "operator": "not-empty",
-                    "value": ""
-                  },
-                  {
-                    "variable": "relacio_parentiu",
-                    "operator": "!=",
-                    "value": "cap"
-                  },
-                  {
-                    "variable": "municipi_empadronament",
-                    "operator": "==",
-                    "value": "altres"
-                  }
-                ]
-              }
-            },
-            {
-              "type": "conditions",
-              "props": {
-                "conditions": [
-                  {
                     "variable": "is_the_person_in_front_of_the_computer",
                     "operator": "true",
                     "value": ""
