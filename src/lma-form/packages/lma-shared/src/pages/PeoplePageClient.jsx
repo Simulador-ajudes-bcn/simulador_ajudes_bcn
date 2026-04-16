@@ -83,6 +83,7 @@ export function PeoplePageClient({ page, pageIndex }) {
         // No person has data, show form mode for first person
         setCurrentFieldValue("_mode", "form");
         setCurrentFieldValue("_currentPersonIndex", 0);
+        setCurrentFieldValue("is_the_person_in_front_of_the_computer", true);
       }
     }
   }, [currentPageValues._mode, currentPageValues._people, setCurrentFieldValue]);
@@ -96,6 +97,13 @@ export function PeoplePageClient({ page, pageIndex }) {
     Object.keys(personData).forEach((key) => {
       setCurrentFieldValue(key, personData[key]);
     });
+
+    // For the first person, always set is_the_person_in_front_of_the_computer to true
+    if (personIndex === 0) {
+      setCurrentFieldValue("is_the_person_in_front_of_the_computer", true);
+    } else {
+      setCurrentFieldValue("is_the_person_in_front_of_the_computer", false);
+    }
 
     // Switch to form mode
     setCurrentFieldValue("_mode", "form");
@@ -337,6 +345,7 @@ PeoplePageClient.canIContinue = (currentState) => {
     const stateChanges = {
       _mode: "list",
       _currentPersonIndex: null,
+      is_the_person_in_front_of_the_computer: undefined,
     };
 
     // Clear all form fields
