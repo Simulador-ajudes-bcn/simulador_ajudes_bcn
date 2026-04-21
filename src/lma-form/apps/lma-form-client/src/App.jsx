@@ -184,7 +184,7 @@ export function App({ initialFormState = {}, simulationIdentifier = null }) {
     <div className="app lma-form-client">
       <StepperFormClient
         config={config}
-        initialPage={0}
+        initialPage={simulationIdentifier ? 1 : 0}
         initialState={mergedInitialState}
         initialI18nContext={config?.i18nContext || []}
         onSubmit={handleSubmit}
