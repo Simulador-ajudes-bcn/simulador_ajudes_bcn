@@ -11,11 +11,10 @@ export function FieldInputNumber({ field, onEditor = false }) {
   const onChange = field._stateOnChange;
 
   const handleChange = (e) => {
-    // badInput is true when the user typed something that can't form a valid number (e.g. letters).
-    // Skipping the update makes React re-render the input back to the last valid stateValue.
-    if (onChange && !e.target.validity.badInput) {
-      onChange(e.target.value);
-    }
+    if (!onChange) return;
+    // Strip anything that isn't a digit, minus sign, or decimal separator
+    const filtered = e.target.value.replace(/[^0-9.,-]/g, "");
+    onChange(filtered);
   };
 
   return (
@@ -29,7 +28,8 @@ export function FieldInputNumber({ field, onEditor = false }) {
           />
         </label>
         <input
-          type="number"
+          type="text"
+          inputMode="numeric"
           name={field.name}
           {...(hasState
             ? {
