@@ -110,18 +110,50 @@ export function StandardPageClient({ page, pageIndex, previous_children, after_c
           return null;
         }
 
+        // Apply dynamic label/help overrides for ingressos_bruts
+        let resolvedField = field;
+        if (field.name === "ingressos_bruts") {
+          const haFetIrpf = pageState.ha_fet_irpf;
+          const teCertificatIrpf = pageState.te_certificat_irpf;
+
+          let labelText;
+          let helpIdentifier;
+          if (haFetIrpf === true) {
+            labelText = "base_imponible_general";
+            helpIdentifier = "ingressos_bruts";
+          } else if (teCertificatIrpf === true) {
+            labelText = "imputables_IRPF";
+            helpIdentifier = "ingressos_bruts_certificat";
+          } else {
+            labelText = "ingressos_bruts";
+            helpIdentifier = "ingressos_bruts_no_certificat";
+          }
+
+          const updatedConfig = field.config?.map((el) =>
+            el.type === "help"
+              ? { ...el, props: { ...el.props, title: helpIdentifier, body: `${helpIdentifier}_text_llarg` } }
+              : el
+          );
+
+          resolvedField = {
+            ...field,
+            label: { ...field.label, text: labelText },
+            config: updatedConfig,
+          };
+        }
+
         // Check if this field has a validation error
-        const fieldError = field.name ? errors.find(err => err.name === field.name) : null;
+        const fieldError = resolvedField.name ? errors.find(err => err.name === resolvedField.name) : null;
         const hasError = !!fieldError;
 
-        const fieldClasses = `form-field field-${field.type}${field.name ? ` field-${field.name}` : ""}${field.css_classes ? ` ${field.css_classes}` : ""}${hasError ? " validation-error" : ""}`;
-        const key = field.name || `field-${fieldIndex}`;
+        const fieldClasses = `form-field field-${resolvedField.type}${resolvedField.name ? ` field-${resolvedField.name}` : ""}${resolvedField.css_classes ? ` ${resolvedField.css_classes}` : ""}${hasError ? " validation-error" : ""}`;
+        const key = resolvedField.name || `field-${fieldIndex}`;
 
         return (
           <div key={key} className={fieldClasses}>
             <FieldWithState
               Renderer={Renderer}
-              field={field}
+              field={resolvedField}
               pageName={pageName}
               pageState={pageState}
             />
