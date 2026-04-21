@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { PageFormClient } from "./PageFormClient";
 import { FormStateProvider, useFormState } from "./FormStateContext";
 import { validatePage } from "./validatePage";
@@ -241,12 +241,15 @@ function StepperFormClientContent({
     }
   };
 
-  // Render current form page
-  // FormContent is a stable component that doesn't recreate on every render
-  const FormContent = () =>
-    currentPage ? (
-      <PageFormClient page={currentPage} pageIndex={currentPageIndex} />
-    ) : null;
+  // FormContent must be stable across field-edit re-renders to prevent unmounting
+  // (inline arrow functions create a new component type each render → focus loss)
+  const FormContent = useCallback(
+    () =>
+      currentPage ? (
+        <PageFormClient page={currentPage} pageIndex={currentPageIndex} />
+      ) : null,
+    [currentPage, currentPageIndex],
+  );
 
   // All state, methods, and components to pass to children
   const renderProps = {

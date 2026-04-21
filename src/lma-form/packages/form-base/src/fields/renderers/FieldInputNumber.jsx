@@ -1,4 +1,3 @@
-import { useState, useEffect } from "react";
 import { RenderedText } from "../../components/RenderedText";
 import { HelpIconRenderer } from "../../components/HelpIconRenderer";
 import { getFieldProps } from "../fieldUtils";
@@ -7,31 +6,14 @@ export function FieldInputNumber({ field, onEditor = false }) {
   const helpConfig = field.config?.find((el) => el.type === "help");
   const fieldProps = getFieldProps(field);
 
-  // Use state management if provided by wrapper
   const hasState = field._stateOnChange !== undefined;
   const stateValue = field._stateValue ?? "";
   const onChange = field._stateOnChange;
 
-  // Local state for the input value while typing
-  const [localValue, setLocalValue] = useState(stateValue);
-
-  // Sync local value when state value changes from outside
-  useEffect(() => {
-    setLocalValue(stateValue);
-  }, [stateValue]);
-
   const handleChange = (e) => {
-    setLocalValue(e.target.value);
-  };
-
-  const handleBlur = (e) => {
-    if (onChange) {
-      onChange(e.target.value);
-    }
-  };
-
-  const handleKeyDown = (e) => {
-    if (e.key === "Enter" && onChange) {
+    // badInput is true when the user typed something that can't form a valid number (e.g. letters).
+    // Skipping the update makes React re-render the input back to the last valid stateValue.
+    if (onChange && !e.target.validity.badInput) {
       onChange(e.target.value);
     }
   };
@@ -51,10 +33,8 @@ export function FieldInputNumber({ field, onEditor = false }) {
           name={field.name}
           {...(hasState
             ? {
-                value: localValue,
+                value: stateValue,
                 onChange: handleChange,
-                onBlur: handleBlur,
-                onKeyDown: handleKeyDown,
               }
             : {})}
           {...fieldProps}

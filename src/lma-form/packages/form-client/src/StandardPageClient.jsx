@@ -1,12 +1,16 @@
-import { useMemo, useEffect } from "react";
+import { useCallback, useMemo, useEffect } from "react";
 import { getFieldRenderer } from "form-base";
-import { useFieldState, useFormState } from "./FormStateContext";
+import { useFormState } from "./FormStateContext";
 import { evaluateFieldConditions } from "./evaluateConditions";
 
 /**
  * FieldWithState - Wraps field renderers with state management
  * Provides state management to any field renderer that has a `name` property.
  * Uses _current for state management instead of pageName.
+ *
+ * IMPORTANT: must be defined outside StandardPageClient so React preserves
+ * the component instance across re-renders (defining it inside would create
+ * a new type on every render, causing unmount/remount and focus loss).
  */
 function FieldWithState({
   Renderer,
@@ -19,29 +23,18 @@ function FieldWithState({
   const { getCurrentFieldValue, setCurrentFieldValue } = useFormState();
   const shouldUseState = field.name && !onEditor;
 
-  if (!shouldUseState) {
-    return (
-      <Renderer
-        field={field}
-        onEditor={onEditor}
-        pageName={pageName}
-        {...props}
-      />
-    );
-  }
-
-  // Get value from _current instead of pageName
-  const value = getCurrentFieldValue(field.name);
-  const setValue = (newValue) => setCurrentFieldValue(field.name, newValue);
+  const value = shouldUseState ? getCurrentFieldValue(field.name) : undefined;
+  const setValue = useCallback(
+    (newValue) => setCurrentFieldValue(field.name, newValue),
+    [setCurrentFieldValue, field.name],
+  );
 
   const enhancedField = useMemo(
-    () => ({
-      ...field,
-      _stateValue: value,
-      _stateOnChange: setValue,
-      _pageState: pageState,
-    }),
-    [field, value, setValue, pageState],
+    () =>
+      shouldUseState
+        ? { ...field, _stateValue: value, _stateOnChange: setValue, _pageState: pageState }
+        : field,
+    [shouldUseState, field, value, setValue, pageState],
   );
 
   return (
