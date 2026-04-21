@@ -17,6 +17,7 @@ from django.templatetags.l10n import localize
 from markdown import markdown
 from cms.models.results import ResultsPage
 from wagtail.models import Locale
+from .simulations import SimulationsView
 
 
 """
@@ -835,7 +836,7 @@ class ReportSimulationView(PdfView):
         request = self.request
         results_page_url = ResultsPage.objects.filter(locale=current_locale).first().url
         path = f"{results_page_url}simulation/{simulation_id}"
-        return request.build_absolute_uri(path)
+        return SimulationsView.get_absolute_url(path)
 
     def get_context(self, request, *args, **kwargs):
         try:

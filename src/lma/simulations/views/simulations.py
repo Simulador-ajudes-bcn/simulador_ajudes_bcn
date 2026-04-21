@@ -1,5 +1,5 @@
 from django.views import View
-from django.http.response import JsonResponse, HttpResponseBadRequest, Http404
+from django.http.response import JsonResponse, Http404
 from openfisca_core.errors import SituationParsingError, PeriodMismatchError
 import json
 from django.utils.decorators import method_decorator
@@ -18,9 +18,8 @@ from storage import storage
 from simulations.parsers import parse
 from simulations.models import Benefit
 from django.utils.translation import override
+from wagtail.models import Site
 from django.conf import settings
-from django.urls import reverse
-from cms.models.results import ResultsPage
 
 
 FORM_FIELDS_EXCLUSION_DICT = dict(
@@ -68,6 +67,27 @@ class SimulationsView(BenefitsParserMixin, View):
         result = openfisca_calculate(tax_benefit_system, input_data)
         return result
 
+    @staticmethod
+    def get_absolute_url(path):
+        site = Site.objects.first()
+
+        hostname = site.hostname
+
+        # Asegurar HTTPS
+        if not hostname.startswith(('http://', 'https://')):
+            # Agregar https:// por defecto
+            url = f"https://{hostname}"
+        else:
+            # Reemplazar http:// por https:// si es necesario
+            url = hostname.replace('http://', 'https://')
+            if not url.startswith('https://'):
+                url = f"https://{url}"
+        if path:
+            if not path.startswith('/'):
+                path = '/' + path
+            url += path
+        return url
+
     def store_simulation(self, request_data, result):
         simulation, hashid = storage.store(
             request_data.form.dict(exclude_unset=True),
@@ -98,7 +118,7 @@ class SimulationsView(BenefitsParserMixin, View):
                         ),
                         results_url=(
                             hashid
-                            and request.build_absolute_uri(
+                            and SimulationsView.get_absolute_url(
                                 f"/resultat/simulation/{hashid}"
                             )
                         )
