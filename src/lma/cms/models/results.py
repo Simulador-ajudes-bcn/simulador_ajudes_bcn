@@ -43,7 +43,9 @@ class ResultsPage(RoutablePageMixin, Page):
     @route(r"^simulation/(?P<simulation_id>[-\w]+)/$", name="simulation_results")
     def simulation_results(self, request, simulation_id):
         if self.is_old_form:
-            return HttpResponseRedirect(redirect_to=f"/simulacio-dajudes-socials/#/simulacio/{simulation_id}")
+            return HttpResponseRedirect(
+                redirect_to=f"/simulacio-dajudes-socials/#/simulacio/{simulation_id}"
+            )
 
         simulation = storage.recover(simulation_id)
 

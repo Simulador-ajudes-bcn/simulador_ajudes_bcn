@@ -713,7 +713,10 @@ class ReportSimulationView(PdfView):
                 current_item=obj,
             )
         if value_key in KEY_CONVERSION.keys():
-            return [KEY_CONVERSION.get(value_key), f"{KEY_CONVERSION.get(value_key)}_{translation_suffix}"]
+            return [
+                KEY_CONVERSION.get(value_key),
+                f"{KEY_CONVERSION.get(value_key)}_{translation_suffix}",
+            ]
         return None
 
     def t(self, v):
@@ -722,21 +725,25 @@ class ReportSimulationView(PdfView):
 
     def format_summary_earnings_data(self, simulation):
         # Format residence income
-        res_income = simulation.simulation.get('residencia', {}).get('ingressos_bruts', 0)
+        res_income = simulation.simulation.get("residencia", {}).get(
+            "ingressos_bruts", 0
+        )
         formatted_res_income = f"{res_income:.0f}"
 
         # Build output
         parts = [f"{formatted_res_income} €"]
 
         # Add persona income details if they exist
-        persones = simulation.simulation.get('persones', {})
+        persones = simulation.simulation.get("persones", {})
         for persona_id, persona in persones.items():
-            persona_income = persona.get('ingressos_bruts_ultims_dos_mesos')
+            persona_income = persona.get("ingressos_bruts_ultims_dos_mesos")
             if persona_income:
                 formatted_persona_income = f"{persona_income:.0f}"
-                parts.append(f" ({self.t('Ingressos dels 2 darrers mesos')}: {formatted_persona_income} €)")
+                parts.append(
+                    f" ({self.t('Ingressos dels 2 darrers mesos')}: {formatted_persona_income} €)"
+                )
 
-        return ''.join(parts)
+        return "".join(parts)
 
     def join_summary_falues(self, values):
         def get_text(v):
@@ -748,61 +755,72 @@ class ReportSimulationView(PdfView):
                 return ""
             return self.t(v)
 
-        filtered = [get_text(v).lower().replace("?", "") for v in values if v is not None]
+        filtered = [
+            get_text(v).lower().replace("?", "") for v in values if v is not None
+        ]
         return f"{', '.join(filtered)}."
 
     def get_other_summary_values(self, simulation):
-        families = simulation.simulation.get('families', [])
-        te_carnet_familia_nombrosa = any([family.get('te_carnet_familia_nombrosa', False) for family in families])
+        families = simulation.simulation.get("families", [])
+        te_carnet_familia_nombrosa = any(
+            [family.get("te_carnet_familia_nombrosa", False) for family in families]
+        )
         te_carnet_familia_monoparental = any(
-            [family.get('te_carnet_familia_monoparental', False) for family in families])
+            [family.get("te_carnet_familia_monoparental", False) for family in families]
+        )
 
         s_familia_nombrosa = self.t("") if te_carnet_familia_nombrosa else None
         s_familia_monoparental = self.t("") if te_carnet_familia_monoparental else None
 
-        residencia = simulation.simulation.get('residencia', {})
-        patrimoni_value = residencia.get('valor_de_patrimoni')
+        residencia = simulation.simulation.get("residencia", {})
+        patrimoni_value = residencia.get("valor_de_patrimoni")
 
-        return self.join_summary_falues([
-            f"{self.t('patrimoni')} {get_wealth_value(patrimoni_value, None)}",
-            s_familia_nombrosa,
-            s_familia_monoparental
-        ])
+        return self.join_summary_falues(
+            [
+                f"{self.t('patrimoni')} {get_wealth_value(patrimoni_value, None)}",
+                s_familia_nombrosa,
+                s_familia_monoparental,
+            ]
+        )
 
     def get_housing_summary_values(self, simulation):
-        res = simulation.simulation.get('residencia', {})
+        res = simulation.simulation.get("residencia", {})
 
         # Get relation type with fallback
-        relacio = res.get('relacio_habitatge', '')
+        relacio = res.get("relacio_habitatge", "")
         output = self.t(relacio)
 
         # Add postal code
-        codi_postal = res.get('codi_postal_habitatge')
+        codi_postal = res.get("codi_postal_habitatge")
         if codi_postal:
             output += f" ({self.t('codi postal')}: {codi_postal})"
 
         # Add rent/mortgage
-        import_lloguer = res.get('import_del_lloguer')
+        import_lloguer = res.get("import_del_lloguer")
         if import_lloguer:
             output += f", {self.t('import')} {import_lloguer} €/{self.t('mes')}"
         else:
-            import_hipoteca = res.get('import_de_la_hipoteca')
+            import_hipoteca = res.get("import_de_la_hipoteca")
             if import_hipoteca:
-                output += f", {self.t('quota hipoteca')} {import_hipoteca} €/{self.t('mes')}"
+                output += (
+                    f", {self.t('quota hipoteca')} {import_hipoteca} €/{self.t('mes')}"
+                )
 
         # Add debt info
-        deute_lloguer = res.get('existeix_deute_en_el_pagament_del_lloguer')
-        import_deute_lloguer = res.get('import_deute_en_el_pagament_del_lloguer')
+        deute_lloguer = res.get("existeix_deute_en_el_pagament_del_lloguer")
+        import_deute_lloguer = res.get("import_deute_en_el_pagament_del_lloguer")
 
-        deute_hipoteca = res.get('existeix_deute_en_el_pagament_de_la_hipoteca')
-        import_deute_hipoteca = res.get('import_deute_en_el_pagament_hipoteca')
+        deute_hipoteca = res.get("existeix_deute_en_el_pagament_de_la_hipoteca")
+        import_deute_hipoteca = res.get("import_deute_en_el_pagament_hipoteca")
 
         if deute_lloguer and import_deute_lloguer:
-            output += f", {self.t('amb deutes d\'habitatge')} ({import_deute_lloguer} €)"
+            output += f", {self.t("amb deutes d'habitatge")} ({import_deute_lloguer} €)"
         elif deute_hipoteca and import_deute_hipoteca:
-            output += f", {self.t('amb deutes d\'habitatge')} ({import_deute_hipoteca} €)"
+            output += (
+                f", {self.t("amb deutes d'habitatge")} ({import_deute_hipoteca} €)"
+            )
         else:
-            output += f", {self.t('sense deutes d\'habitatge')}"
+            output += f", {self.t("sense deutes d'habitatge")}"
 
         return output + "."
 
@@ -886,9 +904,15 @@ class ReportSimulationView(PdfView):
                         )
                         for persona in simulation.simulation["persones"].values()
                     },
-                    #earnings=None if not simulation.simulation["residencia"]["ingressos_bruts"] else (self.t("Ingresos bruts"), self.format_summary_earnings_data(simulation)),
-                    housing=(self.t("Habitatge"), self.get_housing_summary_values(simulation)),
-                    other=(self.t("Altres dades"), self.get_other_summary_values(simulation)),
+                    # earnings=None if not simulation.simulation["residencia"]["ingressos_bruts"] else (self.t("Ingresos bruts"), self.format_summary_earnings_data(simulation)),
+                    housing=(
+                        self.t("Habitatge"),
+                        self.get_housing_summary_values(simulation),
+                    ),
+                    other=(
+                        self.t("Altres dades"),
+                        self.get_other_summary_values(simulation),
+                    ),
                 )
                 translated_footer = markdown(self.get_translation("footer"))
 
