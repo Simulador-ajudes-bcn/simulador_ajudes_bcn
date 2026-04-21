@@ -14,6 +14,7 @@ from simulations.views.simulations import BenefitsParserMixin
 from django.utils.translation import override
 from pathlib import Path
 from django.templatetags.l10n import localize
+from markdown import markdown
 
 
 """
@@ -754,6 +755,7 @@ class ReportSimulationView(PdfView):
                 extra_translations = dict(
                     wealth_text=get_wealth_value(simulation.simulation["residencia"]["valor_de_patrimoni"], None),
                 )
+                translated_footer = markdown(self.get_translation("footer"))
 
             return dict(
                 benefit_tables=benefit_tables,
@@ -768,6 +770,7 @@ class ReportSimulationView(PdfView):
                 benefits_logo=resultats_logo,
                 benefits_title=benefits_title,
                 benefits_text=benefits_text,
+                footer=translated_footer,
                 **extra_translations
             )
         except Http404 as e:

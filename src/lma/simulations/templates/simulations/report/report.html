@@ -208,16 +208,7 @@
 {% endfor %}
 
 <div class="footer">
-    <p>
-        Per tal de sol·licitar les ajudes que es mostren al resultat de la teva simulació pots clicar el botó “Tramitació” de cadascuna. En cas que l’ajuda no es pugui tramitar telemàticament pots clicar el botó “Més informació” per conèixer com tramitar-la.
-    </p>
-    <p>
-        Tingues en compte que:
-    </p>
-    <ul>
-        <li>El resultat de la simulació és merament orientatiu i no té caràcter vinculant per a l’Ajuntament de Barcelona ni per a la resta d’Administracions Públiques.</li>
-        <li>Algunes ajudes tenen un termini de sol·licitud determinat i no és possible demanar-les durant tot l’any.</li>
-    </ul>
+    {{ footer|safe }}
 </div>
 
 </body>
