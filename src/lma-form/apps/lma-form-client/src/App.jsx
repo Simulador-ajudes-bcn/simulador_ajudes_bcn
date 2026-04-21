@@ -94,8 +94,14 @@ export function App({ initialFormState = {}, simulationIdentifier = null }) {
     // Handle validation errors
     if (event.validationResult && !event.validationResult.isValid) {
       console.error("Page validation failed:", event.validationResult.errors);
-      // Errors are now displayed inline on the fields with validation_error class
-      return; // Don't scroll if validation failed
+      // Scroll to the first field with a validation error
+      setTimeout(() => {
+        const firstError = document.querySelector(".validation-error");
+        if (firstError) {
+          firstError.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      }, 0);
+      return; // Don't scroll to top if validation failed
     }
 
     window.scrollTo(0, 0);
