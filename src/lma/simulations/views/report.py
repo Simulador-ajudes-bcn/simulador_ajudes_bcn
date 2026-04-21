@@ -833,10 +833,9 @@ class ReportSimulationView(PdfView):
         except Locale.DoesNotExist:
             # Fallback to default locale
             current_locale = Locale.get_default()
-        request = self.request
         results_page_url = ResultsPage.objects.filter(locale=current_locale).first().url
         path = f"{results_page_url}simulation/{simulation_id}"
-        return SimulationsView.get_absolute_url(path)
+        return SimulationsView.get_absolute_url(path, request=self.request)
 
     def get_context(self, request, *args, **kwargs):
         try:

@@ -68,7 +68,10 @@ class SimulationsView(BenefitsParserMixin, View):
         return result
 
     @staticmethod
-    def get_absolute_url(path):
+    def get_absolute_url(path, request=None):
+        if not settings.OVERRIDE_HOSTNAME and request:
+            return request.build_absolute_uri(path)
+
         site = Site.objects.first()
 
         hostname = site.hostname
@@ -119,7 +122,7 @@ class SimulationsView(BenefitsParserMixin, View):
                         results_url=(
                             hashid
                             and SimulationsView.get_absolute_url(
-                                f"/resultat/simulation/{hashid}"
+                                f"/resultat/simulation/{hashid}", self.request
                             )
                         )
                         or None,

@@ -277,3 +277,4 @@ WAGTAILDOCS_EXTENSIONS = [
     "xlsx",
     "zip",
 ]
+OVERRIDE_HOSTNAME = True

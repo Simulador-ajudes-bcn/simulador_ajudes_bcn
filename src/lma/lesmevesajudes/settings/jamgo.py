@@ -46,3 +46,4 @@ CSRF_TRUSTED_ORIGINS = ["https://lesmevesajudes.jamgo.org"]
 # CORS_ALLOW_METHODS = ["GET", "OPTIONS", "POST"]
 
 ALLOW_HTML_REPORT = True
+OVERRIDE_HOSTNAME = False
