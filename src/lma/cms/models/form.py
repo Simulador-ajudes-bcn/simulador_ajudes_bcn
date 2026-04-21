@@ -1,5 +1,4 @@
 from .settings import GlobalSettings
-from storage import storage
 from wagtail.models import Page, Locale
 from .results import ResultsPage
 from django.utils import translation

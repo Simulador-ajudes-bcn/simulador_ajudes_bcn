@@ -5,6 +5,8 @@ from django.http import Http404
 from storage import storage
 from django.utils import translation
 from frontend.models import Translations
+from .settings import GlobalSettings
+from django.http.response import HttpResponseRedirect
 
 
 class ResultsPage(RoutablePageMixin, Page):
@@ -33,8 +35,16 @@ class ResultsPage(RoutablePageMixin, Page):
         ]
         return BenefitResultSections.fill_from_list(benefits)
 
+    @property
+    def is_old_form(self):
+        settings = GlobalSettings.objects.first()
+        return settings.selected_form == "old_form"
+
     @route(r"^simulation/(?P<simulation_id>[-\w]+)/$", name="simulation_results")
     def simulation_results(self, request, simulation_id):
+        if self.is_old_form:
+            return HttpResponseRedirect(redirect_to=f"/simulacio-dajudes-socials/#/simulacio/{simulation_id}")
+
         simulation = storage.recover(simulation_id)
 
         if not simulation:
