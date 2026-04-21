@@ -48,6 +48,7 @@ export function FieldYesNo({ field, onEditor = false }) {
             type="button"
             className={`yesno-button yes${yesActiveClass}`}
             onClick={hasState ? handleYes : undefined}
+            onMouseDown={(e) => e.preventDefault()}
           >
             <RenderedText
               text={field.yesText?.text}
@@ -59,6 +60,7 @@ export function FieldYesNo({ field, onEditor = false }) {
             type="button"
             className={`yesno-button no${noActiveClass}`}
             onClick={hasState ? handleNo : undefined}
+            onMouseDown={(e) => e.preventDefault()}
           >
             <RenderedText
               text={field.noText?.text}

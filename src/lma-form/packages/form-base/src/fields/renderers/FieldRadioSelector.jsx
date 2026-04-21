@@ -61,7 +61,7 @@ export function FieldRadioSelector({ field, onEditor = false }) {
                     : {})}
                   {...fieldProps}
                 />
-                <label htmlFor={`${field.name}-${index}`}>
+                <label htmlFor={`${field.name}-${index}`} onMouseDown={(e) => e.preventDefault()}>
                   <RenderedText
                     text={item.label?.text}
                     mode={item.label?.mode}
