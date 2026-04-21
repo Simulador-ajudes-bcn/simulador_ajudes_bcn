@@ -15,6 +15,8 @@ from django.utils.translation import override
 from pathlib import Path
 from django.templatetags.l10n import localize
 from markdown import markdown
+from cms.models.results import ResultsPage
+from wagtail.models import Locale
 
 
 """
@@ -824,6 +826,17 @@ class ReportSimulationView(PdfView):
 
         return output + "."
 
+    def get_simulation_url(self, lang, simulation_id):
+        try:
+            current_locale = Locale.objects.get(language_code=lang)
+        except Locale.DoesNotExist:
+            # Fallback to default locale
+            current_locale = Locale.get_default()
+        request = self.request
+        results_page_url = ResultsPage.objects.filter(locale=current_locale).first().url
+        path = f"{results_page_url}simulation/{simulation_id}"
+        return request.build_absolute_uri(path)
+
     def get_context(self, request, *args, **kwargs):
         try:
             self.simulation_id = kwargs["simulation_id"]
@@ -916,6 +929,8 @@ class ReportSimulationView(PdfView):
                 )
                 translated_footer = markdown(self.get_translation("footer"))
 
+
+
             return dict(
                 benefit_tables=benefit_tables,
                 simulation_tables=simulation_tables,
@@ -931,6 +946,7 @@ class ReportSimulationView(PdfView):
                 benefits_text=benefits_text,
                 footer=translated_footer,
                 summary=translated_summary,
+                simulation_url=self.get_simulation_url(kwargs["lang"] or "ca", self.simulation_id)
             )
         except Http404 as e:
             raise e

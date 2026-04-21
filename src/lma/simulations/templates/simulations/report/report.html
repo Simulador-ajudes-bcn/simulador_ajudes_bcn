@@ -167,6 +167,19 @@
         margin-right: 5px;
     }
 
+    div.goto-simulation {
+        margin-top: 2rem;
+        text-align: right;
+    }
+
+    div.goto-simulation > a {
+        padding: .5rem 1rem;
+        border-radius: 5px;
+        color: white;
+        background-color: #004D90;
+        text-decoration: none;
+    }
+
     </style>
 </head>
 <body>
@@ -209,6 +222,9 @@
 
 <div class="footer">
     {{ footer|safe }}
+</div>
+<div class="goto-simulation">
+    <a href="{{ simulation_url }}">Anar a la simulació</a>
 </div>
 
 </body>
