@@ -45,6 +45,7 @@ class ResultsPage(RoutablePageMixin, Page):
             if simulation.result is not None
             else []
         )
+        benefit_sections.individual_names = {key: p["nom"] for key, p in simulation.simulation["persones"].items()}
 
         context = self.get_context(request)
         context["simulation_id"] = simulation_id

@@ -36,10 +36,10 @@
         <div class="section-card">
         <div class="section-header">
           <div class="section-title-group">
-            <p>
+            <h3>
             {% dict_key sections.collective_names section as section_name %}
             {% dict_key translations section_name %}
-            </p>
+            </h3>
           </div>
         </div>
         <div class="section-body">
@@ -56,7 +56,7 @@
         <div class="section-card">
         <div class="section-header">
           <div class="section-title-group">
-            <p>{% dict_key translations "ajudes_individuals" %} ({% dict_key sections.individual_names key %})</p>
+            <h3>{% dict_key translations "ajudes_individuals" %} (<b>{% dict_key sections.individual_names key %}</b>)</h3>
           </div>
         </div>
         <div class="section-body">
