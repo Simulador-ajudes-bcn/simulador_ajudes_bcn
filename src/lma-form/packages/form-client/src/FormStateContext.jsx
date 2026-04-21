@@ -135,8 +135,13 @@ export function FormStateProvider({
       const oldValue = formState.pages._current?.[fieldName];
 
       // Call onFieldChange hook if provided
+      // If it returns { value: newValue }, use that instead of the original value
+      let finalValue = value;
       if (onFieldChange) {
-        onFieldChange({ pageName: "_current", fieldName, value, oldValue, formState });
+        const result = onFieldChange({ pageName: "_current", fieldName, value, oldValue, formState });
+        if (result !== null && result !== undefined && Object.prototype.hasOwnProperty.call(result, "value")) {
+          finalValue = result.value;
+        }
       }
 
       // Update _current state
@@ -146,7 +151,7 @@ export function FormStateProvider({
           ...prev.pages,
           _current: {
             ...(prev.pages._current || {}),
-            [fieldName]: value,
+            [fieldName]: finalValue,
           },
         },
       }));
