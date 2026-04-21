@@ -5,6 +5,7 @@ import { FieldInputNumber } from "./renderers/FieldInputNumber";
 import { FieldInputMoney } from "./renderers/FieldInputMoney";
 import { FieldSelect } from "./renderers/FieldSelect";
 import { FieldRadioSelector } from "./renderers/FieldRadioSelector";
+import { FieldButtonSelector } from "./renderers/FieldButtonSelector";
 import { FieldSeparator } from "./renderers/FieldSeparator";
 import { FieldYesNo } from "./renderers/FieldYesNo";
 import { FieldGroup } from "./FieldGroup";
@@ -16,6 +17,7 @@ import { InputNumberConfig } from "./config/InputNumberConfig";
 import { InputMoneyConfig } from "./config/InputMoneyConfig";
 import { SelectConfig } from "./config/SelectConfig";
 import { RadioSelectorConfig } from "./config/RadioSelectorConfig";
+import { ButtonSelectorConfig } from "./config/ButtonSelectorConfig";
 import { YesNoConfig } from "./config/YesNoConfig";
 import { GroupConfig } from "./config/GroupConfig";
 
@@ -31,6 +33,7 @@ export const FIELD_TYPES = {
   INPUT_MONEY: "input-money",
   SELECT: "select",
   RADIO_SELECTOR: "radio-selector",
+  BUTTON_SELECTOR: "button-selector",
   YESNO: "yesno",
   SEPARATOR: "separator",
   GROUP: "group",
@@ -94,6 +97,13 @@ const initializeBuiltInFields = () => {
       label: "Selector per ràdio",
       renderer: FieldRadioSelector,
       config: RadioSelectorConfig,
+      allowInGroup: true,
+    },
+    [FIELD_TYPES.BUTTON_SELECTOR]: {
+      icon: "radio",
+      label: "Selector per botons",
+      renderer: FieldButtonSelector,
+      config: ButtonSelectorConfig,
       allowInGroup: true,
     },
     [FIELD_TYPES.YESNO]: {

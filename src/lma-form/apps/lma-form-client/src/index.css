@@ -572,6 +572,83 @@ body {
   }
 
   /* ============================================
+   BUTTON SELECTOR
+   ============================================ */
+  .button-selector fieldset {
+    border: none;
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+  }
+
+  .button-selector legend {
+    font-size: 1.83rem;
+    font-weight: 400;
+    color: var(--lmac-color-darkest-gray);
+    margin-bottom: 0.8rem;
+    display: block;
+    padding: 0;
+    float: none;
+    width: auto;
+  }
+
+  .button-selector-options {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.8rem;
+    max-width: 480px;
+  }
+
+  .button-option {
+    position: relative;
+    width: 100%;
+  }
+
+  .button-option input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .button-option-btn {
+    display: grid;
+    place-items: center;
+    justify-items: start;
+    min-width: 100px;
+    width: 100%;
+    padding: 0.8rem 2rem;
+    font-size: 1.83rem;
+    font-weight: 400;
+    background: var(--lmac-color-white);
+    color: var(--lmac-color-darkest-gray);
+    border: 2px solid #d0d0d0;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0px 1px 3px rgba(0, 0, 0, 0.1);
+    box-sizing: border-box;
+    text-align: left;
+  }
+
+  .button-option-btn:hover {
+    background: #f5f5f5;
+    border-color: #b0b0b0;
+  }
+
+  .button-option-btn.active {
+    background: var(--lmac-color-secondary);
+    border-color: var(--lmac-color-secondary);
+    color: var(--lmac-color-white);
+    font-weight: 600;
+    box-shadow: none;
+  }
+
+  .button-option-btn:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0, 74, 142, 0.2);
+  }
+
+  /* ============================================
    HELP DETAILS
    ============================================ */
   .help-details {
