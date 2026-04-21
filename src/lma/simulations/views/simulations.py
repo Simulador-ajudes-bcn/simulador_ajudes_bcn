@@ -96,7 +96,13 @@ class SimulationsView(BenefitsParserMixin, View):
                         form=request_data.form.dict(
                             exclude_unset=True, exclude=FORM_FIELDS_EXCLUSION_DICT
                         ),
-                        results_url=(hashid and request.build_absolute_uri(f"/resultat/simulation/{hashid}")) or None
+                        results_url=(
+                            hashid
+                            and request.build_absolute_uri(
+                                f"/resultat/simulation/{hashid}"
+                            )
+                        )
+                        or None,
                     ).dict()
                 )
         except json.decoder.JSONDecodeError as e:

@@ -73,7 +73,7 @@ class GetPublishedFormView(View):
                 ) as form
             """)
             row = cursor.fetchone()
-            return HttpResponse(row[0], content_type='application/json')
+            return HttpResponse(row[0], content_type="application/json")
 
 
 class SurveyDetailsView(View):

@@ -45,7 +45,9 @@ class ResultsPage(RoutablePageMixin, Page):
             if simulation.result is not None
             else []
         )
-        benefit_sections.individual_names = {key: p["nom"] for key, p in simulation.simulation["persones"].items()}
+        benefit_sections.individual_names = {
+            key: p["nom"] for key, p in simulation.simulation["persones"].items()
+        }
 
         context = self.get_context(request)
         context["simulation_id"] = simulation_id
@@ -53,7 +55,9 @@ class ResultsPage(RoutablePageMixin, Page):
         context["sections"] = benefit_sections
         current_language = translation.get_language()
         context["translations"] = {
-            t.identifier: (t.text or t.identifier) if current_language[:2] == "ca" else (t.i18n and t.i18n.get(f"text_{current_language}") or t.identifier)
+            t.identifier: (t.text or t.identifier)
+            if current_language[:2] == "ca"
+            else (t.i18n and t.i18n.get(f"text_{current_language}") or t.identifier)
             for t in Translations.objects.all()
         }
         return render(request, self.template, context)

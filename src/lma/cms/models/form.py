@@ -33,7 +33,9 @@ class FormPage(Page):
 
         current_language = translation.get_language()
 
-        if "/simulacio-dajudes-socials/" in request.path:  # FIXME: Find a better way to know if it is loading a sim
+        if (
+            "/simulacio-dajudes-socials/" in request.path
+        ):  # FIXME: Find a better way to know if it is loading a sim
             context["simulation"] = True
             context["current_lang"] = current_language[:2]
             # simulation_id = request.path[request.path.rfind("/") :].replace("/", "")

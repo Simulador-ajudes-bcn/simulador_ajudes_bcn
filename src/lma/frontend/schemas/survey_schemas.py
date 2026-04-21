@@ -45,7 +45,9 @@ class SurveyConfigConditionalDisplaySchema(BaseModel):
 
 class SurveyConfigConditionsSchema(BaseModel):
     type: t.Literal["conditions"]
-    props: ConditionsConfigPropsSchema = Field(default_factory=ConditionsConfigPropsSchema)
+    props: ConditionsConfigPropsSchema = Field(
+        default_factory=ConditionsConfigPropsSchema
+    )
 
 
 SurveyConfigSchema = t.Union[

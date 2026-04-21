@@ -109,7 +109,11 @@ class BenefitResultSections(BaseModel):
 
     @property
     def without_benefits(self):
-        return len(list(self.collective_sections.values())) + len(list(self.individual_sections.values())) == 0
+        return (
+            len(list(self.collective_sections.values()))
+            + len(list(self.individual_sections.values()))
+            == 0
+        )
 
 
 class PersonaSchema(BaseModel):
