@@ -447,6 +447,7 @@ class ReportSimulationView(PdfView):
         translation_suffix="",
         bool_true_repr="✓",
         bool_false_repr="✕",
+        set_label=False,
         **conversion_function_args,
     ):
         """
@@ -468,7 +469,7 @@ class ReportSimulationView(PdfView):
                     **conversion_function_args,
                 ),
             )
-        if type(value) == bool:
+        if type(value) == bool and not set_label:
             value = bool_true_repr if value else bool_false_repr
             has_translation = False
         if key in LOCALIZE_VALUES:
@@ -694,6 +695,117 @@ class ReportSimulationView(PdfView):
         )
         return uc_table, uc_benefits_table, len(uc_benefits)
 
+    def get_summary_value(self, obj, value_key):
+        value = obj.get(value_key)
+        if not value or value == "altres":
+            return None
+        translation_suffix = (
+            "masculine" if "sexe" in obj and obj["sexe"] == "home" else "feminine"
+        )
+        if func := VALUE_CONVERSION_FUNC.get(value_key):
+            return func(value, dict(translations=self.translations, current_item=obj))
+        if value_key in VALUE_TRANSLATION_REQUIRED:
+            return self.get_report_value(
+                key=value_key,
+                value=obj.get(value_key, None),
+                has_translation=True,
+                translation_suffix=translation_suffix,
+                current_item=obj,
+            )
+        if value_key in KEY_CONVERSION.keys():
+            return [KEY_CONVERSION.get(value_key), f"{KEY_CONVERSION.get(value_key)}_{translation_suffix}"]
+        return None
+
+    def t(self, v):
+        text = Translations.objects.filter(identifier=v).first()
+        return (text and text.text_i18n) or v
+
+    def format_summary_earnings_data(self, simulation):
+        # Format residence income
+        res_income = simulation.simulation.get('residencia', {}).get('ingressos_bruts', 0)
+        formatted_res_income = f"{res_income:.0f}"
+
+        # Build output
+        parts = [f"{formatted_res_income} €"]
+
+        # Add persona income details if they exist
+        persones = simulation.simulation.get('persones', {})
+        for persona_id, persona in persones.items():
+            persona_income = persona.get('ingressos_bruts_ultims_dos_mesos')
+            if persona_income:
+                formatted_persona_income = f"{persona_income:.0f}"
+                parts.append(f" ({self.t('Ingressos dels 2 darrers mesos')}: {formatted_persona_income} €)")
+
+        return ''.join(parts)
+
+    def join_summary_falues(self, values):
+        def get_text(v):
+            if type(v) is list:
+                for cur in v:
+                    text = Translations.objects.filter(identifier=cur).first()
+                    if text:
+                        return text.text_i18n
+                return ""
+            return self.t(v)
+
+        filtered = [get_text(v).lower().replace("?", "") for v in values if v is not None]
+        return f"{', '.join(filtered)}."
+
+    def get_other_summary_values(self, simulation):
+        families = simulation.simulation.get('families', [])
+        te_carnet_familia_nombrosa = any([family.get('te_carnet_familia_nombrosa', False) for family in families])
+        te_carnet_familia_monoparental = any(
+            [family.get('te_carnet_familia_monoparental', False) for family in families])
+
+        s_familia_nombrosa = self.t("") if te_carnet_familia_nombrosa else None
+        s_familia_monoparental = self.t("") if te_carnet_familia_monoparental else None
+
+        residencia = simulation.simulation.get('residencia', {})
+        patrimoni_value = residencia.get('valor_de_patrimoni')
+
+        return self.join_summary_falues([
+            f"{self.t('patrimoni')} {get_wealth_value(patrimoni_value, None)}",
+            s_familia_nombrosa,
+            s_familia_monoparental
+        ])
+
+    def get_housing_summary_values(self, simulation):
+        res = simulation.simulation.get('residencia', {})
+
+        # Get relation type with fallback
+        relacio = res.get('relacio_habitatge', '')
+        output = self.t(relacio)
+
+        # Add postal code
+        codi_postal = res.get('codi_postal_habitatge')
+        if codi_postal:
+            output += f" ({self.t('codi postal')}: {codi_postal})"
+
+        # Add rent/mortgage
+        import_lloguer = res.get('import_del_lloguer')
+        if import_lloguer:
+            output += f", {self.t('import')} {import_lloguer} €/{self.t('mes')}"
+        else:
+            import_hipoteca = res.get('import_de_la_hipoteca')
+            if import_hipoteca:
+                output += f", {self.t('quota hipoteca')} {import_hipoteca} €/{self.t('mes')}"
+
+        # Add debt info
+        deute_lloguer = res.get('existeix_deute_en_el_pagament_del_lloguer')
+        import_deute_lloguer = res.get('import_deute_en_el_pagament_del_lloguer')
+
+        deute_hipoteca = res.get('existeix_deute_en_el_pagament_de_la_hipoteca')
+        import_deute_hipoteca = res.get('import_deute_en_el_pagament_hipoteca')
+
+        if deute_lloguer and import_deute_lloguer:
+            output += f", {self.t('amb deutes d\'habitatge')} ({import_deute_lloguer} €)"
+        elif deute_hipoteca and import_deute_hipoteca:
+            output += f", {self.t('amb deutes d\'habitatge')} ({import_deute_hipoteca} €)"
+        else:
+            output += f", {self.t('sense deutes d\'habitatge')}"
+
+        return output + "."
+
     def get_context(self, request, *args, **kwargs):
         try:
             self.simulation_id = kwargs["simulation_id"]
@@ -752,8 +864,31 @@ class ReportSimulationView(PdfView):
             )
 
             with override(kwargs["lang"]):
-                extra_translations = dict(
-                    wealth_text=get_wealth_value(simulation.simulation["residencia"]["valor_de_patrimoni"], None),
+                summary_persones_keys = [
+                    "edat",
+                    "relacio_parentiu",
+                    "tipus_document_identitat",
+                    "situacio_laboral",
+                    "inscrit_com_a_demandant_docupacio_mes_de_12_mesos",
+                    "porta_dos_anys_o_mes_empadronat_a_catalunya",
+                    "grau_discapacitat",
+                    "grau_dependencia",
+                    "victima_violencia_de_genere",
+                    "victima_violencia_domestica",
+                ]
+                translated_summary = dict(
+                    persones={
+                        persona["nom"]: self.join_summary_falues(
+                            [
+                                self.get_summary_value(persona, key)
+                                for key in summary_persones_keys
+                            ]
+                        )
+                        for persona in simulation.simulation["persones"].values()
+                    },
+                    #earnings=None if not simulation.simulation["residencia"]["ingressos_bruts"] else (self.t("Ingresos bruts"), self.format_summary_earnings_data(simulation)),
+                    housing=(self.t("Habitatge"), self.get_housing_summary_values(simulation)),
+                    other=(self.t("Altres dades"), self.get_other_summary_values(simulation)),
                 )
                 translated_footer = markdown(self.get_translation("footer"))
 
@@ -771,7 +906,7 @@ class ReportSimulationView(PdfView):
                 benefits_title=benefits_title,
                 benefits_text=benefits_text,
                 footer=translated_footer,
-                **extra_translations
+                summary=translated_summary,
             )
         except Http404 as e:
             raise e

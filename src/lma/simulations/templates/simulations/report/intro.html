@@ -3,27 +3,19 @@
     <p><strong>Unitat familiar:</strong> {{ simulation.simulation.persones|length }} {% if simulation.simulation.persones|length == 1 %}membre{% else %}membres{% endif %}</p>
 
     <ul>
-    {% for persona_id, persona in simulation.simulation.persones.items %}
+    {% for persona_id, persona_values in summary.persones.items %}
     <li>
-        <strong>{{ persona.nom }}</strong>{% if not persona.is_the_person_in_front_of_the_computer and persona.relacio_parentiu %}, {{ persona.relacio_parentiu }}{% endif %}, {{ persona.edat }} anys{% if persona.tipus_document_identitat %}, {{ persona.tipus_document_identitat }}{% endif %}{% if persona.situacio_laboral %}, {{ persona.situacio_laboral }}{% if persona.inscrit_com_a_demandant_docupacio != None %} ({% if persona.inscrit_com_a_demandant_docupacio %}demandant d'ocupació{% if persona.inscrit_com_a_demandant_docupacio_mes_de_12_mesos %}, inscrit/a de forma continuada >12 mesos{% endif %}{% else %}no demandant{% endif %}){% endif %}{% endif %}{% if persona.porta_dos_anys_o_mes_empadronat_a_catalunya %}, empadronament Catalunya >2 anys{% endif %}{% if persona.anys_empadronat_a_barcelona and persona.anys_empadronat_a_barcelona >= 2 %}, Barcelona >2 anys{% endif %}.{% if persona.te_algun_grau_de_discapacitat_reconegut and persona.grau_discapacitat %}
-        Discapacitat {{ persona.grau_discapacitat }}%.{% endif %}{% if persona.te_algun_grau_de_dependencia_reconegut and persona.grau_dependencia %}
-        Dependència grau {{ persona.grau_dependencia|upper }}.{% endif %}{% if persona.victima_violencia_de_genere %}
-        Víctima de violència de gènere.{% endif %}{% if persona.victima_violencia_domestica %}
-        Víctima de violència domèstica.{% endif %}
+        <b>{{ persona_id }}</b>: {{ persona_values }}
     </li>
     {% endfor %}
     </ul>
 
 
     <div class="global">
-    {% if simulation.simulation.residencia.ingressos_bruts %}
-    <p><strong>Ingressos anuals:</strong> {% localize off %}{{ simulation.simulation.residencia.ingressos_bruts|floatformat:0 }}{% endlocalize %} €{% for persona_id, persona in simulation.simulation.persones.items %}{% if persona.ingressos_bruts_ultims_dos_mesos %} (Ingressos dels 2 darrers mesos: {% localize off %}{{ persona.ingressos_bruts_ultims_dos_mesos|floatformat:0 }}{% endlocalize %} €){% endif %}{% endfor %}</p>
+    {% if summary.housing %}
+    <p><strong>{{ summary.housing.0 }}:</strong> {{ summary.housing.1 }}</p>
     {% endif %}
 
-    {% if simulation.simulation.residencia.relacio_habitatge %}
-    <p><strong>Habitatge:</strong> {% if simulation.simulation.residencia.relacio_habitatge == "llogater" %}Lloguer{% elif simulation.simulation.residencia.relacio_habitatge == "propietari" %}Propietat{% elif simulation.simulation.residencia.relacio_habitatge == "cessio" %}Cessió d'ús{% elif simulation.simulation.residencia.relacio_habitatge == "no_en_te" %}No té habitatge fix{% else %}{{ simulation.simulation.residencia.relacio_habitatge }}{% endif %}{% if simulation.simulation.residencia.codi_postal_habitatge %} (codi postal: {{ simulation.simulation.residencia.codi_postal_habitatge }}){% endif %}{% if simulation.simulation.residencia.import_del_lloguer %}, import {{ simulation.simulation.residencia.import_del_lloguer }} €/mes{% elif simulation.simulation.residencia.import_de_la_hipoteca %}, quota hipoteca {{ simulation.simulation.residencia.import_de_la_hipoteca }} €/mes{% endif %}{% if simulation.simulation.residencia.existeix_deute_en_el_pagament_del_lloguer and simulation.simulation.residencia.import_deute_en_el_pagament_del_lloguer %}, amb deutes d'habitatge ({{ simulation.simulation.residencia.import_deute_en_el_pagament_del_lloguer }} €){% elif simulation.simulation.residencia.existeix_deute_en_el_pagament_de_la_hipoteca and simulation.simulation.residencia.import_deute_en_el_pagament_hipoteca %}, amb deutes d'habitatge ({{ simulation.simulation.residencia.import_deute_en_el_pagament_hipoteca }} €){% else %}, sense deutes d'habitatge{% endif %}</p>
-    {% endif %}
-
-    <p><strong>Altres dades:</strong> {{ wealth_text }} {% if simulation.simulation.families %}{% for family in simulation.simulation.families %}{% if family.te_carnet_familia_numerosa %}, carnet família nombrosa{% endif %}{% if family.te_carnet_monoparental %}, carnet família monoparental{% endif %}{% endfor %}{% endif %}</p>
+    <p><strong>{{ summary.other.0 }}:</strong> {{ summary.other.1 }}</p>
     </div>
 </div>
