@@ -285,7 +285,7 @@ export function App({ initialFormState = {}, simulationIdentifier = null }) {
 
                   {currentPageIndex + 1 === totalPages && (
                     <button type="submit">
-                      <RenderedText text="enviar" mode={I18N} />
+                      <RenderedText text="validar" mode={I18N} />
                     </button>
                   )}
                 </div>
