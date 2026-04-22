@@ -68,6 +68,12 @@ export function App({ initialFormState = {}, simulationIdentifier = null }) {
         }
       }
 
+      if (fieldName === "edat") {
+        const new_value = parseInt(value);
+        if (new_value < 0) return {value: 0};
+        if (new_value > 110) return {value: 110};
+      }
+
       // Update i18nContext based on field changes
       if (fieldName === "sexe" && setI18nContextRef.current) {
         const currentContext = formState.i18nContext;
