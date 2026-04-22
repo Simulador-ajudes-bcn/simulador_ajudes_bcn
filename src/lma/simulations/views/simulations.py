@@ -73,9 +73,7 @@ class SimulationsView(BenefitsParserMixin, View):
             return request.build_absolute_uri(path)
 
         site = Site.objects.first()
-
         hostname = site.hostname
-
         # Asegurar HTTPS
         if not hostname.startswith(('http://', 'https://')):
             # Agregar https:// por defecto

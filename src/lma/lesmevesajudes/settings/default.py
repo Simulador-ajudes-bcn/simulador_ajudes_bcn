@@ -277,4 +277,5 @@ WAGTAILDOCS_EXTENSIONS = [
     "xlsx",
     "zip",
 ]
-OVERRIDE_HOSTNAME = True
+# El hostname assignat al site s'ha de sobreescriure amb la request al crear url absolutes?
+OVERRIDE_HOSTNAME = True  #
