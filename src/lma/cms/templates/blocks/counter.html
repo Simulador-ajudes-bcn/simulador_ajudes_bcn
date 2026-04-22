@@ -2,7 +2,7 @@
     <div class="container section-counter">
         <div class="row align-items-center">
             <div class="col-md-6">
-                <div class="display-4 fw-bold counter" data-count="{{ number_simulations }}">{{ number_simulations }}</div>
+                <div class="display-4 fw-bold counter" data-count="{{ number_simulations|cut:"." }}">{{ number_simulations|cut:"." }}</div>
                 <p>{{ self.number_simulations_text }}</p>
             </div>
             <div class="col-md-6">
