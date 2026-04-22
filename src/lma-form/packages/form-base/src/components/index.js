@@ -6,6 +6,7 @@ export { InputPairs } from "./InputPairs";
 export { Modal } from "./Modal";
 export { Table } from "./Table";
 export { RenderedText } from "./RenderedText";
+export { HtmlRenderedText } from "./HtmlRenderedText";
 export {
   HelpIconRenderer,
   DefaultHelpIconRenderer,

@@ -1,4 +1,4 @@
-import { RenderedText } from "form-base";
+import { RenderedText, HtmlRenderedText, I18N } from "form-base";
 
 /**
  * Custom Help Icon Renderer shared across all form applications
@@ -13,18 +13,32 @@ export function CustomHelpIconRenderer({ helpConfig }) {
       <div className="help-content">
         {helpConfig.props?.title && (
           <div className="help-title">
-            <RenderedText
-              text={helpConfig.props.title}
-              mode={helpConfig.props.titleMode}
-            />
+            {helpConfig.props.titleMode === I18N && helpConfig.props.title?.startsWith("md_") ? (
+              <HtmlRenderedText
+                text={helpConfig.props.title}
+                mode={helpConfig.props.titleMode}
+              />
+            ) : (
+              <RenderedText
+                text={helpConfig.props.title}
+                mode={helpConfig.props.titleMode}
+              />
+            )}
           </div>
         )}
         {helpConfig.props?.body && (
           <div className="help-body">
-            <RenderedText
-              text={helpConfig.props.body}
-              mode={helpConfig.props.bodyMode}
-            />
+            {helpConfig.props.bodyMode === I18N && helpConfig.props.body?.startsWith("md_") ? (
+              <HtmlRenderedText
+                text={helpConfig.props.body}
+                mode={helpConfig.props.bodyMode}
+              />
+            ) : (
+              <RenderedText
+                text={helpConfig.props.body}
+                mode={helpConfig.props.bodyMode}
+              />
+            )}
           </div>
         )}
       </div>
