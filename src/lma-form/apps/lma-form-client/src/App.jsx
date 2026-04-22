@@ -171,8 +171,11 @@ export function App({ initialFormState = {}, simulationIdentifier = null }) {
   };
 
   // Merge any provided initialFormState with loaded simulation data
-  // Priority: initialFormState > loadedFormState
-  const mergedInitialState = { ...loadedFormState, ...initialFormState };
+  // Priority: initialFormState > loadedFormState > defaults
+  const defaultFormState = simulationIdentifier
+    ? {}
+    : { "unitat-familiar": { num_persones: "1" } };
+  const mergedInitialState = { ...defaultFormState, ...loadedFormState, ...initialFormState };
 
   if (isSubmitting) {
     console.log("Showing submitting spinner");
