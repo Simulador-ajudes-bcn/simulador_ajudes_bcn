@@ -5,6 +5,7 @@ from django.utils.translation import override
 from lesmevesajudes.generic_views import ExportView
 from .schemas import WealthValueSchema, WealthValuesSchema, FormSchema
 from django.db import connection
+from markdown import markdown
 
 
 class TranslationsView(ListView):
@@ -17,6 +18,8 @@ class TranslationsView(ListView):
             return JsonResponse(
                 data={
                     text.identifier: dict(
+                        ca=markdown(text.text), en=markdown(text.text_en), es=markdown(text.text_es)
+                    ) if text.identifier.startswith("md_") else dict(
                         ca=text.text, en=text.text_en, es=text.text_es
                     )
                     for text in context["translations"].all()
