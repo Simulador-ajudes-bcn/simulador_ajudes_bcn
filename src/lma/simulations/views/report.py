@@ -143,7 +143,7 @@ def get_nom_titular(value, params):
         translations = params["translations"]
         return translations[value]
     simulation = params["simulation"]
-    return simulation.persones[value].nom
+    return simulation.persones[value].nom if value in simulation.persones.keys() else value
 
 
 def get_anys(value, params):

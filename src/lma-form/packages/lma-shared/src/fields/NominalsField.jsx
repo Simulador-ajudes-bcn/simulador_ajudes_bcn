@@ -46,7 +46,7 @@ export function NominalsField({ field, onEditor = false }) {
         return edat !== undefined && edat !== null && edat >= 18;
       })
       .map((person) => ({
-        value: person.data?.nom || `Persona ${person.index + 1}`,
+        value: person.data?.nom || `Persona ${person.index + 1}`,  // FIXME: This is wrong. It must be person.data?.id, however, it seems id's are created when sending not when storing the person into the form, so we cannot access to that value now
         label: {
           text: person.data?.nom || `Persona ${person.index + 1}`,
           mode: "raw",
