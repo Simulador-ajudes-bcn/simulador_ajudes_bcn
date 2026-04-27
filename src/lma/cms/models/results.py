@@ -1,5 +1,5 @@
 from django.shortcuts import render
-from wagtail.models import Page
+from wagtail.models import Page, Locale
 from wagtail.contrib.routable_page.models import RoutablePageMixin, route
 from django.http import Http404
 from storage import storage
@@ -42,6 +42,8 @@ class ResultsPage(RoutablePageMixin, Page):
 
     @route(r"^simulation/(?P<simulation_id>[-\w]+)/$", name="simulation_results")
     def simulation_results(self, request, simulation_id):
+        from .form import FormPage
+
         if self.is_old_form:
             return HttpResponseRedirect(
                 redirect_to=f"/simulacio-dajudes-socials/#/simulacio/{simulation_id}"
@@ -61,6 +63,7 @@ class ResultsPage(RoutablePageMixin, Page):
             key: p["nom"] for key, p in simulation.simulation["persones"].items()
         }
 
+
         context = self.get_context(request)
         context["simulation_id"] = simulation_id
         context["parent_simulation_id"] = simulation.parent_hashid
@@ -72,4 +75,11 @@ class ResultsPage(RoutablePageMixin, Page):
             else (t.i18n and t.i18n.get(f"text_{current_language}") or t.identifier)
             for t in Translations.objects.all()
         }
+        try:
+            current_locale = Locale.objects.get(language_code=current_language)
+        except Locale.DoesNotExist:
+            current_locale = Locale.get_default()
+        context["form_page_url"] = FormPage.objects.filter(
+            locale=current_locale
+        ).first().url
         return render(request, self.template, context)

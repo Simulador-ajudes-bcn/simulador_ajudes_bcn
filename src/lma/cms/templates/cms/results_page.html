@@ -107,7 +107,7 @@
     <div class="sim-actions">
         <a class="btn btn-ghost" href="/simulacio-dajudes-socials/#/simulacio/{{ simulation_id }}">{% dict_key translations "modificar_dades" %}</a> {# maybe recover the form page localized? as it happens on cms/templates/blocks/recover.html block #}
         <a href="{% url 'report_simulation' 'ca' simulation_id %}" class="btn btn-ghost">{% dict_key translations "imprimir" %}</a>
-        <a href="#" class="btn btn-accent">{% dict_key translations "nova_simulacio" %}</a>
+        <a href="{{ form_page_url }}" class="btn btn-accent">{% dict_key translations "nova_simulacio" %}</a>
     </div>
   </div>
 </main>

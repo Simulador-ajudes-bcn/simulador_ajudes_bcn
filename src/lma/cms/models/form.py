@@ -24,8 +24,6 @@ class FormPage(Page):
         return "cms/new_form_page.html"
 
     def get_context(self, request, *args, **kwargs):
-        from simulations.schemas.schemas import SimulationResponseSchema
-
         context = super().get_context(request, *args, **kwargs)
         if self.selected_form == "old_form":
             return context
